@@ -66,8 +66,8 @@ function arcPath(cx: number, cy: number, rOuter: number, rInner: number, startRa
 export const MetaArenaPage: React.FC = () => {
   const { showTranslation, notify } = useApp();
   const [tab, setTab] = useState<'meta' | 'events'>('meta');
-  const [windowKey, setWindowKey] = useState<'30d' | '90d' | '180d' | 'all'>('90d');
-  const [scope, setScope] = useState<'all' | 'major'>('all');
+  const [windowKey, setWindowKey] = useState<'14d' | '30d' | '90d' | '180d' | 'all'>('all');
+  const [scope, setScope] = useState<'all' | 'major' | 'championship'>('all');
   const [summary, setSummary] = useState<MetaSummary | null>(null);
   const [events, setEvents] = useState<MetaEvent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -175,13 +175,13 @@ export const MetaArenaPage: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[11px] font-semibold mb-2">
               <Trophy className="w-3 h-3" />
-              BushiNavi 官方大賽數據・每日自動更新
+              整合 BushiNavi 官方・WGP 國際錦標賽・社群大賽資料庫
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold prism-text tracking-tight">
               環境 T 表・上位餅圖・大賽卡組
             </h1>
             <p className="text-xs text-bn-muted mt-1 font-mono">
-              已收錄 {summary?.total_events || 0} 場完成賽事 • {summary?.total_decks || 0} 份 DeckLog 完整卡表 • 資料截至 {summary?.reference_date || '—'}
+              已收錄 {summary?.total_events || 0} 場賽事 • {(summary?.total_entries || 0).toLocaleString()} 人次上位 • {summary?.total_decks || 0} 份 DeckLog 完整卡表 • 資料截至 {summary?.reference_date || '—'}
             </p>
           </div>
 
@@ -221,13 +221,14 @@ export const MetaArenaPage: React.FC = () => {
           <>
             {/* Window / Scope Controls */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex bg-bn-surface rounded-xl p-1 border border-bn-border text-xs">
+              <div className="flex flex-wrap bg-bn-surface rounded-xl p-1 border border-bn-border text-xs">
                 {(
                   [
+                    { k: '14d', l: '近 14 天' },
                     { k: '30d', l: '近 30 天' },
                     { k: '90d', l: '近 90 天' },
                     { k: '180d', l: '近 180 天' },
-                    { k: 'all', l: '全部賽事' },
+                    { k: 'all', l: '全時期' },
                   ] as const
                 ).map((opt) => (
                   <button
@@ -244,7 +245,7 @@ export const MetaArenaPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex bg-bn-surface rounded-xl p-1 border border-bn-border text-xs">
+              <div className="flex flex-wrap bg-bn-surface rounded-xl p-1 border border-bn-border text-xs">
                 <button
                   onClick={() => setScope('all')}
                   className={`px-3 py-1.5 rounded-lg font-semibold transition ${
@@ -259,7 +260,15 @@ export const MetaArenaPage: React.FC = () => {
                     scope === 'major' ? 'bg-violet-500/20 text-violet-300' : 'text-bn-muted hover:text-white'
                   }`}
                 >
-                  大型賽事 (32人+)
+                  32人+賽事
+                </button>
+                <button
+                  onClick={() => setScope('championship')}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition ${
+                    scope === 'championship' ? 'bg-amber-500/20 text-amber-300' : 'text-bn-muted hover:text-white'
+                  }`}
+                >
+                  WGP / 64人+
                 </button>
               </div>
 
@@ -394,6 +403,9 @@ export const MetaArenaPage: React.FC = () => {
                                 {cm && <span className={`w-2 h-2 rounded-full shrink-0 ${cm.dot}`} />}
                                 <span className="truncate">{displayName}</span>
                               </div>
+                              {showTranslation && a.oshi_zh && a.oshi_zh !== a.oshi_jp && (
+                                <div className="text-[10px] text-bn-muted truncate -mt-0.5">{a.oshi_jp}</div>
+                              )}
                               <div className="flex items-center gap-2 text-[11px] font-mono">
                                 <span className="text-bn-mint font-bold">{a.share_pct}%</span>
                                 <span className="text-bn-muted">{a.top_cuts} 上位</span>
@@ -479,6 +491,11 @@ export const MetaArenaPage: React.FC = () => {
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">
                           <Calendar className="w-3 h-3" /> {ev.event_date}
                         </span>
+                        {ev.source === 'wgp_championship' && (
+                          <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold">
+                            WGP
+                          </span>
+                        )}
                         {ev.joined_player_count > 0 && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-400/30">
                             <Users className="w-3 h-3" /> {ev.joined_player_count}人

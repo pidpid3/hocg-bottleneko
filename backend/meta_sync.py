@@ -21,6 +21,13 @@ BUSHINAVI_DETAIL_URL = f"{BUSHINAVI_BASE}/api/user/event/result/detail/{{event_i
 DECKLOG_API_URL = "https://decklog.bushiroad.com/system/app/api/view/{code}"
 DECKLOG_PUBLIC_URL = "https://decklog.bushiroad.com/view/{code}"
 
+COMMUNITY_EVENTS_URL = (
+    "https://raw.githubusercontent.com/H2KFORGIVEN/hololive-cardgame-fanmade/main/web/data/bushinavi_events.json"
+)
+COMMUNITY_WGP_URL = (
+    "https://raw.githubusercontent.com/H2KFORGIVEN/hololive-cardgame-fanmade/main/web/data/decklog_decks.json"
+)
+
 BUSHINAVI_HEADERS = {
     "Accept": "application/json",
     "X-Accept-Version": "v1",
@@ -98,7 +105,6 @@ def _oshi_jp_to_zh(name_jp: str, members_map: dict[str, str]) -> str:
         return ""
     if s in members_map:
         return members_map[s]
-    # Handle deck_param1 formats like "大空スバル(白)" or "ときのそら＆AZKi"
     clean = re.sub(r"[（(][^()（）]+[）)]$", "", s).strip()
     if clean in members_map:
         return members_map[clean]
@@ -115,7 +121,6 @@ def parse_banlist_html(html: str, store: Optional[Storage] = None) -> dict[str, 
     specs = st.load_card_specs()
     translations = st.load_translations()
 
-    # Locate main rule box containing 制限カード
     box = None
     for div in soup.find_all("div"):
         cls = " ".join(div.get("class") or [])
@@ -131,7 +136,6 @@ def parse_banlist_html(html: str, store: Optional[Storage] = None) -> dict[str, 
         y, m, d = dates[0]
         effective_date = f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
-    # Split into forbidden / limited sections if 禁止カード appears
     limited_ids: list[str] = []
     forbidden_ids: list[str] = []
 
@@ -231,6 +235,7 @@ def flatten_bushinavi_detail(
     ed = success.get("event_detail") or {}
     return {
         "event_id": event_id,
+        "source": "bushinavi_live",
         "series_title": str(ed.get("series_title") or "").strip(),
         "event_title": str(ed.get("event_title") or "").strip(),
         "event_date": str(ed.get("start_datetime") or "")[:10],
@@ -279,16 +284,177 @@ def _normalize_decklog(code: str, payload: dict[str, Any]) -> Optional[dict[str,
     }
 
 
+def _parse_placement_rank(placement: str) -> int:
+    s = (placement or "").lower()
+    if "1st" in s or "優勝" in s:
+        return 1
+    if "2nd" in s or "準優勝" in s:
+        return 2
+    if "3rd" in s:
+        return 3
+    if "4th" in s or "top 4" in s or "top4" in s:
+        return 4
+    m = re.search(r"(\d+)(?:st|nd|rd|th)", s)
+    if m:
+        return int(m.group(1))
+    if "top 8" in s or "top8" in s:
+        return 8
+    return 16
+
+
+def import_community_tournaments(
+    store: Optional[Storage] = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, int]]:
+    """Load community historical events (823) + WGP Championship decks (52)."""
+    st = store or default_storage
+    glossary = st.load_glossary()
+    members_map = {**MEMBERS_ZH, **glossary.get("members", {})}
+
+    events_out: dict[str, dict[str, Any]] = {}
+    decks_out: dict[str, dict[str, Any]] = {}
+    comm_count = 0
+    wgp_count = 0
+    wgp_decks = 0
+
+    # 1. Historical BushiNavi archive (2024-10 ~ 2026-04)
+    try:
+        r = httpx.get(COMMUNITY_EVENTS_URL, headers={"User-Agent": "HoloPrism/1.0"}, timeout=30.0)
+        if r.status_code == 200:
+            raw_events = r.json()
+            for ev in raw_events:
+                eid = str(ev.get("event_id") or "").strip()
+                rks_raw = ev.get("rankings") or []
+                if not eid or not rks_raw:
+                    continue
+                rks = []
+                for rk in rks_raw:
+                    oshi_raw = str(rk.get("oshi") or "").strip()
+                    code = str(rk.get("deck_code") or "").strip()
+                    rks.append(
+                        {
+                            "rank": int(rk.get("rank") or 999),
+                            "player_name": str(rk.get("player_name") or "").strip(),
+                            "oshi": oshi_raw,
+                            "oshi_zh": _oshi_jp_to_zh(oshi_raw, members_map),
+                            "deck_code": code,
+                            "decklog_url": str(rk.get("decklog_url") or (DECKLOG_PUBLIC_URL.format(code=code) if code else "")),
+                        }
+                    )
+                rks.sort(key=lambda x: x["rank"])
+                events_out[eid] = {
+                    "event_id": int(eid) if eid.isdigit() else eid,
+                    "source": "community_archive",
+                    "series_title": str(ev.get("series_title") or "").strip(),
+                    "event_title": str(ev.get("event_title") or "").strip(),
+                    "event_date": str(ev.get("event_date") or "")[:10],
+                    "place": str(ev.get("place") or "").strip(),
+                    "game_format": str(ev.get("game_format") or "スタンダード").strip(),
+                    "joined_player_count": int(ev.get("joined_player_count") or 0),
+                    "max_join_count": int(ev.get("max_join_count") or 0),
+                    "source_url": str(ev.get("source_url") or ""),
+                    "rankings": rks,
+                }
+                comm_count += 1
+    except Exception:
+        pass
+
+    # 2. WGP / Major International Championship Decks (Tokyo, Chiba, Taipei, Aichi, KL, Tour 2026)
+    try:
+        r2 = httpx.get(COMMUNITY_WGP_URL, headers={"User-Agent": "HoloPrism/1.0"}, timeout=30.0)
+        if r2.status_code == 200:
+            raw_wgp = r2.json()
+            grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+            for idx, dk in enumerate(raw_wgp):
+                ev_name = str(dk.get("event") or "WGP Championship").strip()
+                ev_date = str(dk.get("event_date") or "")[:10]
+                code = str(dk.get("deck_code") or "").strip()
+                oshi_raw = str(dk.get("oshi") or "").strip()
+                placement = str(dk.get("placement") or "").strip()
+                rank = _parse_placement_rank(placement)
+                grouped[(ev_name, ev_date)].append(
+                    {
+                        "rank": rank,
+                        "player_name": placement or f"Top {rank}",
+                        "oshi": oshi_raw,
+                        "oshi_zh": _oshi_jp_to_zh(oshi_raw, members_map),
+                        "deck_code": code,
+                        "decklog_url": str(dk.get("url") or (DECKLOG_PUBLIC_URL.format(code=code) if code else "")),
+                    }
+                )
+                if code:
+                    oshi_cards = dk.get("oshi_cards") or []
+                    oshi_cid = oshi_cards[0].get("card_id") if oshi_cards else None
+                    main_cards: dict[str, int] = {}
+                    for m in dk.get("main_deck") or []:
+                        cid = str(m.get("card_id") or "").strip()
+                        cnt = int(m.get("count") or 0)
+                        if cid and cnt > 0:
+                            main_cards[cid] = main_cards.get(cid, 0) + cnt
+                    yell_cards: dict[str, int] = {}
+                    for y in dk.get("cheer_deck") or []:
+                        cid = str(y.get("card_id") or "").strip()
+                        cnt = int(y.get("count") or 0)
+                        if cid and cnt > 0:
+                            yell_cards[cid] = yell_cards.get(cid, 0) + cnt
+                    if main_cards or oshi_cid:
+                        decks_out[code] = {
+                            "deck_code": code,
+                            "title": str(dk.get("title") or "").strip(),
+                            "deck_url": str(dk.get("url") or DECKLOG_PUBLIC_URL.format(code=code)),
+                            "oshi_card_id": oshi_cid,
+                            "main_cards": main_cards,
+                            "yell_cards": yell_cards,
+                        }
+                        wgp_decks += 1
+
+            for idx, ((ev_name, ev_date), rks) in enumerate(grouped.items(), 1):
+                rks.sort(key=lambda x: x["rank"])
+                key = f"wgp-{idx}-{ev_date}"
+                events_out[key] = {
+                    "event_id": key,
+                    "source": "wgp_championship",
+                    "series_title": f"🏆 {ev_name}",
+                    "event_title": "國際錦標賽 / 大型公式賽",
+                    "event_date": ev_date,
+                    "place": ev_name,
+                    "game_format": "スタンダード",
+                    "joined_player_count": 128,
+                    "max_join_count": 128,
+                    "source_url": rks[0]["decklog_url"] if rks else "",
+                    "rankings": rks,
+                }
+                wgp_count += 1
+    except Exception:
+        pass
+
+    return events_out, decks_out, {
+        "community_events": comm_count,
+        "wgp_events": wgp_count,
+        "wgp_decks": wgp_decks,
+    }
+
+
+def _refresh_event_oshi_names(events: list[dict[str, Any]], members_map: dict[str, str]) -> None:
+    for ev in events:
+        for rk in ev.get("rankings") or []:
+            rk["oshi_zh"] = _oshi_jp_to_zh(str(rk.get("oshi") or ""), members_map)
+
+
 def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
     st = store or default_storage
-    events: list[dict[str, Any]] = _read_json(st.data_dir / "meta_events.json", [])
+    archive_path = st.data_dir / "meta_events_archive.json"
+    events_path = st.data_dir / "meta_events.json"
+    events: list[dict[str, Any]] = _read_json(
+        archive_path if archive_path.exists() else events_path, []
+    )
     decks: dict[str, Any] = _read_json(st.data_dir / "meta_decks.json", {})
     glossary = st.load_glossary()
     members_map = {**MEMBERS_ZH, **glossary.get("members", {})}
     specs = st.load_card_specs()
     all_sets = st.load_all_sets_data()
 
-    # Build quick lookup for Oshi portrait image & color
+    _refresh_event_oshi_names(events, members_map)
+
     image_by_card_id: dict[str, str] = {}
     for sd in all_sets.values():
         for v in sd.variants:
@@ -302,7 +468,6 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
         if oshi_jp in oshi_avatar_cache:
             return oshi_avatar_cache[oshi_jp]
         clean = re.sub(r"[（(][^()（）]+[）)]$", "", oshi_jp).strip()
-        # Prefer Oshi card matching name
         match_cid = ""
         match_img = ""
         match_color = ""
@@ -323,7 +488,6 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
         oshi_avatar_cache[oshi_jp] = res
         return res
 
-    # Reference date = newest event date or today
     valid_dates = [e.get("event_date", "") for e in events if e.get("event_date")]
     ref_date_str = max(valid_dates) if valid_dates else datetime.now(timezone.utc).strftime("%Y-%m-%d")
     try:
@@ -331,15 +495,21 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
     except ValueError:
         ref_dt = datetime.now(timezone.utc).replace(tzinfo=None)
 
-    def _build_window(days: Optional[int], min_players: int) -> dict[str, Any]:
+    def _build_window(days: Optional[int], scope: str) -> dict[str, Any]:
         cutoff = (ref_dt - timedelta(days=days)).strftime("%Y-%m-%d") if days else ""
-        filtered = [
-            e
-            for e in events
-            if (not cutoff or (e.get("event_date") or "") >= cutoff)
-            and (e.get("joined_player_count") or 0) >= min_players
-            and e.get("rankings")
-        ]
+        filtered = []
+        for e in events:
+            if not e.get("rankings"):
+                continue
+            if cutoff and (e.get("event_date") or "") < cutoff:
+                continue
+            players = e.get("joined_player_count") or 0
+            src = e.get("source") or ""
+            if scope == "major" and players < 32 and src != "wgp_championship":
+                continue
+            if scope == "championship" and players < 64 and src != "wgp_championship":
+                continue
+            filtered.append(e)
 
         stats: dict[str, dict[str, Any]] = defaultdict(
             lambda: {
@@ -375,13 +545,12 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
                 total_entries += 1
 
         archetypes: list[dict[str, Any]] = []
+        total_wins = sum(x["wins"] for x in stats.values()) or 1
         for s in stats.values():
             share = round((s["top_cuts"] / total_entries) * 100, 1) if total_entries else 0.0
-            total_wins = sum(x["wins"] for x in stats.values()) or 1
             win_share = round((s["wins"] / total_wins) * 100, 1)
             weighted = round(s["wins"] * 3.0 + s["top4"] * 1.5 + s["top_cuts"] * 0.5, 1)
             cid, img, color = _find_oshi_media(s["oshi_jp"])
-            # Fallback to oshi_card_id from first sample deck
             if not img and s["sample_deck_codes"]:
                 dk = decks.get(s["sample_deck_codes"][0])
                 if dk and dk.get("oshi_card_id"):
@@ -413,7 +582,6 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
             )
 
         archetypes.sort(key=lambda x: (-x["top_cuts"], -x["wins"], -x["weighted_score"]))
-        # Ensure at least top 3 are marked T1 when data exists and highest >= 6%
         if archetypes and archetypes[0]["share_pct"] >= 6.0 and not any(a["tier"] == "T1" for a in archetypes):
             for a in archetypes[:3]:
                 if a["share_pct"] >= 6.0:
@@ -425,16 +593,24 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
             "archetypes": archetypes,
         }
 
+    sources_count: dict[str, int] = defaultdict(int)
+    for ev in events:
+        sources_count[str(ev.get("source") or "bushinavi_live")] += 1
+
+    total_entries_all = sum(len(e.get("rankings") or []) for e in events)
     summary = {
         "updated_at": now_iso(),
         "reference_date": ref_date_str,
         "total_events": len(events),
+        "total_entries": total_entries_all,
         "total_decks": len(decks),
+        "sources": dict(sources_count),
         "windows": {
-            "30d": {"all": _build_window(30, 0), "major": _build_window(30, 32)},
-            "90d": {"all": _build_window(90, 0), "major": _build_window(90, 32)},
-            "180d": {"all": _build_window(180, 0), "major": _build_window(180, 32)},
-            "all": {"all": _build_window(None, 0), "major": _build_window(None, 32)},
+            "14d": {sc: _build_window(14, sc) for sc in ("all", "major", "championship")},
+            "30d": {sc: _build_window(30, sc) for sc in ("all", "major", "championship")},
+            "90d": {sc: _build_window(90, sc) for sc in ("all", "major", "championship")},
+            "180d": {sc: _build_window(180, sc) for sc in ("all", "major", "championship")},
+            "all": {sc: _build_window(None, sc) for sc in ("all", "major", "championship")},
         },
     }
     _write_json(st.data_dir / "meta_summary.json", summary)
@@ -443,22 +619,39 @@ def compute_meta_summary(store: Optional[Storage] = None) -> dict[str, Any]:
 
 async def sync_tournaments(
     store: Optional[Storage] = None,
-    max_pages: int = 5,
-    max_new_details: int = 120,
-    max_new_decks: int = 80,
+    max_pages: int = 4,
+    max_new_details: int = 80,
+    max_new_decks: int = 40,
+    include_community: bool = False,
     progress: ProgressCallback = None,
 ) -> dict[str, Any]:
     st = store or default_storage
     glossary = st.load_glossary()
     members_map = {**MEMBERS_ZH, **glossary.get("members", {})}
 
+    archive_path = st.data_dir / "meta_events_archive.json"
     events_path = st.data_dir / "meta_events.json"
     decks_path = st.data_dir / "meta_decks.json"
-    existing_events_list: list[dict[str, Any]] = _read_json(events_path, [])
-    events_by_id: dict[int, dict[str, Any]] = {
-        int(e["event_id"]): e for e in existing_events_list if e.get("event_id")
+
+    existing_list: list[dict[str, Any]] = _read_json(
+        archive_path if archive_path.exists() else events_path, []
+    )
+    events_by_id: dict[str, dict[str, Any]] = {
+        str(e["event_id"]): e for e in existing_list if e.get("event_id")
     }
     decks_by_code: dict[str, dict[str, Any]] = _read_json(decks_path, {})
+
+    comm_stats = {}
+    if include_community:
+        if progress:
+            progress("community", 0, 1, "正在匯入社群歷史賽事（823 場）與 WGP 國際錦標賽卡表…")
+        c_events, c_decks, comm_stats = import_community_tournaments(st)
+        for k, ev in c_events.items():
+            if k not in events_by_id or not events_by_id[k].get("rankings"):
+                events_by_id[k] = ev
+        for code, dk in c_decks.items():
+            if code not in decks_by_code:
+                decks_by_code[code] = dk
 
     fetched_details = 0
     fetched_decks = 0
@@ -466,7 +659,7 @@ async def sync_tournaments(
     async with httpx.AsyncClient(headers=BUSHINAVI_HEADERS, timeout=20.0, follow_redirects=True) as client:
         # 1. Fetch recent event summaries (newest first)
         summaries: list[dict[str, Any]] = []
-        seen_ids: set[int] = set()
+        seen_ids: set[str] = set()
         for page in range(max_pages):
             if progress:
                 progress("events_list", page, max_pages, f"讀取 BushiNavi 大賽列表第 {page + 1}/{max_pages} 頁…")
@@ -481,35 +674,35 @@ async def sync_tournaments(
                 if not evts:
                     break
                 for ev in evts:
-                    eid = int(ev.get("event_id") or 0)
+                    eid = str(ev.get("event_id") or "").strip()
                     if eid and eid not in seen_ids:
                         seen_ids.add(eid)
                         summaries.append(ev)
             except Exception:
                 break
-            await asyncio.sleep(0.25)
+            await asyncio.sleep(0.18)
 
         # 2. Fetch details incrementally for unseen events
         pending_ids = [
             int(s["event_id"])
             for s in summaries
-            if int(s["event_id"]) not in events_by_id
-            or not events_by_id[int(s["event_id"])].get("rankings")
+            if str(s["event_id"]) not in events_by_id
+            or not events_by_id[str(s["event_id"])].get("rankings")
         ][:max_new_details]
 
-        sem = asyncio.Semaphore(3)
+        sem = asyncio.Semaphore(5)
 
         async def _fetch_detail(eid: int) -> None:
             nonlocal fetched_details
             async with sem:
-                await asyncio.sleep(0.18)
+                await asyncio.sleep(0.1)
                 try:
                     r = await client.get(BUSHINAVI_DETAIL_URL.format(event_id=eid))
                     if r.status_code == 200:
                         body = r.json().get("success") or {}
                         detail = flatten_bushinavi_detail(eid, body, members_map)
                         if detail["rankings"]:
-                            events_by_id[eid] = detail
+                            events_by_id[str(eid)] = detail
                             fetched_details += 1
                 except Exception:
                     pass
@@ -519,16 +712,37 @@ async def sync_tournaments(
                 progress("event_details", 0, len(pending_ids), f"正在抓取 {len(pending_ids)} 場賽事上位成績…")
             await asyncio.gather(*(_fetch_detail(eid) for eid in pending_ids))
 
-        # Keep latest 260 completed events sorted newest first
-        completed = [e for e in events_by_id.values() if e.get("rankings")]
-        completed.sort(key=lambda e: (e.get("event_date", ""), e.get("event_id", 0)), reverse=True)
-        completed = completed[:260]
-        _write_json(events_path, completed)
+        # Full archive (sorted newest first)
+        all_completed = [e for e in events_by_id.values() if e.get("rankings")]
+        _refresh_event_oshi_names(all_completed, members_map)
+        all_completed.sort(
+            key=lambda e: (e.get("event_date", ""), str(e.get("event_id", ""))), reverse=True
+        )
+        _write_json(archive_path, all_completed)
+
+        # Curated public list (all WGP + all 64+ major + latest 320 completed)
+        curated: list[dict[str, Any]] = []
+        seen_c: set[str] = set()
+        for e in all_completed[:320]:
+            k = str(e["event_id"])
+            curated.append(e)
+            seen_c.add(k)
+        for e in all_completed:
+            k = str(e["event_id"])
+            if k in seen_c:
+                continue
+            if e.get("source") == "wgp_championship" or (e.get("joined_player_count") or 0) >= 64:
+                curated.append(e)
+                seen_c.add(k)
+        curated.sort(
+            key=lambda e: (e.get("event_date", ""), str(e.get("event_id", ""))), reverse=True
+        )
+        _write_json(events_path, curated)
 
         # 3. Fetch DeckLog recipes for top-4 finishers not yet cached
         candidate_codes: list[str] = []
         seen_codes: set[str] = set()
-        for ev in completed:
+        for ev in curated:
             for rk in ev.get("rankings") or []:
                 if (rk.get("rank") or 999) > 4:
                     continue
@@ -544,7 +758,7 @@ async def sync_tournaments(
         async def _fetch_deck(code: str) -> None:
             nonlocal fetched_decks
             async with sem:
-                await asyncio.sleep(0.2)
+                await asyncio.sleep(0.12)
                 try:
                     r = await client.post(
                         DECKLOG_API_URL.format(code=code),
@@ -571,9 +785,13 @@ async def sync_tournaments(
 
     summary = compute_meta_summary(st)
     return {
-        "events_total": len(completed),
+        "events_archive_total": len(all_completed),
+        "events_public_total": len(curated),
+        "total_entries": summary.get("total_entries"),
         "fetched_details": fetched_details,
         "decks_total": len(decks_by_code),
         "fetched_decks": fetched_decks,
+        "community": comm_stats,
+        "sources": summary.get("sources"),
         "reference_date": summary.get("reference_date"),
     }

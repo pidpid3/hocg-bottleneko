@@ -382,3 +382,97 @@ class CardTranslator:
             count += 1
         self.store.save_translations(existing)
         return count
+
+
+WRONG_NAME_REPLACEMENTS: dict[str, str] = {
+    "鐘形拼寫": "鈴鳴綴",
+    "索拉西娜·索皮亞": "宙科索菲婭",
+    "百燈京子": "百燈響子",
+    "熱千梅拉": "熱千玫拉",
+    "暮娜·星之瓦": "穆娜·霍希諾瓦",
+    "艾拉妮·伊歐菲十五": "艾拉妮·伊歐菲芙婷",
+    "阿芸達·栗絲": "阿芸達·麗絲",
+    "可波·卡娜埃露": "可波·卡娜埃魯",
+}
+
+
+def fix_member_translations(store: Optional[Storage] = None) -> dict[str, int]:
+    """Refresh glossary.json, fix inaccurate member names in translations & manifest."""
+    from backend.glossary import MEMBERS_ZH, SET_TITLES_ZH, default_glossary, translate_set_title
+
+    st = store or default_storage
+    glossary = st.load_glossary()
+    base = default_glossary()
+    glossary["members"] = {**glossary.get("members", {}), **MEMBERS_ZH}
+    glossary["sets"] = {**glossary.get("sets", {}), **SET_TITLES_ZH}
+    for sec, vals in base.items():
+        if sec not in glossary:
+            glossary[sec] = vals
+    st.save_glossary(glossary)
+
+    replacements = {**WRONG_NAME_REPLACEMENTS, **glossary["members"]}
+    ordered_repl = sorted(replacements.items(), key=lambda x: -len(x[0]))
+
+    def _apply_repl(text: str) -> str:
+        if not text:
+            return text
+        out = text
+        for src, dst in ordered_repl:
+            if src != dst and src in out:
+                out = out.replace(src, dst)
+        return out
+
+    specs = st.load_card_specs()
+    translations = st.load_translations()
+    fixed_cards = 0
+    skipped_manual = 0
+
+    for cid, tr in translations.items():
+        if tr.source == "manual":
+            skipped_manual += 1
+            continue
+        sp = specs.get(cid)
+        changed = False
+        new_name = tr.name_zh
+        if sp and sp.name_jp in glossary["members"]:
+            target = glossary["members"][sp.name_jp]
+            if new_name != target:
+                new_name = target
+                changed = True
+        else:
+            rep = _apply_repl(new_name)
+            if rep != new_name:
+                new_name = rep
+                changed = True
+
+        updates: dict[str, str] = {}
+        for f in ("effect_zh", "arts_zh", "oshi_skill_zh", "oshi_sp_skill_zh", "text_zh", "extra_zh"):
+            cur_val = getattr(tr, f, "") or ""
+            rep_val = _apply_repl(cur_val)
+            if rep_val != cur_val:
+                updates[f] = rep_val
+                changed = True
+
+        if changed:
+            translations[cid] = tr.model_copy(update={"name_zh": new_name, **updates, "updated_at": now_iso()})
+            fixed_cards += 1
+
+    st.save_translations(translations)
+
+    # Also update manifest & set JSONs' title_zh
+    manifest = st.load_manifest()
+    fixed_sets = 0
+    updated_manifest = []
+    for s in manifest:
+        new_zh = translate_set_title(s.title_jp, glossary)
+        if new_zh != s.title_zh:
+            fixed_sets += 1
+            updated_manifest.append(s.model_copy(update={"title_zh": new_zh}))
+            sd = st.load_set(s.slug)
+            if sd:
+                st.save_set(sd.model_copy(update={"title_zh": new_zh}))
+        else:
+            updated_manifest.append(s)
+    st.save_manifest(updated_manifest)
+
+    return {"fixed_cards": fixed_cards, "fixed_sets": fixed_sets, "skipped_manual": skipped_manual}

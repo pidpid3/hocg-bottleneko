@@ -230,8 +230,13 @@ export interface MetaSummary {
   updated_at: string | null;
   reference_date: string;
   total_events: number;
+  total_entries?: number;
   total_decks: number;
-  windows: Record<string, { all: MetaWindowData; major: MetaWindowData }>;
+  sources?: Record<string, number>;
+  windows: Record<
+    string,
+    { all: MetaWindowData; major: MetaWindowData; championship?: MetaWindowData }
+  >;
 }
 
 export interface MetaRanking {
@@ -245,7 +250,8 @@ export interface MetaRanking {
 }
 
 export interface MetaEvent {
-  event_id: number;
+  event_id: number | string;
+  source?: string;
   series_title: string;
   event_title: string;
   event_date: string;

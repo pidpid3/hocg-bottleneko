@@ -60,3 +60,39 @@ def test_live_gtx_preserves_placeholders_and_manual_protection(tmp_path):
     assert "【聯動效果】" in saved["TEST-001"].effect_zh
     assert "水宮樞" in saved["TEST-001"].effect_zh
     assert "#獸耳" in saved["TEST-001"].tags_zh
+
+
+def test_fix_member_translations(tmp_path):
+    from backend.translator import fix_member_translations
+
+    st = Storage(tmp_path)
+    st.save_card_specs(
+        {
+            "C1": CardSpec(card_id="C1", name_jp="鈴鳴つづり"),
+            "C2": CardSpec(card_id="C2", name_jp="ムーナ・ホシノヴァ"),
+            "C3": CardSpec(card_id="C3", name_jp="アイラニ・イオフィフティーン"),
+            "C4": CardSpec(card_id="C4", name_jp="百灯キョーコ"),
+            "C5": CardSpec(card_id="C5", name_jp="熱千めら"),
+            "C6": CardSpec(card_id="C6", name_jp="宙科そぴあ"),
+        }
+    )
+    st.save_translations(
+        {
+            "C1": CardTranslation(card_id="C1", name_zh="鐘形拼寫", source="auto"),
+            "C2": CardTranslation(card_id="C2", name_zh="暮娜·星之瓦", source="auto"),
+            "C3": CardTranslation(card_id="C3", name_zh="艾拉妮·伊歐菲十五", source="auto"),
+            "C4": CardTranslation(card_id="C4", name_zh="百燈京子", source="auto"),
+            "C5": CardTranslation(card_id="C5", name_zh="熱千梅拉", source="auto"),
+            "C6": CardTranslation(card_id="C6", name_zh="索拉西娜·索皮亞", effect_zh="與鐘形拼寫聯動", source="auto"),
+        }
+    )
+    res = fix_member_translations(st)
+    assert res["fixed_cards"] == 6
+    saved = st.load_translations()
+    assert saved["C1"].name_zh == "鈴鳴綴"
+    assert saved["C2"].name_zh == "穆娜·霍希諾瓦"
+    assert saved["C3"].name_zh == "艾拉妮·伊歐菲芙婷"
+    assert saved["C4"].name_zh == "百燈響子"
+    assert saved["C5"].name_zh == "熱千玫拉"
+    assert saved["C6"].name_zh == "宙科索菲婭"
+    assert "鈴鳴綴" in saved["C6"].effect_zh

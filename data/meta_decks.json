@@ -2651,5 +2651,4977 @@
     "yell_cards": {
       "hY01-002": 20
     }
+  },
+  "44ZSC": {
+    "deck_code": "44ZSC",
+    "title": "キアラ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/44ZSC",
+    "oshi_card_id": "hBP01-006",
+    "main_cards": {
+      "hBP01-062": 12,
+      "hBP01-063": 1,
+      "hBP01-065": 4,
+      "hBP01-066": 2,
+      "hBP01-067": 3,
+      "hBP03-036": 4,
+      "hBP02-035": 2,
+      "hBP02-038": 4,
+      "hBP02-084": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 1,
+      "hBP01-104": 4,
+      "hBP01-121": 3
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "4V2CC": {
+    "deck_code": "4V2CC",
+    "title": "すいせい単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/4V2CC",
+    "oshi_card_id": "hBP01-007",
+    "main_cards": {
+      "hBP01-076": 9,
+      "hBP01-077": 2,
+      "hBP01-079": 4,
+      "hBP01-080": 2,
+      "hBP01-081": 4,
+      "hBP02-035": 4,
+      "hBP02-038": 4,
+      "hBP03-044": 4,
+      "hBP02-077": 1,
+      "hBP02-084": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "6882Y": {
+    "deck_code": "6882Y",
+    "title": "オリー単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/6882Y",
+    "oshi_card_id": "hBP02-006",
+    "main_cards": {
+      "hBP01-054": 4,
+      "hBP01-055": 3,
+      "hBP02-018": 8,
+      "hBP02-019": 1,
+      "hBP02-020": 2,
+      "hBP02-021": 3,
+      "hBP02-022": 4,
+      "hBP02-023": 4,
+      "hSD01-012": 3,
+      "hBP02-084": 3,
+      "hSD01-016": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 4,
+      "hBP02-079": 2,
+      "hBP02-094": 1
+    },
+    "yell_cards": {
+      "hY01-001": 3,
+      "hY02-001": 9,
+      "hY03-001": 2,
+      "hY04-001": 2,
+      "hY05-001": 2,
+      "hY06-001": 2
+    }
+  },
+  "34EEY": {
+    "deck_code": "34EEY",
+    "title": "キアラ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/34EEY",
+    "oshi_card_id": "hBP01-006",
+    "main_cards": {
+      "hBP01-062": 8,
+      "hBP01-063": 4,
+      "hBP01-065": 4,
+      "hBP01-066": 4,
+      "hBP01-067": 3,
+      "hBP03-036": 4,
+      "hBP02-035": 1,
+      "hBP02-038": 4,
+      "hBP02-040": 1,
+      "hBP01-098": 1,
+      "hBP02-084": 4,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-121": 4
+    },
+    "yell_cards": {
+      "hY03-001": 18,
+      "hY04-001": 2
+    }
+  },
+  "3GXGQ": {
+    "deck_code": "3GXGQ",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/3GXGQ",
+    "oshi_card_id": "hSD01-002",
+    "main_cards": {
+      "hBP01-027": 4,
+      "hBP01-024": 4,
+      "hBP02-018": 7,
+      "hBP02-019": 2,
+      "hBP02-020": 2,
+      "hBP02-021": 4,
+      "hBP02-022": 2,
+      "hBP02-023": 4,
+      "hBP01-108": 1,
+      "hBP02-077": 1,
+      "hBP02-084": 2,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hSD01-019": 1,
+      "hBP01-104": 4,
+      "hBP02-094": 1,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY01-001": 4,
+      "hY02-001": 8,
+      "hY03-001": 2,
+      "hY04-001": 2,
+      "hY05-001": 2,
+      "hY06-001": 2
+    }
+  },
+  "4F9GY": {
+    "deck_code": "4F9GY",
+    "title": "マリン単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/4F9GY",
+    "oshi_card_id": "hBP02-003",
+    "main_cards": {
+      "hBP02-028": 8,
+      "hBP02-029": 3,
+      "hBP02-030": 4,
+      "hBP02-031": 4,
+      "hBP02-032": 4,
+      "hBP02-033": 4,
+      "hBP01-098": 2,
+      "hBP01-108": 1,
+      "hBP02-077": 1,
+      "hBP02-084": 4,
+      "hBP02-085": 2,
+      "hBP03-088": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP02-076": 1,
+      "hBP02-079": 1,
+      "hBP03-095": 1,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "5Y4A8": {
+    "deck_code": "5Y4A8",
+    "title": "ぺこマリ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/5Y4A8",
+    "oshi_card_id": "hBP02-003",
+    "main_cards": {
+      "hBP01-038": 1,
+      "hBP01-041": 3,
+      "hBP02-028": 9,
+      "hBP02-029": 4,
+      "hBP02-030": 4,
+      "hBP02-031": 3,
+      "hBP02-032": 4,
+      "hBP02-033": 4,
+      "hBP01-108": 1,
+      "hBP02-084": 4,
+      "hBP02-085": 1,
+      "hSD01-016": 4,
+      "hSD01-017": 1,
+      "hBP01-104": 4,
+      "hBP02-095": 3
+    },
+    "yell_cards": {
+      "hY03-002": 20
+    }
+  },
+  "3A5JS": {
+    "deck_code": "3A5JS",
+    "title": "かなた単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/3A5JS",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP01-009": 11,
+      "hBP01-010": 1,
+      "hBP01-012": 4,
+      "hBP01-013": 4,
+      "hBP01-014": 4,
+      "hBP02-019": 1,
+      "hBP01-108": 1,
+      "hBP02-077": 1,
+      "hBP02-084": 3,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-116": 4
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "6T5BE": {
+    "deck_code": "6T5BE",
+    "title": "ポルカ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/6T5BE",
+    "oshi_card_id": "hBP01-006",
+    "main_cards": {
+      "hBP01-071": 4,
+      "hBP01-062": 2,
+      "hBP01-068": 11,
+      "hBP01-070": 4,
+      "hBP01-096": 3,
+      "hBP01-108": 1,
+      "hBP02-084": 1,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-123": 4,
+      "hBP01-125": 4,
+      "hBP01-126": 4
+    },
+    "yell_cards": {
+      "hY03-002": 20
+    }
+  },
+  "2L2MN": {
+    "deck_code": "2L2MN",
+    "title": "すいせいクロヱ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/2L2MN",
+    "oshi_card_id": "hBP01-007",
+    "main_cards": {
+      "hBP01-076": 5,
+      "hBP01-077": 4,
+      "hBP01-078": 4,
+      "hBP01-079": 4,
+      "hBP01-080": 2,
+      "hBP01-081": 4,
+      "hBP02-035": 4,
+      "hBP02-038": 4,
+      "hBP02-077": 1,
+      "hBP02-084": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "22WWC": {
+    "deck_code": "22WWC",
+    "title": "かなクロ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/22WWC",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP01-009": 9,
+      "hBP01-010": 1,
+      "hBP01-011": 1,
+      "hBP01-012": 4,
+      "hBP01-013": 4,
+      "hBP01-014": 4,
+      "hBP02-035": 3,
+      "hBP02-038": 3,
+      "hBP01-108": 1,
+      "hBP02-084": 3,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-116": 3
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "1YQ5Y": {
+    "deck_code": "1YQ5Y",
+    "title": "レイネイオフィ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1YQ5Y",
+    "oshi_card_id": "hBP02-006",
+    "main_cards": {
+      "hBP01-054": 4,
+      "hBP01-055": 2,
+      "hBP02-018": 10,
+      "hBP02-020": 3,
+      "hBP02-022": 4,
+      "hBP02-023": 4,
+      "hSD01-012": 3,
+      "hBP02-084": 4,
+      "hSD01-016": 4,
+      "hSD01-019": 1,
+      "hBP01-104": 4,
+      "hBP02-079": 2,
+      "hBP02-094": 4
+    },
+    "yell_cards": {
+      "hY01-001": 3,
+      "hY02-001": 10,
+      "hY03-001": 3,
+      "hY04-001": 2,
+      "hY05-001": 2
+    }
+  },
+  "67V96": {
+    "deck_code": "67V96",
+    "title": "ぺこマリ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/67V96",
+    "oshi_card_id": "hBP02-003",
+    "main_cards": {
+      "hBP01-038": 3,
+      "hBP01-041": 4,
+      "hBP02-028": 7,
+      "hBP02-029": 3,
+      "hBP02-030": 4,
+      "hBP02-031": 3,
+      "hBP02-032": 4,
+      "hBP02-033": 4,
+      "hBP01-108": 2,
+      "hBP02-084": 3,
+      "hBP02-085": 3,
+      "hSD01-016": 3,
+      "hBP01-104": 4,
+      "hBP02-095": 3
+    },
+    "yell_cards": {
+      "hY03-001": 1,
+      "hY03-002": 19
+    }
+  },
+  "5779W": {
+    "deck_code": "5779W",
+    "title": "かなた単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/5779W",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP01-009": 11,
+      "hBP01-010": 1,
+      "hBP01-012": 4,
+      "hBP01-013": 4,
+      "hBP01-014": 4,
+      "hBP01-108": 3,
+      "hBP02-084": 1,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-116": 4,
+      "hBP02-079": 2
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "1P3BS": {
+    "deck_code": "1P3BS",
+    "title": "かなた単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1P3BS",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP01-009": 13,
+      "hBP01-010": 1,
+      "hBP01-012": 4,
+      "hBP01-013": 4,
+      "hBP01-014": 4,
+      "hBP02-019": 1,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-116": 2,
+      "hBP02-079": 3
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "112ZE": {
+    "deck_code": "112ZE",
+    "title": "かなた単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/112ZE",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP01-009": 13,
+      "hBP01-010": 1,
+      "hBP01-012": 4,
+      "hBP01-013": 4,
+      "hBP01-014": 4,
+      "hBP02-084": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-116": 4
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "54V0D": {
+    "deck_code": "54V0D",
+    "title": "はあちゃま単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/54V0D",
+    "oshi_card_id": "hBP07-004",
+    "main_cards": {
+      "hBP03-034": 2,
+      "hBP03-031": 5,
+      "hBP07-036": 4,
+      "hBP07-037": 4,
+      "hBP07-039": 4,
+      "hBP07-040": 4,
+      "hBP07-041": 2,
+      "hBP07-042": 4,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP05-079": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 2,
+      "hBP01-104": 3,
+      "hBP02-079": 1,
+      "hBP05-074": 3,
+      "hBP07-096": 4
+    },
+    "yell_cards": {
+      "hY03-001": 19,
+      "hY03-013": 1
+    }
+  },
+  "35W6M": {
+    "deck_code": "35W6M",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/35W6M",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-056": 11,
+      "hBP01-060": 2,
+      "hBP01-061": 4,
+      "hBP02-035": 19,
+      "hBP02-036": 3,
+      "hBP02-038": 3,
+      "hBP02-039": 1,
+      "hBP02-040": 2,
+      "hBP01-108": 1,
+      "hBP06-093": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1CUGQ": {
+    "deck_code": "1CUGQ",
+    "title": "いろは単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1CUGQ",
+    "oshi_card_id": "hBP06-003",
+    "main_cards": {
+      "hBP01-051": 1,
+      "hBP06-026": 4,
+      "hSD06-006": 1,
+      "hBP01-048": 7,
+      "hBP01-050": 3,
+      "hBP06-023": 4,
+      "hBP06-025": 1,
+      "hBP06-027": 4,
+      "hSD06-005": 4,
+      "hBP02-077": 1,
+      "hBP03-088": 2,
+      "hBP06-093": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 2,
+      "hBP05-074": 4,
+      "hSD01-018": 2,
+      "hSD06-011": 2
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "68VSE": {
+    "deck_code": "68VSE",
+    "title": "あやめ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/68VSE",
+    "oshi_card_id": "hBP06-004",
+    "main_cards": {
+      "hBP06-034": 4,
+      "hBP06-035": 4,
+      "hBP06-037": 4,
+      "hBP06-038": 4,
+      "hBP06-039": 4,
+      "hSD02-002": 2,
+      "hSD02-004": 1,
+      "hSD02-006": 2,
+      "hSD02-007": 3,
+      "hBP01-108": 1,
+      "hBP05-080": 3,
+      "hBP06-090": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-107": 1,
+      "hBP05-074": 1,
+      "hBP06-098": 1,
+      "hSD02-013": 2,
+      "hSD02-014": 4
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "713NL": {
+    "deck_code": "713NL",
+    "title": "ころね単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/713NL",
+    "oshi_card_id": "hBP03-006",
+    "main_cards": {
+      "hBP06-067": 4,
+      "hBP06-068": 4,
+      "hBP06-069": 4,
+      "hBP06-070": 4,
+      "hBP03-061": 6,
+      "hBP03-063": 2,
+      "hBP03-066": 1,
+      "hBP05-071": 1,
+      "hBP02-084": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 1,
+      "hBP01-106": 2,
+      "hBP03-102": 3,
+      "hBP05-074": 4,
+      "hBP06-099": 4
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "1ENUU": {
+    "deck_code": "1ENUU",
+    "title": "ゲーマーズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1ENUU",
+    "oshi_card_id": "hBP03-006",
+    "main_cards": {
+      "hBP06-067": 3,
+      "hBP06-068": 4,
+      "hBP06-069": 3,
+      "hBP06-070": 4,
+      "hBP03-061": 8,
+      "hBP03-063": 3,
+      "hBP03-065": 1,
+      "hBP05-071": 2,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP05-080": 3,
+      "hSD01-016": 4,
+      "hBP03-102": 2,
+      "hBP05-074": 4,
+      "hBP05-075": 2,
+      "hBP06-099": 4
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "2KTA4": {
+    "deck_code": "2KTA4",
+    "title": "ころね単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/2KTA4",
+    "oshi_card_id": "hBP03-006",
+    "main_cards": {
+      "hBP06-067": 4,
+      "hBP06-068": 4,
+      "hBP06-069": 2,
+      "hBP06-070": 4,
+      "hBP03-061": 7,
+      "hBP03-063": 4,
+      "hBP03-065": 1,
+      "hBP05-071": 3,
+      "hBP02-084": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 4,
+      "hBP06-094": 1,
+      "hSD01-016": 4,
+      "hSD01-017": 1,
+      "hBP03-102": 2,
+      "hBP05-074": 4,
+      "hBP06-099": 3
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "3RFM6": {
+    "deck_code": "3RFM6",
+    "title": "ころね単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/3RFM6",
+    "oshi_card_id": "hBP03-006",
+    "main_cards": {
+      "hBP06-067": 4,
+      "hBP06-068": 4,
+      "hBP06-069": 2,
+      "hBP06-070": 4,
+      "hBP03-061": 7,
+      "hBP03-063": 1,
+      "hBP03-065": 3,
+      "hBP05-071": 2,
+      "hBP02-084": 2,
+      "hBP05-080": 4,
+      "hSD01-016": 4,
+      "hBP01-104": 1,
+      "hBP03-102": 3,
+      "hBP05-074": 3,
+      "hBP05-075": 2,
+      "hBP06-099": 4
+    },
+    "yell_cards": {
+      "hY06-001": 4,
+      "hY06-005": 16
+    }
+  },
+  "5GXHA": {
+    "deck_code": "5GXHA",
+    "title": "スバ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/5GXHA",
+    "oshi_card_id": "hBP04-006",
+    "main_cards": {
+      "hBP06-041": 1,
+      "hBP04-067": 6,
+      "hBP04-068": 3,
+      "hBP04-070": 4,
+      "hBP04-072": 3,
+      "hBP06-080": 4,
+      "hBP06-081": 4,
+      "hBP06-083": 3,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hSD01-016": 2,
+      "hSD01-017": 3,
+      "hBP01-104": 2,
+      "hBP02-079": 1,
+      "hBP03-095": 1,
+      "hBP04-104": 2,
+      "hBP05-074": 3,
+      "hBP06-104": 2
+    },
+    "yell_cards": {
+      "hY06-001": 14,
+      "hY06-002": 1,
+      "hY06-003": 1,
+      "hY06-004": 1,
+      "hY06-005": 1,
+      "hY06-006": 1,
+      "hY06-007": 1
+    }
+  },
+  "54DTE": {
+    "deck_code": "54DTE",
+    "title": "名古屋",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/54DTE",
+    "oshi_card_id": "hBP03-006",
+    "main_cards": {
+      "hBP06-067": 4,
+      "hBP06-068": 4,
+      "hBP06-069": 3,
+      "hBP06-070": 4,
+      "hBP03-061": 7,
+      "hBP03-063": 2,
+      "hBP03-065": 1,
+      "hBP05-071": 3,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP05-079": 1,
+      "hBP05-080": 3,
+      "hSD01-016": 3,
+      "hBP03-102": 2,
+      "hBP05-074": 4,
+      "hBP05-075": 1,
+      "hBP06-099": 4
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "6QCNY": {
+    "deck_code": "6QCNY",
+    "title": "いじっぱりAS252",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/6QCNY",
+    "oshi_card_id": "hBP06-004",
+    "main_cards": {
+      "hBP06-034": 4,
+      "hBP06-035": 4,
+      "hBP06-037": 3,
+      "hBP06-038": 4,
+      "hBP06-039": 4,
+      "hSD02-002": 3,
+      "hSD02-004": 1,
+      "hSD02-006": 3,
+      "hSD02-007": 3,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 3,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-107": 1,
+      "hBP06-098": 1,
+      "hSD02-013": 2,
+      "hSD02-014": 4
+    },
+    "yell_cards": {
+      "hY03-002": 20
+    }
+  },
+  "69QGU": {
+    "deck_code": "69QGU",
+    "title": "設定4",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/69QGU",
+    "oshi_card_id": "hBP02-007",
+    "main_cards": {
+      "hBP02-035": 4,
+      "hBP02-038": 4,
+      "hBP02-040": 3,
+      "hBP06-057": 4,
+      "hBP06-058": 4,
+      "hBP06-059": 4,
+      "hBP06-060": 4,
+      "hBP02-054": 8,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-079": 2,
+      "hBP05-080": 4,
+      "hSD01-016": 3,
+      "hSD01-018": 4
+    },
+    "yell_cards": {
+      "hY04-002": 13,
+      "hY05-002": 7
+    }
+  },
+  "7AD9J": {
+    "deck_code": "7AD9J",
+    "title": "ござのかーさん",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/7AD9J",
+    "oshi_card_id": "hBP06-003",
+    "main_cards": {
+      "hBP01-051": 3,
+      "hBP06-026": 4,
+      "hSD06-006": 1,
+      "hBP01-048": 7,
+      "hBP01-050": 2,
+      "hBP06-023": 4,
+      "hBP06-027": 4,
+      "hSD06-005": 4,
+      "hBP03-088": 1,
+      "hBP05-080": 3,
+      "hBP06-093": 4,
+      "hSD01-017": 3,
+      "hBP01-104": 2,
+      "hBP05-074": 4,
+      "hSD01-018": 2,
+      "hSD06-011": 2
+    },
+    "yell_cards": {
+      "hY02-003": 20
+    }
+  },
+  "28Q69": {
+    "deck_code": "28Q69",
+    "title": "ミオ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/28Q69",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP01-072": 5,
+      "hBP01-074": 2,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 4,
+      "hBP05-080": 2,
+      "hBP06-085": 4,
+      "hSD01-016": 3,
+      "hBP03-090": 4,
+      "hBP06-097": 1,
+      "hBP07-101": 4,
+      "hBP07-104": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "32JJR": {
+    "deck_code": "32JJR",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/32JJR",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-046": 2,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 4,
+      "hBP07-066": 2,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP05-082": 2,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "61GBK": {
+    "deck_code": "61GBK",
+    "title": "ルーナ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/61GBK",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 3,
+      "hBP07-009": 4,
+      "hBP07-010": 3,
+      "hBP07-011": 3,
+      "hBP07-012": 3,
+      "hBP07-013": 1,
+      "hBP07-014": 4,
+      "hBP03-067": 3,
+      "hBP03-070": 1,
+      "hBP06-083": 2,
+      "hSD08-007": 2,
+      "hBP01-108": 2,
+      "hBP02-084": 3,
+      "hBP05-079": 1,
+      "hBP05-080": 2,
+      "hBP07-094": 2,
+      "hSD01-016": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP07-102": 3,
+      "hSD01-020": 1
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "4XNGH": {
+    "deck_code": "4XNGH",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/4XNGH",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-045": 1,
+      "hBP01-046": 1,
+      "hSD01-009": 2,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 2,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hBP05-080": 3,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP02-079": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "1V7CZ": {
+    "deck_code": "1V7CZ",
+    "title": "ミオ単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1V7CZ",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP01-072": 2,
+      "hBP06-040": 2,
+      "hBP06-041": 4,
+      "hSD13-003": 6,
+      "hSD13-007": 1,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 4,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-106": 1,
+      "hBP05-074": 2,
+      "hBP06-097": 2,
+      "hBP07-101": 4
+    },
+    "yell_cards": {
+      "hY03-002": 1,
+      "hY03-003": 2,
+      "hY03-004": 3,
+      "hY03-005": 1,
+      "hY03-006": 1,
+      "hY03-007": 1,
+      "hY03-008": 1,
+      "hY03-009": 1,
+      "hY03-011": 1,
+      "hY03-012": 3,
+      "hY03-013": 4,
+      "hY03-014": 1
+    }
+  },
+  "1JTUR": {
+    "deck_code": "1JTUR",
+    "title": "かなた単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1JTUR",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP07-008": 3,
+      "hBP07-009": 4,
+      "hBP07-010": 4,
+      "hBP07-011": 4,
+      "hBP07-012": 4,
+      "hBP07-014": 4,
+      "hBP02-035": 1,
+      "hBP02-038": 3,
+      "hBP03-067": 2,
+      "hSD08-007": 1,
+      "hBP01-108": 1,
+      "hBP07-094": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP02-079": 2,
+      "hBP05-074": 1,
+      "hBP07-102": 4
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "59J29": {
+    "deck_code": "59J29",
+    "title": "クロニー単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/59J29",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 3,
+      "hBP01-092": 4,
+      "hBP01-094": 4,
+      "hBP07-050": 4,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 3,
+      "hBP07-056": 4,
+      "hBP07-097": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hSD01-018": 4
+    },
+    "yell_cards": {
+      "hY04-001": 6,
+      "hY04-002": 3,
+      "hY04-003": 2,
+      "hY04-005": 3,
+      "hY04-006": 3,
+      "hY04-007": 1,
+      "hY04-010": 2
+    }
+  },
+  "3K9T7": {
+    "deck_code": "3K9T7",
+    "title": "ミオ推しハコリズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/3K9T7",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP01-072": 4,
+      "hBP01-074": 1,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-085": 4,
+      "hSD01-016": 3,
+      "hBP01-106": 1,
+      "hBP03-090": 4,
+      "hBP06-097": 1,
+      "hBP07-101": 4
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "5UNSD": {
+    "deck_code": "5UNSD",
+    "title": "クロニー単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/5UNSD",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 1,
+      "hBP01-092": 3,
+      "hBP01-094": 4,
+      "hBP01-095": 2,
+      "hBP07-050": 4,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 2,
+      "hBP07-056": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 3,
+      "hBP06-090": 1,
+      "hBP07-092": 1,
+      "hBP07-094": 1,
+      "hBP07-097": 4,
+      "hSD01-016": 1,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hSD01-018": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "60AKX": {
+    "deck_code": "60AKX",
+    "title": "ミオ推しハコリズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/60AKX",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP01-072": 1,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 5,
+      "hSD13-007": 1,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP03-090": 4,
+      "hBP06-097": 2,
+      "hBP07-101": 4,
+      "hBP07-104": 1,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "1RPBX": {
+    "deck_code": "1RPBX",
+    "title": "ミオ推しハコリズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1RPBX",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP01-072": 3,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 5,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP03-090": 4,
+      "hBP06-097": 1,
+      "hBP07-101": 4,
+      "hBP07-104": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "77BQV": {
+    "deck_code": "77BQV",
+    "title": "ねね単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/77BQV",
+    "oshi_card_id": "hBP07-007",
+    "main_cards": {
+      "hBP04-083": 2,
+      "hBP04-084": 2,
+      "hBP04-085": 4,
+      "hBP04-086": 1,
+      "hBP07-077": 4,
+      "hBP07-078": 4,
+      "hBP07-079": 1,
+      "hBP07-080": 1,
+      "hBP07-081": 3,
+      "hBP07-082": 3,
+      "hBP07-083": 4,
+      "hBP03-088": 1,
+      "hBP05-080": 4,
+      "hBP06-089": 2,
+      "hBP06-090": 3,
+      "hBP06-094": 1,
+      "hBP07-099": 2,
+      "hBP01-104": 1,
+      "hBP07-103": 3,
+      "hBP07-110": 4
+    },
+    "yell_cards": {
+      "hY04-001": 4,
+      "hY06-001": 16
+    }
+  },
+  "51G0Z": {
+    "deck_code": "51G0Z",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/51G0Z",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-045": 1,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 3,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hSD09-007": 1,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-114": 2,
+      "hBP01-124": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 14,
+      "hY05-002": 1,
+      "hY05-003": 1,
+      "hY05-004": 1,
+      "hY05-005": 1,
+      "hY05-008": 1,
+      "hY05-009": 1
+    }
+  },
+  "6G72R": {
+    "deck_code": "6G72R",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/6G72R",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hBP01-045": 1,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 3,
+      "hBP07-065": 3,
+      "hBP07-066": 3,
+      "hBP07-067": 4,
+      "hBP07-068": 2,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP02-084": 1,
+      "hBP03-088": 1,
+      "hBP05-079": 1,
+      "hBP05-080": 3,
+      "hBP07-094": 2,
+      "hSD01-016": 2,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP05-082": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 3,
+      "hY05-002": 4,
+      "hY05-003": 3,
+      "hY05-004": 5,
+      "hY05-005": 5
+    }
+  },
+  "ZCMH": {
+    "deck_code": "ZCMH",
+    "title": "AZKi単(1フレア)",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/ZCMH",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-046": 1,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 3,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hSD09-007": 1,
+      "hBP01-108": 1,
+      "hBP02-084": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 2,
+      "hBP07-094": 2,
+      "hSD01-016": 3,
+      "hBP01-104": 4,
+      "hBP01-124": 2,
+      "hBP05-082": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "7D2JZ": {
+    "deck_code": "7D2JZ",
+    "title": "AZKi単(1フレア)",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/7D2JZ",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-045": 1,
+      "hBP01-046": 1,
+      "hSD01-009": 2,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 2,
+      "hBP07-066": 3,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hSD09-007": 1,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hBP05-080": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 2,
+      "hBP05-082": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "2RZW9": {
+    "deck_code": "2RZW9",
+    "title": "AZKi単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/2RZW9",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hBP01-046": 1,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 4,
+      "hBP07-066": 2,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP02-084": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP07-099": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-114": 1,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-002": 2,
+      "hY05-003": 2,
+      "hY05-004": 2,
+      "hY05-005": 4,
+      "hY05-007": 4,
+      "hY05-009": 6
+    }
+  },
+  "6ZT7P": {
+    "deck_code": "6ZT7P",
+    "title": "ミオ推しハコリズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/6ZT7P",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 6,
+      "hBP01-108": 2,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP03-090": 4,
+      "hBP06-097": 2,
+      "hBP07-101": 4,
+      "hBP07-104": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "1WEDK": {
+    "deck_code": "1WEDK",
+    "title": "クロニー単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/1WEDK",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 3,
+      "hBP01-092": 3,
+      "hBP01-094": 4,
+      "hBP01-095": 1,
+      "hBP07-050": 4,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 3,
+      "hBP07-056": 4,
+      "hBP03-088": 1,
+      "hBP07-094": 1,
+      "hBP07-097": 4,
+      "hSD01-016": 2,
+      "hSD01-017": 3,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hSD01-018": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "7836H": {
+    "deck_code": "7836H",
+    "title": "ミオ推しハコリズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/7836H",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP01-072": 1,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 5,
+      "hSD13-007": 1,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP03-090": 4,
+      "hBP06-097": 2,
+      "hBP07-101": 4,
+      "hBP07-104": 1,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "152VP": {
+    "deck_code": "152VP",
+    "title": "クロニー単",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/152VP",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 3,
+      "hBP01-092": 3,
+      "hBP01-094": 4,
+      "hBP07-050": 4,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 4,
+      "hBP07-056": 4,
+      "hBP03-088": 1,
+      "hBP07-094": 2,
+      "hBP07-097": 4,
+      "hSD01-016": 4,
+      "hSD01-017": 1,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hSD01-018": 3
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "5XP6M": {
+    "deck_code": "5XP6M",
+    "title": "ミオ推しハコリズ",
+    "deck_url": "https://decklog-en.bushiroad.com/ja/view/5XP6M",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 5,
+      "hBP01-108": 1,
+      "hBP03-088": 2,
+      "hBP05-080": 2,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP03-090": 3,
+      "hBP06-097": 2,
+      "hBP07-101": 4,
+      "hBP07-104": 1,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY03-001": 14,
+      "hY03-002": 1,
+      "hY03-003": 1,
+      "hY03-004": 1,
+      "hY03-009": 1,
+      "hY03-013": 1,
+      "hY03-014": 1
+    }
+  },
+  "12RLAL": {
+    "deck_code": "12RLAL",
+    "title": "こよちゃん",
+    "deck_url": "https://decklog.bushiroad.com/view/12RLAL",
+    "oshi_card_id": "hEB01-003",
+    "main_cards": {
+      "hBP04-008": 5,
+      "hBP04-009": 2,
+      "hBP04-012": 4,
+      "hSD06-008": 2,
+      "hEB01-018": 4,
+      "hEB01-019": 4,
+      "hEB01-020": 4,
+      "hEB01-021": 1,
+      "hEB01-022": 3,
+      "hEB01-023": 2,
+      "hEB01-024": 4,
+      "hBP01-108": 1,
+      "hBP06-090": 1,
+      "hBP06-093": 4,
+      "hBP07-094": 2,
+      "hBP09-098": 1,
+      "hBP04-097": 1,
+      "hBP04-100": 1,
+      "hBP04-105": 4
+    },
+    "yell_cards": {
+      "hY06-001": 12,
+      "hY06-016": 8
+    }
+  },
+  "18798U": {
+    "deck_code": "18798U",
+    "title": "ノエルブルーム",
+    "deck_url": "https://decklog.bushiroad.com/view/18798U",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 1,
+      "hBP02-014": 4,
+      "hBP02-016": 4,
+      "hBP05-010": 1,
+      "hBP09-025": 3,
+      "hBP09-026": 4,
+      "hBP09-028": 4,
+      "hBP09-031": 4,
+      "hBP10-027": 2,
+      "hBP01-108": 1,
+      "hBP05-080": 1,
+      "hBP07-094": 1,
+      "hBP09-098": 2,
+      "hBP09-103": 1,
+      "hSD14-010": 4,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hBP05-075": 3,
+      "hBP05-081": 1,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "AC224": {
+    "deck_code": "AC224",
+    "title": "BCかなたししろん",
+    "deck_url": "https://decklog.bushiroad.com/view/AC224",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP10-007": 4,
+      "hBP10-008": 4,
+      "hBP10-009": 4,
+      "hBP10-011": 4,
+      "hBP10-012": 4,
+      "hBP10-013": 3,
+      "hBP03-016": 4,
+      "hBP03-019": 1,
+      "hBP03-020": 3,
+      "hBP05-080": 2,
+      "hBP07-094": 1,
+      "hSD01-016": 2,
+      "hSD01-017": 3,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hBP10-099": 3
+    },
+    "yell_cards": {
+      "hY01-016": 20
+    }
+  },
+  "X6SKA": {
+    "deck_code": "X6SKA",
+    "title": "リス3",
+    "deck_url": "https://decklog.bushiroad.com/view/X6SKA",
+    "oshi_card_id": "hBP10-002",
+    "main_cards": {
+      "hBP10-020": 4,
+      "hBP10-021": 4,
+      "hBP10-022": 2,
+      "hBP10-025": 3,
+      "hBP10-026": 4,
+      "hBP03-073": 3,
+      "hBP03-076": 4,
+      "hBP03-077": 3,
+      "hBP05-073": 3,
+      "hBP09-089": 3,
+      "hBP01-108": 1,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP09-097": 2,
+      "hSD14-010": 3,
+      "hBP01-104": 2,
+      "hBP05-074": 1,
+      "hBP09-093": 2
+    },
+    "yell_cards": {
+      "hY02-014": 7,
+      "hY04-011": 7,
+      "hY06-009": 6
+    }
+  },
+  "1YTHWG": {
+    "deck_code": "1YTHWG",
+    "title": "七星剣【禄存】",
+    "deck_url": "https://decklog.bushiroad.com/view/1YTHWG",
+    "oshi_card_id": "hBP01-008",
+    "main_cards": {
+      "hBP01-091": 1,
+      "hBP01-052": 1,
+      "hBP01-054": 2,
+      "hBP01-055": 2,
+      "hBP05-020": 1,
+      "hBP01-088": 3,
+      "hBP01-090": 4,
+      "hBP06-049": 2,
+      "hBP06-053": 2,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-062": 1,
+      "hBP01-108": 2,
+      "hBP06-095": 4,
+      "hBP07-099": 2,
+      "hSD01-016": 4,
+      "hSD14-010": 1,
+      "hBP01-104": 4,
+      "hBP05-074": 2
+    },
+    "yell_cards": {
+      "hY02-013": 2,
+      "hY04-012": 18
+    }
+  },
+  "1KM97E": {
+    "deck_code": "1KM97E",
+    "title": "青らでん",
+    "deck_url": "https://decklog.bushiroad.com/view/1KM97E",
+    "oshi_card_id": "hBP10-004",
+    "main_cards": {
+      "hBP04-020": 3,
+      "hBP10-046": 4,
+      "hBP10-047": 4,
+      "hBP10-048": 4,
+      "hBP10-049": 4,
+      "hBP10-050": 4,
+      "hBP10-051": 3,
+      "hBP10-052": 4,
+      "hBP01-108": 1,
+      "hBP07-094": 2,
+      "hBP10-093": 4,
+      "hBP01-104": 4,
+      "hBP02-086": 2,
+      "hBP06-087": 3,
+      "hBP10-094": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "JX9Y4": {
+    "deck_code": "JX9Y4",
+    "title": "推しこぼムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/JX9Y4",
+    "oshi_card_id": "hBP01-008",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 3,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 1,
+      "hBP01-108": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 2,
+      "hBP07-099": 2,
+      "hSD01-017": 2,
+      "hBP01-104": 4,
+      "hBP02-079": 1,
+      "hBP05-074": 1,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY04-010": 20
+    }
+  },
+  "1QSKEG": {
+    "deck_code": "1QSKEG",
+    "title": "のじゃ",
+    "deck_url": "https://decklog.bushiroad.com/view/1QSKEG",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 13,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP06-090": 1,
+      "hBP07-094": 2,
+      "hSD01-017": 1,
+      "hSD14-010": 4,
+      "hSD20-013": 3,
+      "hSD21-008": 3
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "1S06K2": {
+    "deck_code": "1S06K2",
+    "title": "だんちょ1219",
+    "deck_url": "https://decklog.bushiroad.com/view/1S06K2",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 1,
+      "hBP02-014": 3,
+      "hBP02-016": 4,
+      "hBP05-010": 2,
+      "hBP09-025": 4,
+      "hBP09-026": 4,
+      "hBP09-028": 3,
+      "hBP09-031": 4,
+      "hBP10-027": 2,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP08-094": 1,
+      "hBP09-103": 1,
+      "hBP09-105": 4,
+      "hSD14-010": 3,
+      "hBP01-104": 3,
+      "hBP05-074": 1,
+      "hBP05-075": 2,
+      "hBP05-081": 1,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "E4B72": {
+    "deck_code": "E4B72",
+    "title": "ぼたん",
+    "deck_url": "https://decklog.bushiroad.com/view/E4B72",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP10-007": 4,
+      "hBP10-008": 4,
+      "hBP10-009": 4,
+      "hBP10-011": 4,
+      "hBP10-012": 4,
+      "hBP10-013": 4,
+      "hBP03-016": 4,
+      "hBP03-020": 3,
+      "hBP05-080": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 3,
+      "hSD01-017": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hBP10-099": 3
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "DL1YY": {
+    "deck_code": "DL1YY",
+    "title": "ムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/DL1YY",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 2,
+      "hBP06-051": 1,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP06-095": 4,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hBP08-091": 1,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-015": 20
+    }
+  },
+  "AKE9S": {
+    "deck_code": "AKE9S",
+    "title": "む",
+    "deck_url": "https://decklog.bushiroad.com/view/AKE9S",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 4,
+      "hBP09-062": 3,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 2,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP08-091": 3
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1T9K8L": {
+    "deck_code": "1T9K8L",
+    "title": "AZKiとともに",
+    "deck_url": "https://decklog.bushiroad.com/view/1T9K8L",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-046": 1,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 2,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP09-078": 1,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-098": 2,
+      "hBP10-095": 1,
+      "hSD01-016": 2,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "S8VYQ": {
+    "deck_code": "S8VYQ",
+    "title": "つづり",
+    "deck_url": "https://decklog.bushiroad.com/view/S8VYQ",
+    "oshi_card_id": "hBP10-006",
+    "main_cards": {
+      "hBP10-076": 2,
+      "hBP10-072": 7,
+      "hBP10-073": 4,
+      "hBP10-074": 4,
+      "hBP10-075": 4,
+      "hBP10-077": 2,
+      "hBP10-078": 4,
+      "hBP06-090": 2,
+      "hBP09-098": 2,
+      "hBP10-088": 3,
+      "hSD14-010": 3,
+      "hSD20-013": 3,
+      "hBP01-104": 3,
+      "hBP05-074": 3,
+      "hBP10-102": 3,
+      "hSD03-013": 1
+    },
+    "yell_cards": {
+      "hY06-015": 20
+    }
+  },
+  "VAGMW": {
+    "deck_code": "VAGMW",
+    "title": "メラ単スイカ入り",
+    "deck_url": "https://decklog.bushiroad.com/view/VAGMW",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 11,
+      "hSD21-003": 1,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 3,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-098": 1,
+      "hSD01-016": 3,
+      "hSD20-013": 2,
+      "hBP05-074": 1,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 18,
+      "hY05-003": 1,
+      "hY05-012": 1
+    }
+  },
+  "T64L8": {
+    "deck_code": "T64L8",
+    "title": "奏マネちゃん入り",
+    "deck_url": "https://decklog.bushiroad.com/view/T64L8",
+    "oshi_card_id": "hBP08-007",
+    "main_cards": {
+      "hBP03-083": 1,
+      "hBP03-080": 10,
+      "hBP03-081": 1,
+      "hBP03-082": 2,
+      "hBP08-077": 4,
+      "hBP08-080": 2,
+      "hBP08-081": 4,
+      "hBP08-083": 4,
+      "hBP10-081": 3,
+      "hBP07-094": 1,
+      "hBP08-094": 1,
+      "hBP08-101": 4,
+      "hBP10-091": 4,
+      "hSD01-017": 3,
+      "hBP03-097": 1,
+      "hBP05-074": 3,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY06-009": 10,
+      "hY06-010": 10
+    }
+  },
+  "2T3W20": {
+    "deck_code": "2T3W20",
+    "title": "AZKi単ブルーム",
+    "deck_url": "https://decklog.bushiroad.com/view/2T3W20",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP09-097": 1,
+      "hBP09-098": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "RYU08": {
+    "deck_code": "RYU08",
+    "title": "めら2",
+    "deck_url": "https://decklog.bushiroad.com/view/RYU08",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 14,
+      "hSD21-004": 3,
+      "hSD21-005": 1,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 4,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP07-099": 3,
+      "hSD20-013": 1,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "CZC2G": {
+    "deck_code": "CZC2G",
+    "title": "ブルーム1220",
+    "deck_url": "https://decklog.bushiroad.com/view/CZC2G",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 3,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-051": 1,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 1,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP09-098": 3,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hSD01-018": 4
+    },
+    "yell_cards": {
+      "hY04-001": 19,
+      "hY04-002": 1
+    }
+  },
+  "1S4BFE": {
+    "deck_code": "1S4BFE",
+    "title": "船長Final",
+    "deck_url": "https://decklog.bushiroad.com/view/1S4BFE",
+    "oshi_card_id": "hEB01-002",
+    "main_cards": {
+      "hEB01-015": 1,
+      "hBP02-032": 4,
+      "hBP02-033": 4,
+      "hSD09-002": 4,
+      "hEB01-011": 4,
+      "hEB01-012": 3,
+      "hEB01-013": 4,
+      "hEB01-014": 4,
+      "hEB01-016": 2,
+      "hEB01-017": 4,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP06-089": 3,
+      "hEB01-026": 4,
+      "hEB01-030": 2,
+      "hEB01-025": 4
+    },
+    "yell_cards": {
+      "hY03-002": 3,
+      "hY04-011": 7,
+      "hY04-018": 10
+    }
+  },
+  "149NQ0": {
+    "deck_code": "149NQ0",
+    "title": "ねねぽる",
+    "deck_url": "https://decklog.bushiroad.com/view/149NQ0",
+    "oshi_card_id": "hBP07-007",
+    "main_cards": {
+      "hBP04-083": 1,
+      "hBP04-084": 2,
+      "hBP04-085": 4,
+      "hBP07-077": 4,
+      "hBP07-078": 4,
+      "hBP07-079": 2,
+      "hBP07-080": 1,
+      "hBP07-081": 2,
+      "hBP07-082": 2,
+      "hBP07-083": 4,
+      "hBP09-088": 3,
+      "hBP03-088": 1,
+      "hBP05-080": 3,
+      "hBP06-090": 3,
+      "hBP07-094": 1,
+      "hBP07-099": 1,
+      "hBP09-098": 1,
+      "hBP10-090": 1,
+      "hBP01-104": 2,
+      "hBP03-101": 1,
+      "hBP07-091": 1,
+      "hBP07-103": 2,
+      "hBP07-110": 4
+    },
+    "yell_cards": {
+      "hY06-005": 2,
+      "hY06-009": 14,
+      "hY06-012": 2,
+      "hY06-013": 2
+    }
+  },
+  "ZU80Q": {
+    "deck_code": "ZU80Q",
+    "title": "BCらでん",
+    "deck_url": "https://decklog.bushiroad.com/view/ZU80Q",
+    "oshi_card_id": "hBP10-004",
+    "main_cards": {
+      "hBP04-020": 2,
+      "hBP06-033": 2,
+      "hBP10-046": 4,
+      "hBP10-047": 4,
+      "hBP10-048": 4,
+      "hBP10-049": 2,
+      "hBP10-050": 3,
+      "hBP10-051": 2,
+      "hBP10-052": 3,
+      "hBP01-108": 1,
+      "hBP07-094": 1,
+      "hBP08-101": 4,
+      "hBP10-093": 4,
+      "hBP01-104": 4,
+      "hBP06-087": 4,
+      "hBP09-090": 2,
+      "hBP10-094": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1UN95A": {
+    "deck_code": "1UN95A",
+    "title": "キョーコ　フレ2",
+    "deck_url": "https://decklog.bushiroad.com/view/1UN95A",
+    "oshi_card_id": "hSD20-001",
+    "main_cards": {
+      "hBP10-043": 4,
+      "hBP10-044": 3,
+      "hBP10-045": 3,
+      "hSD20-002": 4,
+      "hSD20-003": 3,
+      "hSD20-004": 1,
+      "hSD20-005": 4,
+      "hSD20-006": 3,
+      "hSD20-007": 4,
+      "hBP03-088": 2,
+      "hBP05-080": 2,
+      "hBP06-090": 2,
+      "hBP09-098": 4,
+      "hBP10-095": 1,
+      "hSD14-010": 1,
+      "hSD20-013": 1,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hBP09-093": 2,
+      "hSD20-014": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "1L96D6": {
+    "deck_code": "1L96D6",
+    "title": "ヴィヴィ単",
+    "deck_url": "https://decklog.bushiroad.com/view/1L96D6",
+    "oshi_card_id": "hBP09-006",
+    "main_cards": {
+      "hBP10-068": 4,
+      "hBP09-064": 4,
+      "hBP09-065": 4,
+      "hBP09-066": 2,
+      "hBP09-067": 4,
+      "hBP09-068": 1,
+      "hBP09-070": 4,
+      "hSD10-007": 4,
+      "hSD10-009": 4,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 2,
+      "hBP09-092": 4,
+      "hBP10-095": 1,
+      "hBP01-104": 4,
+      "hBP09-093": 1,
+      "hBP09-109": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "Y858L": {
+    "deck_code": "Y858L",
+    "title": "AZKi",
+    "deck_url": "https://decklog.bushiroad.com/view/Y858L",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hSD09-007": 1,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP09-098": 4,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-008": 1,
+      "hY05-010": 18,
+      "hY05-012": 1
+    }
+  },
+  "ZMSJY": {
+    "deck_code": "ZMSJY",
+    "title": "青らでん　5",
+    "deck_url": "https://decklog.bushiroad.com/view/ZMSJY",
+    "oshi_card_id": "hBP10-004",
+    "main_cards": {
+      "hBP04-020": 3,
+      "hBP06-033": 2,
+      "hBP10-046": 4,
+      "hBP10-047": 4,
+      "hBP10-048": 4,
+      "hBP10-049": 2,
+      "hBP10-050": 4,
+      "hBP10-051": 2,
+      "hBP10-052": 3,
+      "hBP01-108": 1,
+      "hBP07-094": 1,
+      "hBP08-101": 4,
+      "hBP10-093": 4,
+      "hBP01-104": 4,
+      "hBP06-087": 4,
+      "hBP10-094": 4
+    },
+    "yell_cards": {
+      "hY04-001": 18,
+      "hY04-002": 1,
+      "hY04-010": 1
+    }
+  },
+  "1ZGTRJ": {
+    "deck_code": "1ZGTRJ",
+    "title": "AZK",
+    "deck_url": "https://decklog.bushiroad.com/view/1ZGTRJ",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-046": 1,
+      "hBP06-058": 3,
+      "hBP02-054": 2,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 2,
+      "hBP07-066": 3,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP08-094": 2,
+      "hBP09-098": 3,
+      "hBP01-104": 2,
+      "hBP01-124": 1,
+      "hBP05-074": 3,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "1HNB68": {
+    "deck_code": "1HNB68",
+    "title": "めらめらサラマンダー",
+    "deck_url": "https://decklog.bushiroad.com/view/1HNB68",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 4,
+      "hSD21-002": 9,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 4,
+      "hBP07-094": 1,
+      "hSD14-010": 3,
+      "hSD20-013": 3,
+      "hBP05-074": 4,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "1JE3QU": {
+    "deck_code": "1JE3QU",
+    "title": "わため",
+    "deck_url": "https://decklog.bushiroad.com/view/1JE3QU",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 3,
+      "hBP07-009": 4,
+      "hBP07-010": 3,
+      "hBP07-011": 4,
+      "hBP07-012": 2,
+      "hBP07-014": 3,
+      "hBP09-022": 4,
+      "hBP03-067": 3,
+      "hBP06-083": 3,
+      "hSD08-007": 2,
+      "hBP01-108": 2,
+      "hBP05-080": 3,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hSD14-010": 1,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP07-102": 2
+    },
+    "yell_cards": {
+      "hY01-007": 10,
+      "hY01-010": 7,
+      "hY01-012": 3
+    }
+  },
+  "1E5CL0": {
+    "deck_code": "1E5CL0",
+    "title": "キョーコ",
+    "deck_url": "https://decklog.bushiroad.com/view/1E5CL0",
+    "oshi_card_id": "hSD20-001",
+    "main_cards": {
+      "hBP10-043": 4,
+      "hBP10-044": 4,
+      "hBP10-045": 4,
+      "hSD20-002": 5,
+      "hSD20-003": 4,
+      "hSD20-004": 2,
+      "hSD20-005": 4,
+      "hSD20-006": 2,
+      "hSD20-007": 3,
+      "hBP03-088": 1,
+      "hBP05-080": 3,
+      "hBP07-094": 1,
+      "hBP09-098": 4,
+      "hSD20-013": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hSD20-014": 2
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "1NWN8G": {
+    "deck_code": "1NWN8G",
+    "title": "メラメラタイム",
+    "deck_url": "https://decklog.bushiroad.com/view/1NWN8G",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 14,
+      "hSD21-004": 3,
+      "hSD21-005": 1,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 4,
+      "hBP06-090": 1,
+      "hSD14-010": 3,
+      "hSD20-013": 3,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "1RU928": {
+    "deck_code": "1RU928",
+    "title": "一条さん！",
+    "deck_url": "https://decklog.bushiroad.com/view/1RU928",
+    "oshi_card_id": "hBP10-005",
+    "main_cards": {
+      "hBP04-032": 5,
+      "hBP04-035": 1,
+      "hBP04-036": 1,
+      "hBP04-037": 1,
+      "hBP06-047": 1,
+      "hSD05-011": 1,
+      "hBP10-060": 4,
+      "hBP10-061": 2,
+      "hBP10-062": 2,
+      "hBP10-063": 4,
+      "hBP10-064": 2,
+      "hBP10-065": 3,
+      "hBP08-096": 4,
+      "hBP08-101": 3,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP04-091": 4,
+      "hBP05-074": 3,
+      "hBP10-097": 2
+    },
+    "yell_cards": {
+      "hY03-009": 5,
+      "hY05-002": 15
+    }
+  },
+  "2F5BYL": {
+    "deck_code": "2F5BYL",
+    "title": "めら",
+    "deck_url": "https://decklog.bushiroad.com/view/2F5BYL",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 15,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 4,
+      "hSD20-012": 4,
+      "hSD20-013": 4
+    },
+    "yell_cards": {
+      "hY05-001": 15,
+      "hY05-010": 1,
+      "hY05-011": 1,
+      "hY05-013": 1,
+      "hY05-015": 2
+    }
+  },
+  "YMG0L": {
+    "deck_code": "YMG0L",
+    "title": "ブルーム_11/20",
+    "deck_url": "https://decklog.bushiroad.com/view/YMG0L",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 3,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 14,
+      "hSD21-004": 4,
+      "hSD21-005": 1,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 3,
+      "hBP07-094": 2,
+      "hSD01-017": 4,
+      "hSD20-013": 3,
+      "hSD21-008": 1
+    },
+    "yell_cards": {
+      "hY05-011": 20
+    }
+  },
+  "91568": {
+    "deck_code": "91568",
+    "title": "らでん",
+    "deck_url": "https://decklog.bushiroad.com/view/91568",
+    "oshi_card_id": "hBP10-004",
+    "main_cards": {
+      "hBP04-020": 3,
+      "hBP10-046": 4,
+      "hBP10-047": 4,
+      "hBP10-048": 4,
+      "hBP10-049": 2,
+      "hBP10-050": 4,
+      "hBP10-051": 2,
+      "hBP10-052": 3,
+      "hBP01-108": 2,
+      "hBP08-101": 4,
+      "hBP10-093": 4,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hBP06-087": 2,
+      "hBP09-093": 2,
+      "hBP10-094": 4,
+      "hSD17-010": 1
+    },
+    "yell_cards": {
+      "hY04-007": 20
+    }
+  },
+  "Y7NB6": {
+    "deck_code": "Y7NB6",
+    "title": "ルイさん18",
+    "deck_url": "https://decklog.bushiroad.com/view/Y7NB6",
+    "oshi_card_id": "hBP08-005",
+    "main_cards": {
+      "hBP01-056": 3,
+      "hBP01-060": 2,
+      "hBP01-061": 1,
+      "hBP08-061": 4,
+      "hBP08-062": 4,
+      "hBP08-063": 2,
+      "hBP08-064": 3,
+      "hBP08-065": 2,
+      "hBP08-066": 1,
+      "hBP08-067": 3,
+      "hBP10-066": 3,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-093": 4,
+      "hBP07-094": 2,
+      "hBP01-104": 4,
+      "hBP02-086": 2,
+      "hBP05-074": 2,
+      "hBP08-099": 2,
+      "hBP08-109": 4
+    },
+    "yell_cards": {
+      "hY05-004": 20
+    }
+  },
+  "13Q936": {
+    "deck_code": "13Q936",
+    "title": "AZKi10.1",
+    "deck_url": "https://decklog.bushiroad.com/view/13Q936",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 2,
+      "hBP09-097": 1,
+      "hBP09-098": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-008": 20
+    }
+  },
+  "X5R3E": {
+    "deck_code": "X5R3E",
+    "title": "めら",
+    "deck_url": "https://decklog.bushiroad.com/view/X5R3E",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 12,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP06-094": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hSD14-010": 3,
+      "hSD20-013": 2,
+      "hBP05-074": 2,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "AG99E": {
+    "deck_code": "AG99E",
+    "title": "ムーナみっころ",
+    "deck_url": "https://decklog.bushiroad.com/view/AG99E",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 1,
+      "hBP02-084": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD14-010": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "RSZCG": {
+    "deck_code": "RSZCG",
+    "title": "赤とめらは対面拒否太郎",
+    "deck_url": "https://decklog.bushiroad.com/view/RSZCG",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 1,
+      "hBP02-014": 4,
+      "hBP02-016": 4,
+      "hBP05-010": 2,
+      "hBP09-025": 3,
+      "hBP09-026": 4,
+      "hBP09-028": 3,
+      "hBP09-031": 4,
+      "hBP10-027": 2,
+      "hBP01-108": 1,
+      "hBP05-080": 3,
+      "hBP07-094": 1,
+      "hBP09-105": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 1,
+      "hBP02-086": 2,
+      "hBP05-074": 3,
+      "hBP05-075": 2,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "18QC3J": {
+    "deck_code": "18QC3J",
+    "title": "エンカウンター！",
+    "deck_url": "https://decklog.bushiroad.com/view/18QC3J",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 2,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP09-097": 3,
+      "hBP09-098": 4,
+      "hBP10-095": 1,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY04-003": 1,
+      "hY05-001": 11,
+      "hY05-002": 2,
+      "hY05-003": 6
+    }
+  },
+  "19722L": {
+    "deck_code": "19722L",
+    "title": "ハコリズ",
+    "deck_url": "https://decklog.bushiroad.com/view/19722L",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP06-040": 1,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hBP09-047": 4,
+      "hSD13-003": 5,
+      "hBP03-088": 2,
+      "hBP06-085": 4,
+      "hBP10-095": 2,
+      "hSD01-016": 4,
+      "hBP03-090": 4,
+      "hBP06-097": 2,
+      "hBP07-101": 1,
+      "hBP07-104": 1,
+      "hBP08-102": 2,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "T4VBS": {
+    "deck_code": "T4VBS",
+    "title": "あちち",
+    "deck_url": "https://decklog.bushiroad.com/view/T4VBS",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 4,
+      "hSD21-002": 10,
+      "hSD21-003": 2,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 3,
+      "hBP07-094": 1,
+      "hSD01-016": 3,
+      "hSD14-010": 4,
+      "hSD20-013": 2,
+      "hSD21-008": 1
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "19LRZA": {
+    "deck_code": "19LRZA",
+    "title": "チキンあずき",
+    "deck_url": "https://decklog.bushiroad.com/view/19LRZA",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 2,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hSD09-007": 1,
+      "hBP01-108": 1,
+      "hBP02-084": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP09-098": 3,
+      "hBP10-095": 1,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 2,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "SYAWQ": {
+    "deck_code": "SYAWQ",
+    "title": "白わため2",
+    "deck_url": "https://decklog.bushiroad.com/view/SYAWQ",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 3,
+      "hBP07-009": 4,
+      "hBP07-010": 3,
+      "hBP07-011": 3,
+      "hBP07-012": 3,
+      "hBP07-014": 4,
+      "hBP09-022": 3,
+      "hBP03-067": 2,
+      "hBP06-083": 3,
+      "hSD08-007": 3,
+      "hBP01-108": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 2,
+      "hBP09-098": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP07-102": 3
+    },
+    "yell_cards": {
+      "hY01-010": 20
+    }
+  },
+  "LYTV6": {
+    "deck_code": "LYTV6",
+    "title": "ムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/LYTV6",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 4,
+      "hBP09-062": 3,
+      "hBP06-090": 1,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hBP09-098": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "2N0HMA": {
+    "deck_code": "2N0HMA",
+    "title": "めーらー",
+    "deck_url": "https://decklog.bushiroad.com/view/2N0HMA",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 4,
+      "hSD21-002": 11,
+      "hSD21-003": 1,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP02-084": 2,
+      "hBP05-080": 1,
+      "hSD01-017": 2,
+      "hSD14-010": 2,
+      "hSD20-013": 3,
+      "hBP01-104": 1,
+      "hBP05-074": 3
+    },
+    "yell_cards": {
+      "hY05-008": 20
+    }
+  },
+  "2W5LZN": {
+    "deck_code": "2W5LZN",
+    "title": "めら単",
+    "deck_url": "https://decklog.bushiroad.com/view/2W5LZN",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 13,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 4,
+      "hBP07-094": 1,
+      "hSD14-010": 3,
+      "hSD20-013": 4,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 3,
+      "hY05-008": 17
+    }
+  },
+  "V7AWG": {
+    "deck_code": "V7AWG",
+    "title": "熱千めらv1",
+    "deck_url": "https://decklog.bushiroad.com/view/V7AWG",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 4,
+      "hSD21-002": 10,
+      "hSD21-003": 3,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 2,
+      "hBP07-092": 1,
+      "hBP09-098": 3,
+      "hSD20-013": 4,
+      "hSD01-018": 3
+    },
+    "yell_cards": {
+      "hY05-001": 15,
+      "hY05-005": 1,
+      "hY05-009": 3,
+      "hY05-012": 1
+    }
+  },
+  "11TFNQ": {
+    "deck_code": "11TFNQ",
+    "title": "ブルームカップ用あやめ",
+    "deck_url": "https://decklog.bushiroad.com/view/11TFNQ",
+    "oshi_card_id": "hBP06-004",
+    "main_cards": {
+      "hBP08-040": 1,
+      "hBP06-034": 3,
+      "hBP06-035": 4,
+      "hBP06-037": 2,
+      "hBP06-038": 3,
+      "hBP06-039": 4,
+      "hBP09-046": 3,
+      "hSD02-004": 1,
+      "hSD02-006": 1,
+      "hSD02-007": 4,
+      "hBP01-108": 1,
+      "hBP05-079": 2,
+      "hBP06-090": 4,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-107": 2,
+      "hBP06-098": 2,
+      "hSD02-013": 1,
+      "hSD02-014": 4
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "SESHA": {
+    "deck_code": "SESHA",
+    "title": "奏",
+    "deck_url": "https://decklog.bushiroad.com/view/SESHA",
+    "oshi_card_id": "hBP08-007",
+    "main_cards": {
+      "hBP03-080": 6,
+      "hBP03-082": 2,
+      "hBP08-077": 4,
+      "hBP08-078": 1,
+      "hBP08-079": 2,
+      "hBP08-080": 3,
+      "hBP08-081": 4,
+      "hBP08-082": 1,
+      "hBP08-083": 4,
+      "hBP10-081": 3,
+      "hBP01-108": 1,
+      "hBP07-094": 1,
+      "hBP08-101": 4,
+      "hBP10-091": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 2,
+      "hBP03-097": 2,
+      "hBP05-074": 3,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY06-001": 18,
+      "hY06-013": 2
+    }
+  },
+  "1ANGAL": {
+    "deck_code": "1ANGAL",
+    "title": "ムーナ3",
+    "deck_url": "https://decklog.bushiroad.com/view/1ANGAL",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 2,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 3,
+      "hBP01-104": 3,
+      "hBP05-074": 3,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "18KCPJ": {
+    "deck_code": "18KCPJ",
+    "title": "じじ",
+    "deck_url": "https://decklog.bushiroad.com/view/18KCPJ",
+    "oshi_card_id": "hSD13-002",
+    "main_cards": {
+      "hBP07-086": 3,
+      "hBP08-086": 3,
+      "hBP08-089": 4,
+      "hBP10-080": 2,
+      "hSD07-002": 1,
+      "hSD13-008": 5,
+      "hSD13-009": 4,
+      "hSD13-010": 1,
+      "hSD13-011": 3,
+      "hSD13-012": 1,
+      "hSD13-013": 4,
+      "hBP05-080": 4,
+      "hBP09-098": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 2,
+      "hBP05-074": 3,
+      "hSD13-018": 4
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "A3UAY": {
+    "deck_code": "A3UAY",
+    "title": "ムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/A3UAY",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 3,
+      "hBP08-054": 3,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 4,
+      "hBP09-062": 2,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD14-010": 4,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "2353VJ": {
+    "deck_code": "2353VJ",
+    "title": "こよりさん、よろしくお願いします！",
+    "deck_url": "https://decklog.bushiroad.com/view/2353VJ",
+    "oshi_card_id": "hEB01-003",
+    "main_cards": {
+      "hBP04-008": 6,
+      "hBP04-010": 1,
+      "hBP04-012": 4,
+      "hSD06-008": 3,
+      "hEB01-018": 4,
+      "hEB01-019": 4,
+      "hEB01-020": 3,
+      "hEB01-022": 3,
+      "hEB01-023": 2,
+      "hEB01-024": 4,
+      "hBP06-093": 4,
+      "hBP07-094": 2,
+      "hSD01-017": 1,
+      "hSD14-010": 3,
+      "hBP04-097": 1,
+      "hBP04-100": 1,
+      "hBP04-105": 4
+    },
+    "yell_cards": {
+      "hY01-006": 2,
+      "hY06-001": 12,
+      "hY06-016": 6
+    }
+  },
+  "2T646C": {
+    "deck_code": "2T646C",
+    "title": "らでんでんででん",
+    "deck_url": "https://decklog.bushiroad.com/view/2T646C",
+    "oshi_card_id": "hBP10-004",
+    "main_cards": {
+      "hBP04-020": 5,
+      "hBP06-033": 1,
+      "hBP10-046": 4,
+      "hBP10-047": 4,
+      "hBP10-048": 4,
+      "hBP10-049": 3,
+      "hBP10-050": 4,
+      "hBP10-051": 2,
+      "hBP10-052": 3,
+      "hBP08-101": 4,
+      "hBP10-093": 4,
+      "hBP06-087": 4,
+      "hBP08-091": 4,
+      "hBP10-094": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1NAS8C": {
+    "deck_code": "1NAS8C",
+    "title": "ラミィちゃん【晩酌】",
+    "deck_url": "https://decklog.bushiroad.com/view/1NAS8C",
+    "oshi_card_id": "hBP09-007",
+    "main_cards": {
+      "hBP04-043": 3,
+      "hBP09-077": 4,
+      "hBP09-078": 4,
+      "hBP09-079": 4,
+      "hBP09-080": 2,
+      "hBP09-081": 4,
+      "hBP09-082": 3,
+      "hBP09-083": 3,
+      "hBP01-108": 2,
+      "hBP07-094": 1,
+      "hBP09-098": 4,
+      "hBP09-105": 3,
+      "hBP01-104": 4,
+      "hBP04-101": 1,
+      "hBP09-095": 4,
+      "hBP09-110": 3,
+      "hSD17-010": 1
+    },
+    "yell_cards": {
+      "hY06-012": 20
+    }
+  },
+  "2Y3EZN": {
+    "deck_code": "2Y3EZN",
+    "title": "かなたぼたん",
+    "deck_url": "https://decklog.bushiroad.com/view/2Y3EZN",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP01-009": 1,
+      "hBP01-013": 2,
+      "hBP01-014": 1,
+      "hBP10-007": 4,
+      "hBP10-008": 4,
+      "hBP10-009": 3,
+      "hBP10-010": 1,
+      "hBP10-011": 4,
+      "hBP10-012": 4,
+      "hBP10-013": 4,
+      "hBP03-016": 3,
+      "hBP03-020": 2,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP09-098": 4,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP10-099": 2
+    },
+    "yell_cards": {
+      "hY01-001": 8,
+      "hY01-016": 4,
+      "hY01-021": 8
+    }
+  },
+  "JFDGU": {
+    "deck_code": "JFDGU",
+    "title": "AZKi 1219",
+    "deck_url": "https://decklog.bushiroad.com/view/JFDGU",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 2,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-097": 1,
+      "hBP09-098": 4,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 2,
+      "hY05-002": 4,
+      "hY05-003": 2,
+      "hY05-004": 2,
+      "hY05-005": 5,
+      "hY05-008": 4,
+      "hY05-011": 1
+    }
+  },
+  "JF5SL": {
+    "deck_code": "JF5SL",
+    "title": "すいムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/JF5SL",
+    "oshi_card_id": "hBP01-007",
+    "main_cards": {
+      "hBP01-091": 1,
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-050": 1,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 2,
+      "hBP09-062": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 2,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP01-114": 2,
+      "hBP05-074": 2,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1XL2WC": {
+    "deck_code": "1XL2WC",
+    "title": "ステラぼたん",
+    "deck_url": "https://decklog.bushiroad.com/view/1XL2WC",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP10-007": 4,
+      "hBP10-008": 4,
+      "hBP10-009": 4,
+      "hBP10-011": 4,
+      "hBP10-012": 2,
+      "hBP10-013": 4,
+      "hBP03-016": 4,
+      "hBP03-020": 3,
+      "hBP01-108": 2,
+      "hBP09-098": 4,
+      "hSD01-016": 4,
+      "hSD14-010": 1,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP10-099": 3,
+      "hSD17-010": 2
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "1WPCNL": {
+    "deck_code": "1WPCNL",
+    "title": "番犬合　フワモコ",
+    "deck_url": "https://decklog.bushiroad.com/view/1WPCNL",
+    "oshi_card_id": "hBP08-003",
+    "main_cards": {
+      "hBP03-050": 3,
+      "hBP08-060": 1,
+      "hBP03-037": 1,
+      "hBP03-038": 2,
+      "hBP08-034": 3,
+      "hBP08-037": 3,
+      "hBP08-039": 4,
+      "hSD12-013": 3,
+      "hBP03-040": 2,
+      "hBP03-042": 1,
+      "hBP08-056": 1,
+      "hBP08-057": 2,
+      "hBP08-059": 3,
+      "hSD12-014": 3,
+      "hBP06-090": 3,
+      "hBP07-094": 1,
+      "hBP08-092": 4,
+      "hSD01-017": 3,
+      "hBP01-104": 3,
+      "hBP01-114": 1,
+      "hBP05-074": 2,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "1YW3VS": {
+    "deck_code": "1YW3VS",
+    "title": "[2023.11.23]WGPホシノヴァ",
+    "deck_url": "https://decklog.bushiroad.com/view/1YW3VS",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 4,
+      "hBP09-062": 3,
+      "hBP01-108": 2,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1AHG72": {
+    "deck_code": "1AHG72",
+    "title": "4ヶ月目の団長",
+    "deck_url": "https://decklog.bushiroad.com/view/1AHG72",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 1,
+      "hBP02-014": 4,
+      "hBP02-016": 4,
+      "hBP05-010": 2,
+      "hBP09-025": 4,
+      "hBP09-026": 3,
+      "hBP09-028": 3,
+      "hBP09-031": 4,
+      "hBP10-027": 2,
+      "hBP01-108": 1,
+      "hBP05-080": 4,
+      "hBP07-094": 2,
+      "hBP09-103": 1,
+      "hBP09-105": 2,
+      "hSD01-017": 2,
+      "hBP01-104": 2,
+      "hBP05-074": 3,
+      "hBP05-075": 2,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "U4C6U": {
+    "deck_code": "U4C6U",
+    "title": "ムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/U4C6U",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-010": 20
+    }
+  },
+  "176E4Q": {
+    "deck_code": "176E4Q",
+    "title": "牛丼どーん",
+    "deck_url": "https://decklog.bushiroad.com/view/176E4Q",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 1,
+      "hBP02-014": 2,
+      "hBP02-016": 4,
+      "hBP05-010": 2,
+      "hBP07-022": 1,
+      "hBP09-025": 4,
+      "hBP09-026": 4,
+      "hBP09-028": 3,
+      "hBP09-030": 2,
+      "hBP09-031": 4,
+      "hBP10-027": 1,
+      "hBP01-108": 1,
+      "hBP05-080": 3,
+      "hBP09-103": 2,
+      "hBP09-105": 4,
+      "hSD01-016": 2,
+      "hBP01-104": 3,
+      "hBP05-074": 1,
+      "hBP05-075": 2,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY01-012": 2,
+      "hY02-001": 16,
+      "hY02-012": 1,
+      "hY02-013": 1
+    }
+  },
+  "KJQCG": {
+    "deck_code": "KJQCG",
+    "title": "いつもの",
+    "deck_url": "https://decklog.bushiroad.com/view/KJQCG",
+    "oshi_card_id": "hBP06-003",
+    "main_cards": {
+      "hBP01-051": 1,
+      "hBP06-026": 4,
+      "hSD06-006": 1,
+      "hBP01-048": 6,
+      "hBP01-050": 2,
+      "hBP06-022": 4,
+      "hBP06-023": 1,
+      "hBP06-027": 4,
+      "hBP07-030": 2,
+      "hBP08-029": 1,
+      "hSD06-005": 4,
+      "hBP01-108": 1,
+      "hBP06-093": 4,
+      "hBP07-092": 1,
+      "hSD01-016": 3,
+      "hSD14-010": 2,
+      "hBP01-114": 1,
+      "hBP02-079": 1,
+      "hBP05-074": 4,
+      "hSD01-018": 1,
+      "hSD06-012": 2
+    },
+    "yell_cards": {
+      "hY02-003": 10,
+      "hY02-006": 5,
+      "hY02-007": 5
+    }
+  },
+  "2B0JSU": {
+    "deck_code": "2B0JSU",
+    "title": "チキン大空警察",
+    "deck_url": "https://decklog.bushiroad.com/view/2B0JSU",
+    "oshi_card_id": "hBP09-001",
+    "main_cards": {
+      "hBP09-008": 4,
+      "hBP09-009": 4,
+      "hBP09-011": 1,
+      "hBP09-012": 2,
+      "hBP09-014": 4,
+      "hBP09-047": 4,
+      "hBP09-048": 4,
+      "hBP09-050": 3,
+      "hBP04-067": 1,
+      "hBP06-080": 1,
+      "hSD19-007": 3,
+      "hBP01-108": 1,
+      "hBP09-098": 4,
+      "hBP10-095": 1,
+      "hSD01-016": 1,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP01-114": 1,
+      "hBP02-079": 1,
+      "hBP06-104": 1,
+      "hBP09-093": 3
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "17UPAQ": {
+    "deck_code": "17UPAQ",
+    "title": "AZKi",
+    "deck_url": "https://decklog.bushiroad.com/view/17UPAQ",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hBP01-045": 1,
+      "hBP01-046": 1,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP05-080": 3,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP09-097": 1,
+      "hSD01-016": 1,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP02-079": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-002": 2,
+      "hY05-003": 2,
+      "hY05-004": 2,
+      "hY05-005": 5,
+      "hY05-007": 3,
+      "hY05-008": 1,
+      "hY05-009": 1,
+      "hY05-010": 1,
+      "hY05-011": 1,
+      "hY05-012": 1,
+      "hY05-013": 1
+    }
+  },
+  "1MMSV6": {
+    "deck_code": "1MMSV6",
+    "title": "bc/gw2",
+    "deck_url": "https://decklog.bushiroad.com/view/1MMSV6",
+    "oshi_card_id": "hBP10-004",
+    "main_cards": {
+      "hBP04-020": 4,
+      "hBP10-046": 4,
+      "hBP10-047": 4,
+      "hBP10-048": 4,
+      "hBP10-049": 3,
+      "hBP10-050": 4,
+      "hBP10-051": 3,
+      "hBP10-052": 4,
+      "hBP07-094": 2,
+      "hBP08-101": 4,
+      "hBP10-093": 4,
+      "hBP01-104": 4,
+      "hBP06-087": 2,
+      "hBP10-094": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1QBXKE": {
+    "deck_code": "1QBXKE",
+    "title": "新たな団長",
+    "deck_url": "https://decklog.bushiroad.com/view/1QBXKE",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 1,
+      "hBP02-014": 4,
+      "hBP02-016": 4,
+      "hBP05-010": 2,
+      "hBP07-022": 1,
+      "hBP09-025": 3,
+      "hBP09-026": 4,
+      "hBP09-028": 3,
+      "hBP09-031": 4,
+      "hBP10-027": 2,
+      "hBP01-108": 1,
+      "hBP05-080": 2,
+      "hBP07-094": 1,
+      "hBP09-105": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 1,
+      "hBP02-086": 2,
+      "hBP05-074": 3,
+      "hBP05-075": 2,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY01-012": 2,
+      "hY02-001": 18
+    }
+  },
+  "1N6XTW": {
+    "deck_code": "1N6XTW",
+    "title": "ししろん",
+    "deck_url": "https://decklog.bushiroad.com/view/1N6XTW",
+    "oshi_card_id": "hBP10-001",
+    "main_cards": {
+      "hBP10-007": 4,
+      "hBP10-008": 4,
+      "hBP10-009": 3,
+      "hBP10-011": 4,
+      "hBP10-012": 3,
+      "hBP10-013": 4,
+      "hBP03-016": 3,
+      "hBP03-020": 4,
+      "hBP05-080": 4,
+      "hBP07-094": 1,
+      "hBP10-092": 2,
+      "hSD01-016": 1,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP05-074": 3,
+      "hBP10-099": 3
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "9SZPJ": {
+    "deck_code": "9SZPJ",
+    "title": "きょ",
+    "deck_url": "https://decklog.bushiroad.com/view/9SZPJ",
+    "oshi_card_id": "hSD20-001",
+    "main_cards": {
+      "hBP10-043": 4,
+      "hBP10-044": 4,
+      "hBP10-045": 4,
+      "hSD20-002": 6,
+      "hSD20-003": 4,
+      "hSD20-004": 1,
+      "hSD20-005": 4,
+      "hSD20-006": 3,
+      "hSD20-007": 4,
+      "hBP07-094": 2,
+      "hBP09-098": 4,
+      "hSD01-017": 2,
+      "hSD20-013": 2,
+      "hBP01-104": 4,
+      "hBP09-093": 1,
+      "hSD20-014": 1
+    },
+    "yell_cards": {
+      "hY03-019": 20
+    }
+  },
+  "1K1R84": {
+    "deck_code": "1K1R84",
+    "title": "フレンドリー採用",
+    "deck_url": "https://decklog.bushiroad.com/view/1K1R84",
+    "oshi_card_id": "hBP04-002",
+    "main_cards": {
+      "hBP06-052": 1,
+      "hBP01-088": 3,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 3,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 2,
+      "hBP01-108": 1,
+      "hBP06-095": 4,
+      "hBP07-094": 2,
+      "hSD01-016": 3,
+      "hBP01-104": 3,
+      "hBP02-079": 1,
+      "hBP05-074": 1,
+      "hBP06-087": 4,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1FDS8Y": {
+    "deck_code": "1FDS8Y",
+    "title": "カエラ　最終版",
+    "deck_url": "https://decklog.bushiroad.com/view/1FDS8Y",
+    "oshi_card_id": "hBP09-004",
+    "main_cards": {
+      "hBP04-042": 2,
+      "hBP04-039": 5,
+      "hBP04-041": 3,
+      "hBP09-038": 2,
+      "hBP09-039": 4,
+      "hBP09-040": 3,
+      "hBP09-041": 3,
+      "hBP09-043": 2,
+      "hBP09-044": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP07-092": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 1,
+      "hSD14-010": 4,
+      "hBP01-104": 2,
+      "hBP04-098": 2,
+      "hBP05-074": 2,
+      "hBP09-106": 3,
+      "hBP09-107": 4
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "SLLUQ": {
+    "deck_code": "SLLUQ",
+    "title": "めら",
+    "deck_url": "https://decklog.bushiroad.com/view/SLLUQ",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 3,
+      "hBP10-071": 3,
+      "hSD21-002": 12,
+      "hSD21-003": 2,
+      "hSD21-004": 4,
+      "hSD21-005": 1,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 4,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP07-099": 3,
+      "hSD20-013": 1,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "EYWPE": {
+    "deck_code": "EYWPE",
+    "title": "クロニー",
+    "deck_url": "https://decklog.bushiroad.com/view/EYWPE",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 1,
+      "hBP01-092": 3,
+      "hBP01-094": 4,
+      "hBP01-095": 2,
+      "hBP07-050": 4,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 3,
+      "hBP07-056": 4,
+      "hBP07-094": 2,
+      "hBP07-097": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 3,
+      "hSD01-018": 4
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "10T6E4": {
+    "deck_code": "10T6E4",
+    "title": "狙撃ミオ",
+    "deck_url": "https://decklog.bushiroad.com/view/10T6E4",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP02-024": 5,
+      "hBP02-026": 4,
+      "hBP07-023": 4,
+      "hBP07-027": 4,
+      "hBP07-028": 2,
+      "hBP09-032": 1,
+      "hBP09-033": 4,
+      "hBP09-035": 4,
+      "hBP04-050": 1,
+      "hSD12-004": 1,
+      "hBP05-080": 4,
+      "hBP07-094": 1,
+      "hBP07-098": 4,
+      "hSD14-010": 2,
+      "hBP01-104": 2,
+      "hBP05-074": 4,
+      "hBP07-106": 3
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "TRNWY": {
+    "deck_code": "TRNWY",
+    "title": "ムーナ単",
+    "deck_url": "https://decklog.bushiroad.com/view/TRNWY",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP06-052": 1,
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 1,
+      "hBP08-054": 3,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 4,
+      "hBP01-108": 1,
+      "hBP06-090": 1,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hBP09-098": 3,
+      "hSD01-016": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2
+    },
+    "yell_cards": {
+      "hY04-002": 20
+    }
+  },
+  "1QGG6G": {
+    "deck_code": "1QGG6G",
+    "title": "12/12ムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/1QGG6G",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 2,
+      "hBP08-054": 3,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 4,
+      "hBP09-062": 3,
+      "hBP06-095": 4,
+      "hBP07-094": 2,
+      "hSD01-016": 4,
+      "hSD14-010": 1,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1Y6XPS": {
+    "deck_code": "1Y6XPS",
+    "title": "まつり",
+    "deck_url": "https://decklog.bushiroad.com/view/1Y6XPS",
+    "oshi_card_id": "hBP06-008",
+    "main_cards": {
+      "hBP04-079": 3,
+      "hBP04-081": 3,
+      "hBP06-072": 1,
+      "hBP06-073": 2,
+      "hBP06-077": 4,
+      "hBP07-084": 1,
+      "hBP08-084": 1,
+      "hBP09-084": 4,
+      "hBP09-085": 4,
+      "hBP09-086": 4,
+      "hBP09-087": 3,
+      "hBP01-108": 1,
+      "hBP02-077": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-098": 1,
+      "hEB01-028": 1,
+      "hSD01-016": 2,
+      "hSD01-019": 1,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 1
+    },
+    "yell_cards": {
+      "hY06-007": 20
+    }
+  },
+  "1BK5UU": {
+    "deck_code": "1BK5UU",
+    "title": "あちちめらめら",
+    "deck_url": "https://decklog.bushiroad.com/view/1BK5UU",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 13,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 1,
+      "hSD14-010": 4,
+      "hSD20-013": 3,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-008": 20
+    }
+  },
+  "1GGGN4": {
+    "deck_code": "1GGGN4",
+    "title": "ロボ子めら",
+    "deck_url": "https://decklog.bushiroad.com/view/1GGGN4",
+    "oshi_card_id": "hBP06-007",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 3,
+      "hSD21-002": 14,
+      "hSD21-003": 1,
+      "hSD21-004": 3,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP02-084": 2,
+      "hSD14-010": 4,
+      "hSD20-012": 1,
+      "hSD20-013": 4,
+      "hBP02-079": 1,
+      "hSD21-008": 1
+    },
+    "yell_cards": {
+      "hY05-007": 20
+    }
+  },
+  "1X88Z6": {
+    "deck_code": "1X88Z6",
+    "title": "あいりす",
+    "deck_url": "https://decklog.bushiroad.com/view/1X88Z6",
+    "oshi_card_id": "hBP08-001",
+    "main_cards": {
+      "hBP01-028": 4,
+      "hBP01-030": 1,
+      "hBP08-008": 3,
+      "hBP08-009": 4,
+      "hBP08-010": 3,
+      "hBP08-011": 4,
+      "hBP08-012": 3,
+      "hBP08-014": 4,
+      "hBP10-018": 2,
+      "hBP02-084": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP07-097": 4,
+      "hSD01-016": 3,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hBP08-105": 1,
+      "hBP08-106": 4
+    },
+    "yell_cards": {
+      "hY01-001": 8,
+      "hY05-001": 12
+    }
+  },
+  "108QX2": {
+    "deck_code": "108QX2",
+    "title": "新弾カエラ",
+    "deck_url": "https://decklog.bushiroad.com/view/108QX2",
+    "oshi_card_id": "hBP09-004",
+    "main_cards": {
+      "hBP09-042": 4,
+      "hBP04-039": 3,
+      "hBP04-041": 2,
+      "hBP09-038": 4,
+      "hBP09-039": 4,
+      "hBP09-041": 4,
+      "hBP09-043": 2,
+      "hBP09-044": 4,
+      "hBP10-041": 1,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-098": 4,
+      "hBP01-104": 3,
+      "hBP04-098": 3,
+      "hBP09-106": 3,
+      "hBP09-107": 4
+    },
+    "yell_cards": {
+      "hY03-017": 20
+    }
+  },
+  "CZCS0": {
+    "deck_code": "CZCS0",
+    "title": "戻し2サブ2 ギリわる3",
+    "deck_url": "https://decklog.bushiroad.com/view/CZCS0",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 1,
+      "hBP01-092": 4,
+      "hBP01-094": 4,
+      "hBP01-095": 2,
+      "hBP07-050": 4,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 3,
+      "hBP07-056": 4,
+      "hBP07-094": 3,
+      "hBP07-097": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 3,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "8MGXW": {
+    "deck_code": "8MGXW",
+    "title": "Myいろは20261218",
+    "deck_url": "https://decklog.bushiroad.com/view/8MGXW",
+    "oshi_card_id": "hBP06-003",
+    "main_cards": {
+      "hBP01-051": 1,
+      "hBP06-026": 4,
+      "hSD06-006": 2,
+      "hBP01-048": 5,
+      "hBP01-050": 1,
+      "hBP06-022": 3,
+      "hBP06-023": 2,
+      "hBP06-027": 4,
+      "hBP07-030": 4,
+      "hBP08-029": 2,
+      "hSD06-005": 4,
+      "hBP06-093": 4,
+      "hBP07-094": 1,
+      "hBP09-098": 1,
+      "hSD01-016": 2,
+      "hSD14-010": 2,
+      "hBP01-104": 1,
+      "hBP05-074": 4,
+      "hSD06-011": 2,
+      "hSD06-012": 1
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "1DRR6Y": {
+    "deck_code": "1DRR6Y",
+    "title": "かなたぼたん",
+    "deck_url": "https://decklog.bushiroad.com/view/1DRR6Y",
+    "oshi_card_id": "hBP01-001",
+    "main_cards": {
+      "hBP10-007": 4,
+      "hBP10-008": 4,
+      "hBP10-009": 3,
+      "hBP10-011": 4,
+      "hBP10-012": 4,
+      "hBP10-013": 4,
+      "hBP03-016": 5,
+      "hBP03-020": 3,
+      "hBP04-089": 4,
+      "hBP05-080": 4,
+      "hSD01-019": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 3,
+      "hBP10-099": 2
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "2H53N0": {
+    "deck_code": "2H53N0",
+    "title": "大空警察",
+    "deck_url": "https://decklog.bushiroad.com/view/2H53N0",
+    "oshi_card_id": "hBP09-001",
+    "main_cards": {
+      "hBP09-008": 4,
+      "hBP09-009": 4,
+      "hBP09-011": 1,
+      "hBP09-012": 2,
+      "hBP09-014": 4,
+      "hBP09-047": 4,
+      "hBP09-048": 4,
+      "hBP09-050": 3,
+      "hBP04-067": 1,
+      "hBP06-080": 1,
+      "hSD19-007": 3,
+      "hBP01-108": 1,
+      "hBP09-098": 4,
+      "hSD01-016": 3,
+      "hBP01-104": 4,
+      "hBP01-114": 1,
+      "hBP02-079": 1,
+      "hBP06-104": 1,
+      "hBP09-093": 4
+    },
+    "yell_cards": {
+      "hY01-002": 5,
+      "hY01-004": 5,
+      "hY01-007": 5,
+      "hY01-018": 5
+    }
+  },
+  "1RWGYQ": {
+    "deck_code": "1RWGYQ",
+    "title": "AZKi",
+    "deck_url": "https://decklog.bushiroad.com/view/1RWGYQ",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 2,
+      "hBP07-099": 1,
+      "hBP09-098": 2,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 15,
+      "hY05-004": 5
+    }
+  },
+  "1MTB9A": {
+    "deck_code": "1MTB9A",
+    "title": "つつう2",
+    "deck_url": "https://decklog.bushiroad.com/view/1MTB9A",
+    "oshi_card_id": "hBP10-006",
+    "main_cards": {
+      "hBP10-076": 3,
+      "hBP10-072": 7,
+      "hBP10-073": 4,
+      "hBP10-074": 4,
+      "hBP10-075": 4,
+      "hBP10-077": 2,
+      "hBP10-078": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 1,
+      "hBP07-094": 1,
+      "hBP08-094": 1,
+      "hBP09-098": 2,
+      "hBP10-088": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP10-102": 4
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "1M2JJC": {
+    "deck_code": "1M2JJC",
+    "title": "ドパマンダー",
+    "deck_url": "https://decklog.bushiroad.com/view/1M2JJC",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 4,
+      "hSD21-002": 10,
+      "hSD21-003": 2,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 4,
+      "hBP05-080": 2,
+      "hBP06-094": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 4,
+      "hSD14-010": 4,
+      "hSD20-013": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "1VVNEL": {
+    "deck_code": "1VVNEL",
+    "title": "わため　ブルーム1219",
+    "deck_url": "https://decklog.bushiroad.com/view/1VVNEL",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 4,
+      "hBP07-009": 4,
+      "hBP07-010": 4,
+      "hBP07-011": 3,
+      "hBP07-012": 3,
+      "hBP07-014": 4,
+      "hBP09-022": 2,
+      "hBP03-067": 4,
+      "hBP06-083": 3,
+      "hSD08-007": 2,
+      "hBP01-108": 2,
+      "hBP05-080": 1,
+      "hBP07-094": 1,
+      "hBP09-098": 1,
+      "hSD01-017": 3,
+      "hSD14-010": 2,
+      "hBP01-104": 1,
+      "hBP05-074": 2,
+      "hBP07-102": 4
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "12LLWL": {
+    "deck_code": "12LLWL",
+    "title": "わため1219",
+    "deck_url": "https://decklog.bushiroad.com/view/12LLWL",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 3,
+      "hBP07-009": 4,
+      "hBP07-010": 3,
+      "hBP07-011": 3,
+      "hBP07-012": 3,
+      "hBP07-014": 3,
+      "hBP09-022": 4,
+      "hBP03-067": 2,
+      "hBP06-083": 3,
+      "hSD08-007": 3,
+      "hBP01-108": 2,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hSD01-016": 3,
+      "hSD14-010": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 1,
+      "hBP07-102": 3
+    },
+    "yell_cards": {
+      "hY01-001": 20
+    }
+  },
+  "1KPXZS": {
+    "deck_code": "1KPXZS",
+    "title": "ルーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/1KPXZS",
+    "oshi_card_id": "hBP03-001",
+    "main_cards": {
+      "hBP03-010": 4,
+      "hBP03-012": 3,
+      "hBP06-028": 4,
+      "hBP06-030": 4,
+      "hBP06-031": 3,
+      "hBP10-028": 4,
+      "hBP10-029": 4,
+      "hBP10-030": 3,
+      "hBP02-077": 1,
+      "hBP04-089": 1,
+      "hBP07-092": 1,
+      "hBP07-094": 1,
+      "hBP10-087": 1,
+      "hSD01-016": 3,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP03-105": 4,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY02-001": 20
+    }
+  },
+  "TQEMS": {
+    "deck_code": "TQEMS",
+    "title": "ムーナ最終",
+    "deck_url": "https://decklog.bushiroad.com/view/TQEMS",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 2,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-002": 10,
+      "hY04-003": 3,
+      "hY04-004": 2,
+      "hY04-005": 3,
+      "hY04-006": 2
+    }
+  },
+  "1JGSH6": {
+    "deck_code": "1JGSH6",
+    "title": "ブルームステージ",
+    "deck_url": "https://decklog.bushiroad.com/view/1JGSH6",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 3,
+      "hBP07-009": 4,
+      "hBP07-010": 4,
+      "hBP07-011": 3,
+      "hBP07-012": 2,
+      "hBP07-014": 3,
+      "hBP09-022": 4,
+      "hBP03-067": 3,
+      "hBP06-083": 3,
+      "hSD08-007": 2,
+      "hBP01-108": 2,
+      "hBP05-080": 4,
+      "hBP06-090": 1,
+      "hSD01-016": 2,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hBP07-102": 2
+    },
+    "yell_cards": {
+      "hY01-005": 9,
+      "hY01-009": 11
+    }
+  },
+  "R3BLL": {
+    "deck_code": "R3BLL",
+    "title": "めら",
+    "deck_url": "https://decklog.bushiroad.com/view/R3BLL",
+    "oshi_card_id": "hSD21-001",
+    "main_cards": {
+      "hBP10-069": 4,
+      "hBP10-070": 4,
+      "hBP10-071": 4,
+      "hSD21-002": 10,
+      "hSD21-003": 2,
+      "hSD21-004": 4,
+      "hSD21-006": 4,
+      "hSD21-007": 2,
+      "hSD14-010": 3,
+      "hSD20-012": 3,
+      "hSD20-013": 4,
+      "hSD01-018": 4,
+      "hSD21-008": 2
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "DKVNG": {
+    "deck_code": "DKVNG",
+    "title": "カエラたん",
+    "deck_url": "https://decklog.bushiroad.com/view/DKVNG",
+    "oshi_card_id": "hBP09-004",
+    "main_cards": {
+      "hBP04-039": 3,
+      "hBP04-041": 3,
+      "hBP09-038": 4,
+      "hBP09-039": 4,
+      "hBP09-041": 4,
+      "hBP09-043": 2,
+      "hBP09-044": 4,
+      "hBP10-041": 4,
+      "hBP03-088": 1,
+      "hBP07-092": 1,
+      "hBP07-094": 1,
+      "hBP09-098": 1,
+      "hSD14-010": 4,
+      "hBP01-104": 4,
+      "hBP04-098": 2,
+      "hBP05-074": 1,
+      "hBP09-106": 3,
+      "hBP09-107": 4
+    },
+    "yell_cards": {
+      "hY03-017": 20
+    }
+  },
+  "18PR0U": {
+    "deck_code": "18PR0U",
+    "title": "ハコリズ（WGP東京2026）",
+    "deck_url": "https://decklog.bushiroad.com/view/18PR0U",
+    "oshi_card_id": "hBP07-003",
+    "main_cards": {
+      "hBP01-027": 2,
+      "hBP07-045": 4,
+      "hBP07-048": 4,
+      "hBP07-015": 2,
+      "hBP06-040": 4,
+      "hBP06-041": 4,
+      "hBP07-046": 4,
+      "hSD13-003": 4,
+      "hSD13-007": 1,
+      "hBP01-108": 2,
+      "hBP03-088": 1,
+      "hBP06-085": 4,
+      "hSD01-016": 4,
+      "hBP03-090": 4,
+      "hBP06-097": 3,
+      "hBP07-101": 1,
+      "hBP07-104": 1,
+      "hBP08-102": 1
+    },
+    "yell_cards": {
+      "hY03-001": 20
+    }
+  },
+  "11284U": {
+    "deck_code": "11284U",
+    "title": "いろは",
+    "deck_url": "https://decklog.bushiroad.com/view/11284U",
+    "oshi_card_id": "hBP06-003",
+    "main_cards": {
+      "hBP01-051": 1,
+      "hBP06-026": 3,
+      "hBP01-048": 5,
+      "hBP01-050": 2,
+      "hBP06-022": 4,
+      "hBP06-025": 1,
+      "hBP06-027": 4,
+      "hBP07-030": 2,
+      "hBP08-029": 2,
+      "hSD06-005": 4,
+      "hBP06-085": 4,
+      "hBP06-093": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 1,
+      "hBP01-104": 1,
+      "hBP02-076": 2,
+      "hBP05-074": 3,
+      "hBP08-102": 3,
+      "hSD01-018": 3
+    },
+    "yell_cards": {
+      "hY02-003": 20
+    }
+  },
+  "YYRGQ": {
+    "deck_code": "YYRGQ",
+    "title": "MuM",
+    "deck_url": "https://decklog.bushiroad.com/view/YYRGQ",
+    "oshi_card_id": "hBP01-008",
+    "main_cards": {
+      "hBP01-091": 1,
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 2,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 1,
+      "hBP09-062": 1,
+      "hBP01-108": 3,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hBP07-099": 2,
+      "hBP09-098": 4,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hSD01-018": 3
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1N9DN0": {
+    "deck_code": "1N9DN0",
+    "title": "ムーナ",
+    "deck_url": "https://decklog.bushiroad.com/view/1N9DN0",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 2,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 1,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD01-017": 2,
+      "hSD14-010": 3,
+      "hBP01-104": 3,
+      "hBP05-074": 1,
+      "hBP08-091": 1
+    },
+    "yell_cards": {
+      "hY04-001": 6,
+      "hY04-010": 14
+    }
+  },
+  "1CLHAU": {
+    "deck_code": "1CLHAU",
+    "title": "AZKi",
+    "deck_url": "https://decklog.bushiroad.com/view/1CLHAU",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP05-080": 1,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-097": 1,
+      "hBP09-098": 1,
+      "hSD14-010": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP02-079": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY02-006": 1,
+      "hY05-001": 19
+    }
+  },
+  "121AUY": {
+    "deck_code": "121AUY",
+    "title": "202612170116",
+    "deck_url": "https://decklog.bushiroad.com/view/121AUY",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP06-052": 1,
+      "hBP01-088": 4,
+      "hBP01-090": 3,
+      "hBP06-049": 3,
+      "hBP06-051": 1,
+      "hBP06-053": 1,
+      "hBP08-054": 3,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 3,
+      "hBP01-108": 2,
+      "hBP06-090": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hBP08-091": 1,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 12,
+      "hY04-003": 1,
+      "hY04-005": 1,
+      "hY04-006": 2,
+      "hY04-010": 2,
+      "hY04-011": 2
+    }
+  },
+  "ABLN8": {
+    "deck_code": "ABLN8",
+    "title": "青マリン",
+    "deck_url": "https://decklog.bushiroad.com/view/ABLN8",
+    "oshi_card_id": "hEB01-002",
+    "main_cards": {
+      "hBP02-031": 1,
+      "hBP02-032": 4,
+      "hBP02-033": 4,
+      "hSD09-002": 4,
+      "hEB01-011": 4,
+      "hEB01-012": 4,
+      "hEB01-013": 4,
+      "hEB01-014": 3,
+      "hEB01-016": 2,
+      "hEB01-017": 3,
+      "hBP01-108": 2,
+      "hBP06-089": 3,
+      "hEB01-026": 4,
+      "hSD01-016": 2,
+      "hSD14-010": 2,
+      "hEB01-025": 4
+    },
+    "yell_cards": {
+      "hY03-001": 2,
+      "hY04-001": 16,
+      "hY04-014": 2
+    }
+  },
+  "1VL9G4": {
+    "deck_code": "1VL9G4",
+    "title": "紫AZKi",
+    "deck_url": "https://decklog.bushiroad.com/view/1VL9G4",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 3,
+      "hSD01-009": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 4,
+      "hBP07-066": 3,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP08-094": 1,
+      "hBP09-097": 1,
+      "hBP09-098": 4,
+      "hSD01-016": 2,
+      "hBP01-104": 3,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "E5YLL": {
+    "deck_code": "E5YLL",
+    "title": "カリAZKI",
+    "deck_url": "https://decklog.bushiroad.com/view/E5YLL",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 1,
+      "hBP01-046": 1,
+      "hSD01-009": 1,
+      "hBP06-057": 2,
+      "hBP06-058": 3,
+      "hBP06-060": 1,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 4,
+      "hBP07-066": 2,
+      "hBP07-067": 3,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 1,
+      "hBP09-098": 3,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "945G0": {
+    "deck_code": "945G0",
+    "title": "こぼムーナ WGP",
+    "deck_url": "https://decklog.bushiroad.com/view/945G0",
+    "oshi_card_id": "hBP01-008",
+    "main_cards": {
+      "hBP01-091": 2,
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-062": 2,
+      "hBP01-108": 2,
+      "hBP06-095": 4,
+      "hBP07-099": 3,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP02-079": 1,
+      "hBP05-074": 1,
+      "hSD01-018": 3
+    },
+    "yell_cards": {
+      "hY04-002": 19,
+      "hY04-007": 1
+    }
+  },
+  "252H0L": {
+    "deck_code": "252H0L",
+    "title": "enough",
+    "deck_url": "https://decklog.bushiroad.com/view/252H0L",
+    "oshi_card_id": "hSD13-002",
+    "main_cards": {
+      "hBP07-086": 4,
+      "hBP08-089": 4,
+      "hSD13-008": 5,
+      "hSD13-009": 4,
+      "hSD13-011": 3,
+      "hSD13-012": 3,
+      "hSD13-013": 4,
+      "hBP02-084": 2,
+      "hBP07-094": 2,
+      "hBP09-097": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hBP09-093": 1,
+      "hSD13-018": 3,
+      "hSD17-010": 3
+    },
+    "yell_cards": {
+      "hY06-001": 20
+    }
+  },
+  "1S6M5N": {
+    "deck_code": "1S6M5N",
+    "title": "クロニー新",
+    "deck_url": "https://decklog.bushiroad.com/view/1S6M5N",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 1,
+      "hBP01-092": 3,
+      "hBP01-094": 4,
+      "hBP01-095": 2,
+      "hBP07-050": 3,
+      "hBP07-051": 4,
+      "hBP07-053": 4,
+      "hBP07-055": 3,
+      "hBP07-056": 4,
+      "hBP01-108": 2,
+      "hBP07-094": 2,
+      "hBP07-097": 4,
+      "hSD01-017": 3,
+      "hSD14-010": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 3,
+      "hSD01-018": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "8KKBA": {
+    "deck_code": "8KKBA",
+    "title": "AZKi",
+    "deck_url": "https://decklog.bushiroad.com/view/8KKBA",
+    "oshi_card_id": "hBP07-006",
+    "main_cards": {
+      "hBP01-044": 2,
+      "hSD01-009": 1,
+      "hBP02-035": 1,
+      "hBP02-038": 2,
+      "hBP07-063": 4,
+      "hBP07-064": 4,
+      "hBP07-065": 3,
+      "hBP07-066": 4,
+      "hBP07-067": 4,
+      "hBP07-068": 1,
+      "hBP07-069": 4,
+      "hBP01-108": 1,
+      "hBP03-088": 1,
+      "hBP06-090": 1,
+      "hBP07-094": 2,
+      "hBP09-098": 2,
+      "hSD14-010": 3,
+      "hBP01-104": 4,
+      "hBP01-124": 1,
+      "hBP05-074": 1,
+      "hBP07-100": 4
+    },
+    "yell_cards": {
+      "hY05-001": 20
+    }
+  },
+  "EH4ZJ": {
+    "deck_code": "EH4ZJ",
+    "title": "ムーナスイカ敵",
+    "deck_url": "https://decklog.bushiroad.com/view/EH4ZJ",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-091": 1,
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 1,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 2,
+      "hBP09-062": 3,
+      "hBP01-108": 1,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hBP09-098": 4,
+      "hSD01-017": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 3
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "RDYN8": {
+    "deck_code": "RDYN8",
+    "title": "ノエル　新",
+    "deck_url": "https://decklog.bushiroad.com/view/RDYN8",
+    "oshi_card_id": "hBP09-003",
+    "main_cards": {
+      "hBP09-029": 2,
+      "hBP02-014": 3,
+      "hBP02-016": 4,
+      "hBP05-010": 2,
+      "hBP07-022": 1,
+      "hBP09-025": 3,
+      "hBP09-026": 4,
+      "hBP09-028": 3,
+      "hBP09-030": 1,
+      "hBP09-031": 4,
+      "hBP01-108": 1,
+      "hBP05-080": 3,
+      "hBP07-094": 1,
+      "hBP09-097": 1,
+      "hBP09-103": 1,
+      "hBP09-105": 4,
+      "hSD01-016": 1,
+      "hBP01-104": 2,
+      "hBP05-074": 2,
+      "hBP05-075": 3,
+      "hBP09-100": 4
+    },
+    "yell_cards": {
+      "hY01-012": 2,
+      "hY02-001": 13,
+      "hY02-008": 3,
+      "hY02-011": 1,
+      "hY02-013": 1
+    }
+  },
+  "18Y8X2": {
+    "deck_code": "18Y8X2",
+    "title": "クロニーサブパソ3巻き戻し2",
+    "deck_url": "https://decklog.bushiroad.com/view/18Y8X2",
+    "oshi_card_id": "hBP07-005",
+    "main_cards": {
+      "hBP07-054": 1,
+      "hBP01-092": 4,
+      "hBP01-094": 4,
+      "hBP01-095": 2,
+      "hBP07-050": 4,
+      "hBP07-051": 3,
+      "hBP07-053": 4,
+      "hBP07-055": 3,
+      "hBP07-056": 4,
+      "hBP09-063": 1,
+      "hBP03-088": 1,
+      "hBP07-094": 2,
+      "hBP07-097": 4,
+      "hSD01-017": 4,
+      "hBP01-104": 3,
+      "hBP05-074": 3,
+      "hSD01-018": 3
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "9SU6G": {
+    "deck_code": "9SU6G",
+    "title": "ムーナver.3",
+    "deck_url": "https://decklog.bushiroad.com/view/9SU6G",
+    "oshi_card_id": "hBP06-006",
+    "main_cards": {
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 2,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 4,
+      "hBP09-062": 2,
+      "hBP01-108": 1,
+      "hBP06-095": 4,
+      "hBP07-094": 2,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 2,
+      "hSD01-018": 1
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "1TRV4L": {
+    "deck_code": "1TRV4L",
+    "title": "WGPこぼむーな",
+    "deck_url": "https://decklog.bushiroad.com/view/1TRV4L",
+    "oshi_card_id": "hBP01-008",
+    "main_cards": {
+      "hBP01-088": 3,
+      "hBP01-090": 4,
+      "hBP06-049": 4,
+      "hBP06-053": 2,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 2,
+      "hBP09-062": 2,
+      "hBP01-108": 3,
+      "hBP06-095": 4,
+      "hBP09-098": 4,
+      "hSD01-016": 4,
+      "hBP01-104": 4,
+      "hBP05-074": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
+  },
+  "US79E": {
+    "deck_code": "US79E",
+    "title": "決意のそらへ",
+    "deck_url": "https://decklog.bushiroad.com/view/US79E",
+    "oshi_card_id": "hBP01-006",
+    "main_cards": {
+      "hBP01-021": 3,
+      "hBP01-022": 4,
+      "hBP05-013": 3,
+      "hBP08-017": 1,
+      "hEB01-004": 4,
+      "hEB01-005": 4,
+      "hEB01-007": 4,
+      "hEB01-008": 1,
+      "hEB01-009": 1,
+      "hEB01-010": 4,
+      "hBP02-084": 2,
+      "hBP03-088": 1,
+      "hBP07-094": 2,
+      "hEB01-032": 2,
+      "hSD01-016": 4,
+      "hBP01-118": 4,
+      "hEB01-025": 4,
+      "hEB01-031": 2
+    },
+    "yell_cards": {
+      "hY03-003": 20
+    }
+  },
+  "1NU4NL": {
+    "deck_code": "1NU4NL",
+    "title": "わためぇは悪くないよねいいえ大罪です",
+    "deck_url": "https://decklog.bushiroad.com/view/1NU4NL",
+    "oshi_card_id": "hBP07-001",
+    "main_cards": {
+      "hBP07-008": 2,
+      "hBP07-009": 4,
+      "hBP07-010": 2,
+      "hBP07-011": 4,
+      "hBP07-012": 2,
+      "hBP07-014": 2,
+      "hBP09-022": 4,
+      "hBP03-067": 3,
+      "hBP03-070": 1,
+      "hBP06-083": 3,
+      "hSD08-007": 3,
+      "hBP01-108": 2,
+      "hBP05-080": 1,
+      "hBP06-090": 2,
+      "hBP07-094": 1,
+      "hBP09-097": 1,
+      "hSD01-016": 4,
+      "hSD14-010": 1,
+      "hBP01-104": 3,
+      "hBP05-074": 2,
+      "hBP07-102": 3
+    },
+    "yell_cards": {
+      "hY01-007": 20
+    }
+  },
+  "DQSSC": {
+    "deck_code": "DQSSC",
+    "title": "こぼむーな",
+    "deck_url": "https://decklog.bushiroad.com/view/DQSSC",
+    "oshi_card_id": "hBP01-008",
+    "main_cards": {
+      "hBP01-091": 1,
+      "hBP01-088": 4,
+      "hBP01-090": 4,
+      "hBP06-049": 3,
+      "hBP06-053": 2,
+      "hBP08-054": 4,
+      "hBP09-059": 4,
+      "hBP09-060": 4,
+      "hBP09-061": 3,
+      "hBP09-062": 2,
+      "hBP01-108": 3,
+      "hBP03-088": 1,
+      "hBP05-080": 2,
+      "hBP06-095": 4,
+      "hBP07-094": 1,
+      "hSD01-016": 2,
+      "hBP01-104": 4,
+      "hBP05-074": 2
+    },
+    "yell_cards": {
+      "hY04-001": 20
+    }
   }
 }
