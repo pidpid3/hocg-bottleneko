@@ -3,6 +3,7 @@ import {
   Bot,
   ChevronRight,
   Heart,
+  Layers,
   LogOut,
   Play,
   RefreshCw,
@@ -192,6 +193,9 @@ export const AiArenaPage: React.FC = () => {
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
   const [oshiGuideOpen, setOshiGuideOpen] = useState(false);
+  const [archiveModalSide, setArchiveModalSide] = useState<Side | null>(null);
+  const [archiveFilter, setArchiveFilter] = useState<'all' | 'holomen' | 'support' | 'yell'>('all');
+  const [archiveInspectCard, setArchiveInspectCard] = useState<CardRecord | null>(null);
   const [skillToast, setSkillToast] = useState<{ id: number; text: string } | null>(null);
   const lastSkillToastLogIdRef = useRef<number>(0);
   const logEndRef = useRef<HTMLDivElement | null>(null);
@@ -360,6 +364,9 @@ export const AiArenaPage: React.FC = () => {
       setMobileLogOpen(false);
       setSandboxOpen(false);
       setOshiGuideOpen(false);
+      setArchiveModalSide(null);
+      setArchiveFilter('all');
+      setArchiveInspectCard(null);
       setSkillToast(null);
       lastSkillToastLogIdRef.current = 0;
     } catch (e) {
@@ -382,6 +389,9 @@ export const AiArenaPage: React.FC = () => {
     setMobileLogOpen(false);
     setSandboxOpen(false);
     setOshiGuideOpen(false);
+    setArchiveModalSide(null);
+    setArchiveFilter('all');
+    setArchiveInspectCard(null);
     setSkillToast(null);
     lastSkillToastLogIdRef.current = 0;
   };
@@ -399,6 +409,9 @@ export const AiArenaPage: React.FC = () => {
     setMobileLogOpen(false);
     setSandboxOpen(false);
     setOshiGuideOpen(false);
+    setArchiveModalSide(null);
+    setArchiveFilter('all');
+    setArchiveInspectCard(null);
     setSkillToast(null);
     lastSkillToastLogIdRef.current = 0;
   };
@@ -2230,7 +2243,7 @@ export const AiArenaPage: React.FC = () => {
                       className="w-6 h-8 sm:w-7 sm:h-10 rounded object-cover border border-violet-400/50 shrink-0"
                     />
                   )}
-                  <span className="font-bold text-white truncate max-w-[110px] sm:max-w-none">
+                  <span className="font-bold text-white truncate max-w-[82px] sm:max-w-none">
                     {aiBoard.label}
                   </span>
                 </button>
@@ -2243,11 +2256,22 @@ export const AiArenaPage: React.FC = () => {
                   {aiBoard.holoPower.length}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2.5 font-mono text-bn-muted text-[9.5px] sm:text-[10px] shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-bn-muted text-[9.5px] sm:text-[10px] shrink-0">
                 <span>手{aiBoard.hand.length}</span>
                 <span>牌{aiBoard.deck.length}</span>
                 <span>援{aiBoard.yellDeck.length}</span>
-                <span className="hidden sm:inline">棄{aiBoard.archive.length}</span>
+                <button
+                  onClick={() => {
+                    setArchiveModalSide('ai');
+                    setArchiveFilter('all');
+                    setArchiveInspectCard(null);
+                  }}
+                  className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-bn-rail border border-violet-400/40 text-violet-200 hover:border-violet-300 active:scale-95 transition font-mono font-bold"
+                  title="查看 AI 棄牌區"
+                >
+                  <Layers className="w-2.5 h-2.5" />
+                  棄{aiBoard.archive.length}
+                </button>
               </div>
             </div>
 
@@ -2438,7 +2462,7 @@ export const AiArenaPage: React.FC = () => {
                       className="w-6 h-8 sm:w-7 sm:h-10 rounded object-cover border border-bn-mint/60 shrink-0"
                     />
                   )}
-                  <span className="font-bold text-white truncate max-w-[95px] sm:max-w-none">
+                  <span className="font-bold text-white truncate max-w-[74px] sm:max-w-none">
                     {pBoard.label}
                   </span>
                   {hasOshiStageSkill(pBoard.oshi) && (
@@ -2464,11 +2488,22 @@ export const AiArenaPage: React.FC = () => {
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2.5 font-mono text-bn-muted text-[9.5px] sm:text-[10px] shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-bn-muted text-[9.5px] sm:text-[10px] shrink-0">
                 <span>手{pBoard.hand.length}</span>
                 <span>牌{pBoard.deck.length}</span>
                 <span>援{pBoard.yellDeck.length}</span>
-                <span className="hidden sm:inline">棄{pBoard.archive.length}</span>
+                <button
+                  onClick={() => {
+                    setArchiveModalSide('player');
+                    setArchiveFilter('all');
+                    setArchiveInspectCard(null);
+                  }}
+                  className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/50 text-sky-200 hover:border-sky-300 active:scale-95 transition font-mono font-bold"
+                  title="查看我方棄牌區"
+                >
+                  <Layers className="w-2.5 h-2.5" />
+                  棄{pBoard.archive.length}
+                </button>
               </div>
             </div>
 
@@ -2849,6 +2884,175 @@ export const AiArenaPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Archive (棄牌區) Viewer Modal (Player & AI) */}
+      {archiveModalSide !== null &&
+        (() => {
+          const cards = duel.players[archiveModalSide].archive;
+          const holomenCount = cards.filter((c) => c.card_type === 'ホロメン').length;
+          const supportCount = cards.filter((c) => c.card_type === 'サポート').length;
+          const yellCount = cards.filter((c) => c.card_type === 'エール').length;
+          const reversed = cards
+            .map((card, origIdx) => ({ card, order: cards.length - origIdx, origIdx }))
+            .reverse();
+          const filtered = reversed.filter(({ card }) => {
+            if (archiveFilter === 'holomen') return card.card_type === 'ホロメン';
+            if (archiveFilter === 'support') return card.card_type === 'サポート';
+            if (archiveFilter === 'yell') return card.card_type === 'エール';
+            return true;
+          });
+          return (
+            <div
+              className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+              onClick={() => {
+                setArchiveModalSide(null);
+                setArchiveInspectCard(null);
+              }}
+            >
+              <div
+                className="w-full max-w-2xl max-h-[85dvh] rounded-t-3xl sm:rounded-3xl bg-bn-rail border-t sm:border border-sky-400/50 shadow-2xl flex flex-col overflow-hidden"
+                style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Header */}
+                <div className="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                    <div className="flex items-center gap-1.5 text-sm font-extrabold text-sky-200 shrink-0">
+                      <Layers className="w-4 h-4" />
+                      棄牌區檢視（Archive）
+                    </div>
+                    <div className="flex bg-bn-surface p-0.5 rounded-lg border border-slate-700/70 text-[11px]">
+                      <button
+                        onClick={() => {
+                          setArchiveModalSide('player');
+                          setArchiveInspectCard(null);
+                        }}
+                        className={`px-2.5 py-1 rounded-md font-bold transition ${
+                          archiveModalSide === 'player'
+                            ? 'bg-sky-500/30 text-sky-100'
+                            : 'text-bn-muted hover:text-white'
+                        }`}
+                      >
+                        我方 ({pBoard.archive.length})
+                      </button>
+                      <button
+                        onClick={() => {
+                          setArchiveModalSide('ai');
+                          setArchiveInspectCard(null);
+                        }}
+                        className={`px-2.5 py-1 rounded-md font-bold transition ${
+                          archiveModalSide === 'ai'
+                            ? 'bg-violet-500/30 text-violet-100'
+                            : 'text-bn-muted hover:text-white'
+                        }`}
+                      >
+                        AI ({aiBoard.archive.length})
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setArchiveModalSide(null);
+                      setArchiveInspectCard(null);
+                    }}
+                    className="p-1.5 rounded-full bg-bn-surface text-bn-muted hover:text-white shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Filter Bar */}
+                {!archiveInspectCard && (
+                  <div className="px-4 py-2 border-b border-slate-700/50 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+                    {(
+                      [
+                        ['all', `全部 (${cards.length})`],
+                        ['holomen', `成員 (${holomenCount})`],
+                        ['support', `支援 (${supportCount})`],
+                        ['yell', `應援 (${yellCount})`],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <button
+                        key={key}
+                        onClick={() => setArchiveFilter(key)}
+                        className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap border transition ${
+                          archiveFilter === key
+                            ? 'bg-bn-mint/20 border-bn-mint/60 text-bn-mint'
+                            : 'bg-bn-surface/60 border-slate-700 text-bn-muted hover:text-white'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Body */}
+                <div className="flex-1 overflow-y-auto p-3 sm:p-4">
+                  {archiveInspectCard ? (
+                    <div className="space-y-3">
+                      <button
+                        onClick={() => setArchiveInspectCard(null)}
+                        className="px-3 py-1.5 rounded-lg bg-bn-surface border border-slate-600 text-xs font-bold text-sky-200 hover:border-sky-400/60"
+                      >
+                        ← 返回棄牌區列表
+                      </button>
+                      {renderCardDetails(archiveInspectCard)}
+                    </div>
+                  ) : filtered.length === 0 ? (
+                    <div className="py-12 text-center text-xs text-bn-muted">
+                      {cards.length === 0 ? '目前棄牌區是空的' : '目前此分類沒有卡片'}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                      {filtered.map(({ card, order, origIdx }) => {
+                        const cname = displayCardName(card, showTranslation);
+                        return (
+                          <button
+                            key={`${card.card_id}-${origIdx}`}
+                            onClick={() => setArchiveInspectCard(card)}
+                            className="relative rounded-xl overflow-hidden border border-slate-700 hover:border-sky-400/70 text-left transition active:scale-95 bg-bn-surface"
+                          >
+                            <div className="aspect-[5/7] relative">
+                              {card.primary_image_url ? (
+                                <img
+                                  src={card.primary_image_url}
+                                  alt={cname}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-[10px] p-1 text-center text-white">
+                                  {cname}
+                                </div>
+                              )}
+                              <span className="absolute top-1 left-1 px-1 rounded bg-black/80 text-[8.5px] font-bold text-white">
+                                {card.bloom_stage || card.support_type || card.card_type}
+                              </span>
+                              <span
+                                className={`absolute top-1 right-1 px-1 rounded text-[8.5px] font-mono font-bold ${
+                                  order === 1
+                                    ? 'bg-sky-500/90 text-white'
+                                    : 'bg-black/75 text-slate-200'
+                                }`}
+                              >
+                                {order === 1 ? '#1 最新' : `#${order}`}
+                              </span>
+                            </div>
+                            <div className="p-1.5 bg-black/80">
+                              <div className="text-[10px] font-bold text-white truncate">
+                                {cname}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
       {/* Guided Oshi Skill Command Modal (Desktop & Mobile) */}
       {oshiGuideOpen && pBoard.oshi && (
