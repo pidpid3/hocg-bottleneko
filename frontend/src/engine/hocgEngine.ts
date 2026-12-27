@@ -1392,16 +1392,17 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
   if (sk.oncePerGame) b.oshiSpUsedThisGame = true;
   else b.oshiSkillUsedThisTurn = true;
 
+  const skName = sk.nameZh || sk.nameJp;
   if (sk.autoKind === 'draw' && b.deck.length > 0) {
     const n = Math.min(sk.autoValue || 1, b.deck.length);
     for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
-    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：抽了 ${n} 張牌！`, 'skill');
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：抽了 ${n} 張牌！`, 'skill');
   } else if (sk.autoKind === 'look_top_pick') {
     const topN = Math.min(sk.autoTopCount || 3, b.deck.length);
     if (topN > 0) {
       const pick: PendingDeckPick = {
         side,
-        title: `主推技能【${sk.nameJp}】：牌頂 ${topN} 張選 ${sk.autoValue || 1} 張入手`,
+        title: `主推技能【${skName}】：牌頂 ${topN} 張選 ${sk.autoValue || 1} 張入手`,
         source: 'top',
         topCount: topN,
         candidates: b.deck.slice(0, topN).map((card, idx) => ({ idx, card })),
@@ -1420,7 +1421,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
     if (candidates.length > 0) {
       const pick: PendingDeckPick = {
         side,
-        title: `主推技能【${sk.nameJp}】：從牌庫選 1 張事件卡入手`,
+        title: `主推技能【${skName}】：從牌庫選 1 張事件卡入手`,
         source: 'deck',
         candidates,
         minPick: 0,
@@ -1431,7 +1432,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       if (side === 'ai') autoPickFromDeck(s, side, pick);
       else s.pendingDeckPick = pick;
     } else {
-      pushLog(s, side, `主推技能【${sk.nameJp}】：牌庫中無事件卡。`);
+      pushLog(s, side, `主推技能【${skName}】：牌庫中無事件卡。`);
     }
   } else if (sk.autoKind === 'damage_boost') {
     let add = sk.autoValue || 50;
@@ -1439,15 +1440,15 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       add += sk.autoColorBonus.bonus;
     }
     b.turnDamageBonus += add;
-    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：本回合藝能技傷害 +${add}！`, 'skill');
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：本回合藝能技傷害 +${add}！`, 'skill');
   } else if (sk.autoKind === 'heal_all') {
     allStageUnits(b).forEach((u) => {
       u.damage = Math.max(0, u.damage - (sk.autoValue || 50));
     });
-    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：全體成員回復 ${sk.autoValue || 50} HP！`, 'skill');
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：全體成員回復 ${sk.autoValue || 50} HP！`, 'skill');
   } else if (sk.autoKind === 'heal' && b.center) {
     b.center.damage = Math.max(0, b.center.damage - (sk.autoValue || 20));
-    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：回復中央傷害！`, 'skill');
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：回復中央傷害！`, 'skill');
   } else if (sk.autoKind === 'cheer' && b.yellDeck.length > 0) {
     const units = allStageUnits(b);
     let added = 0;
@@ -1456,19 +1457,19 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       target.attachedYells.push(b.yellDeck.shift()!);
       added += 1;
     }
-    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：補充 ${added} 張應援！`, 'skill');
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：補充 ${added} 張應援！`, 'skill');
   } else if (sk.autoKind === 'set_opp_hp_50' && opp.center) {
     const maxHp = getEffectiveMaxHp(opp.center);
     opp.center.damage = Math.max(opp.center.damage, Math.max(0, maxHp - 50));
-    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：對手中央剩餘 HP 壓至 50！`, 'skill');
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：對手中央剩餘 HP 壓至 50！`, 'skill');
   } else if (sk.autoKind === 'special_damage') {
-    if (opp.center) checkAndApplyDamageDown(s, side, oppSide, 'center', sk.autoValue || 20, `主推技能【${sk.nameJp}】`);
-    if (opp.collab) checkAndApplyDamageDown(s, side, oppSide, 'collab', sk.autoValue || 20, `主推技能【${sk.nameJp}】`);
+    if (opp.center) checkAndApplyDamageDown(s, side, oppSide, 'center', sk.autoValue || 20, `主推技能【${skName}】`);
+    if (opp.collab) checkAndApplyDamageDown(s, side, oppSide, 'collab', sk.autoValue || 20, `主推技能【${skName}】`);
   } else if (sk.autoKind === 'swap_opp_center' && opp.center && opp.back.length > 0) {
     const pending: PendingOppBackTarget = {
       side,
       kind: 'swap_center',
-      title: `主推技能【${sk.nameJp}】：選擇對手 1 位後台互換至中央`,
+      title: `主推技能【${skName}】：選擇對手 1 位後台互換至中央`,
       afterDamageBonus: sk.autoValue || 0,
     };
     if (side === 'ai') {
@@ -1477,7 +1478,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
     }
     s.pendingOppBackTarget = pending;
   } else {
-    pushLog(s, side, `發動主推技能【${sk.nameJp}】（-${sk.cost}⚡ Holo Power）！`, 'skill');
+    pushLog(s, side, `發動主推技能【${skName}】（-${sk.cost}⚡ Holo Power）！`, 'skill');
   }
   return s;
 }
@@ -1556,7 +1557,7 @@ export function performAttack(
     defSide,
     actualTargetSlot,
     total,
-    `「${cardLabel(attacker.card)}」使出『${art.nameJp}』${diceNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
+    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
   );
 
   // Extra Art bonus effects

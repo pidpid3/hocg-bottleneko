@@ -111,10 +111,66 @@ export interface ParsedTriggeredEffect {
 const YELL_COLOR_CHARS = new Set(['白', '緑', '赤', '青', '紫', '黄', '無']);
 
 const ART_HEADER_PLAIN_RE =
-  /^([白緑赤青紫黄無◇]+)\s+(.+?)\s+(\d+)\s*([+＋±]?)(?:[（(]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)])?$/;
+  /^([白緑赤青紫黄無◇]+)\s+(.+?)\s+(\d+)\s*([+＋±]?)(?:[（(\[]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)\]])?$/;
 
 const ART_HEADER_BRACKET_RE =
-  /^((?:\[[白緑赤青紫黄無◇]+\])+)\s*(.+?)\s+(\d+)\s*([+＋±]?)(?:[（(]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)])?$/;
+  /^((?:\[[白緑赤青紫黄無◇]+\])+)\s*(.+?)\s+(\d+)\s*([+＋±]?)(?:[（(\[]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)\]])?$/;
+
+const ZH_COLOR_PREFIX_RE = /^(?:(?:白色|綠色|紅色|藍色|紫色|黃色|沒有)[，、,\s]*)+|^(?:[白綠緑紅赤藍青紫黃黄無]{2,})(?=[^白綠緑紅赤藍青紫黃黄無])/;
+const ZH_TAIL_DMG_RE = /\s*\d+\s*[+＋±]?\s*(?:[（(\[][白綠緑紅赤藍青紫黃黄][^）)\]]*[）)\]])?\s*$/;
+
+function cleanZhArtName(line: string, fallback: string): string {
+  // Remove inline effect if merged on one line (e.g. "指導應援 240（藍+50）【中央位置限定】...")
+  let s = line.split(/[【\[](?:中央|連動|聯動|後台|每回合|每場)/)[0].trim();
+  // Strip trailing damage & tokkou suffix
+  s = s.replace(ZH_TAIL_DMG_RE, '').trim();
+  // Strip leading auto-translated color words if name remains meaningful
+  const stripped = s.replace(ZH_COLOR_PREFIX_RE, '').trim();
+  if (stripped.length >= 2) s = stripped;
+  return s || fallback;
+}
+
+function splitZhArtsBlocks(rawZh: string, expectedCount: number): { nameZh: string; effectZh: string }[] {
+  const lines = rawZh
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (!lines.length || expectedCount <= 0) return [];
+
+  if (expectedCount === 1) {
+    const first = lines[0];
+    // Handle case where first line contains inline effect after tokkou/damage
+    const inlineIdx = first.search(/[【\[](?:中央|連動|聯動|後台|每回合|每場)/);
+    let effectZh = lines.slice(1).join('\n').trim();
+    if (inlineIdx > 0) {
+      const tail = first.slice(inlineIdx).trim();
+      effectZh = effectZh ? `${tail}\n${effectZh}` : tail;
+    }
+    return [{ nameZh: cleanZhArtName(first, ''), effectZh }];
+  }
+
+  // Multi-art: detect header lines (contain damage number pattern like "30", "100+", "240（藍+50）")
+  const blocks: { header: string; effLines: string[] }[] = [];
+  for (const line of lines) {
+    const isHeader =
+      blocks.length < expectedCount &&
+      /\d+\s*[+＋±]?\s*(?:[（(\[][白綠緑紅赤藍青紫黃黄]|$)/.test(line) &&
+      !/^(?:如果|使用此|當|本|自己|這|從|將|擲|選擇|棄|你|※)/.test(line);
+    if (isHeader || blocks.length === 0) {
+      const inlineIdx = line.search(/[【\[](?:中央|連動|聯動|後台|每回合|每場)/);
+      const header = inlineIdx > 0 ? line.slice(0, inlineIdx).trim() : line;
+      const effLines = inlineIdx > 0 ? [line.slice(inlineIdx).trim()] : [];
+      blocks.push({ header, effLines });
+    } else {
+      blocks[blocks.length - 1].effLines.push(line);
+    }
+  }
+
+  return blocks.map((b) => ({
+    nameZh: cleanZhArtName(b.header, ''),
+    effectZh: b.effLines.join('\n').trim(),
+  }));
+}
 
 export function resolveCardColor(card: CardRecord | null | undefined): string {
   if (!card) return '';
@@ -237,23 +293,16 @@ export function parseArts(card: CardRecord): ParsedArt[] {
     if (current) arts.push(current);
   }
 
-  // Pair Zh translation lines loosely for readability
-  if (arts.length > 0 && rawZhLines.length > 0) {
-    if (rawZhLines.length === arts.length) {
+  // Pair Zh translation blocks (name + effect per art)
+  if (arts.length > 0 && card.translation?.arts_zh) {
+    const zhBlocks = splitZhArtsBlocks(card.translation.arts_zh, arts.length);
+    if (zhBlocks.length > 0) {
       arts.forEach((a, i) => {
-        a.nameZh = rawZhLines[i];
+        const blk = zhBlocks[i];
+        if (!blk) return;
+        if (blk.nameZh) a.nameZh = blk.nameZh;
+        if (blk.effectZh) a.effectZh = blk.effectZh;
       });
-    } else {
-      const headerZh = rawZhLines.filter(
-        (l) => /\d+/.test(l) || /^[白綠緑紅赤藍青紫黃黄無◇\[\]]/.test(l)
-      );
-      if (headerZh.length >= arts.length) {
-        arts.forEach((a, i) => {
-          a.nameZh = headerZh[i];
-        });
-      } else if (arts.length === 1) {
-        arts[0].effectZh = rawZhLines.join('\n');
-      }
     }
   }
 
@@ -511,7 +560,41 @@ function parseSingleOshiBlock(
   }
   if (current) skills.push(current);
 
-  for (const sk of skills) {
+  const zhLines = rawZh
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const zhHeaderName = (zhLine: string): string =>
+    zhLine
+      .replace(/^\[?(?:ホロパワー|Holo\s*Power)\s*[:：]\s*-?\d+\]?\s*/i, '')
+      .replace(/^(?:SP|推しステージスキル|主推舞台技能)\s*/i, '')
+      .split('[')[0]
+      .trim();
+
+  // Extract Chinese skill titles/bodies to pair with parsed JP skills
+  const zhBlocks: { name: string; body: string }[] = [];
+  for (const zl of zhLines) {
+    if (
+      /^\[?(?:ホロパワー|Holo\s*Power)\s*[:：]/i.test(zl) ||
+      /^(?:推しステージスキル|主推舞台技能)/.test(zl)
+    ) {
+      zhBlocks.push({ name: zhHeaderName(zl), body: '' });
+    } else if (zhBlocks.length > 0) {
+      zhBlocks[zhBlocks.length - 1].body = zhBlocks[zhBlocks.length - 1].body
+        ? `${zhBlocks[zhBlocks.length - 1].body}\n${zl}`
+        : zl;
+    } else {
+      zhBlocks.push({ name: '', body: zl });
+    }
+  }
+
+  for (let i = 0; i < skills.length; i++) {
+    const sk = skills[i];
+    const zb = zhBlocks[i] || (skills.length === 1 ? zhBlocks[0] : undefined);
+    if (zb) {
+      if (zb.name) sk.nameZh = zb.name;
+      if (zb.body) sk.effectZh = zb.body;
+    }
     const det = detectOshiEffect(`${sk.nameJp}\n${sk.effectJp}\n${sk.effectZh}`);
     sk.autoKind = det.autoKind;
     sk.autoValue = det.autoValue;

@@ -1460,12 +1460,12 @@ export const AiArenaPage: React.FC = () => {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-extrabold text-white truncate">
-                            {art.nameJp}
+                            {showTranslation ? art.nameZh || art.nameJp : art.nameJp}
                           </span>
                           <span className="font-mono text-sm font-extrabold text-amber-300 shrink-0">
                             {dmgCalc.total}
                             {dmgCalc.tokkouApplied && (
-                              <span className="text-rose-300 ml-1 text-xs">弱點!</span>
+                              <span className="text-rose-300 ml-1 text-xs">弱點+50!</span>
                             )}
                             {isLethal && (
                               <span className="ml-1 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px]">
@@ -1474,15 +1474,20 @@ export const AiArenaPage: React.FC = () => {
                             )}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 mt-1">
+                        <div className="flex items-center flex-wrap gap-1 mt-1">
                           {art.cost.map((c, ci) => (
                             <span
                               key={ci}
                               className={`w-3.5 h-3.5 rounded-full border border-white/40 ${COLOR_META[c]?.dot || 'bg-zinc-400'}`}
-                              title={c}
+                              title={COLOR_META[c]?.label || c}
                             />
                           ))}
-                          <span className="text-[11px] text-slate-200 ml-1.5">
+                          {art.tokkouColor && (
+                            <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-200 border border-rose-400/35 text-[9.5px] font-bold">
+                              特攻 {COLOR_META[art.tokkouColor]?.label || art.tokkouColor}+{art.tokkouBonus || 50}
+                            </span>
+                          )}
+                          <span className="text-[11px] text-slate-200 ml-1">
                             {selectedUnitInfo.unit.attackedThisTurn
                               ? '本回合已攻擊'
                               : affordable
@@ -1490,6 +1495,11 @@ export const AiArenaPage: React.FC = () => {
                                 : '應援不足'}
                           </span>
                         </div>
+                        {(showTranslation ? art.effectZh || art.effectJp : art.effectJp) && (
+                          <div className="text-[10.5px] text-slate-300 mt-1.5 leading-snug line-clamp-3">
+                            {showTranslation ? art.effectZh || art.effectJp : art.effectJp}
+                          </div>
+                        )}
                       </button>
                     );
                   })}
@@ -1509,14 +1519,14 @@ export const AiArenaPage: React.FC = () => {
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="text-sky-200 flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5" />
-                    {sk.nameJp}
+                    {showTranslation ? sk.nameZh || sk.nameJp : sk.nameJp}
                   </span>
                   {!sk.isPassive && (
                     <span className="font-mono text-amber-300">HPwr -{sk.cost}</span>
                   )}
                 </div>
                 <div className="text-[11px] text-bn-muted whitespace-pre-wrap leading-relaxed">
-                  {sk.effectJp || sk.effectZh}
+                  {showTranslation ? sk.effectZh || sk.effectJp : sk.effectJp || sk.effectZh}
                 </div>
                 {!sk.isPassive &&
                   isPlayerTurn &&
@@ -1576,11 +1586,45 @@ export const AiArenaPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="pt-2 border-t border-slate-700/50 text-[11.5px] text-slate-300 whitespace-pre-wrap leading-relaxed space-y-1.5">
-        {card.arts_jp && (
-          <div>
-            <span className="text-sky-300 font-bold">藝能技：</span>
-            {showTranslation && card.translation?.arts_zh ? card.translation.arts_zh : card.arts_jp}
+      <div className="pt-2 border-t border-slate-700/50 text-[11.5px] text-slate-300 whitespace-pre-wrap leading-relaxed space-y-2">
+        {card.card_type === 'ホロメン' && (
+          <div className="space-y-1.5">
+            <div className="text-sky-300 font-bold text-[11px]">藝能技（招式）</div>
+            {parseArts(card).map((art, i) => {
+              const title = showTranslation ? art.nameZh || art.nameJp : art.nameJp;
+              const eff = showTranslation ? art.effectZh || art.effectJp : art.effectJp;
+              return (
+                <div
+                  key={i}
+                  className="p-2 rounded-xl bg-bn-rail/80 border border-slate-700/60 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1 min-w-0">
+                      {art.cost.map((c, ci) => (
+                        <span
+                          key={ci}
+                          className={`w-3 h-3 rounded-full border border-white/40 shrink-0 ${COLOR_META[c]?.dot || 'bg-zinc-400'}`}
+                          title={COLOR_META[c]?.label || c}
+                        />
+                      ))}
+                      <span className="font-bold text-white truncate">{title}</span>
+                    </div>
+                    <div className="flex items-center gap-1 font-mono shrink-0">
+                      <span className="text-amber-300 font-extrabold">
+                        {art.damage}
+                        {art.isPlus ? '+' : ''}
+                      </span>
+                      {art.tokkouColor && (
+                        <span className="px-1 rounded bg-rose-500/20 text-rose-200 text-[9.5px] font-bold">
+                          {COLOR_META[art.tokkouColor]?.label || art.tokkouColor}+{art.tokkouBonus || 50}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  {eff && <div className="text-[10.5px] text-slate-300 leading-snug">{eff}</div>}
+                </div>
+              );
+            })}
           </div>
         )}
         {(card.effect_jp || card.text_jp) && (
