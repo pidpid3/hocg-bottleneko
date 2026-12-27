@@ -121,6 +121,7 @@ def parse_official_page(
         fields: dict[str, str] = {}
         baton_pass = ""
         color = ""
+        text_parts: list[str] = []
         for dl in li.select("dl"):
             dts = dl.find_all("dt", recursive=False)
             dds = dl.find_all("dd", recursive=False)
@@ -133,6 +134,10 @@ def parse_official_page(
                 elif k == "バトンタッチ":
                     imgs = dd.find_all("img")
                     baton_pass = str(len(imgs)) if imgs else dd.get_text(" ", strip=True)
+                elif k == "能力テキスト":
+                    cleaned_txt = _clean_elem_text(dd)
+                    if cleaned_txt:
+                        text_parts.append(cleaned_txt)
                 else:
                     fields[k] = re.sub(r"\s+", " ", dd.get_text(" ", strip=True))
 
@@ -153,36 +158,43 @@ def parse_official_page(
         arts_parts: list[str] = []
         oshi_parts: list[str] = []
         oshi_sp_parts: list[str] = []
-        text_parts: list[str] = []
 
-        for sp_div in li.select("div.sp"):
-            ps = sp_div.find_all("p", recursive=False)
+        txt_container = li.select_one("div.txt") or li
+        for block_div in txt_container.find_all("div", recursive=False):
+            classes = set(block_div.get("class") or [])
+            if "info" in classes or "txtarea-Btn" in classes or "extra" in classes:
+                continue
+            if not (classes & {"sp", "oshi", "stage", "keyword", "arts", "skill"}):
+                continue
+
+            ps = block_div.find_all("p", recursive=False)
             if not ps:
                 continue
             head = re.sub(r"\s+", " ", ps[0].get_text(" ", strip=True))
-            body = "\n".join(_clean_elem_text(p) for p in ps[1:])
-            body = body.strip()
-            classes = sp_div.get("class") or []
+            body = "\n".join(_clean_elem_text(p) for p in ps[1:]).strip()
+            if not body:
+                continue
 
             if "arts" in classes or head == "アーツ":
-                if body:
-                    arts_parts.append(body)
-            elif "SP" in head or "推しスキルSP" in head:
-                if body:
-                    oshi_sp_parts.append(body)
-            elif "推し" in head:
-                if body:
-                    oshi_parts.append(body)
+                arts_parts.append(body)
+            elif ("sp" in classes and "skill" in classes) or "SP" in head or "推しスキルSP" in head:
+                oshi_sp_parts.append(body)
+            elif "stage" in classes or "推しステージスキル" in head:
+                oshi_parts.append(
+                    body if body.startswith("推しステージスキル") else f"推しステージスキル {body}"
+                )
+            elif "oshi" in classes or "推し" in head:
+                oshi_parts.append(body)
+            elif "keyword" in classes:
+                effect_parts.append(body)
             elif any(kw in head for kw in ("コラボエフェクト", "ブルームエフェクト", "ギフト")):
-                if body:
-                    effect_parts.append(f"【{head}】\n{body}")
+                effect_parts.append(f"【{head}】\n{body}")
             elif any(kw in head for kw in ("テキスト", "能力", "効果")):
-                if body:
-                    if card_type == "ホロメン":
-                        effect_parts.append(body)
-                    else:
-                        text_parts.append(body)
-            elif body:
+                if card_type == "ホロメン":
+                    effect_parts.append(body)
+                else:
+                    text_parts.append(body)
+            else:
                 text_parts.append(f"{head}\n{body}" if head else body)
 
         extra_el = li.select_one("div.extra")
@@ -285,28 +297,27 @@ async def sync_official_all(
                     break
                 seen_page_sigs.add(sig)
                 for sp, var in items:
-                    # Keep richer existing spec if already present with full fields
+                    # Merge: prefer richer/newly fetched non-empty official fields
                     prev = new_specs.get(sp.card_id) or existing_specs.get(sp.card_id)
-                    if prev is None or (not prev.effect_jp and sp.effect_jp) or (not prev.arts_jp and sp.arts_jp) or (not prev.card_type and sp.card_type):
+                    if prev is None:
                         new_specs[sp.card_id] = sp
                     else:
-                        # Merge missing fields from official
                         merged = prev.model_copy(
                             update={
-                                "card_type": prev.card_type or sp.card_type,
-                                "color": prev.color or sp.color,
-                                "bloom_stage": prev.bloom_stage or sp.bloom_stage,
-                                "hp": prev.hp if prev.hp is not None else sp.hp,
-                                "life": prev.life if prev.life is not None else sp.life,
-                                "effect_jp": prev.effect_jp or sp.effect_jp,
-                                "arts_jp": prev.arts_jp or sp.arts_jp,
-                                "oshi_skill_jp": prev.oshi_skill_jp or sp.oshi_skill_jp,
-                                "oshi_sp_skill_jp": prev.oshi_sp_skill_jp or sp.oshi_sp_skill_jp,
-                                "support_type": prev.support_type or sp.support_type,
-                                "text_jp": prev.text_jp or sp.text_jp,
-                                "tags": prev.tags or sp.tags,
-                                "baton_pass": prev.baton_pass or sp.baton_pass,
-                                "extra_jp": prev.extra_jp or sp.extra_jp,
+                                "card_type": sp.card_type or prev.card_type,
+                                "color": sp.color or prev.color,
+                                "bloom_stage": sp.bloom_stage or prev.bloom_stage,
+                                "hp": sp.hp if sp.hp is not None else prev.hp,
+                                "life": sp.life if sp.life is not None else prev.life,
+                                "effect_jp": sp.effect_jp or prev.effect_jp,
+                                "arts_jp": sp.arts_jp or prev.arts_jp,
+                                "oshi_skill_jp": sp.oshi_skill_jp or prev.oshi_skill_jp,
+                                "oshi_sp_skill_jp": sp.oshi_sp_skill_jp or prev.oshi_sp_skill_jp,
+                                "support_type": sp.support_type or prev.support_type,
+                                "text_jp": sp.text_jp or prev.text_jp,
+                                "tags": sp.tags or prev.tags,
+                                "baton_pass": sp.baton_pass or prev.baton_pass,
+                                "extra_jp": sp.extra_jp or prev.extra_jp,
                                 "unlimited_copies": prev.unlimited_copies or sp.unlimited_copies,
                             }
                         )

@@ -7,12 +7,15 @@ import {
   parseBatonPassCost,
   parseOshiSkills,
   parseSupportEffect,
+  parseTriggeredEffect,
   resolveCardColor,
 } from './hocgParser';
 
 export type Side = 'player' | 'ai';
 export type DuelPhase = 'setup' | 'cheer' | 'main' | 'performance' | 'gameover';
 export type AiDifficulty = 'normal' | 'smart';
+
+export const MAX_STAGE_MEMBERS = 6;
 
 export interface StageHolomen {
   instanceId: string;
@@ -21,9 +24,13 @@ export interface StageHolomen {
   attachedYells: CardRecord[];
   attachedTools: CardRecord[];
   damage: number;
+  /** True official お休み (resting / horizontal) — cannot Collab or Baton Pass */
   rested: boolean;
+  /** Whether this unit has already performed an Art this turn (does NOT cause お休み) */
+  attackedThisTurn: boolean;
   placedThisTurn: boolean;
   bloomedThisTurn: boolean;
+  bloomedFromDebutTo1stThisTurn: boolean;
 }
 
 export interface PlayerBoard {
@@ -38,14 +45,38 @@ export interface PlayerBoard {
   center: StageHolomen | null;
   collab: StageHolomen | null;
   back: StageHolomen[];
+  turnsTaken: number;
   limitedUsedThisTurn: boolean;
+  usedOncePerTurnNames: string[];
   collabUsedThisTurn: boolean;
   batonUsedThisTurn: boolean;
   oshiSkillUsedThisTurn: boolean;
   oshiSpUsedThisGame: boolean;
   mulliganUsed: boolean;
   turnDamageBonus: number;
+  extraBloomUnitIds: string[];
+  downedLastOppTurn: boolean;
   downsScored: number;
+}
+
+export interface PendingDeckPick {
+  side: Side;
+  title: string;
+  source: 'deck' | 'top' | 'archive';
+  topCount?: number;
+  candidates: { idx: number; card: CardRecord }[];
+  minPick: number;
+  maxPick: number;
+  destination: 'hand' | 'back';
+  postAction?: 'shuffle_deck' | 'rest_to_bottom' | 'if_2_return_1_hand' | 'search_then_damage_bonus';
+  bonusDamage?: number;
+}
+
+export interface PendingOppBackTarget {
+  side: Side;
+  kind: 'swap_center' | 'force_collab';
+  title: string;
+  afterDamageBonus?: number;
 }
 
 export interface BattleLogEntry {
@@ -68,6 +99,9 @@ export interface DuelState {
   pendingLifeAttachSide: Side | null;
   pendingLifeCard: CardRecord | null;
   pendingCenterPromoteSide: Side | null;
+  pendingTurnContinueSide: Side | null;
+  pendingDeckPick: PendingDeckPick | null;
+  pendingOppBackTarget: PendingOppBackTarget | null;
   players: Record<Side, PlayerBoard>;
   logs: BattleLogEntry[];
   nextLogId: number;
@@ -99,6 +133,10 @@ function cardLabel(card: CardRecord | null | undefined): string {
   return card.translation?.name_zh || card.name_jp || card.card_id;
 }
 
+export function isFirstPlayerTurn1(state: DuelState): boolean {
+  return state.turn === 1 && state.activeSide === state.firstPlayer;
+}
+
 export function getEffectiveMaxHp(holomen: StageHolomen): number {
   const base = holomen.card.hp || 90;
   let bonus = 0;
@@ -118,11 +156,10 @@ export function getEquipDamageBonus(holomen: StageHolomen): number {
   return bonus;
 }
 
-export function findHolomen(board: PlayerBoard, instanceId: string): {
-  slot: 'center' | 'collab' | 'back';
-  index: number;
-  unit: StageHolomen;
-} | null {
+export function findHolomen(
+  board: PlayerBoard,
+  instanceId: string
+): { slot: 'center' | 'collab' | 'back'; index: number; unit: StageHolomen } | null {
   if (board.center?.instanceId === instanceId) {
     return { slot: 'center', index: 0, unit: board.center };
   }
@@ -142,6 +179,15 @@ export function allStageUnits(board: PlayerBoard): StageHolomen[] {
   return list;
 }
 
+export function canAddToBack(board: PlayerBoard): boolean {
+  return board.back.length < 5 && allStageUnits(board).length < MAX_STAGE_MEMBERS;
+}
+
+export function getEligiblePromoteUnits(board: PlayerBoard): StageHolomen[] {
+  const activeBack = board.back.filter((u) => !u.rested);
+  return activeBack.length > 0 ? activeBack : board.back;
+}
+
 function cloneState(s: DuelState): DuelState {
   const cloneUnit = (u: StageHolomen): StageHolomen => ({
     ...u,
@@ -157,12 +203,18 @@ function cloneState(s: DuelState): DuelState {
     life: [...b.life],
     holoPower: [...b.holoPower],
     archive: [...b.archive],
+    usedOncePerTurnNames: [...b.usedOncePerTurnNames],
+    extraBloomUnitIds: [...b.extraBloomUnitIds],
     center: b.center ? cloneUnit(b.center) : null,
     collab: b.collab ? cloneUnit(b.collab) : null,
     back: b.back.map(cloneUnit),
   });
   return {
     ...s,
+    pendingDeckPick: s.pendingDeckPick
+      ? { ...s.pendingDeckPick, candidates: [...s.pendingDeckPick.candidates] }
+      : null,
+    pendingOppBackTarget: s.pendingOppBackTarget ? { ...s.pendingOppBackTarget } : null,
     players: {
       player: cloneBoard(s.players.player),
       ai: cloneBoard(s.players.ai),
@@ -190,8 +242,10 @@ function makeUnit(s: DuelState, card: CardRecord, placedThisTurn = true): StageH
     attachedTools: [],
     damage: 0,
     rested: false,
+    attackedThisTurn: false,
     placedThisTurn,
     bloomedThisTurn: false,
+    bloomedFromDebutTo1stThisTurn: false,
   };
 }
 
@@ -233,15 +287,36 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     center: null,
     collab: null,
     back: [],
+    turnsTaken: 0,
     limitedUsedThisTurn: false,
+    usedOncePerTurnNames: [],
     collabUsedThisTurn: false,
     batonUsedThisTurn: false,
     oshiSkillUsedThisTurn: false,
     oshiSpUsedThisGame: false,
     mulliganUsed: false,
     turnDamageBonus: 0,
+    extraBloomUnitIds: [],
+    downedLastOppTurn: false,
     downsScored: 0,
   };
+}
+
+function applyOpeningOshiPassives(s: DuelState, side: Side): void {
+  const b = s.players[side];
+  const skills = parseOshiSkills(b.oshi);
+  for (const sk of skills) {
+    if (sk.isOpeningHoloPower > 0) {
+      const n = Math.min(sk.isOpeningHoloPower, b.deck.length);
+      for (let i = 0; i < n; i++) b.holoPower.push(b.deck.shift()!);
+      pushLog(
+        s,
+        side,
+        `開場主推舞台技能【${sk.nameJp}】：將牌庫頂 ${n} 張置入 Holo Power！`,
+        'skill'
+      );
+    }
+  }
 }
 
 export function createInitialDuelState(
@@ -262,6 +337,9 @@ export function createInitialDuelState(
     pendingLifeAttachSide: null,
     pendingLifeCard: null,
     pendingCenterPromoteSide: null,
+    pendingTurnContinueSide: null,
+    pendingDeckPick: null,
+    pendingOppBackTarget: null,
     players: {
       player: setupBoard(playerDeck),
       ai: setupBoard(aiDeck),
@@ -271,19 +349,17 @@ export function createInitialDuelState(
     nextInstId: 1,
   };
 
-  // Auto-setup AI's starting board (1 Debut on center, up to 2-4 Debuts on back)
+  // Auto-setup AI starting board (1 Debut on center, up to 4 Debuts on back)
   const aiBoard = s.players.ai;
   const debutIndices: number[] = [];
   aiBoard.hand.forEach((c, i) => {
     if (c.bloom_stage === 'Debut') debutIndices.push(i);
   });
   if (debutIndices.length > 0) {
-    // Pick highest HP debut for center
     debutIndices.sort((a, b) => (aiBoard.hand[b].hp || 0) - (aiBoard.hand[a].hp || 0));
     const centerIdx = debutIndices[0];
     const centerCard = aiBoard.hand.splice(centerIdx, 1)[0];
     aiBoard.center = makeUnit(s, centerCard, false);
-    // Re-collect remaining Debuts for back stage
     const backPut: CardRecord[] = [];
     for (let i = aiBoard.hand.length - 1; i >= 0 && backPut.length < 4; i--) {
       if (aiBoard.hand[i].bloom_stage === 'Debut') {
@@ -305,7 +381,6 @@ export function performPlayerMulligan(state: DuelState): DuelState {
   if (state.phase !== 'setup' || state.players.player.mulliganUsed) return state;
   const s = cloneState(state);
   const p = s.players.player;
-  // Return staged units back to deck as well
   const returning: CardRecord[] = [...p.hand, ...p.deck];
   if (p.center) returning.push(p.center.card);
   p.back.forEach((u) => returning.push(u.card));
@@ -331,7 +406,7 @@ export function placeSetupDebut(
   if (!card) return state;
   if (target === 'center' && card.bloom_stage !== 'Debut') return state;
   if (target === 'back' && card.bloom_stage !== 'Debut' && card.bloom_stage !== 'Spot') return state;
-  if (target === 'back' && p.back.length >= 5) return state;
+  if (target === 'back' && !canAddToBack(p)) return state;
 
   p.hand.splice(handIndex, 1);
   if (target === 'center') {
@@ -345,22 +420,9 @@ export function placeSetupDebut(
   return s;
 }
 
-function beginTurn(s: DuelState, side: Side): void {
+function resolveDrawAndCheerStep(s: DuelState, side: Side): void {
   const b = s.players[side];
-  s.activeSide = side;
-  b.limitedUsedThisTurn = false;
-  b.collabUsedThisTurn = false;
-  b.batonUsedThisTurn = false;
-  b.oshiSkillUsedThisTurn = false;
-  b.turnDamageBonus = 0;
-
-  allStageUnits(b).forEach((u) => {
-    u.rested = false;
-    u.placedThisTurn = false;
-    u.bloomedThisTurn = false;
-  });
-
-  // Draw 1 card (Turn 1+ in HOCG: draw step draws 1)
+  // Draw Step (both Turn 1 first player and all subsequent turns draw 1)
   if (b.deck.length === 0) {
     s.phase = 'gameover';
     s.winner = otherSide(side);
@@ -373,10 +435,10 @@ function beginTurn(s: DuelState, side: Side): void {
   pushLog(
     s,
     'system',
-    `── 第 ${s.turn} 回合：${side === 'player' ? '你的回合' : 'AI 回合'}（抽了 1 張牌）──`
+    `── 第 ${s.turn} 回合：${side === 'player' ? '你的回合' : 'AI 回合'}（抽 1 張牌）──`
   );
 
-  // Flip top yell card for Cheer step
+  // Cheer Step (reveal top of cheer deck and attach to any stage Holomen)
   if (b.yellDeck.length > 0 && allStageUnits(b).length > 0) {
     s.pendingCheerCard = b.yellDeck.shift()!;
     s.phase = 'cheer';
@@ -386,21 +448,101 @@ function beginTurn(s: DuelState, side: Side): void {
   }
 }
 
+function beginTurn(s: DuelState, side: Side): void {
+  const b = s.players[side];
+  s.activeSide = side;
+  b.turnsTaken += 1;
+  b.limitedUsedThisTurn = false;
+  b.usedOncePerTurnNames = [];
+  b.collabUsedThisTurn = false;
+  b.batonUsedThisTurn = false;
+  b.oshiSkillUsedThisTurn = false;
+  b.turnDamageBonus = 0;
+  b.extraBloomUnitIds = [];
+
+  // Reset Step (skipped on each player's very first turn per official rules!)
+  if (b.turnsTaken >= 2) {
+    allStageUnits(b).forEach((u) => {
+      u.rested = false;
+      u.attackedThisTurn = false;
+      u.placedThisTurn = false;
+      u.bloomedThisTurn = false;
+      u.bloomedFromDebutTo1stThisTurn = false;
+    });
+
+    // Official rule: Collab unit returns to Back Position and becomes お休み (rested)
+    if (b.collab) {
+      const collabBack = b.collab;
+      b.collab = null;
+      collabBack.rested = true;
+      b.back.push(collabBack);
+      pushLog(
+        s,
+        side,
+        `重置階段：「${cardLabel(collabBack.card)}」從連動區退回後台並轉為休息（お休み）。`
+      );
+    }
+
+    // Official rule: If Center is empty, promote from Back (prefer non-rested!)
+    if (!b.center) {
+      const eligible = getEligiblePromoteUnits(b);
+      if (eligible.length === 0) {
+        s.phase = 'gameover';
+        s.winner = otherSide(side);
+        s.winReason = `${b.label} 場上已無成員可遞補中央！`;
+        pushLog(s, 'system', `🏆 ${s.winReason} ${s.players[otherSide(side)].label} 獲勝！`, 'win');
+        return;
+      }
+      if (eligible.length === 1) {
+        const promotedId = eligible[0].instanceId;
+        const idx = b.back.findIndex((u) => u.instanceId === promotedId);
+        const promoted = b.back.splice(idx, 1)[0];
+        b.center = promoted;
+        pushLog(s, side, `重置階段：「${cardLabel(promoted.card)}」遞補上中央舞台。`);
+      } else if (side === 'player') {
+        s.pendingCenterPromoteSide = 'player';
+        s.pendingTurnContinueSide = 'player';
+        pushLog(s, 'system', '重置階段：中央舞台空出，請選擇 1 位未休息的後台成員遞補中央！');
+        return;
+      } else {
+        eligible.sort((a, c) => getEffectiveMaxHp(c) - getEffectiveMaxHp(a));
+        const promotedId = eligible[0].instanceId;
+        const idx = b.back.findIndex((u) => u.instanceId === promotedId);
+        const promoted = b.back.splice(idx, 1)[0];
+        b.center = promoted;
+        pushLog(s, 'ai', `重置階段：AI 派出「${cardLabel(promoted.card)}」遞補中央舞台。`);
+      }
+    }
+  } else {
+    // Player's own Turn 1: Reset step is skipped (cards already ready)
+    allStageUnits(b).forEach((u) => {
+      u.rested = false;
+      u.attackedThisTurn = false;
+      u.placedThisTurn = false;
+      u.bloomedThisTurn = false;
+      u.bloomedFromDebutTo1stThisTurn = false;
+    });
+  }
+
+  resolveDrawAndCheerStep(s, side);
+}
+
 export function confirmSetupAndStart(state: DuelState): DuelState {
   if (state.phase !== 'setup') return state;
   if (!state.players.player.center) return state;
   const s = cloneState(state);
   pushLog(s, 'system', '雙方開場準備完成！正式開始對戰。');
+  applyOpeningOshiPassives(s, 'player');
+  applyOpeningOshiPassives(s, 'ai');
   beginTurn(s, s.firstPlayer);
   return s;
 }
 
 export function autoSetupPlayerAndStart(state: DuelState): DuelState {
   if (state.phase !== 'setup') return state;
-  let s = cloneState(state);
+  const s = cloneState(state);
   const p = s.players.player;
 
-  // Pick highest HP Debut for center if not placed yet
   if (!p.center) {
     const debutIndices: number[] = [];
     p.hand.forEach((c, i) => {
@@ -417,8 +559,7 @@ export function autoSetupPlayerAndStart(state: DuelState): DuelState {
     }
   }
 
-  // Fill up to 4 back stage slots with remaining Debuts (leave room for Spot/flexibility)
-  for (let i = p.hand.length - 1; i >= 0 && p.back.length < 4; i--) {
+  for (let i = p.hand.length - 1; i >= 0 && canAddToBack(p) && p.back.length < 4; i--) {
     if (p.hand[i].bloom_stage === 'Debut') {
       const bCard = p.hand.splice(i, 1)[0];
       p.back.push(makeUnit(s, bCard, false));
@@ -451,7 +592,7 @@ export function playDebutOrSpotToBack(state: DuelState, handIndex: number): Duel
   if (state.phase !== 'main') return state;
   const s = cloneState(state);
   const b = s.players[s.activeSide];
-  if (b.back.length >= 5) return state;
+  if (!canAddToBack(b)) return state;
   const card = b.hand[handIndex];
   if (!card || (card.bloom_stage !== 'Debut' && card.bloom_stage !== 'Spot')) return state;
   b.hand.splice(handIndex, 1);
@@ -460,32 +601,242 @@ export function playDebutOrSpotToBack(state: DuelState, handIndex: number): Duel
   return s;
 }
 
+function checkAndApplyDamageDown(
+  s: DuelState,
+  atkSide: Side,
+  defSide: Side,
+  slot: 'center' | 'collab',
+  amount: number,
+  sourceLabel: string
+): void {
+  const atkBoard = s.players[atkSide];
+  const defBoard = s.players[defSide];
+  const target = defBoard[slot];
+  if (!target || amount <= 0) return;
+
+  target.damage += amount;
+  pushLog(
+    s,
+    atkSide,
+    `${sourceLabel}對「${cardLabel(target.card)}」造成 ${amount} 點傷害！`,
+    'attack'
+  );
+
+  const maxHp = getEffectiveMaxHp(target);
+  if (target.damage < maxHp) return;
+
+  // Down resolution!
+  atkBoard.downsScored += 1;
+  defBoard.downedLastOppTurn = true;
+  pushLog(s, defSide, `「${cardLabel(target.card)}」被擊倒 (Down)！`, 'down');
+
+  defBoard.archive.push(
+    target.card,
+    ...target.stack,
+    ...target.attachedYells,
+    ...target.attachedTools
+  );
+  if (slot === 'center') defBoard.center = null;
+  else defBoard.collab = null;
+
+  // Flip 1 life card
+  if (defBoard.life.length > 0) {
+    const lifeCard = defBoard.life.shift()!;
+    if (defBoard.life.length === 0) {
+      s.phase = 'gameover';
+      s.winner = atkSide;
+      s.winReason = `${defBoard.label} 生命值歸零！`;
+      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+      return;
+    }
+    if (allStageUnits(defBoard).length === 0) {
+      s.phase = 'gameover';
+      s.winner = atkSide;
+      s.winReason = `${defBoard.label} 場上已無成員！`;
+      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+      return;
+    }
+
+    if (defSide === 'player') {
+      s.pendingLifeAttachSide = 'player';
+      s.pendingLifeCard = lifeCard;
+    } else {
+      const pick = defBoard.center || defBoard.collab || defBoard.back[0];
+      if (pick) {
+        pick.attachedYells.push(lifeCard);
+        pushLog(
+          s,
+          'ai',
+          `AI 將生命應援「${cardLabel(lifeCard)}」附加給「${cardLabel(pick.card)}」。`
+        );
+      }
+    }
+  } else {
+    s.phase = 'gameover';
+    s.winner = atkSide;
+    s.winReason = `${defBoard.label} 生命值歸零！`;
+    pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+  }
+}
+
+function executeTriggeredEffect(
+  s: DuelState,
+  side: Side,
+  unit: StageHolomen,
+  trigger: 'bloom' | 'collab'
+): void {
+  const b = s.players[side];
+  const oppSide = otherSide(side);
+  const eff = parseTriggeredEffect(unit.card, trigger);
+  if (eff.kind === 'none') return;
+
+  const label = trigger === 'bloom' ? '綻放效果' : '連動效果';
+  if (eff.kind === 'draw') {
+    const n = Math.min(eff.value, b.deck.length);
+    for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
+    pushLog(s, side, `【${label}】「${cardLabel(unit.card)}」：抽了 ${n} 張牌！`, 'skill');
+  } else if (eff.kind === 'look_top_pick') {
+    const topN = Math.min(eff.topCount || 3, b.deck.length);
+    if (topN > 0) {
+      const candidates = b.deck.slice(0, topN).map((card, idx) => ({ idx, card }));
+      if (side === 'ai') {
+        candidates.sort((a, c) =>
+          (c.card.card_type === 'ホロメン' ? 2 : 1) - (a.card.card_type === 'ホロメン' ? 2 : 1)
+        );
+        const picked = b.deck.splice(candidates[0].idx, 1)[0];
+        b.hand.push(picked);
+        // Move rest to bottom
+        const rem = b.deck.splice(0, topN - 1);
+        b.deck.push(...rem);
+        pushLog(s, side, `【${label}】「${cardLabel(unit.card)}」：看牌頂 ${topN} 張選了「${cardLabel(picked)}」！`, 'skill');
+      } else {
+        s.pendingDeckPick = {
+          side,
+          title: `【${label}】${cardLabel(unit.card)}：從牌頂 ${topN} 張選 1 張入手`,
+          source: 'top',
+          topCount: topN,
+          candidates,
+          minPick: 0,
+          maxPick: 1,
+          destination: 'hand',
+          postAction: 'rest_to_bottom',
+        };
+      }
+    }
+  } else if (eff.kind === 'cheer_from_yell') {
+    let added = 0;
+    for (let i = 0; i < eff.value && b.yellDeck.length > 0; i++) {
+      unit.attachedYells.push(b.yellDeck.shift()!);
+      added += 1;
+    }
+    if (added > 0) {
+      pushLog(
+        s,
+        side,
+        `【${label}】「${cardLabel(unit.card)}」：從應援牌組補上 ${added} 張應援！`,
+        'skill'
+      );
+    }
+  } else if (eff.kind === 'cheer_from_archive') {
+    let added = 0;
+    for (let i = 0; i < eff.value; i++) {
+      const yi = b.archive.findIndex((c) => c.card_type === 'エール');
+      if (yi >= 0) {
+        const y = b.archive.splice(yi, 1)[0];
+        unit.attachedYells.push(y);
+        added += 1;
+      }
+    }
+    if (added > 0) {
+      pushLog(
+        s,
+        side,
+        `【${label}】「${cardLabel(unit.card)}」：從棄牌區回收 ${added} 張應援！`,
+        'skill'
+      );
+    }
+  } else if (eff.kind === 'holo_power') {
+    const n = Math.min(eff.value, b.deck.length);
+    for (let i = 0; i < n; i++) b.holoPower.push(b.deck.shift()!);
+    if (n > 0) {
+      pushLog(
+        s,
+        side,
+        `【${label}】「${cardLabel(unit.card)}」：額外獲得 ${n} 張 Holo Power！`,
+        'skill'
+      );
+    }
+  } else if (eff.kind === 'special_damage') {
+    const slot = s.players[oppSide].center ? 'center' : s.players[oppSide].collab ? 'collab' : null;
+    if (slot) {
+      checkAndApplyDamageDown(s, side, oppSide, slot, eff.value, `【${label}】`);
+    }
+  } else if (eff.kind === 'heal') {
+    const before = unit.damage;
+    unit.damage = Math.max(0, unit.damage - eff.value);
+    pushLog(
+      s,
+      side,
+      `【${label}】「${cardLabel(unit.card)}」：回復 ${before - unit.damage} 點傷害！`,
+      'skill'
+    );
+  } else if (eff.kind === 'damage_boost') {
+    b.turnDamageBonus += eff.value;
+    pushLog(
+      s,
+      side,
+      `【${label}】「${cardLabel(unit.card)}」：本回合傷害 +${eff.value}！`,
+      'skill'
+    );
+  }
+}
+
+export function canUnitBloomWith(
+  state: DuelState,
+  side: Side,
+  unit: StageHolomen,
+  nextCard: CardRecord
+): boolean {
+  const b = state.players[side];
+  // Official rule: NEITHER player may Bloom on their own Turn 1!
+  if (b.turnsTaken <= 1) return false;
+  if (unit.placedThisTurn) return false;
+  const allowExtra = b.extraBloomUnitIds.includes(unit.instanceId);
+  if (unit.bloomedThisTurn && !allowExtra) return false;
+  return canBloom(unit.card, nextCard);
+}
+
 export function bloomUnit(
   state: DuelState,
   handIndex: number,
   targetInstanceId: string
 ): DuelState {
   if (state.phase !== 'main') return state;
-  if (state.turn === 1 && state.activeSide === state.firstPlayer) return state;
   const s = cloneState(state);
   const b = s.players[s.activeSide];
   const nextCard = b.hand[handIndex];
   const found = findHolomen(b, targetInstanceId);
   if (!nextCard || !found) return state;
-  if (found.unit.placedThisTurn || found.unit.bloomedThisTurn) return state;
-  if (!canBloom(found.unit.card, nextCard)) return state;
+  if (!canUnitBloomWith(s, s.activeSide, found.unit, nextCard)) return state;
 
+  const oldStage = found.unit.card.bloom_stage;
   const oldName = cardLabel(found.unit.card);
   b.hand.splice(handIndex, 1);
   found.unit.stack.push(found.unit.card);
   found.unit.card = nextCard;
   found.unit.bloomedThisTurn = true;
+  if (oldStage === 'Debut' && nextCard.bloom_stage === '1st') {
+    found.unit.bloomedFromDebutTo1stThisTurn = true;
+  }
+  b.extraBloomUnitIds = b.extraBloomUnitIds.filter((id) => id !== found.unit.instanceId);
+
   pushLog(
     s,
     s.activeSide,
     `綻放 (Bloom)：「${oldName}」升級為「${cardLabel(nextCard)}」（${nextCard.bloom_stage}）！`,
     'skill'
   );
+  executeTriggeredEffect(s, s.activeSide, found.unit, 'bloom');
   return s;
 }
 
@@ -496,7 +847,11 @@ export function collabUnit(state: DuelState, backInstanceId: string): DuelState 
   if (b.collab || b.collabUsedThisTurn) return state;
   const idx = b.back.findIndex((u) => u.instanceId === backInstanceId);
   if (idx < 0) return state;
-  const unit = b.back.splice(idx, 1)[0];
+  const unit = b.back[idx];
+  // Official rule: resting (お休み) Holomen cannot Collab!
+  if (unit.rested) return state;
+
+  b.back.splice(idx, 1);
   b.collab = unit;
   b.collabUsedThisTurn = true;
   if (b.deck.length > 0) {
@@ -508,6 +863,7 @@ export function collabUnit(state: DuelState, backInstanceId: string): DuelState 
     s.activeSide,
     `連動 (Collab)：「${cardLabel(unit.card)}」移至連動區，獲得 1 張 Holo Power！`
   );
+  executeTriggeredEffect(s, s.activeSide, unit, 'collab');
   return s;
 }
 
@@ -515,7 +871,7 @@ export function batonPass(state: DuelState, backInstanceId: string): DuelState {
   if (state.phase !== 'main') return state;
   const s = cloneState(state);
   const b = s.players[s.activeSide];
-  if (!b.center || b.batonUsedThisTurn) return state;
+  if (!b.center || b.batonUsedThisTurn || b.center.rested) return state;
   const cost = parseBatonPassCost(b.center.card);
   if (b.center.attachedYells.length < cost) return state;
   const backIdx = b.back.findIndex((u) => u.instanceId === backInstanceId);
@@ -536,19 +892,197 @@ export function batonPass(state: DuelState, backInstanceId: string): DuelState {
   return s;
 }
 
+export function canPlaySupport(
+  state: DuelState,
+  side: Side,
+  card: CardRecord
+): { ok: boolean; reason?: string } {
+  if (state.phase !== 'main' || state.activeSide !== side) return { ok: false };
+  if (card.card_type !== 'サポート') return { ok: false };
+  const b = state.players[side];
+  const opp = state.players[otherSide(side)];
+  const eff = parseSupportEffect(card);
+
+  // Official rule: First player Turn 1 CANNOT use LIMITED cards!
+  if (eff.isLimited && isFirstPlayerTurn1(state)) {
+    return { ok: false, reason: '先攻第 1 回合不可使用 LIMITED' };
+  }
+  if (eff.isLimited && b.limitedUsedThisTurn) {
+    return { ok: false, reason: '本回合已使用 LIMITED' };
+  }
+  if (eff.oncePerTurnByName && b.usedOncePerTurnNames.includes(card.name_jp)) {
+    return { ok: false, reason: '同名卡每回合限 1 次' };
+  }
+  if (eff.minHandOther > 0 && b.hand.length - 1 < eff.minHandOther) {
+    return { ok: false, reason: `除這張外需至少 ${eff.minHandOther} 張手牌` };
+  }
+  if (eff.requireLifeLessThanOpp && b.life.length >= opp.life.length) {
+    return { ok: false, reason: '需生命值比對手少' };
+  }
+  if (eff.requireEmptyOppCollab && opp.collab) {
+    return { ok: false, reason: '對手已有連動成員' };
+  }
+  if (eff.kind === 'place_debut_to_back' && !canAddToBack(b)) {
+    return { ok: false, reason: '場上已滿 6 人上限' };
+  }
+  if (eff.kind === 'swap_opp_center' && (!opp.center || opp.back.length === 0)) {
+    return { ok: false, reason: '對手後台無可替換成員' };
+  }
+  if (eff.kind === 'force_opp_collab' && opp.back.length === 0) {
+    return { ok: false, reason: '對手後台無可連動成員' };
+  }
+  return { ok: true };
+}
+
+function autoPickFromDeck(s: DuelState, side: Side, pick: PendingDeckPick): void {
+  const b = s.players[side];
+  const scored = [...pick.candidates].sort((a, c) => {
+    const score = (cr: CardRecord) =>
+      (cr.bloom_stage === '2nd' ? 6 : cr.bloom_stage === '1st' ? 5 : cr.bloom_stage === 'Debut' ? 4 : 2) +
+      (cr.hp || 0) / 100;
+    return score(c.card) - score(a.card);
+  });
+  const count = Math.min(pick.maxPick, scored.length);
+  const chosenIdxs = scored.slice(0, count).map((x) => x.idx);
+  applyDeckPickIndices(s, pick, chosenIdxs);
+}
+
+function applyDeckPickIndices(
+  s: DuelState,
+  pick: PendingDeckPick,
+  chosenIndices: number[]
+): void {
+  const b = s.players[pick.side];
+  const uniqueSortedDesc = Array.from(new Set(chosenIndices)).sort((a, c) => c - a);
+
+  const pickedCards: CardRecord[] = [];
+  if (pick.source === 'archive') {
+    for (const idx of uniqueSortedDesc) {
+      if (idx >= 0 && idx < b.archive.length) {
+        pickedCards.push(b.archive.splice(idx, 1)[0]);
+      }
+    }
+  } else {
+    const pickedSet = new Set(chosenIndices);
+    if (pick.source === 'top' && pick.topCount) {
+      const topSlice = b.deck.splice(0, Math.min(pick.topCount, b.deck.length));
+      const rest: CardRecord[] = [];
+      topSlice.forEach((c, i) => {
+        if (pickedSet.has(i) && pickedCards.length < pick.maxPick) pickedCards.push(c);
+        else rest.push(c);
+      });
+      if (pick.postAction === 'rest_to_bottom') {
+        b.deck.push(...rest);
+      } else {
+        b.deck = shuffle([...b.deck, ...rest]);
+      }
+    } else {
+      for (const idx of uniqueSortedDesc) {
+        if (idx >= 0 && idx < b.deck.length && pickedCards.length < pick.maxPick) {
+          pickedCards.push(b.deck.splice(idx, 1)[0]);
+        }
+      }
+      b.deck = shuffle(b.deck);
+    }
+  }
+
+  const placedNames: string[] = [];
+  for (const c of pickedCards) {
+    if (pick.destination === 'back' && canAddToBack(b)) {
+      b.back.push(makeUnit(s, c, true));
+      placedNames.push(cardLabel(c));
+    } else if (pick.destination === 'hand') {
+      b.hand.push(c);
+      placedNames.push(cardLabel(c));
+    }
+  }
+
+  if (pick.postAction === 'if_2_return_1_hand' && pickedCards.length >= 2 && b.hand.length > 0) {
+    const ret = b.hand.pop()!;
+    b.deck.push(ret);
+    pushLog(s, pick.side, `（放置 2 張 Debut，將「${cardLabel(ret)}」放回牌庫底）`);
+  }
+
+  if (pick.postAction === 'search_then_damage_bonus' && pick.bonusDamage) {
+    b.turnDamageBonus += pick.bonusDamage;
+  }
+
+  pushLog(
+    s,
+    pick.side,
+    placedNames.length
+      ? `${pick.title.split('：')[0]}：選擇了「${placedNames.join('、')}」${pick.destination === 'back' ? '放到後台' : '加入手牌'}！`
+      : `${pick.title.split('：')[0]}：未選擇卡片。`,
+    'skill'
+  );
+}
+
+export function resolveDeckPick(state: DuelState, selectedIndices: number[]): DuelState {
+  if (!state.pendingDeckPick) return state;
+  const s = cloneState(state);
+  const pick = s.pendingDeckPick!;
+  s.pendingDeckPick = null;
+  applyDeckPickIndices(s, pick, selectedIndices);
+  return s;
+}
+
+export function resolveOppBackTarget(state: DuelState, oppBackInstanceId: string): DuelState {
+  if (!state.pendingOppBackTarget) return state;
+  const s = cloneState(state);
+  const pending = s.pendingOppBackTarget!;
+  const oppSide = otherSide(pending.side);
+  const opp = s.players[oppSide];
+  const idx = opp.back.findIndex((u) => u.instanceId === oppBackInstanceId);
+  if (idx < 0) return state;
+
+  s.pendingOppBackTarget = null;
+  if (pending.kind === 'swap_center' && opp.center) {
+    const oldCenter = opp.center;
+    const pulled = opp.back.splice(idx, 1)[0];
+    opp.center = pulled;
+    opp.back.push(oldCenter);
+    pushLog(
+      s,
+      pending.side,
+      `強制換位：將對手後台「${cardLabel(pulled.card)}」拉到中央，「${cardLabel(oldCenter.card)}」退回後台！`,
+      'skill'
+    );
+  } else if (pending.kind === 'force_collab' && !opp.collab) {
+    const pulled = opp.back.splice(idx, 1)[0];
+    opp.collab = pulled;
+    pushLog(
+      s,
+      pending.side,
+      `凸待ち：將對手後台「${cardLabel(pulled.card)}」強制移至連動區！`,
+      'skill'
+    );
+  }
+
+  if (pending.afterDamageBonus) {
+    s.players[pending.side].turnDamageBonus += pending.afterDamageBonus;
+    pushLog(s, pending.side, `附加效果：本回合藝能技傷害 +${pending.afterDamageBonus}！`, 'skill');
+  }
+  return s;
+}
+
 export function playSupportCard(
   state: DuelState,
   handIndex: number,
   targetInstanceId?: string
 ): DuelState {
   if (state.phase !== 'main') return state;
-  const s = cloneState(state);
-  const b = s.players[s.activeSide];
-  const card = b.hand[handIndex];
-  if (!card || card.card_type !== 'サポート') return state;
+  const side = state.activeSide;
+  const card = state.players[side].hand[handIndex];
+  if (!card) return state;
 
+  const check = canPlaySupport(state, side, card);
+  if (!check.ok) return state;
+
+  const s = cloneState(state);
+  const b = s.players[side];
+  const oppSide = otherSide(side);
+  const opp = s.players[oppSide];
   const eff = parseSupportEffect(card);
-  if (eff.isLimited && b.limitedUsedThisTurn) return state;
 
   if (eff.isEquipment) {
     const fallbackTarget = targetInstanceId || b.center?.instanceId || allStageUnits(b)[0]?.instanceId;
@@ -558,9 +1092,10 @@ export function playSupportCard(
     b.hand.splice(handIndex, 1);
     found.unit.attachedTools.push(card);
     if (eff.isLimited) b.limitedUsedThisTurn = true;
+    if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
     pushLog(
       s,
-      s.activeSide,
+      side,
       `裝備支援「${cardLabel(card)}」→「${cardLabel(found.unit.card)}」（${eff.summaryZh}）`,
       'skill'
     );
@@ -570,41 +1105,244 @@ export function playSupportCard(
   b.hand.splice(handIndex, 1);
   b.archive.push(card);
   if (eff.isLimited) b.limitedUsedThisTurn = true;
+  if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
 
-  if (eff.kind === 'mulligan_draw') {
+  // --- Dispatch concrete support effect ---
+  if (eff.kind === 'draw') {
+    const n = Math.min(eff.value, b.deck.length);
+    for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
+    pushLog(s, side, `發動支援「${cardLabel(card)}」：抽了 ${n} 張牌！`, 'skill');
+  } else if (eff.kind === 'mulligan_draw') {
     const ret = [...b.hand];
     b.hand = [];
     b.deck = shuffle([...b.deck, ...ret]);
-    const drawN = Math.min(eff.value, b.deck.length);
-    for (let i = 0; i < drawN; i++) b.hand.push(b.deck.shift()!);
-    pushLog(s, s.activeSide, `發動支援「${cardLabel(card)}」：手牌洗回牌庫後抽了 ${drawN} 張！`, 'skill');
-  } else if (eff.kind === 'draw') {
-    const drawN = Math.min(eff.value, b.deck.length);
-    for (let i = 0; i < drawN; i++) b.hand.push(b.deck.shift()!);
-    pushLog(s, s.activeSide, `發動支援「${cardLabel(card)}」：抽了 ${drawN} 張牌！`, 'skill');
-  } else if (eff.kind === 'search_holomen') {
-    const foundNames: string[] = [];
-    for (let k = 0; k < eff.value; k++) {
-      const idx = b.deck.findIndex((c) => {
-        if (c.card_type !== 'ホロメン') return false;
-        if (!eff.searchStage || eff.searchStage === 'any') return true;
-        return c.bloom_stage === eff.searchStage;
-      });
-      if (idx >= 0) {
-        const picked = b.deck.splice(idx, 1)[0];
-        b.hand.push(picked);
-        foundNames.push(cardLabel(picked));
-      }
+    const n = Math.min(eff.value, b.deck.length);
+    for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
+    if (eff.secondaryValue > 0 && b.life.length <= eff.secondaryValue) {
+      const oppRet = [...opp.hand];
+      opp.hand = [];
+      opp.deck = shuffle([...opp.deck, ...oppRet]);
+      const on = Math.min(eff.value, opp.deck.length);
+      for (let i = 0; i < on; i++) opp.hand.push(opp.deck.shift()!);
+      pushLog(
+        s,
+        side,
+        `發動支援「${cardLabel(card)}」：雙方手牌洗回牌庫各自抽 ${n} / ${on} 張！`,
+        'skill'
+      );
+    } else {
+      pushLog(
+        s,
+        side,
+        `發動支援「${cardLabel(card)}」：手牌洗回牌庫後抽了 ${n} 張！`,
+        'skill'
+      );
     }
-    b.deck = shuffle(b.deck);
-    pushLog(
-      s,
-      s.activeSide,
-      foundNames.length
-        ? `發動支援「${cardLabel(card)}」：檢索到「${foundNames.join('、')}」！`
-        : `發動支援「${cardLabel(card)}」：牌庫中無符合條件的成員。`,
-      'skill'
-    );
+  } else if (eff.kind === 'place_debut_to_back') {
+    const candidates = b.deck
+      .map((c, idx) => ({ idx, card: c }))
+      .filter(({ card: c }) => {
+        if (c.card_type !== 'ホロメン' || c.bloom_stage !== 'Debut') return false;
+        if (eff.unlimitedOnly && !c.unlimited_copies) return false;
+        return true;
+      });
+    const slotsLeft = Math.min(eff.value, MAX_STAGE_MEMBERS - allStageUnits(b).length, 5 - b.back.length);
+    if (candidates.length === 0 || slotsLeft <= 0) {
+      b.deck = shuffle(b.deck);
+      pushLog(s, side, `發動支援「${cardLabel(card)}」：牌庫無符合條件的 Debut 或場上已滿。`);
+      return s;
+    }
+    const pick: PendingDeckPick = {
+      side,
+      title: `${cardLabel(card)}：從牌庫選最多 ${slotsLeft} 張 Debut 放到後台`,
+      source: 'deck',
+      candidates,
+      minPick: 0,
+      maxPick: slotsLeft,
+      destination: 'back',
+      postAction: eff.unlimitedOnly ? 'if_2_return_1_hand' : 'shuffle_deck',
+    };
+    if (side === 'ai') autoPickFromDeck(s, side, pick);
+    else s.pendingDeckPick = pick;
+  } else if (eff.kind === 'draw_then_top_pick' || eff.kind === 'top_pick') {
+    if (eff.kind === 'draw_then_top_pick') {
+      const dn = Math.min(eff.value, b.deck.length);
+      for (let i = 0; i < dn; i++) b.hand.push(b.deck.shift()!);
+      pushLog(s, side, `發動支援「${cardLabel(card)}」：先抽了 ${dn} 張牌！`, 'skill');
+    }
+    const topN = Math.min(eff.topCount || 5, b.deck.length);
+    if (topN > 0) {
+      const candidates = b.deck
+        .slice(0, topN)
+        .map((c, idx) => ({ idx, card: c }))
+        .filter(({ card: c }) => {
+          if (eff.pickFilter === '1st') return c.card_type === 'ホロメン' && c.bloom_stage === '1st';
+          if (eff.pickFilter === 'Debut') return c.card_type === 'ホロメン' && c.bloom_stage === 'Debut';
+          if (eff.pickFilter === 'LIMITED') {
+            return c.card_type === 'サポート' && /LIMITED/i.test(c.support_type || '');
+          }
+          return true;
+        });
+      if (candidates.length === 0) {
+        const rest = b.deck.splice(0, topN);
+        b.deck.push(...rest);
+        pushLog(s, side, `發動支援「${cardLabel(card)}」：牌頂 ${topN} 張沒有符合條件的卡片，已放回牌庫底。`);
+        return s;
+      }
+      const maxP = eff.kind === 'draw_then_top_pick' ? eff.secondaryValue || 1 : eff.value || 1;
+      const pick: PendingDeckPick = {
+        side,
+        title: `${cardLabel(card)}：牌頂 ${topN} 張選最多 ${maxP} 張 ${eff.pickFilter || ''} 入手`,
+        source: 'top',
+        topCount: topN,
+        candidates,
+        minPick: 0,
+        maxPick: maxP,
+        destination: 'hand',
+        postAction: 'rest_to_bottom',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (eff.kind === 'search_tag_holomen' || eff.kind === 'search_holomen') {
+    const candidates = b.deck
+      .map((c, idx) => ({ idx, card: c }))
+      .filter(({ card: c }) => {
+        if (c.card_type !== 'ホロメン') return false;
+        if (eff.searchTag && !c.tags.some((t) => t.includes(eff.searchTag!.replace('#', '')))) {
+          return false;
+        }
+        if (eff.searchStage && eff.searchStage !== 'any' && c.bloom_stage !== eff.searchStage) {
+          return false;
+        }
+        return true;
+      });
+    // Fallback if strict tag matched none
+    const finalCandidates =
+      candidates.length > 0
+        ? candidates
+        : b.deck.map((c, idx) => ({ idx, card: c })).filter(({ card: c }) => c.card_type === 'ホロメン');
+
+    if (finalCandidates.length === 0) {
+      b.deck = shuffle(b.deck);
+      pushLog(s, side, `發動支援「${cardLabel(card)}」：牌庫中無符合條件的成員。`);
+      return s;
+    }
+    const pick: PendingDeckPick = {
+      side,
+      title: `${cardLabel(card)}：從牌庫選最多 ${eff.value} 張成員入手`,
+      source: 'deck',
+      candidates: finalCandidates,
+      minPick: 0,
+      maxPick: eff.value,
+      destination: 'hand',
+      postAction: eff.secondaryValue > 0 ? 'search_then_damage_bonus' : 'shuffle_deck',
+      bonusDamage: eff.secondaryValue > 0 && b.life.length < opp.life.length ? eff.secondaryValue : 0,
+    };
+    if (side === 'ai') autoPickFromDeck(s, side, pick);
+    else s.pendingDeckPick = pick;
+  } else if (eff.kind === 'swap_opp_center') {
+    const pending: PendingOppBackTarget = {
+      side,
+      kind: 'swap_center',
+      title: `${cardLabel(card)}：選擇對手 1 位後台與對手中央互換`,
+    };
+    if (side === 'ai') {
+      const sorted = [...opp.back].sort(
+        (a, c) => getEffectiveMaxHp(a) - a.damage - (getEffectiveMaxHp(c) - c.damage)
+      );
+      if (sorted[0]) {
+        s.pendingOppBackTarget = pending;
+        return resolveOppBackTarget(s, sorted[0].instanceId);
+      }
+    } else {
+      s.pendingOppBackTarget = pending;
+    }
+  } else if (eff.kind === 'force_opp_collab') {
+    const pending: PendingOppBackTarget = {
+      side,
+      kind: 'force_collab',
+      title: `${cardLabel(card)}：選擇對手 1 位後台強制移至連動區`,
+    };
+    if (side === 'ai') {
+      if (opp.back[0]) {
+        s.pendingOppBackTarget = pending;
+        return resolveOppBackTarget(s, opp.back[0].instanceId);
+      }
+    } else {
+      s.pendingOppBackTarget = pending;
+    }
+  } else if (eff.kind === 'dice_mikkorone') {
+    const dn = Math.min(2, b.deck.length);
+    for (let i = 0; i < dn; i++) b.hand.push(b.deck.shift()!);
+    const roll = Math.floor(Math.random() * 6) + 1;
+    pushLog(s, side, `發動支援「みっころね24」：抽 ${dn} 張並擲出 🎲 ${roll} 點！`, 'skill');
+    if (roll === 3 || roll === 5 || roll === 6) {
+      const candidates = b.deck
+        .map((c, idx) => ({ idx, card: c }))
+        .filter(({ card: c }) => c.card_type === 'ホロメン' && c.bloom_stage === 'Debut');
+      if (candidates.length > 0) {
+        const pick: PendingDeckPick = {
+          side,
+          title: `みっころね24 (🎲${roll})：選 1 張 Debut 加入手牌`,
+          source: 'deck',
+          candidates,
+          minPick: 0,
+          maxPick: 1,
+          destination: 'hand',
+          postAction: 'shuffle_deck',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+    } else if (roll === 2 || roll === 4) {
+      if (b.deck.length > 0) {
+        b.hand.push(b.deck.shift()!);
+        pushLog(s, side, `🎲 ${roll} 點獎勵：額外再抽 1 張牌！`, 'skill');
+      }
+    } else {
+      pushLog(s, side, `🎲 1 點：沒有額外獎勵。`);
+    }
+  } else if (eff.kind === 'bloom_stage') {
+    const dn = Math.min(2, b.deck.length);
+    for (let i = 0; i < dn; i++) b.hand.push(b.deck.shift()!);
+    if (b.life.length <= 4) {
+      allStageUnits(b).forEach((u) => {
+        if (u.bloomedFromDebutTo1stThisTurn && !b.extraBloomUnitIds.includes(u.instanceId)) {
+          b.extraBloomUnitIds.push(u.instanceId);
+        }
+      });
+      pushLog(
+        s,
+        side,
+        `發動支援「${cardLabel(card)}」：抽 ${dn} 張！生命≤4，本回合從 Debut 綻放為 1st 的成員可再綻放！`,
+        'skill'
+      );
+    } else {
+      pushLog(s, side, `發動支援「${cardLabel(card)}」：抽 ${dn} 張！`, 'skill');
+    }
+  } else if (eff.kind === 'archive_recover') {
+    const candidates = b.archive
+      .map((c, idx) => ({ idx, card: c }))
+      .filter(({ card: c }) => c.card_type === 'ホロメン');
+    if (candidates.length === 0) {
+      pushLog(s, side, `發動支援「${cardLabel(card)}」：棄牌區目前沒有可撿回的成員。`);
+    } else {
+      const pick: PendingDeckPick = {
+        side,
+        title: `${cardLabel(card)}：從棄牌區選 1 張成員回到手牌`,
+        source: 'archive',
+        candidates,
+        minPick: 0,
+        maxPick: 1,
+        destination: 'hand',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (eff.kind === 'special_damage') {
+    const slot = opp.center ? 'center' : opp.collab ? 'collab' : null;
+    if (slot) checkAndApplyDamageDown(s, side, oppSide, slot, eff.value, `支援「${cardLabel(card)}」`);
   } else if (eff.kind === 'heal') {
     const target = (targetInstanceId && findHolomen(b, targetInstanceId)?.unit) || b.center;
     if (target) {
@@ -612,7 +1350,7 @@ export function playSupportCard(
       target.damage = Math.max(0, target.damage - eff.value);
       pushLog(
         s,
-        s.activeSide,
+        side,
         `發動支援「${cardLabel(card)}」：回復「${cardLabel(target.card)}」${before - target.damage} 點傷害！`,
         'skill'
       );
@@ -621,15 +1359,15 @@ export function playSupportCard(
     b.turnDamageBonus += eff.value;
     pushLog(
       s,
-      s.activeSide,
+      side,
       `發動支援「${cardLabel(card)}」：本回合全場藝能技傷害 +${eff.value}！`,
       'skill'
     );
   } else {
     pushLog(
       s,
-      s.activeSide,
-      `打出支援「${cardLabel(card)}」（特殊效果已送入棄牌區，若需補抽/加傷可使用「沙盒輔助」）。`
+      side,
+      `打出支援「${cardLabel(card)}」（複雜特殊效果已送入棄牌區，若需手動操作可使用「沙盒輔助」）。`
     );
   }
   return s;
@@ -638,7 +1376,10 @@ export function playSupportCard(
 export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): DuelState {
   if (state.phase !== 'main' && state.phase !== 'performance') return state;
   const s = cloneState(state);
-  const b = s.players[s.activeSide];
+  const side = s.activeSide;
+  const oppSide = otherSide(side);
+  const b = s.players[side];
+  const opp = s.players[oppSide];
   const skills = parseOshiSkills(b.oshi);
   const sk = skills.find((x) => x.id === skillId && !x.isPassive);
   if (!sk) return state;
@@ -654,28 +1395,96 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
   if (sk.autoKind === 'draw' && b.deck.length > 0) {
     const n = Math.min(sk.autoValue || 1, b.deck.length);
     for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
-    pushLog(s, s.activeSide, `主推技能【${sk.nameJp}】（-${sk.cost} HPwr）：抽了 ${n} 張牌！`, 'skill');
+    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：抽了 ${n} 張牌！`, 'skill');
+  } else if (sk.autoKind === 'look_top_pick') {
+    const topN = Math.min(sk.autoTopCount || 3, b.deck.length);
+    if (topN > 0) {
+      const pick: PendingDeckPick = {
+        side,
+        title: `主推技能【${sk.nameJp}】：牌頂 ${topN} 張選 ${sk.autoValue || 1} 張入手`,
+        source: 'top',
+        topCount: topN,
+        candidates: b.deck.slice(0, topN).map((card, idx) => ({ idx, card })),
+        minPick: 0,
+        maxPick: sk.autoValue || 1,
+        destination: 'hand',
+        postAction: 'rest_to_bottom',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (sk.autoKind === 'search_event') {
+    const candidates = b.deck
+      .map((card, idx) => ({ idx, card }))
+      .filter(({ card }) => card.card_type === 'サポート' && /イベント/.test(card.support_type || ''));
+    if (candidates.length > 0) {
+      const pick: PendingDeckPick = {
+        side,
+        title: `主推技能【${sk.nameJp}】：從牌庫選 1 張事件卡入手`,
+        source: 'deck',
+        candidates,
+        minPick: 0,
+        maxPick: 1,
+        destination: 'hand',
+        postAction: 'shuffle_deck',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    } else {
+      pushLog(s, side, `主推技能【${sk.nameJp}】：牌庫中無事件卡。`);
+    }
   } else if (sk.autoKind === 'damage_boost') {
-    const add = sk.autoValue || 20;
+    let add = sk.autoValue || 50;
+    if (sk.autoColorBonus && b.center && resolveCardColor(b.center.card) === sk.autoColorBonus.color) {
+      add += sk.autoColorBonus.bonus;
+    }
     b.turnDamageBonus += add;
-    pushLog(s, s.activeSide, `主推技能【${sk.nameJp}】（-${sk.cost} HPwr）：本回合藝能技傷害 +${add}！`, 'skill');
+    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：本回合藝能技傷害 +${add}！`, 'skill');
+  } else if (sk.autoKind === 'heal_all') {
+    allStageUnits(b).forEach((u) => {
+      u.damage = Math.max(0, u.damage - (sk.autoValue || 50));
+    });
+    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：全體成員回復 ${sk.autoValue || 50} HP！`, 'skill');
   } else if (sk.autoKind === 'heal' && b.center) {
     b.center.damage = Math.max(0, b.center.damage - (sk.autoValue || 20));
-    pushLog(s, s.activeSide, `主推技能【${sk.nameJp}】（-${sk.cost} HPwr）：回復中央傷害！`, 'skill');
-  } else if (sk.autoKind === 'cheer' && b.yellDeck.length > 0 && b.center) {
-    const y = b.yellDeck.shift()!;
-    b.center.attachedYells.push(y);
-    pushLog(s, s.activeSide, `主推技能【${sk.nameJp}】（-${sk.cost} HPwr）：補充應援「${cardLabel(y)}」至中央！`, 'skill');
+    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：回復中央傷害！`, 'skill');
+  } else if (sk.autoKind === 'cheer' && b.yellDeck.length > 0) {
+    const units = allStageUnits(b);
+    let added = 0;
+    for (let i = 0; i < (sk.autoValue || 1) && b.yellDeck.length > 0 && units.length > 0; i++) {
+      const target = b.center || units[0];
+      target.attachedYells.push(b.yellDeck.shift()!);
+      added += 1;
+    }
+    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：補充 ${added} 張應援！`, 'skill');
+  } else if (sk.autoKind === 'set_opp_hp_50' && opp.center) {
+    const maxHp = getEffectiveMaxHp(opp.center);
+    opp.center.damage = Math.max(opp.center.damage, Math.max(0, maxHp - 50));
+    pushLog(s, side, `主推技能【${sk.nameJp}】（-${sk.cost}⚡）：對手中央剩餘 HP 壓至 50！`, 'skill');
+  } else if (sk.autoKind === 'special_damage') {
+    if (opp.center) checkAndApplyDamageDown(s, side, oppSide, 'center', sk.autoValue || 20, `主推技能【${sk.nameJp}】`);
+    if (opp.collab) checkAndApplyDamageDown(s, side, oppSide, 'collab', sk.autoValue || 20, `主推技能【${sk.nameJp}】`);
+  } else if (sk.autoKind === 'swap_opp_center' && opp.center && opp.back.length > 0) {
+    const pending: PendingOppBackTarget = {
+      side,
+      kind: 'swap_center',
+      title: `主推技能【${sk.nameJp}】：選擇對手 1 位後台互換至中央`,
+      afterDamageBonus: sk.autoValue || 0,
+    };
+    if (side === 'ai') {
+      s.pendingOppBackTarget = pending;
+      return resolveOppBackTarget(s, opp.back[0].instanceId);
+    }
+    s.pendingOppBackTarget = pending;
   } else {
-    pushLog(s, s.activeSide, `發動主推技能【${sk.nameJp}】（-${sk.cost} Holo Power）！`, 'skill');
+    pushLog(s, side, `發動主推技能【${sk.nameJp}】（-${sk.cost}⚡ Holo Power）！`, 'skill');
   }
   return s;
 }
 
 export function enterPerformancePhase(state: DuelState): DuelState {
   if (state.phase !== 'main') return state;
-  if (state.turn === 1 && state.activeSide === state.firstPlayer) {
-    // First player Turn 1 cannot attack — skip straight to end turn
+  if (isFirstPlayerTurn1(state)) {
     return endTurn(state);
   }
   const s = cloneState(state);
@@ -691,8 +1500,10 @@ export function performAttack(
   targetSlot: 'center' | 'collab'
 ): DuelState {
   if (state.phase !== 'performance') return state;
-  if (state.pendingLifeAttachSide || state.pendingCenterPromoteSide) return state;
-  if (state.turn === 1 && state.activeSide === state.firstPlayer) return state;
+  if (state.pendingLifeAttachSide || state.pendingCenterPromoteSide || state.pendingDeckPick || state.pendingOppBackTarget) {
+    return state;
+  }
+  if (isFirstPlayerTurn1(state)) return state;
 
   const s = cloneState(state);
   const atkSide = s.activeSide;
@@ -700,8 +1511,8 @@ export function performAttack(
   const atkBoard = s.players[atkSide];
   const defBoard = s.players[defSide];
 
-  const attacker = atkSide === state.activeSide ? atkBoard[attackerSlot] : null;
-  if (!attacker || attacker.rested) return state;
+  const attacker = atkBoard[attackerSlot];
+  if (!attacker || attacker.attackedThisTurn) return state;
   const arts = parseArts(attacker.card);
   const art = arts[artIndex];
   if (!art || !canPayYellCost(attacker.attachedYells, art.cost)) return state;
@@ -714,7 +1525,7 @@ export function performAttack(
   const target = defBoard[actualTargetSlot];
   if (!target) return state;
 
-  const { total, tokkouApplied } = calculateArtDamage(
+  let { total, tokkouApplied } = calculateArtDamage(
     art,
     resolveCardColor(attacker.card),
     resolveCardColor(target.card),
@@ -722,86 +1533,51 @@ export function performAttack(
     getEquipDamageBonus(attacker)
   );
 
-  attacker.rested = true;
-  target.damage += total;
-  pushLog(
+  // Dice damage bonus on Art
+  let diceNote = '';
+  if (art.bonus.diceBonus) {
+    const roll = Math.floor(Math.random() * 6) + 1;
+    if (roll === 6 && art.bonus.dicePlus) {
+      total += art.bonus.dicePlus;
+      diceNote = `（🎲${roll} +${art.bonus.dicePlus}！）`;
+    } else if (roll === 1 && art.bonus.diceMinus) {
+      total = Math.max(0, total - art.bonus.diceMinus);
+      diceNote = `（🎲${roll} -${art.bonus.diceMinus}）`;
+    } else {
+      diceNote = `（🎲${roll}）`;
+    }
+  }
+
+  // Official rule: attacking sets attackedThisTurn = true (does NOT set お休み rested!)
+  attacker.attackedThisTurn = true;
+  checkAndApplyDamageDown(
     s,
     atkSide,
-    `「${cardLabel(attacker.card)}」使出『${art.nameJp}』攻擊「${cardLabel(target.card)}」，造成 ${total} 點傷害${tokkouApplied ? '（特攻弱點 +50！）' : ''}！`,
-    'attack'
+    defSide,
+    actualTargetSlot,
+    total,
+    `「${cardLabel(attacker.card)}」使出『${art.nameJp}』${diceNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
   );
 
-  const maxHp = getEffectiveMaxHp(target);
-  if (target.damage >= maxHp) {
-    // Down resolution!
-    atkBoard.downsScored += 1;
-    pushLog(s, defSide, `「${cardLabel(target.card)}」被擊倒 (Down)！`, 'down');
-
-    defBoard.archive.push(target.card, ...target.stack, ...target.attachedYells, ...target.attachedTools);
-    if (actualTargetSlot === 'center') defBoard.center = null;
-    else defBoard.collab = null;
-
-    // Flip 1 life card
-    if (defBoard.life.length > 0) {
-      const lifeCard = defBoard.life.shift()!;
-      if (defBoard.life.length === 0) {
-        s.phase = 'gameover';
-        s.winner = atkSide;
-        s.winReason = `${defBoard.label} 生命值歸零！`;
-        pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-        return s;
-      }
-      // Check if defender still has any Holomen left
-      if (allStageUnits(defBoard).length === 0) {
-        s.phase = 'gameover';
-        s.winner = atkSide;
-        s.winReason = `${defBoard.label} 場上已無成員！`;
-        pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-        return s;
-      }
-
-      if (defSide === 'player') {
-        s.pendingLifeAttachSide = 'player';
-        s.pendingLifeCard = lifeCard;
-      } else {
-        // AI auto-attaches life yell to its best unit
-        const pick = defBoard.center || defBoard.collab || defBoard.back[0];
-        if (pick) {
-          pick.attachedYells.push(lifeCard);
-          pushLog(s, 'ai', `AI 將生命應援「${cardLabel(lifeCard)}」附加給「${cardLabel(pick.card)}」。`);
-        }
-      }
-    } else {
-      s.phase = 'gameover';
-      s.winner = atkSide;
-      s.winReason = `${defBoard.label} 生命值歸零！`;
-      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-      return s;
-    }
-
-    // Center promotion if center fell
-    if (!defBoard.center) {
-      if (defBoard.back.length === 0) {
-        if (defBoard.collab) {
-          defBoard.center = defBoard.collab;
-          defBoard.collab = null;
-          pushLog(s, defSide, `「${cardLabel(defBoard.center.card)}」遞補至中央舞台。`);
-        } else {
-          s.phase = 'gameover';
-          s.winner = atkSide;
-          s.winReason = `${defBoard.label} 無後台成員可遞補中央！`;
-          pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-          return s;
-        }
-      } else if (defSide === 'player' && defBoard.back.length > 1) {
-        s.pendingCenterPromoteSide = 'player';
-      } else {
-        // Auto-promote highest HP back unit
-        defBoard.back.sort((a, b) => getEffectiveMaxHp(b) - getEffectiveMaxHp(a));
-        const promoted = defBoard.back.shift()!;
-        defBoard.center = promoted;
-        pushLog(s, defSide, `「${cardLabel(promoted.card)}」從後台遞補至中央舞台。`);
-      }
+  // Extra Art bonus effects
+  if (art.bonus.drawCount > 0 && atkBoard.deck.length > 0) {
+    const dn = Math.min(art.bonus.drawCount, atkBoard.deck.length);
+    for (let i = 0; i < dn; i++) atkBoard.hand.push(atkBoard.deck.shift()!);
+    pushLog(s, atkSide, `藝能技追加效果：抽了 ${dn} 張牌！`, 'skill');
+  }
+  if (art.bonus.healSelf > 0) {
+    attacker.damage = Math.max(0, attacker.damage - art.bonus.healSelf);
+    pushLog(s, atkSide, `藝能技追加效果：回復自身 ${art.bonus.healSelf} 傷害！`, 'skill');
+  }
+  if (art.bonus.cheerSelf > 0 && atkBoard.yellDeck.length > 0) {
+    const y = atkBoard.yellDeck.shift()!;
+    attacker.attachedYells.push(y);
+    pushLog(s, atkSide, `藝能技追加效果：補上應援「${cardLabel(y)}」！`, 'skill');
+  }
+  if (art.bonus.specialDamage > 0 && s.phase !== 'gameover') {
+    const spSlot = defBoard.center ? 'center' : defBoard.collab ? 'collab' : null;
+    if (spSlot) {
+      checkAndApplyDamageDown(s, atkSide, defSide, spSlot, art.bonus.specialDamage, '藝能技追加特傷');
     }
   }
 
@@ -831,29 +1607,36 @@ export function promoteToCenter(state: DuelState, backInstanceId: string): DuelS
   const s = cloneState(state);
   const side = s.pendingCenterPromoteSide!;
   const b = s.players[side];
+  const eligible = getEligiblePromoteUnits(b);
+  if (!eligible.some((u) => u.instanceId === backInstanceId)) return state;
   const idx = b.back.findIndex((u) => u.instanceId === backInstanceId);
   if (idx < 0) return state;
   const promoted = b.back.splice(idx, 1)[0];
   b.center = promoted;
   s.pendingCenterPromoteSide = null;
   pushLog(s, side, `選擇「${cardLabel(promoted.card)}」遞補上中央舞台。`);
+
+  // If this promotion happened during Reset Step, now proceed with Draw + Cheer!
+  if (s.pendingTurnContinueSide === side) {
+    s.pendingTurnContinueSide = null;
+    resolveDrawAndCheerStep(s, side);
+  }
   return s;
 }
 
 export function endTurn(state: DuelState): DuelState {
   if (state.phase === 'gameover' || state.phase === 'setup') return state;
-  if (state.pendingLifeAttachSide || state.pendingCenterPromoteSide) return state;
-  const s = cloneState(state);
-  const cur = s.players[s.activeSide];
-  // Return collab unit to back stage if space exists
-  if (cur.collab) {
-    if (cur.back.length < 5) {
-      cur.back.push(cur.collab);
-    } else {
-      cur.archive.push(cur.collab.card, ...cur.collab.attachedYells, ...cur.collab.attachedTools);
-    }
-    cur.collab = null;
+  if (state.pendingLifeAttachSide || state.pendingCenterPromoteSide || state.pendingDeckPick || state.pendingOppBackTarget) {
+    return state;
   }
+  const s = cloneState(state);
+  // Reset downedLastOppTurn flag on the player whose turn just ended
+  s.players[s.activeSide].downedLastOppTurn = false;
+
+  // NOTE: Official rule! Collab unit does NOT return at End Step.
+  // It stays in Collab Position during opponent's turn and returns (as rested/お休み)
+  // during THIS player's next Reset Step!
+
   const next = otherSide(s.activeSide);
   if (next === s.firstPlayer) s.turn += 1;
   beginTurn(s, next);

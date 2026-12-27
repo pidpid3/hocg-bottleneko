@@ -33,19 +33,26 @@ import {
   autoSetupPlayerAndStart,
   batonPass,
   bloomUnit,
+  canAddToBack,
+  canPlaySupport,
+  canUnitBloomWith,
   collabUnit,
   confirmSetupAndStart,
   createInitialDuelState,
   endTurn,
   enterPerformancePhase,
   getEffectiveMaxHp,
+  getEligiblePromoteUnits,
   getEquipDamageBonus,
+  isFirstPlayerTurn1,
   performAttack,
   performPlayerMulligan,
   placeSetupDebut,
   playDebutOrSpotToBack,
   playSupportCard,
   promoteToCenter,
+  resolveDeckPick,
+  resolveOppBackTarget,
   sandboxAddCheer,
   sandboxAddHoloPower,
   sandboxAdjustDamage,
@@ -53,7 +60,6 @@ import {
 } from '../engine/hocgEngine';
 import {
   calculateArtDamage,
-  canBloom,
   canPayYellCost,
   parseArts,
   parseBatonPassCost,
@@ -178,6 +184,7 @@ export const AiArenaPage: React.FC = () => {
   const [pendingBatonMode, setPendingBatonMode] = useState(false);
   const [pendingCollabMode, setPendingCollabMode] = useState(false);
   const [attackTargetSlot, setAttackTargetSlot] = useState<'center' | 'collab'>('center');
+  const [deckPickSelected, setDeckPickSelected] = useState<number[]>([]);
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
   const logEndRef = useRef<HTMLDivElement | null>(null);
@@ -241,11 +248,21 @@ export const AiArenaPage: React.FC = () => {
     }
   }, [duel?.logs.length, mobileLogOpen]);
 
+  // Reset deckPick checkbox state whenever a new pendingDeckPick arrives
+  useEffect(() => {
+    setDeckPickSelected([]);
+  }, [duel?.pendingDeckPick?.title]);
+
   // Automated AI step loop
   useEffect(() => {
     if (!duel || duel.phase === 'setup' || duel.phase === 'gameover') return;
     if (duel.activeSide !== 'ai') return;
-    if (duel.pendingLifeAttachSide === 'player' || duel.pendingCenterPromoteSide === 'player') {
+    if (
+      duel.pendingLifeAttachSide === 'player' ||
+      duel.pendingCenterPromoteSide === 'player' ||
+      duel.pendingDeckPick?.side === 'player' ||
+      duel.pendingOppBackTarget?.side === 'player'
+    ) {
       return;
     }
 
@@ -357,7 +374,7 @@ export const AiArenaPage: React.FC = () => {
 
   // --- Computed helpers for live board ---
   const isPlayerTurn = duel?.activeSide === 'player';
-  const isTurn1First = Boolean(duel && duel.turn === 1 && duel.activeSide === duel.firstPlayer);
+  const isTurn1First = Boolean(duel && isFirstPlayerTurn1(duel));
   const isTargetingMode = Boolean(
     duel &&
       (pendingBloomHandIdx !== null ||
@@ -366,7 +383,8 @@ export const AiArenaPage: React.FC = () => {
         pendingCollabMode ||
         (duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard) ||
         duel.pendingLifeAttachSide === 'player' ||
-        duel.pendingCenterPromoteSide === 'player')
+        duel.pendingCenterPromoteSide === 'player' ||
+        duel.pendingOppBackTarget?.side === 'player')
   );
 
   const canPlayHandCard = (index: number): boolean => {
@@ -379,18 +397,14 @@ export const AiArenaPage: React.FC = () => {
     }
     if (!isPlayerTurn || duel.phase !== 'main') return false;
     if (c.card_type === 'ホロメン') {
-      if ((c.bloom_stage === 'Debut' || c.bloom_stage === 'Spot') && p.back.length < 5) return true;
-      if (!isTurn1First && (c.bloom_stage === '1st' || c.bloom_stage === '2nd')) {
-        return allStageUnits(p).some(
-          (u) => !u.placedThisTurn && !u.bloomedThisTurn && canBloom(u.card, c)
-        );
+      if ((c.bloom_stage === 'Debut' || c.bloom_stage === 'Spot') && canAddToBack(p)) return true;
+      if (p.turnsTaken >= 2 && (c.bloom_stage === '1st' || c.bloom_stage === '2nd')) {
+        return allStageUnits(p).some((u) => canUnitBloomWith(duel, 'player', u, c));
       }
       return false;
     }
     if (c.card_type === 'サポート') {
-      const eff = parseSupportEffect(c);
-      if (eff.isLimited && p.limitedUsedThisTurn) return false;
-      return true;
+      return canPlaySupport(duel, 'player', c).ok;
     }
     return false;
   };
@@ -435,12 +449,7 @@ export const AiArenaPage: React.FC = () => {
       }
       if (pendingBloomHandIdx !== null && isPlayerTurn && duel.phase === 'main') {
         const handCard = duel.players.player.hand[pendingBloomHandIdx];
-        if (
-          handCard &&
-          !unit.placedThisTurn &&
-          !unit.bloomedThisTurn &&
-          canBloom(unit.card, handCard)
-        ) {
+        if (handCard && canUnitBloomWith(duel, 'player', unit, handCard)) {
           setDuel(bloomUnit(duel, pendingBloomHandIdx, unit.instanceId));
           setPendingBloomHandIdx(null);
           setSelection(null);
@@ -454,7 +463,9 @@ export const AiArenaPage: React.FC = () => {
         return;
       }
       if (pendingCollabMode && isPlayerTurn && duel.phase === 'main') {
-        const isBack = duel.players.player.back.some((u) => u.instanceId === unit.instanceId);
+        const isBack = duel.players.player.back.some(
+          (u) => u.instanceId === unit.instanceId && !u.rested
+        );
         if (isBack && !duel.players.player.collab && !duel.players.player.collabUsedThisTurn) {
           setDuel(collabUnit(duel, unit.instanceId));
           setPendingCollabMode(false);
@@ -471,9 +482,19 @@ export const AiArenaPage: React.FC = () => {
           return;
         }
       }
-    } else if (duel.phase === 'performance' && isPlayerTurn) {
-      if (duel.players.ai.center?.instanceId === unit.instanceId) setAttackTargetSlot('center');
-      if (duel.players.ai.collab?.instanceId === unit.instanceId) setAttackTargetSlot('collab');
+    } else {
+      if (duel.pendingOppBackTarget?.side === 'player') {
+        const isOppBack = duel.players.ai.back.some((u) => u.instanceId === unit.instanceId);
+        if (isOppBack) {
+          setDuel(resolveOppBackTarget(duel, unit.instanceId));
+          setSelection(null);
+          return;
+        }
+      }
+      if (duel.phase === 'performance' && isPlayerTurn) {
+        if (duel.players.ai.center?.instanceId === unit.instanceId) setAttackTargetSlot('center');
+        if (duel.players.ai.collab?.instanceId === unit.instanceId) setAttackTargetSlot('collab');
+      }
     }
 
     setSelection({ kind: 'unit', side, instanceId: unit.instanceId });
@@ -574,6 +595,18 @@ export const AiArenaPage: React.FC = () => {
         {unit.attachedTools.length > 0 && (
           <span className="absolute right-0.5 bottom-6 sm:bottom-7 px-1 rounded bg-violet-600/90 text-[7.5px] sm:text-[8px] font-bold text-white pointer-events-none">
             裝×{unit.attachedTools.length}
+          </span>
+        )}
+
+        {/* Rested (お休み) vs Attacked badge */}
+        {unit.rested && (
+          <span className="absolute top-5 left-0.5 px-1 rounded bg-slate-900/90 text-amber-300 border border-amber-400/50 text-[7px] sm:text-[8px] font-bold pointer-events-none">
+            休息
+          </span>
+        )}
+        {!unit.rested && unit.attackedThisTurn && (slotLabel === '中央' || slotLabel === '連動') && (
+          <span className="absolute top-5 left-0.5 px-1 rounded bg-rose-950/90 text-rose-200 border border-rose-400/50 text-[7px] sm:text-[8px] font-bold pointer-events-none">
+            已攻
           </span>
         )}
 
@@ -908,7 +941,9 @@ export const AiArenaPage: React.FC = () => {
   const inspectorCard: CardRecord | null =
     selectedHandCard || selectedUnitInfo?.unit.card || selectedOshi || null;
 
-  const showMobileSheet = Boolean(selection && !isTargetingMode && duel.phase !== 'gameover');
+  const showMobileSheet = Boolean(
+    selection && !isTargetingMode && !duel.pendingDeckPick && duel.phase !== 'gameover'
+  );
   const latestLog = duel.logs[duel.logs.length - 1] || null;
 
   const hasSetupDebut = pBoard.hand.some((c) => c.bloom_stage === 'Debut');
@@ -925,17 +960,21 @@ export const AiArenaPage: React.FC = () => {
       duel.phase === 'main' &&
       !pBoard.collab &&
       !pBoard.collabUsedThisTurn &&
-      pBoard.back.length > 0
+      pBoard.back.some((u) => !u.rested)
   );
 
-  // Build candidate units list for any targeting mode (cheer, life attach, collab, bloom, equip, baton, promote)
-  const playerSlotEntries: { unit: StageHolomen; slotLabel: string }[] = [];
-  if (pBoard.center) playerSlotEntries.push({ unit: pBoard.center, slotLabel: '中央' });
-  if (pBoard.collab) playerSlotEntries.push({ unit: pBoard.collab, slotLabel: '連動' });
-  pBoard.back.forEach((u, i) => playerSlotEntries.push({ unit: u, slotLabel: `後${i + 1}` }));
+  const playerSlotEntries: { side: Side; unit: StageHolomen; slotLabel: string }[] = [];
+  if (pBoard.center) playerSlotEntries.push({ side: 'player', unit: pBoard.center, slotLabel: '中央' });
+  if (pBoard.collab) playerSlotEntries.push({ side: 'player', unit: pBoard.collab, slotLabel: '連動' });
+  pBoard.back.forEach((u, i) =>
+    playerSlotEntries.push({ side: 'player', unit: u, slotLabel: `後${i + 1}` })
+  );
 
-  const targetCandidates: { unit: StageHolomen; slotLabel: string }[] = (() => {
+  const targetCandidates: { side: Side; unit: StageHolomen; slotLabel: string }[] = (() => {
     if (!isTargetingMode) return [];
+    if (duel.pendingOppBackTarget?.side === 'player') {
+      return aiBoard.back.map((u, i) => ({ side: 'ai' as Side, unit: u, slotLabel: `敵後${i + 1}` }));
+    }
     if (
       duel.pendingLifeAttachSide === 'player' ||
       (duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard) ||
@@ -943,48 +982,53 @@ export const AiArenaPage: React.FC = () => {
     ) {
       return playerSlotEntries;
     }
-    if (
-      duel.pendingCenterPromoteSide === 'player' ||
-      pendingBatonMode ||
-      pendingCollabMode
-    ) {
+    if (duel.pendingCenterPromoteSide === 'player') {
+      const eligibleIds = new Set(getEligiblePromoteUnits(pBoard).map((u) => u.instanceId));
+      return playerSlotEntries.filter((e) => eligibleIds.has(e.unit.instanceId));
+    }
+    if (pendingCollabMode) {
+      return playerSlotEntries.filter((e) => e.slotLabel.startsWith('後') && !e.unit.rested);
+    }
+    if (pendingBatonMode) {
       return playerSlotEntries.filter((e) => e.slotLabel.startsWith('後'));
     }
     if (pendingBloomHandIdx !== null) {
       const handCard = pBoard.hand[pendingBloomHandIdx];
       if (!handCard) return [];
-      return playerSlotEntries.filter(
-        (e) =>
-          !e.unit.placedThisTurn &&
-          !e.unit.bloomedThisTurn &&
-          canBloom(e.unit.card, handCard)
-      );
+      return playerSlotEntries.filter((e) => canUnitBloomWith(duel, 'player', e.unit, handCard));
     }
     return [];
   })();
 
   const statusBanner = (() => {
     if (duel.phase === 'gameover') return `對戰結束：${duel.winReason}`;
+    if (duel.pendingOppBackTarget?.side === 'player') {
+      return duel.pendingOppBackTarget.title;
+    }
     if (duel.pendingLifeAttachSide === 'player') {
       return '生命應援：選擇要幫哪一隻角色充能';
     }
     if (duel.pendingCenterPromoteSide === 'player') {
-      return '中央空出：選擇要遞補上中央的後台角色';
+      return '重置遞補：選擇未休息的後台角色補上中央';
     }
     if (duel.phase === 'setup') {
       return pBoard.center
-        ? '已就緒，可再放 Debut 或直接開始'
+        ? `已就緒 (${allStageUnits(pBoard).length}/6)，可再放 Debut 或開始`
         : '點手牌 Debut 放中央，或按「一鍵開場」';
     }
     if (!isPlayerTurn) return 'AI 對手思考行動中…';
     if (duel.phase === 'cheer') {
       return `應援充能：選擇要幫哪一隻角色充能`;
     }
-    if (pendingCollabMode) return '連動存能 (+1⚡)：選擇要移至連動區的後台角色';
+    if (pendingCollabMode) return '連動存能 (+1⚡)：選擇未休息的後台角色';
     if (pendingBloomHandIdx !== null) return '綻放升級：選擇要進化的目標角色';
     if (pendingEquipHandIdx !== null) return '裝備支援：選擇要裝備的角色';
     if (pendingBatonMode) return '交棒退場：選擇要換上中央的後台角色';
-    if (duel.phase === 'main') return '主要階段：點手牌或場上成員操作';
+    if (duel.phase === 'main') {
+      return isTurn1First
+        ? '先攻第 1 回合（禁 LIMITED／禁 Bloom／禁攻擊，可出人／連動）'
+        : `主要階段：舞台 ${allStageUnits(pBoard).length}/6 人`;
+    }
     return '藝能技階段：點中央／連動成員發動攻擊';
   })();
 
@@ -1025,15 +1069,19 @@ export const AiArenaPage: React.FC = () => {
             compact ? 'snap-x snap-mandatory' : 'flex-wrap'
           }`}
         >
-          {targetCandidates.map(({ unit, slotLabel }) => {
+          {targetCandidates.map(({ side: tSide, unit, slotLabel }) => {
             const cname = displayCardName(unit.card, showTranslation);
             return (
               <button
                 key={unit.instanceId}
-                onClick={() => handleUnitClick('player', unit)}
+                onClick={() => handleUnitClick(tSide, unit)}
                 className={`${
                   compact ? 'snap-start shrink-0 min-w-[122px]' : ''
-                } flex items-center gap-2 px-2.5 py-2 rounded-xl bg-bn-rail border-2 border-bn-mint/70 hover:bg-emerald-950/60 active:scale-95 transition text-left`}
+                } flex items-center gap-2 px-2.5 py-2 rounded-xl bg-bn-rail border-2 ${
+                  tSide === 'ai'
+                    ? 'border-rose-400/80 hover:bg-rose-950/60'
+                    : 'border-bn-mint/70 hover:bg-emerald-950/60'
+                } active:scale-95 transition text-left`}
               >
                 {unit.card.primary_image_url && (
                   <img
@@ -1210,7 +1258,7 @@ export const AiArenaPage: React.FC = () => {
                 )}
                 {(selectedHandCard.bloom_stage === 'Debut' ||
                   selectedHandCard.bloom_stage === 'Spot') &&
-                  pBoard.back.length < 5 && (
+                  canAddToBack(pBoard) && (
                     <button
                       onClick={() => {
                         setDuel(placeSetupDebut(duel, selection.index, 'back'));
@@ -1227,45 +1275,43 @@ export const AiArenaPage: React.FC = () => {
             {duel.phase === 'main' && isPlayerTurn && selectedHandCard.card_type === 'ホロメン' && (
               <div className="flex flex-wrap gap-2">
                 {(selectedHandCard.bloom_stage === 'Debut' ||
-                  selectedHandCard.bloom_stage === 'Spot') &&
-                  pBoard.back.length < 5 && (
+                  selectedHandCard.bloom_stage === 'Spot') && (
                     <button
+                      disabled={!canAddToBack(pBoard)}
                       onClick={() => {
                         setDuel(playDebutOrSpotToBack(duel, selection.index));
                         setSelection(null);
                       }}
-                      className={`flex-1 ${touchCls} rounded-xl bg-bn-mint text-bn-rail font-extrabold`}
+                      className={`flex-1 ${touchCls} rounded-xl bg-bn-mint text-bn-rail font-extrabold disabled:opacity-40`}
                     >
-                      出到後台
+                      {canAddToBack(pBoard) ? '出到後台' : '舞台已滿 6/6 人'}
                     </button>
                   )}
-                {!isTurn1First &&
-                  (selectedHandCard.bloom_stage === '1st' ||
-                    selectedHandCard.bloom_stage === '2nd') && (
-                    <button
-                      onClick={() => {
-                        setPendingBloomHandIdx(selection.index);
-                        if (isMobileSheet) setSelection(null);
-                      }}
-                      disabled={
-                        !allStageUnits(pBoard).some(
-                          (u) =>
-                            !u.placedThisTurn &&
-                            !u.bloomedThisTurn &&
-                            canBloom(u.card, selectedHandCard)
-                        )
-                      }
-                      className={`flex-1 ${touchCls} rounded-xl bg-gradient-to-r from-violet-400 to-sky-400 text-bn-rail font-extrabold disabled:opacity-40`}
-                    >
-                      綻放升級 (Bloom)
-                    </button>
-                  )}
+                {(selectedHandCard.bloom_stage === '1st' ||
+                  selectedHandCard.bloom_stage === '2nd') && (
+                  <button
+                    onClick={() => {
+                      setPendingBloomHandIdx(selection.index);
+                      if (isMobileSheet) setSelection(null);
+                    }}
+                    disabled={
+                      pBoard.turnsTaken <= 1 ||
+                      !allStageUnits(pBoard).some((u) =>
+                        canUnitBloomWith(duel, 'player', u, selectedHandCard)
+                      )
+                    }
+                    className={`flex-1 ${touchCls} rounded-xl bg-gradient-to-r from-violet-400 to-sky-400 text-bn-rail font-extrabold disabled:opacity-40`}
+                  >
+                    {pBoard.turnsTaken <= 1 ? '雙方第 1 回合不可綻放' : '綻放升級 (Bloom)'}
+                  </button>
+                )}
               </div>
             )}
 
             {selectedHandCard.card_type === 'サポート' &&
               (() => {
                 const eff = parseSupportEffect(selectedHandCard);
+                const playCheck = canPlaySupport(duel, 'player', selectedHandCard);
                 return (
                   <div className="space-y-2">
                     <div className="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2">
@@ -1283,11 +1329,11 @@ export const AiArenaPage: React.FC = () => {
                             setSelection(null);
                           }
                         }}
-                        disabled={eff.isLimited && pBoard.limitedUsedThisTurn}
+                        disabled={!playCheck.ok}
                         className={`w-full ${touchCls} rounded-xl bg-amber-400 text-bn-rail font-extrabold disabled:opacity-40`}
                       >
-                        {eff.isLimited && pBoard.limitedUsedThisTurn
-                          ? '本回合已使用 LIMITED'
+                        {!playCheck.ok
+                          ? playCheck.reason || '目前無法使用'
                           : eff.isEquipment
                             ? '選擇場上成員裝備'
                             : '發動這張支援卡'}
@@ -1308,13 +1354,14 @@ export const AiArenaPage: React.FC = () => {
                   !pBoard.collab &&
                   !pBoard.collabUsedThisTurn && (
                     <button
+                      disabled={selectedUnitInfo.unit.rested}
                       onClick={() => {
                         setDuel(collabUnit(duel, selectedUnitInfo.unit.instanceId));
                         setSelection(null);
                       }}
-                      className={`flex-1 ${touchCls} rounded-xl bg-sky-400 text-bn-rail font-extrabold`}
+                      className={`flex-1 ${touchCls} rounded-xl bg-sky-400 text-bn-rail font-extrabold disabled:opacity-40`}
                     >
-                      連動 (Collab +1 HPwr)
+                      {selectedUnitInfo.unit.rested ? '休息中（不可連動）' : '連動 (Collab +1 HPwr)'}
                     </button>
                   )}
                 {selectedUnitInfo.slot === 'center' &&
@@ -1393,7 +1440,7 @@ export const AiArenaPage: React.FC = () => {
                       <button
                         key={artIdx}
                         disabled={
-                          selectedUnitInfo.unit.rested ||
+                          selectedUnitInfo.unit.attackedThisTurn ||
                           !affordable ||
                           !tgt ||
                           Boolean(duel.pendingLifeAttachSide)
@@ -1436,8 +1483,8 @@ export const AiArenaPage: React.FC = () => {
                             />
                           ))}
                           <span className="text-[11px] text-slate-200 ml-1.5">
-                            {selectedUnitInfo.unit.rested
-                              ? '本回合已行動'
+                            {selectedUnitInfo.unit.attackedThisTurn
+                              ? '本回合已攻擊'
                               : affordable
                                 ? '點擊發動攻擊'
                                 : '應援不足'}
@@ -1715,11 +1762,15 @@ export const AiArenaPage: React.FC = () => {
 
             {/* AI Back Stage: 5-col responsive grid (zero horizontal scroll on phones!) */}
             <div className="grid grid-cols-5 gap-1.5 sm:gap-2 w-full max-w-[490px] mx-auto">
-              {[0, 1, 2, 3, 4].map((idx) => (
-                <React.Fragment key={idx}>
-                  {renderStageCard(aiBoard.back[idx] || null, 'ai', `後${idx + 1}`, true)}
-                </React.Fragment>
-              ))}
+              {[0, 1, 2, 3, 4].map((idx) => {
+                const u = aiBoard.back[idx] || null;
+                const hlOpp = Boolean(u && duel.pendingOppBackTarget?.side === 'player');
+                return (
+                  <React.Fragment key={idx}>
+                    {renderStageCard(u, 'ai', `後${idx + 1}`, true, hlOpp)}
+                  </React.Fragment>
+                );
+              })}
             </div>
 
             {/* AI Front Stage */}
@@ -1779,7 +1830,7 @@ export const AiArenaPage: React.FC = () => {
           <div className="rounded-2xl bg-gradient-to-t from-sky-950/35 to-bn-rail/80 border border-sky-500/25 p-2 sm:p-3 space-y-2">
             {/* Player Front Stage */}
             <div className="flex items-center justify-center gap-3 sm:gap-4">
-              {renderStageCard(
+                    {renderStageCard(
                 pBoard.collab,
                 'player',
                 '連動',
@@ -1790,9 +1841,12 @@ export const AiArenaPage: React.FC = () => {
                       duel.pendingLifeAttachSide === 'player' ||
                       pendingEquipHandIdx !== null ||
                       (pendingBloomHandIdx !== null &&
-                        !pBoard.collab.placedThisTurn &&
-                        !pBoard.collab.bloomedThisTurn &&
-                        canBloom(pBoard.collab.card, pBoard.hand[pendingBloomHandIdx])))
+                        canUnitBloomWith(
+                          duel,
+                          'player',
+                          pBoard.collab,
+                          pBoard.hand[pendingBloomHandIdx]
+                        )))
                 )
               )}
               {renderStageCard(
@@ -1806,9 +1860,12 @@ export const AiArenaPage: React.FC = () => {
                       duel.pendingLifeAttachSide === 'player' ||
                       pendingEquipHandIdx !== null ||
                       (pendingBloomHandIdx !== null &&
-                        !pBoard.center.placedThisTurn &&
-                        !pBoard.center.bloomedThisTurn &&
-                        canBloom(pBoard.center.card, pBoard.hand[pendingBloomHandIdx])))
+                        canUnitBloomWith(
+                          duel,
+                          'player',
+                          pBoard.center,
+                          pBoard.hand[pendingBloomHandIdx]
+                        )))
                 )
               )}
             </div>
@@ -1817,18 +1874,20 @@ export const AiArenaPage: React.FC = () => {
             <div className="grid grid-cols-5 gap-1.5 sm:gap-2 w-full max-w-[490px] mx-auto">
               {[0, 1, 2, 3, 4].map((idx) => {
                 const u = pBoard.back[idx] || null;
+                const promoteIds =
+                  duel.pendingCenterPromoteSide === 'player'
+                    ? new Set(getEligiblePromoteUnits(pBoard).map((x) => x.instanceId))
+                    : null;
                 const hl = Boolean(
                   u &&
                     ((duel.phase === 'cheer' && isPlayerTurn) ||
                       duel.pendingLifeAttachSide === 'player' ||
-                      duel.pendingCenterPromoteSide === 'player' ||
+                      (promoteIds && promoteIds.has(u.instanceId)) ||
                       pendingBatonMode ||
-                      pendingCollabMode ||
+                      (pendingCollabMode && !u.rested) ||
                       pendingEquipHandIdx !== null ||
                       (pendingBloomHandIdx !== null &&
-                        !u.placedThisTurn &&
-                        !u.bloomedThisTurn &&
-                        canBloom(u.card, pBoard.hand[pendingBloomHandIdx])))
+                        canUnitBloomWith(duel, 'player', u, pBoard.hand[pendingBloomHandIdx])))
                 );
                 return (
                   <React.Fragment key={idx}>
@@ -2146,6 +2205,97 @@ export const AiArenaPage: React.FC = () => {
                 </div>
               ))}
               <div ref={mobileLogEndRef} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Deck / Top / Archive Pick Modal */}
+      {duel.pendingDeckPick && duel.pendingDeckPick.side === 'player' && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div
+            className="w-full max-w-2xl max-h-[85dvh] rounded-t-3xl sm:rounded-3xl bg-bn-rail border-t sm:border border-sky-400/50 shadow-2xl flex flex-col overflow-hidden"
+            style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+          >
+            <div className="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold text-sky-200 truncate">
+                  {duel.pendingDeckPick.title}
+                </div>
+                <div className="text-[10.5px] text-bn-muted">
+                  已選 {deckPickSelected.length} / {duel.pendingDeckPick.maxPick} 張
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  setDuel(resolveDeckPick(duel, []));
+                  setDeckPickSelected([]);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-bn-surface border border-slate-600 text-xs font-bold text-slate-300 shrink-0"
+              >
+                略過
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+              {duel.pendingDeckPick.candidates.map(({ idx, card }) => {
+                const picked = deckPickSelected.includes(idx);
+                const cname = displayCardName(card, showTranslation);
+                const maxP = duel.pendingDeckPick!.maxPick;
+                return (
+                  <button
+                    key={`${card.card_id}-${idx}`}
+                    onClick={() => {
+                      setDeckPickSelected((prev) => {
+                        if (prev.includes(idx)) return prev.filter((x) => x !== idx);
+                        if (prev.length >= maxP) {
+                          return maxP === 1 ? [idx] : prev;
+                        }
+                        return [...prev, idx];
+                      });
+                    }}
+                    className={`relative rounded-xl overflow-hidden border-2 text-left transition active:scale-95 ${
+                      picked
+                        ? 'border-bn-mint ring-2 ring-bn-mint/60 scale-[1.02]'
+                        : 'border-slate-700 hover:border-sky-400/60'
+                    }`}
+                  >
+                    <div className="aspect-[5/7] bg-bn-surface relative">
+                      {card.primary_image_url ? (
+                        <img src={card.primary_image_url} alt={cname} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[10px] p-1 text-center text-white">
+                          {cname}
+                        </div>
+                      )}
+                      {picked && (
+                        <span className="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-bn-mint text-bn-rail text-[10px] font-extrabold shadow">
+                          ✓
+                        </span>
+                      )}
+                      <span className="absolute top-1 left-1 px-1 rounded bg-black/75 text-[8.5px] font-bold text-white">
+                        {card.bloom_stage || card.support_type || card.card_type}
+                      </span>
+                    </div>
+                    <div className="p-1.5 bg-black/80">
+                      <div className="text-[10px] font-bold text-white truncate">{cname}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="px-4 pt-2 border-t border-slate-700/60 flex gap-2">
+              <button
+                onClick={() => {
+                  setDuel(resolveDeckPick(duel, deckPickSelected));
+                  setDeckPickSelected([]);
+                }}
+                disabled={deckPickSelected.length < duel.pendingDeckPick.minPick}
+                className="flex-1 min-h-[46px] rounded-xl bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail font-extrabold text-sm disabled:opacity-40"
+              >
+                確認選擇 ({deckPickSelected.length})
+              </button>
             </div>
           </div>
         </div>

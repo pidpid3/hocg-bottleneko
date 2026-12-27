@@ -89,3 +89,63 @@ def test_official_cardlist_live():
         assert sp.card_id != ""
         assert sp.card_type != ""
         assert var.image_url.startswith("https://hololive-official-cardgame.com/")
+
+
+def test_parse_official_page_support_oshi_and_keyword():
+    html = """
+    <ul>
+      <li class="ex-item"><a href="/cardlist/?id=16">
+        <div class="img"><img src="/img/sup.png" /></div>
+        <div class="center-Txtarea txt">
+          <p class="number">hSD01-016</p>
+          <p class="name">春先のどか</p>
+          <div class="info"><dl>
+            <dt>カードタイプ</dt><dd>サポート・スタッフ・LIMITED</dd>
+            <dt>能力テキスト</dt><dd>自分のデッキを3枚引く。<br><br>LIMITED:ターンに1枚しか使えない。</dd>
+          </dl></div>
+        </div>
+      </a></li>
+      <li class="ex-item"><a href="/cardlist/?id=2718">
+        <div class="img"><img src="/img/oshi.png" /></div>
+        <div class="center-Txtarea txt">
+          <p class="number">hBP09-001</p>
+          <p class="name">大空スバル</p>
+          <div class="info"><dl>
+            <dt>カードタイプ</dt><dd>推しホロメン</dd>
+            <dt>色</dt><dd><img alt="白" /></dd>
+            <dt>LIFE</dt><dd>5</dd>
+          </dl></div>
+          <div class="stage skill"><p>推しステージスキル</p><p><span>秩序を守る署長</span>自分の〈大空スバル〉全員のアーツに必要な白-1。</p></div>
+          <div class="oshi skill"><p>推しスキル</p><p>[ホロパワー:-2]<span>大空警察出動！</span>[ターンに1回]テスト</p></div>
+          <div class="sp skill"><p>SP推しスキル</p><p>[ホロパワー:-3]<span>SPテスト</span>[ゲームに1回]強化+50。</p></div>
+        </div>
+      </a></li>
+      <li class="ex-item"><a href="/cardlist/?id=2796">
+        <div class="img"><img src="/img/hm.png" /></div>
+        <div class="center-Txtarea txt">
+          <p class="number">hBP09-079</p>
+          <p class="name">雪花ラミィ</p>
+          <div class="info"><dl><dt>カードタイプ</dt><dd>ホロメン</dd></dl><dl><dt>HP</dt><dd>160</dd><dt>Bloomレベル</dt><dd>1st</dd></dl></div>
+          <div class="keyword"><p>キーワード</p><p><span><img alt="ブルームエフェクト" />ねぽらぼ</span>自分のデッキの上から5枚を見る。</p></div>
+          <div class="sp arts"><p>アーツ</p><p><span><img alt="◇" />令嬢のウィンク　30</span></p></div>
+        </div>
+      </a></li>
+    </ul>
+    """
+    items = parse_official_page(html, set_slug="test")
+    assert len(items) == 3
+
+    sup_sp, _ = items[0]
+    assert sup_sp.card_type == "サポート"
+    assert "LIMITED" in sup_sp.support_type
+    assert "3枚引く" in sup_sp.text_jp
+
+    oshi_sp, _ = items[1]
+    assert "推しステージスキル" in oshi_sp.oshi_skill_jp
+    assert "大空警察出動" in oshi_sp.oshi_skill_jp
+    assert "SPテスト" in oshi_sp.oshi_sp_skill_jp
+
+    hm_sp, _ = items[2]
+    assert "[ブルームエフェクト]" in hm_sp.effect_jp
+    assert "5枚を見る" in hm_sp.effect_jp
+    assert "[◇]令嬢のウィンク" in hm_sp.arts_jp

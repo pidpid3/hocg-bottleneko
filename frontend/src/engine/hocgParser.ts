@@ -1,5 +1,15 @@
 import type { CardRecord } from '../types';
 
+export interface ParsedArtBonus {
+  drawCount: number;
+  diceBonus: boolean;
+  dicePlus: number;
+  diceMinus: number;
+  healSelf: number;
+  cheerSelf: number;
+  specialDamage: number;
+}
+
 export interface ParsedArt {
   nameJp: string;
   nameZh: string;
@@ -10,6 +20,7 @@ export interface ParsedArt {
   tokkouBonus: number;
   effectJp: string;
   effectZh: string;
+  bonus: ParsedArtBonus;
 }
 
 export interface ParsedOshiSkill {
@@ -19,30 +30,91 @@ export interface ParsedOshiSkill {
   cost: number;
   oncePerGame: boolean;
   isPassive: boolean;
+  isOpeningHoloPower: number;
   effectJp: string;
   effectZh: string;
-  autoKind: 'draw' | 'damage_boost' | 'cheer' | 'heal' | 'custom';
+  autoKind:
+    | 'draw'
+    | 'look_top_pick'
+    | 'search_event'
+    | 'damage_boost'
+    | 'cheer'
+    | 'heal'
+    | 'heal_all'
+    | 'set_opp_hp_50'
+    | 'special_damage'
+    | 'swap_opp_center'
+    | 'move_yell'
+    | 'custom';
   autoValue: number;
+  autoTopCount: number;
+  autoColorBonus?: { color: string; bonus: number };
 }
+
+export type SupportEffectKind =
+  | 'place_debut_to_back'
+  | 'draw'
+  | 'mulligan_draw'
+  | 'draw_then_top_pick'
+  | 'top_pick'
+  | 'search_tag_holomen'
+  | 'search_holomen'
+  | 'swap_opp_center'
+  | 'force_opp_collab'
+  | 'dice_mikkorone'
+  | 'bloom_stage'
+  | 'archive_recover'
+  | 'special_damage'
+  | 'heal'
+  | 'damage_boost'
+  | 'equip'
+  | 'custom';
 
 export interface ParsedSupportEffect {
   isLimited: boolean;
   isEquipment: boolean;
   equipHpBonus: number;
   equipDmgBonus: number;
-  kind: 'mulligan_draw' | 'draw' | 'search_holomen' | 'heal' | 'damage_boost' | 'equip' | 'custom';
+  kind: SupportEffectKind;
   value: number;
+  secondaryValue: number;
   searchStage: 'Debut' | '1st' | '2nd' | 'any' | null;
+  searchTag: string | null;
+  unlimitedOnly: boolean;
+  minHandOther: number;
+  requireLifeLte: number | null;
+  requireLifeLessThanOpp: boolean;
+  requireEmptyOppCollab: boolean;
+  topCount: number;
+  pickFilter: '1st' | 'LIMITED' | 'Debut' | 'any' | null;
+  oncePerTurnByName: boolean;
+  summaryZh: string;
+}
+
+export interface ParsedTriggeredEffect {
+  trigger: 'bloom' | 'collab';
+  kind:
+    | 'draw'
+    | 'look_top_pick'
+    | 'cheer_from_yell'
+    | 'cheer_from_archive'
+    | 'holo_power'
+    | 'special_damage'
+    | 'heal'
+    | 'damage_boost'
+    | 'none';
+  value: number;
+  topCount: number;
   summaryZh: string;
 }
 
 const YELL_COLOR_CHARS = new Set(['白', '緑', '赤', '青', '紫', '黄', '無']);
 
 const ART_HEADER_PLAIN_RE =
-  /^([白緑赤青紫黄無◇]+)\s+(.+?)\s+(\d+)\s*([+＋]?)(?:[（(]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)])?$/;
+  /^([白緑赤青紫黄無◇]+)\s+(.+?)\s+(\d+)\s*([+＋±]?)(?:[（(]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)])?$/;
 
 const ART_HEADER_BRACKET_RE =
-  /^((?:\[[白緑赤青紫黄無◇]+\])+)\s*(.+?)\s+(\d+)\s*([+＋]?)(?:[（(]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)])?$/;
+  /^((?:\[[白緑赤青紫黄無◇]+\])+)\s*(.+?)\s+(\d+)\s*([+＋±]?)(?:[（(]([白緑赤青紫黄])\s*[+＋]\s*(\d+)[）)])?$/;
 
 export function resolveCardColor(card: CardRecord | null | undefined): string {
   if (!card) return '';
@@ -72,6 +144,44 @@ export function normalizeCostTokens(rawCost: string): string[] {
     else if (YELL_COLOR_CHARS.has(ch)) out.push(ch);
   }
   return out;
+}
+
+function parseArtBonus(text: string): ParsedArtBonus {
+  const bonus: ParsedArtBonus = {
+    drawCount: 0,
+    diceBonus: false,
+    dicePlus: 0,
+    diceMinus: 0,
+    healSelf: 0,
+    cheerSelf: 0,
+    specialDamage: 0,
+  };
+  if (!text) return bonus;
+
+  const dm = text.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
+  if (dm) bonus.drawCount = Math.min(3, parseInt(dm[1] || dm[2], 10) || 0);
+
+  if (/サイコロ|擲.*骰子/.test(text)) {
+    const plusM = text.match(/6(?:なら|時).*?\+\s*(\d+)/);
+    const minusM = text.match(/1(?:なら|時).*?-\s*(\d+)/);
+    if (plusM || minusM) {
+      bonus.diceBonus = true;
+      bonus.dicePlus = plusM ? parseInt(plusM[1], 10) : 50;
+      bonus.diceMinus = minusM ? parseInt(minusM[1], 10) : 0;
+    }
+  }
+
+  const hm = text.match(/(?:HP|ダメージを?)\s*(\d+)\s*回復|回復.*?(\d+)/);
+  if (hm) bonus.healSelf = parseInt(hm[1] || hm[2], 10) || 0;
+
+  if (/エールデッキの上から1枚をこのホロメン|吶喊牌組上方1張.*給自己|エール.*?このホロメンに送/.test(text)) {
+    bonus.cheerSelf = 1;
+  }
+
+  const sdm = text.match(/特殊ダメージ\s*(\d+)|(\d+)\s*點特殊傷害/);
+  if (sdm) bonus.specialDamage = parseInt(sdm[1] || sdm[2], 10) || 0;
+
+  return bonus;
 }
 
 export function parseArts(card: CardRecord): ParsedArt[] {
@@ -110,6 +220,15 @@ export function parseArts(card: CardRecord): ParsedArt[] {
           tokkouBonus,
           effectJp: '',
           effectZh: '',
+          bonus: {
+            drawCount: 0,
+            diceBonus: false,
+            dicePlus: 0,
+            diceMinus: 0,
+            healSelf: 0,
+            cheerSelf: 0,
+            specialDamage: 0,
+          },
         };
       } else if (current) {
         current.effectJp = current.effectJp ? `${current.effectJp}\n${line}` : line;
@@ -125,7 +244,9 @@ export function parseArts(card: CardRecord): ParsedArt[] {
         a.nameZh = rawZhLines[i];
       });
     } else {
-      const headerZh = rawZhLines.filter((l) => /\d+/.test(l) || /^[白綠緑紅赤藍青紫黃黄無◇\[\]]/.test(l));
+      const headerZh = rawZhLines.filter(
+        (l) => /\d+/.test(l) || /^[白綠緑紅赤藍青紫黃黄無◇\[\]]/.test(l)
+      );
       if (headerZh.length >= arts.length) {
         arts.forEach((a, i) => {
           a.nameZh = headerZh[i];
@@ -134,6 +255,11 @@ export function parseArts(card: CardRecord): ParsedArt[] {
         arts[0].effectZh = rawZhLines.join('\n');
       }
     }
+  }
+
+  // Fill bonuses from both JP and ZH text
+  for (const a of arts) {
+    a.bonus = parseArtBonus(`${a.effectJp}\n${a.effectZh}`);
   }
 
   if (arts.length === 0) {
@@ -148,6 +274,7 @@ export function parseArts(card: CardRecord): ParsedArt[] {
         tokkouBonus: 0,
         effectJp: rawJp,
         effectZh: card.translation?.arts_zh || '',
+        bonus: parseArtBonus(`${rawJp}\n${card.translation?.arts_zh || ''}`),
       },
     ];
   }
@@ -165,23 +292,141 @@ export function parseBatonPassCost(card: CardRecord): number {
   return 1;
 }
 
-function detectOshiAutoEffect(text: string): {
-  autoKind: ParsedOshiSkill['autoKind'];
-  autoValue: number;
-} {
-  const drawMatch = text.match(/(\d+)\s*枚引く/);
-  if (drawMatch) return { autoKind: 'draw', autoValue: parseInt(drawMatch[1], 10) || 1 };
-
-  const dmgMatch = text.match(/(?:ダメージを?|アーツ.*?)\+\s*(\d+)/);
-  if (dmgMatch) return { autoKind: 'damage_boost', autoValue: parseInt(dmgMatch[1], 10) || 20 };
-
-  const healMatch = text.match(/ダメージを?\s*(\d+)\s*回復/);
-  if (healMatch) return { autoKind: 'heal', autoValue: parseInt(healMatch[1], 10) || 20 };
-
-  if (/エールデッキ.*?送る|エール.*?付ける|エールステップ/.test(text)) {
-    return { autoKind: 'cheer', autoValue: 1 };
+function detectOshiEffect(text: string): Pick<
+  ParsedOshiSkill,
+  'autoKind' | 'autoValue' | 'autoTopCount' | 'isOpeningHoloPower' | 'autoColorBonus'
+> {
+  let isOpeningHoloPower = 0;
+  const openHp = text.match(/ゲーム開始時に.*?(\d+)\s*枚をホロパワー|遊戲開始時.*?(\d+)\s*張.*?Holo\s*Power/i);
+  if (openHp) {
+    isOpeningHoloPower = parseInt(openHp[1] || openHp[2], 10) || 0;
   }
-  return { autoKind: 'custom', autoValue: 0 };
+
+  // Swap opponent center & back (e.g. ときのそら SP)
+  if (/相手のセンターホロメンとバックホロメン1人を交代|對手的中心成員與1位後台成員進行替換/.test(text)) {
+    const dm = text.match(/アーツ\+\s*(\d+)|藝能傷害\+\s*(\d+)/);
+    return {
+      autoKind: 'swap_opp_center',
+      autoValue: dm ? parseInt(dm[1] || dm[2], 10) : 0,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Force opponent center HP to 50 (e.g. 天音かなた)
+  if (/HP(?:が|を|残|剩).*?50/.test(text) && /センター|中心/.test(text)) {
+    return {
+      autoKind: 'set_opp_hp_50',
+      autoValue: 50,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Move yell between own holomen (e.g. ときのそら)
+  if (/エール1枚を.*?付け替え|吶喊卡.*?轉移/.test(text)) {
+    return {
+      autoKind: 'move_yell',
+      autoValue: 1,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Heal all holomen (e.g. 大神ミオ SP)
+  if (/全員.*?HP\s*(\d+)\s*回復|所有的成員HP回復\s*(\d+)/.test(text)) {
+    const hm = text.match(/HP\s*(\d+)\s*回復|HP回復\s*(\d+)/);
+    return {
+      autoKind: 'heal_all',
+      autoValue: hm ? parseInt(hm[1] || hm[2], 10) : 50,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Look top N pick M (e.g. 大神ミオ normal / SP)
+  const topM = text.match(/デッキの上から\s*(\d+)\s*枚を見.*?(\d+)\s*枚.*?手札|牌組上方的\s*(\d+)\s*張牌.*?其中的\s*(\d+)\s*張.*?手牌/);
+  if (topM) {
+    return {
+      autoKind: 'look_top_pick',
+      autoValue: parseInt(topM[2] || topM[4], 10) || 1,
+      autoTopCount: parseInt(topM[1] || topM[3], 10) || 2,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Search event from deck (e.g. AZKi)
+  if (/イベント(?:を|1枚).*?手札|展示\s*1\s*張活動並加入手牌/.test(text)) {
+    return {
+      autoKind: 'search_event',
+      autoValue: 1,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Cheer from yell deck (e.g. ムーナ SP, 風真いろは)
+  if (/エールデッキから.*?エール\s*(\d+)(?:[~〜～](\d+))?枚|吶喊牌組.*?(\d+)(?:[~〜～](\d+))?張/.test(text)) {
+    const cm = text.match(/エール\s*(?:\d+[~〜～])?(\d+)\s*枚|吶喊卡\s*(?:\d+[~〜～])?(\d+)\s*張/);
+    return {
+      autoKind: 'cheer',
+      autoValue: Math.min(3, cm ? parseInt(cm[1] || cm[2], 10) || 1 : 1),
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+  if (/エールデッキの上から1枚|吶喊牌組上方的1張/.test(text)) {
+    return { autoKind: 'cheer', autoValue: 1, autoTopCount: 0, isOpeningHoloPower };
+  }
+
+  // Special damage (e.g. ムーナ)
+  const sdm = text.match(/特殊ダメージ\s*(\d+)|(\d+)\s*點特殊傷害/);
+  if (sdm) {
+    return {
+      autoKind: 'special_damage',
+      autoValue: parseInt(sdm[1] || sdm[2], 10) || 20,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Draw
+  const drawMatch = text.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
+  if (drawMatch) {
+    return {
+      autoKind: 'draw',
+      autoValue: parseInt(drawMatch[1] || drawMatch[2], 10) || 1,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Damage boost (e.g. 天音かなた SP +50/+50 white, 角巻わため +100)
+  const dmgMatch = text.match(/(?:アーツ|ダメージ|藝能傷害).*?[+＋]\s*(\d+)/);
+  if (dmgMatch) {
+    let colorBonus: { color: string; bonus: number } | undefined;
+    const furtherM = text.match(/白.*?さらに.*?[+＋]\s*(\d+)|白色時.*?再[+＋]\s*(\d+)/);
+    if (furtherM) colorBonus = { color: '白', bonus: parseInt(furtherM[1] || furtherM[2], 10) || 50 };
+    return {
+      autoKind: 'damage_boost',
+      autoValue: parseInt(dmgMatch[1], 10) || 50,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+      autoColorBonus: colorBonus,
+    };
+  }
+
+  const healMatch = text.match(/ダメージを?\s*(\d+)\s*回復|回復.*?(\d+)/);
+  if (healMatch) {
+    return {
+      autoKind: 'heal',
+      autoValue: parseInt(healMatch[1] || healMatch[2], 10) || 20,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  return { autoKind: 'custom', autoValue: 0, autoTopCount: 0, isOpeningHoloPower };
 }
 
 function parseSingleOshiBlock(
@@ -189,8 +434,9 @@ function parseSingleOshiBlock(
   rawZh: string,
   defaultId: 'normal' | 'sp'
 ): ParsedOshiSkill[] {
-  if (!rawJp || !rawJp.trim()) return [];
-  const lines = rawJp
+  const sourceText = rawJp.trim() || rawZh.trim();
+  if (!sourceText) return [];
+  const lines = sourceText
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean);
@@ -199,23 +445,31 @@ function parseSingleOshiBlock(
   let current: ParsedOshiSkill | null = null;
 
   for (const line of lines) {
-    const powerMatch = line.match(/(?:ホロパワー|Holo\s*Power)\s*[:：]\s*-?(\d+)\s*(.*)/i);
-    const passiveMatch = !powerMatch && line.match(/^推しステージスキル\s*(.*)/);
+    const powerMatch = line.match(
+      /^\[?(?:ホロパワー|Holo\s*Power)\s*[:：]\s*-?(\d+)\]?\s*(.*)$/i
+    );
+    const passiveMatch = !powerMatch && line.match(/^(?:推しステージスキル|主推舞台技能)\s*(.*)$/);
     if (powerMatch) {
       if (current) skills.push(current);
       const cost = parseInt(powerMatch[1], 10) || 0;
-      const nameJp = (powerMatch[2] || (defaultId === 'sp' ? 'SP推しスキル' : '推しスキル')).trim();
+      const rest = (powerMatch[2] || '').trim();
+      const isSpLine = defaultId === 'sp' || /\[ゲームに1回\]|［ゲームに1回］|\[每場比賽一次\]|\bSP\b/.test(rest);
+      const splitIdx = rest.indexOf('[');
+      const nameJp = (splitIdx > 0 ? rest.slice(0, splitIdx) : rest) || (isSpLine ? 'SP推しスキル' : '推しスキル');
+      const bodyInline = splitIdx > 0 ? rest.slice(splitIdx) : '';
       current = {
-        id: defaultId,
-        nameJp,
-        nameZh: nameJp,
+        id: isSpLine ? 'sp' : defaultId,
+        nameJp: nameJp.trim(),
+        nameZh: nameJp.trim(),
         cost,
-        oncePerGame: defaultId === 'sp',
+        oncePerGame: isSpLine,
         isPassive: false,
-        effectJp: '',
+        isOpeningHoloPower: 0,
+        effectJp: bodyInline,
         effectZh: rawZh,
         autoKind: 'custom',
         autoValue: 0,
+        autoTopCount: 0,
       };
     } else if (passiveMatch) {
       if (current) skills.push(current);
@@ -226,14 +480,16 @@ function parseSingleOshiBlock(
         cost: 0,
         oncePerGame: false,
         isPassive: true,
+        isOpeningHoloPower: 0,
         effectJp: '',
         effectZh: rawZh,
         autoKind: 'custom',
         autoValue: 0,
+        autoTopCount: 0,
       };
     } else if (current) {
       current.effectJp = current.effectJp ? `${current.effectJp}\n${line}` : line;
-      if (/\[ゲームに1回\]|［ゲームに1回］/.test(line)) {
+      if (/\[ゲームに1回\]|［ゲームに1回］|\[每場比賽一次\]|\[每場遊戲1次\]/.test(line)) {
         current.oncePerGame = true;
       }
     } else {
@@ -244,19 +500,24 @@ function parseSingleOshiBlock(
         cost: defaultId === 'sp' ? 3 : 2,
         oncePerGame: defaultId === 'sp',
         isPassive: false,
+        isOpeningHoloPower: 0,
         effectJp: line,
         effectZh: rawZh,
         autoKind: 'custom',
         autoValue: 0,
+        autoTopCount: 0,
       };
     }
   }
   if (current) skills.push(current);
 
   for (const sk of skills) {
-    const det = detectOshiAutoEffect(`${sk.nameJp} ${sk.effectJp}`);
+    const det = detectOshiEffect(`${sk.nameJp}\n${sk.effectJp}\n${sk.effectZh}`);
     sk.autoKind = det.autoKind;
     sk.autoValue = det.autoValue;
+    sk.autoTopCount = det.autoTopCount;
+    sk.isOpeningHoloPower = det.isOpeningHoloPower;
+    sk.autoColorBonus = det.autoColorBonus;
   }
   return skills;
 }
@@ -278,56 +539,309 @@ export function parseOshiSkills(oshi: CardRecord | null): ParsedOshiSkill[] {
 
 export function parseSupportEffect(card: CardRecord): ParsedSupportEffect {
   const st = card.support_type || '';
-  const text = `${card.text_jp || ''}\n${card.effect_jp || ''}`;
-  const isLimited = /LIMITED/i.test(st) || /LIMITED/i.test(text);
-  const isEquipment = /ツール|マスコット|ファン/.test(st);
+  const nameJp = card.name_jp || '';
+  const textJp = `${card.text_jp || ''}\n${card.effect_jp || ''}`.trim();
+  const textZh = `${card.translation?.text_zh || ''}\n${card.translation?.effect_zh || ''}`.trim();
+  const combined = `${textJp}\n${textZh}`;
 
+  const isLimited =
+    /LIMITED/i.test(st) ||
+    /LIMITED\s*[:：]/i.test(combined) ||
+    /每個回合只能使用一張/.test(textZh);
+  const isEquipment = /ツール|マスコット|ファン/.test(st);
+  const oncePerTurnByName = /ターンに1回しか使えない|每個回合只能使用一次/.test(combined);
+
+  const base: ParsedSupportEffect = {
+    isLimited,
+    isEquipment,
+    equipHpBonus: 0,
+    equipDmgBonus: 0,
+    kind: 'custom',
+    value: 0,
+    secondaryValue: 0,
+    searchStage: null,
+    searchTag: null,
+    unlimitedOnly: false,
+    minHandOther: 0,
+    requireLifeLte: null,
+    requireLifeLessThanOpp: false,
+    requireEmptyOppCollab: false,
+    topCount: 0,
+    pickFilter: null,
+    oncePerTurnByName,
+    summaryZh: '特殊效果（可依卡面說明搭配沙盒輔助執行）',
+  };
+
+  // --- Life / Hand preconditions ---
+  const lifeLteM = combined.match(/ライフが(\d+)以下|生命值在(\d+)以下/);
+  if (lifeLteM) base.requireLifeLte = parseInt(lifeLteM[1] || lifeLteM[2], 10);
+  if (/ライフが相手より少|生命值比對手少/.test(combined)) base.requireLifeLessThanOpp = true;
+  if (/手札が1枚以上|不包含這張牌，自己的手牌在1張以上/.test(combined)) base.minHandOther = 1;
+
+  // --- Equipment (Tool / Mascot / Fan) ---
   if (isEquipment) {
-    const hpMatch = text.match(/HP\s*[+＋]\s*(\d+)/i);
-    const dmgMatch = text.match(/(?:アーツ|ダメージ).*?[+＋]\s*(\d+)/);
-    const equipHpBonus = hpMatch ? parseInt(hpMatch[1], 10) : /マスコット|ツール/.test(st) ? 20 : 0;
-    const equipDmgBonus = dmgMatch ? parseInt(dmgMatch[1], 10) : /ファン/.test(st) ? 10 : 0;
+    const hpMatch = combined.match(/HP\s*[+＋]\s*(\d+)/i);
+    const dmgMatch = combined.match(/(?:アーツ|ダメージ|傷害).*?[+＋]\s*(\d+)/);
+    const equipHpBonus = hpMatch
+      ? parseInt(hpMatch[1], 10)
+      : /マスコット|ツール/.test(st)
+        ? 20
+        : 0;
+    const equipDmgBonus = dmgMatch
+      ? parseInt(dmgMatch[1], 10)
+      : /ファン/.test(st)
+        ? 10
+        : 0;
     return {
-      isLimited,
-      isEquipment: true,
+      ...base,
       equipHpBonus,
       equipDmgBonus,
       kind: 'equip',
       value: equipDmgBonus || equipHpBonus,
-      searchStage: null,
-      summaryZh: `裝備加成：${equipHpBonus ? `HP+${equipHpBonus} ` : ''}${equipDmgBonus ? `傷害+${equipDmgBonus}` : ''}`.trim() || '裝備至場上成員',
+      summaryZh:
+        `裝備加成：${equipHpBonus ? `HP+${equipHpBonus} ` : ''}${equipDmgBonus ? `傷害+${equipDmgBonus}` : ''}`.trim() ||
+        '裝備至場上成員',
     };
   }
 
-  // Mulligan hand & draw N (e.g. マネちゃん)
-  if (/手札.*?すべて.*?デッキに戻/.test(text)) {
-    const dm = text.match(/(\d+)\s*枚引く/);
-    const n = dm ? parseInt(dm[1], 10) : 5;
+  // --- Specific High-Frequency Meta Staples ---
+  if (card.card_id === 'hBP01-104' || nameJp === 'ふつうのパソコン') {
     return {
-      isLimited,
-      isEquipment: false,
-      equipHpBonus: 0,
-      equipDmgBonus: 0,
+      ...base,
+      kind: 'place_debut_to_back',
+      value: 1,
+      searchStage: 'Debut',
+      summaryZh: '從牌庫選 1 張 Debut 成員直接放到後台並洗牌',
+    };
+  }
+  if (card.card_id === 'hBP05-074' || nameJp === 'フレンドリーパソコン') {
+    return {
+      ...base,
+      kind: 'place_debut_to_back',
+      value: 2,
+      searchStage: 'Debut',
+      unlimitedOnly: true,
+      summaryZh: '從牌庫選 1~2 張無張數限制 Debut 放到後台（選 2 張則放 1 張手牌至牌庫底）',
+    };
+  }
+  if (card.card_id === 'hSD01-016' || card.card_id === 'hSD14-010' || nameJp === '春先のどか' || nameJp === 'holoAN') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'draw',
+      value: 3,
+      summaryZh: '抽 3 張牌',
+    };
+  }
+  if (card.card_id === 'hSD01-017' || nameJp === 'マネちゃん') {
+    return {
+      ...base,
+      isLimited: true,
+      minHandOther: 1,
+      kind: 'mulligan_draw',
+      value: 5,
+      summaryZh: '（除這張外需手牌≥1）手牌全部洗回牌庫後抽 5 張',
+    };
+  }
+  if (card.card_id === 'hBP07-094' || nameJp === 'ギリわるロボ') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'mulligan_draw',
+      value: 4,
+      secondaryValue: 3, // life <= 3 => both players mulligan & draw 4
+      summaryZh: '手牌全部洗回抽 4 張（自己生命≤3 時雙方皆洗回抽 4）',
+    };
+  }
+  if (card.card_id === 'hBP05-080' || nameJp === 'SorAZセレブレーション') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'draw_then_top_pick',
+      value: 2,
+      topCount: 5,
+      pickFilter: '1st',
+      secondaryValue: 1,
+      summaryZh: '抽 2 張，再看牌庫頂 5 張選 1 張 1st 成員入手',
+    };
+  }
+  if (card.card_id === 'hSD01-018' || nameJp === 'サブパソコン') {
+    return {
+      ...base,
+      kind: 'top_pick',
+      value: 1,
+      topCount: 5,
+      pickFilter: 'LIMITED',
+      summaryZh: '看牌庫頂 5 張，選 1 張 LIMITED 支援卡入手',
+    };
+  }
+  if (card.card_id === 'hBP03-090' || nameJp === 'ホロライブ言えるかな？') {
+    return {
+      ...base,
+      kind: 'top_pick',
+      value: 4,
+      topCount: 4,
+      pickFilter: 'Debut',
+      summaryZh: '看牌庫頂 4 張，選任意張 Debut 成員入手',
+    };
+  }
+  if (card.card_id === 'hBP01-108' || nameJp === 'じゃあ敵だね') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'swap_opp_center',
+      value: 1,
+      summaryZh: '選擇對手 1 位後台成員與對手中央成員互換',
+    };
+  }
+  if (card.card_id === 'hBP03-088' || nameJp === '凸待ち') {
+    return {
+      ...base,
+      isLimited: true,
+      requireLifeLessThanOpp: true,
+      requireEmptyOppCollab: true,
+      kind: 'force_opp_collab',
+      value: 1,
+      summaryZh: '（生命比對手少＆對手無連動）強制對手 1 位後台移至連動區',
+    };
+  }
+  if (card.card_id === 'hBP02-084' || nameJp === 'みっころね24') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'dice_mikkorone',
+      value: 2,
+      summaryZh: '抽 2 張並擲骰：3/5/6 檢索 1 張 Debut 入手，2/4 再抽 1 張',
+    };
+  }
+  if (card.card_id === 'hBP06-090' || nameJp === 'ブルームステージ') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'bloom_stage',
+      value: 2,
+      summaryZh: '抽 2 張；生命≤4 時允許本回合從 Debut 綻放為 1st 的 1 位成員再綻放',
+    };
+  }
+
+  // --- Generic Pattern Matching (JP + ZH combined) ---
+
+  // 1. Place Debut from deck to stage (other PC cards)
+  if (
+    /デッキから.*?Debut.*?ステージに出す|從自己的牌組展示.*?Debut.*?放到舞台上/.test(combined)
+  ) {
+    const cntM = combined.match(/(\d+)\s*枚|(\d+)\s*張/);
+    return {
+      ...base,
+      kind: 'place_debut_to_back',
+      value: Math.min(2, cntM ? parseInt(cntM[1] || cntM[2], 10) || 1 : 1),
+      searchStage: 'Debut',
+      unlimitedOnly: /何枚でも入れられる|沒有張數限制/.test(combined),
+      summaryZh: '從牌庫選 Debut 成員直接放到後台並洗牌',
+    };
+  }
+
+  // 2. Swap opponent center & back
+  if (/相手のセンターホロメンとバックホロメン.*?交代|將對手的中心成員與.*?後台成員進行替換/.test(combined)) {
+    return {
+      ...base,
+      kind: 'swap_opp_center',
+      value: 1,
+      summaryZh: '選擇對手 1 位後台成員與對手中央成員互換',
+    };
+  }
+
+  // 3. Mulligan hand & draw N
+  if (/手札.*?すべて.*?デッキに戻|所有手牌放回牌組/.test(combined)) {
+    const dm = combined.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
+    const n = dm ? parseInt(dm[1] || dm[2], 10) : 5;
+    return {
+      ...base,
       kind: 'mulligan_draw',
       value: n,
-      searchStage: null,
       summaryZh: `手牌全部洗回牌庫後抽 ${n} 張`,
     };
   }
 
-  // Search holomen from deck (e.g. ふつうのパソコン / スゴいパソコン)
-  if (/デッキから/.test(text) && /手札に加える/.test(text) && /ホロメン|Debut|1st|2nd/.test(text)) {
-    let stage: ParsedSupportEffect['searchStage'] = 'any';
-    if (/Debut/.test(text) && !/1st|2nd/.test(text)) stage = 'Debut';
-    else if (/1st/.test(text) && !/2nd/.test(text)) stage = '1st';
-    else if (/2nd/.test(text) && !/1st/.test(text)) stage = '2nd';
-    const countMatch = text.match(/(\d+)\s*枚/);
-    const count = Math.min(2, countMatch ? parseInt(countMatch[1], 10) : 1);
+  // 4. Archive recover (e.g. フロンティアスピリット, しめじダンス)
+  if (/アーカイブ(?:の|から).*?手札に加える|存檔區的.*?返回手牌/.test(combined)) {
     return {
-      isLimited,
-      isEquipment: false,
-      equipHpBonus: 0,
-      equipDmgBonus: 0,
+      ...base,
+      kind: 'archive_recover',
+      value: 1,
+      summaryZh: '從棄牌區撿回 1 張成員至手牌（符合條件可附加應援）',
+    };
+  }
+
+  // 5. Look top N pick card
+  const topPickM = combined.match(
+    /デッキの上から\s*(\d+)\s*枚を見|查看自己牌組上方的\s*(\d+)\s*張/
+  );
+  if (topPickM) {
+    const topCount = parseInt(topPickM[1] || topPickM[2], 10) || 4;
+    let pickFilter: ParsedSupportEffect['pickFilter'] = 'any';
+    if (/LIMITED/.test(combined)) pickFilter = 'LIMITED';
+    else if (/1st/.test(combined) && !/Debut/.test(combined)) pickFilter = '1st';
+    else if (/Debut/.test(combined) && !/1st/.test(combined)) pickFilter = 'Debut';
+    const drawBefore = combined.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
+    if (drawBefore && /その後|之後/.test(combined)) {
+      const dv = parseInt(drawBefore[1] || drawBefore[2], 10) || 2;
+      return {
+        ...base,
+        kind: 'draw_then_top_pick',
+        value: dv,
+        topCount,
+        pickFilter,
+        secondaryValue: 1,
+        summaryZh: `抽 ${dv} 張，再看牌庫頂 ${topCount} 張選 1 張入手`,
+      };
+    }
+    return {
+      ...base,
+      kind: 'top_pick',
+      value: /任意の数|任意數量/.test(combined) ? topCount : 1,
+      topCount,
+      pickFilter,
+      summaryZh: `看牌庫頂 ${topCount} 張，選擇符合條件的卡片入手`,
+    };
+  }
+
+  // 6. Search holomen by tag from deck
+  const tagM = combined.match(/【(#[^】]+)】|#([A-Za-z0-9\u3040-\u9fffー・]+)/);
+  if (
+    (/デッキから|從自己的牌組展示/.test(combined)) &&
+    (/手札に加える|加入手牌/.test(combined)) &&
+    tagM &&
+    /ホロメン|成員/.test(combined)
+  ) {
+    const tag = tagM[1] || `#${tagM[2]}`;
+    const cntM = combined.match(/(\d+)\s*枚|(\d+)\s*張/);
+    const count = Math.min(2, cntM ? parseInt(cntM[1] || cntM[2], 10) || 2 : 2);
+    const dmgBonusM = combined.match(/(?:アーツ|傷害).*?[+＋]\s*(\d+)/);
+    return {
+      ...base,
+      kind: 'search_tag_holomen',
+      value: count,
+      searchTag: tag,
+      secondaryValue: dmgBonusM ? parseInt(dmgBonusM[1], 10) : 0,
+      summaryZh: `從牌庫檢索最多 ${count} 張 ${tag} 成員加入手牌`,
+    };
+  }
+
+  // 7. Generic search holomen from deck
+  if (
+    (/デッキから|從自己的牌組展示/.test(combined)) &&
+    (/手札に加える|加入手牌/.test(combined)) &&
+    /ホロメン|Debut|1st|2nd|成員/.test(combined)
+  ) {
+    let stage: ParsedSupportEffect['searchStage'] = 'any';
+    if (/Debut/.test(combined) && !/1st|2nd/.test(combined)) stage = 'Debut';
+    else if (/1st/.test(combined) && !/2nd/.test(combined)) stage = '1st';
+    else if (/2nd/.test(combined) && !/1st/.test(combined)) stage = '2nd';
+    const cntM = combined.match(/(\d+)\s*枚|(\d+)\s*張/);
+    const count = Math.min(2, cntM ? parseInt(cntM[1] || cntM[2], 10) || 1 : 1);
+    return {
+      ...base,
       kind: 'search_holomen',
       value: count,
       searchStage: stage,
@@ -335,64 +849,140 @@ export function parseSupportEffect(card: CardRecord): ParsedSupportEffect {
     };
   }
 
-  // Draw N cards (e.g. 春先のどか)
-  const drawMatch = text.match(/(\d+)\s*枚引く/);
-  if (drawMatch) {
-    const n = Math.min(5, parseInt(drawMatch[1], 10) || 1);
+  // 8. Special damage (e.g. 爆発の魔法)
+  const spDmgM = combined.match(/特殊ダメージ\s*(\d+)|(\d+)\s*點特殊傷害/);
+  if (spDmgM) {
+    const val = parseInt(spDmgM[1] || spDmgM[2], 10) || 20;
     return {
-      isLimited,
-      isEquipment: false,
-      equipHpBonus: 0,
-      equipDmgBonus: 0,
+      ...base,
+      kind: 'special_damage',
+      value: val,
+      summaryZh: `給予對手中央成員 ${val} 點特殊傷害`,
+    };
+  }
+
+  // 9. Draw N cards
+  const drawMatch = combined.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
+  if (drawMatch) {
+    const n = Math.min(5, parseInt(drawMatch[1] || drawMatch[2], 10) || 1);
+    return {
+      ...base,
       kind: 'draw',
       value: n,
-      searchStage: null,
       summaryZh: `抽 ${n} 張牌`,
     };
   }
 
-  // Heal HP
-  const healMatch = text.match(/ダメージを?\s*(\d+)\s*回復/);
+  // 10. Heal HP
+  const healMatch = combined.match(/(?:HP|ダメージを?)\s*(\d+)\s*回復|回復.*?(\d+)/);
   if (healMatch) {
-    const n = parseInt(healMatch[1], 10) || 30;
+    const n = parseInt(healMatch[1] || healMatch[2], 10) || 30;
     return {
-      isLimited,
-      isEquipment: false,
-      equipHpBonus: 0,
-      equipDmgBonus: 0,
+      ...base,
       kind: 'heal',
       value: n,
-      searchStage: null,
-      summaryZh: `回復中央成員 ${n} 點傷害`,
+      summaryZh: `回復指定／中央成員 ${n} 點傷害`,
     };
   }
 
-  // Damage boost
-  const dmgMatch = text.match(/アーツ.*?ダメージ.*?\+\s*(\d+)/);
+  // 11. Damage boost
+  const dmgMatch = combined.match(/(?:アーツ|ダメージ|藝能傷害).*?[+＋]\s*(\d+)/);
   if (dmgMatch) {
     const n = parseInt(dmgMatch[1], 10) || 20;
     return {
-      isLimited,
-      isEquipment: false,
-      equipHpBonus: 0,
-      equipDmgBonus: 0,
+      ...base,
       kind: 'damage_boost',
       value: n,
-      searchStage: null,
       summaryZh: `本回合藝能技傷害 +${n}`,
     };
   }
 
-  return {
-    isLimited,
-    isEquipment: false,
-    equipHpBonus: 0,
-    equipDmgBonus: 0,
-    kind: 'custom',
+  return base;
+}
+
+export function parseTriggeredEffect(
+  card: CardRecord,
+  trigger: 'bloom' | 'collab'
+): ParsedTriggeredEffect {
+  const raw = `${card.effect_jp || ''}\n${card.translation?.effect_zh || ''}`.trim();
+  const none: ParsedTriggeredEffect = {
+    trigger,
+    kind: 'none',
     value: 0,
-    searchStage: null,
-    summaryZh: '特殊效果（可依卡面說明搭配沙盒輔助執行）',
+    topCount: 0,
+    summaryZh: '',
   };
+  if (!raw) return none;
+
+  const markerRe =
+    trigger === 'bloom'
+      ? /(?:\[ブルームエフェクト\]|【ブルームエフェクト】|【Bloom 效果】|ブルームエフェクト)/i
+      : /(?:\[コラボエフェクト\]|【コラボエフェクト】|【聯動效果】|コラボエフェクト)/i;
+  const idx = raw.search(markerRe);
+  if (idx < 0) return none;
+
+  // Slice roughly until next keyword header or end
+  const after = raw.slice(idx);
+  const nextStop = after.slice(6).search(/(?:\[ブルームエフェクト\]|\[コラボエフェクト\]|\[ギフト\]|【ブルームエフェクト】|【コラボエフェクト】|【ギフト】|【天賦】|【聯動效果】|【Bloom 效果】)/i);
+  const block = nextStop > 0 ? after.slice(0, nextStop + 6) : after;
+
+  // Special damage
+  const sdm = block.match(/特殊ダメージ\s*(\d+)|(\d+)\s*點特殊傷害/);
+  if (sdm) {
+    const v = parseInt(sdm[1] || sdm[2], 10) || 20;
+    return { trigger, kind: 'special_damage', value: v, topCount: 0, summaryZh: `特殊傷害 ${v}` };
+  }
+
+  // Cheer from archive
+  if (/アーカイブのエール|存檔區的吶喊/.test(block)) {
+    const cm = block.match(/(\d+)\s*枚|(\d+)\s*張/);
+    const v = Math.min(2, cm ? parseInt(cm[1] || cm[2], 10) || 1 : 1);
+    return { trigger, kind: 'cheer_from_archive', value: v, topCount: 0, summaryZh: `從棄牌區補 ${v} 張應援` };
+  }
+
+  // Cheer from yell deck
+  if (/エールデッキの上から|吶喊牌組上方/.test(block)) {
+    const cm = block.match(/(\d+)\s*枚|(\d+)\s*張/);
+    const v = Math.min(2, cm ? parseInt(cm[1] || cm[2], 10) || 1 : 1);
+    return { trigger, kind: 'cheer_from_yell', value: v, topCount: 0, summaryZh: `從應援牌組補 ${v} 張應援` };
+  }
+
+  // Extra Holo Power
+  if (/ホロパワーにする|改為 Holo Power|變成 Holo Power/i.test(block)) {
+    const pm = block.match(/(\d+)\s*枚|(\d+)\s*張/);
+    const v = Math.min(3, pm ? parseInt(pm[1] || pm[2], 10) || 1 : 1);
+    return { trigger, kind: 'holo_power', value: v, topCount: 0, summaryZh: `獲得 ${v} 張 Holo Power` };
+  }
+
+  // Look top N pick 1
+  const topM = block.match(/デッキの上から\s*(\d+)\s*枚を見|牌組上方(?:的)?\s*(\d+)\s*張/);
+  if (topM) {
+    const n = parseInt(topM[1] || topM[2], 10) || 3;
+    return { trigger, kind: 'look_top_pick', value: 1, topCount: n, summaryZh: `看牌頂 ${n} 張選 1 張入手` };
+  }
+
+  // Draw
+  const dm = block.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
+  if (dm) {
+    const v = Math.min(3, parseInt(dm[1] || dm[2], 10) || 1);
+    return { trigger, kind: 'draw', value: v, topCount: 0, summaryZh: `抽 ${v} 張牌` };
+  }
+
+  // Heal
+  const hm = block.match(/(?:HP|ダメージを?)\s*(\d+)\s*回復|回復.*?(\d+)/);
+  if (hm) {
+    const v = parseInt(hm[1] || hm[2], 10) || 20;
+    return { trigger, kind: 'heal', value: v, topCount: 0, summaryZh: `回復 ${v} HP` };
+  }
+
+  // Damage boost
+  const dgm = block.match(/(?:アーツ|ダメージ|藝能傷害).*?[+＋]\s*(\d+)/);
+  if (dgm) {
+    const v = parseInt(dgm[1], 10) || 20;
+    return { trigger, kind: 'damage_boost', value: v, topCount: 0, summaryZh: `本回合傷害 +${v}` };
+  }
+
+  return none;
 }
 
 export function canPayYellCost(attachedYells: CardRecord[], cost: string[]): boolean {
@@ -400,7 +990,6 @@ export function canPayYellCost(attachedYells: CardRecord[], cost: string[]): boo
   const pool = attachedYells.map((y) => resolveCardColor(y));
   const used = new Array(pool.length).fill(false);
 
-  // First pay colored requirements strictly
   let colorlessNeeded = 0;
   for (const c of cost) {
     if (c === '無' || c === '◇') {
@@ -417,7 +1006,6 @@ export function canPayYellCost(attachedYells: CardRecord[], cost: string[]): boo
 }
 
 export function getBaseMemberName(card: CardRecord): string {
-  // Normalize name_jp for bloom matching (trim spaces, remove extra suffixes in parens if any)
   return (card.name_jp || '')
     .replace(/\s+/g, '')
     .replace(/（[^）]*）/g, '')
