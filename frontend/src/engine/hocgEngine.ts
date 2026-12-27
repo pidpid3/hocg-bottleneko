@@ -1,6 +1,7 @@
 import type { CardRecord } from '../types';
 import {
   type ParsedArt,
+  type ParsedOshiSkill,
   type YellCostOptions,
   calculateArtDamage,
   canBloom,
@@ -85,6 +86,15 @@ export interface PendingOppBackTarget {
   afterDamageBonus?: number;
 }
 
+export interface PendingOwnUnitTarget {
+  side: Side;
+  kind: 'oshi_cheer' | 'oshi_heal' | 'move_yell_from' | 'move_yell_to';
+  title: string;
+  remainingCount: number;
+  amount?: number;
+  sourceInstanceId?: string;
+}
+
 export interface BattleLogEntry {
   id: number;
   turn: number;
@@ -108,6 +118,7 @@ export interface DuelState {
   pendingTurnContinueSide: Side | null;
   pendingDeckPick: PendingDeckPick | null;
   pendingOppBackTarget: PendingOppBackTarget | null;
+  pendingOwnUnitTarget: PendingOwnUnitTarget | null;
   players: Record<Side, PlayerBoard>;
   logs: BattleLogEntry[];
   nextLogId: number;
@@ -222,6 +233,7 @@ function cloneState(s: DuelState): DuelState {
       ? { ...s.pendingDeckPick, candidates: [...s.pendingDeckPick.candidates] }
       : null,
     pendingOppBackTarget: s.pendingOppBackTarget ? { ...s.pendingOppBackTarget } : null,
+    pendingOwnUnitTarget: s.pendingOwnUnitTarget ? { ...s.pendingOwnUnitTarget } : null,
     players: {
       player: cloneBoard(s.players.player),
       ai: cloneBoard(s.players.ai),
@@ -479,6 +491,7 @@ export function createInitialDuelState(
     pendingTurnContinueSide: null,
     pendingDeckPick: null,
     pendingOppBackTarget: null,
+    pendingOwnUnitTarget: null,
     players: {
       player: setupBoard(playerDeck),
       ai: setupBoard(aiDeck),
@@ -1641,19 +1654,161 @@ export function playSupportCard(
   return s;
 }
 
+export function canActivateOshiSkill(
+  state: DuelState,
+  side: Side,
+  sk: ParsedOshiSkill
+): { ok: boolean; reason?: string; missingPower: number } {
+  if (sk.isPassive) {
+    return { ok: false, reason: '常駐技能會自動觸發，無需手動點按', missingPower: 0 };
+  }
+  if (state.phase === 'gameover') {
+    return { ok: false, reason: '對戰已結束', missingPower: 0 };
+  }
+  if (state.activeSide !== side) {
+    return { ok: false, reason: '需等待你的回合才能發動', missingPower: 0 };
+  }
+  if (state.phase !== 'main' && state.phase !== 'performance') {
+    return { ok: false, reason: '僅限「主要」或「藝能技」階段發動', missingPower: 0 };
+  }
+  if (
+    state.pendingDeckPick ||
+    state.pendingOppBackTarget ||
+    state.pendingOwnUnitTarget ||
+    state.pendingLifeAttachSide ||
+    state.pendingCenterPromoteSide
+  ) {
+    return { ok: false, reason: '請先完成目前的目標選擇', missingPower: 0 };
+  }
+  const b = state.players[side];
+  const opp = state.players[otherSide(side)];
+  if (sk.oncePerGame && b.oshiSpUsedThisGame) {
+    return { ok: false, reason: '本場對戰已發動過 SP 主推技', missingPower: 0 };
+  }
+  if (!sk.oncePerGame && b.oshiSkillUsedThisTurn) {
+    return { ok: false, reason: '本回合已發動過主推技', missingPower: 0 };
+  }
+  if (b.holoPower.length < sk.cost) {
+    const missing = sk.cost - b.holoPower.length;
+    return { ok: false, reason: `Holo Power 不足（還差 ${missing}⚡）`, missingPower: missing };
+  }
+  if (sk.autoKind === 'swap_opp_center' && (!opp.center || opp.back.length === 0)) {
+    return { ok: false, reason: '對手場上沒有可互換的後台成員', missingPower: 0 };
+  }
+  if (sk.autoKind === 'set_opp_hp_50' && !opp.center) {
+    return { ok: false, reason: '對手中央目前沒有成員', missingPower: 0 };
+  }
+  if (sk.autoKind === 'cheer' && (b.yellDeck.length === 0 || allStageUnits(b).length === 0)) {
+    return { ok: false, reason: '應援牌組已空或場上無成員', missingPower: 0 };
+  }
+  if (
+    sk.autoKind === 'move_yell' &&
+    (allStageUnits(b).length < 2 || !allStageUnits(b).some((u) => u.attachedYells.length > 0))
+  ) {
+    return { ok: false, reason: '需至少 2 位場上成員且有可轉移的應援', missingPower: 0 };
+  }
+  return { ok: true, missingPower: 0 };
+}
+
+export function resolveOwnUnitTarget(state: DuelState, instanceId: string): DuelState {
+  if (!state.pendingOwnUnitTarget) return state;
+  const s = cloneState(state);
+  const pending = s.pendingOwnUnitTarget!;
+  const b = s.players[pending.side];
+  const found = findHolomen(b, instanceId);
+  if (!found) return state;
+  const unit = found.unit;
+
+  if (pending.kind === 'oshi_cheer') {
+    if (b.yellDeck.length === 0) {
+      s.pendingOwnUnitTarget = null;
+      return s;
+    }
+    const y = b.yellDeck.shift()!;
+    unit.attachedYells.push(y);
+    pushLog(
+      s,
+      pending.side,
+      `主推技能充能：將應援「${cardLabel(y)}」附加給「${cardLabel(unit.card)}」！`,
+      'skill'
+    );
+    const nextRem = pending.remainingCount - 1;
+    if (nextRem <= 0 || b.yellDeck.length === 0) {
+      s.pendingOwnUnitTarget = null;
+    } else {
+      const baseTitle = pending.title.split('：')[0];
+      s.pendingOwnUnitTarget = {
+        ...pending,
+        remainingCount: nextRem,
+        title: `${baseTitle}：選擇要充能的角色（剩餘 ${nextRem} 張）`,
+      };
+    }
+    return s;
+  }
+
+  if (pending.kind === 'oshi_heal') {
+    const amt = pending.amount || 20;
+    const before = unit.damage;
+    unit.damage = Math.max(0, unit.damage - amt);
+    pushLog(
+      s,
+      pending.side,
+      `主推技能回復：「${cardLabel(unit.card)}」回復了 ${before - unit.damage} 點傷害！`,
+      'skill'
+    );
+    s.pendingOwnUnitTarget = null;
+    return s;
+  }
+
+  if (pending.kind === 'move_yell_from') {
+    if (unit.attachedYells.length === 0) return state;
+    s.pendingOwnUnitTarget = {
+      side: pending.side,
+      kind: 'move_yell_to',
+      title: `步驟 2/2：選擇要接收「${cardLabel(unit.card)}」應援的目標角色`,
+      remainingCount: 1,
+      sourceInstanceId: unit.instanceId,
+    };
+    return s;
+  }
+
+  if (pending.kind === 'move_yell_to') {
+    if (!pending.sourceInstanceId || unit.instanceId === pending.sourceInstanceId) return state;
+    const srcFound = findHolomen(b, pending.sourceInstanceId);
+    if (!srcFound || srcFound.unit.attachedYells.length === 0) {
+      s.pendingOwnUnitTarget = null;
+      return s;
+    }
+    const y = srcFound.unit.attachedYells.pop()!;
+    unit.attachedYells.push(y);
+    pushLog(
+      s,
+      pending.side,
+      `主推技能轉移應援：將「${cardLabel(y)}」從「${cardLabel(srcFound.unit.card)}」移給「${cardLabel(unit.card)}」！`,
+      'skill'
+    );
+    s.pendingOwnUnitTarget = null;
+    return s;
+  }
+
+  return s;
+}
+
 export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): DuelState {
   if (state.phase !== 'main' && state.phase !== 'performance') return state;
+  const side = state.activeSide;
+  const skPreview = parseOshiSkills(state.players[side].oshi).find(
+    (x) => x.id === skillId && !x.isPassive
+  );
+  if (!skPreview) return state;
+  if (!canActivateOshiSkill(state, side, skPreview).ok) return state;
+
   const s = cloneState(state);
-  const side = s.activeSide;
   const oppSide = otherSide(side);
   const b = s.players[side];
   const opp = s.players[oppSide];
   const skills = parseOshiSkills(b.oshi);
-  const sk = skills.find((x) => x.id === skillId && !x.isPassive);
-  if (!sk) return state;
-  if (sk.oncePerGame && b.oshiSpUsedThisGame) return state;
-  if (!sk.oncePerGame && b.oshiSkillUsedThisTurn) return state;
-  if (b.holoPower.length < sk.cost) return state;
+  const sk = skills.find((x) => x.id === skillId && !x.isPassive)!;
 
   const paid = b.holoPower.splice(0, sk.cost);
   b.archive.push(...paid);
@@ -1714,18 +1869,87 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       u.damage = Math.max(0, u.damage - (sk.autoValue || 50));
     });
     pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：全體成員回復 ${sk.autoValue || 50} HP！`, 'skill');
-  } else if (sk.autoKind === 'heal' && b.center) {
-    b.center.damage = Math.max(0, b.center.damage - (sk.autoValue || 20));
-    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：回復中央傷害！`, 'skill');
+  } else if (sk.autoKind === 'heal') {
+    const amt = sk.autoValue || 20;
+    const damaged = allStageUnits(b).filter((u) => u.damage > 0);
+    if (side === 'player' && damaged.length > 1) {
+      s.pendingOwnUnitTarget = {
+        side: 'player',
+        kind: 'oshi_heal',
+        title: `主推技能【${skName}】：選擇要回復 ${amt} HP 的成員`,
+        remainingCount: 1,
+        amount: amt,
+      };
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：請選擇要回復傷害的成員！`, 'skill');
+    } else {
+      const target = damaged[0] || b.center;
+      if (target) {
+        const before = target.damage;
+        target.damage = Math.max(0, target.damage - amt);
+        pushLog(
+          s,
+          side,
+          `主推技能【${skName}】（-${sk.cost}⚡）：回復「${cardLabel(target.card)}」${before - target.damage} 點傷害！`,
+          'skill'
+        );
+      } else {
+        pushLog(s, side, `發動主推技能【${skName}】（-${sk.cost}⚡ Holo Power）！`, 'skill');
+      }
+    }
   } else if (sk.autoKind === 'cheer' && b.yellDeck.length > 0) {
     const units = allStageUnits(b);
-    let added = 0;
-    for (let i = 0; i < (sk.autoValue || 1) && b.yellDeck.length > 0 && units.length > 0; i++) {
-      const target = b.center || units[0];
-      target.attachedYells.push(b.yellDeck.shift()!);
-      added += 1;
+    const count = Math.min(sk.autoValue || 1, b.yellDeck.length);
+    if (side === 'player' && units.length > 1 && count > 0) {
+      s.pendingOwnUnitTarget = {
+        side: 'player',
+        kind: 'oshi_cheer',
+        title: `主推技能【${skName}】：選擇要充能的角色（剩餘 ${count} 張）`,
+        remainingCount: count,
+      };
+      pushLog(
+        s,
+        side,
+        `主推技能【${skName}】（-${sk.cost}⚡）：請選擇要補充 ${count} 張應援的角色！`,
+        'skill'
+      );
+    } else {
+      let added = 0;
+      for (let i = 0; i < count && b.yellDeck.length > 0 && units.length > 0; i++) {
+        const target = b.center || units[0];
+        target.attachedYells.push(b.yellDeck.shift()!);
+        added += 1;
+      }
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：補充 ${added} 張應援！`, 'skill');
     }
-    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：補充 ${added} 張應援！`, 'skill');
+  } else if (sk.autoKind === 'move_yell') {
+    if (side === 'player') {
+      s.pendingOwnUnitTarget = {
+        side: 'player',
+        kind: 'move_yell_from',
+        title: `主推技能【${skName}】（步驟 1/2）：先選要移出 1 張應援的角色`,
+        remainingCount: 1,
+      };
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：請先選擇要移出應援的角色！`, 'skill');
+    } else {
+      const donor =
+        b.back.find((u) => u.attachedYells.length > 0) ||
+        (b.collab && b.collab.attachedYells.length > 0 ? b.collab : null) ||
+        allStageUnits(b).find((u) => u.attachedYells.length > 0);
+      const receiver =
+        donor && b.center && b.center.instanceId !== donor.instanceId
+          ? b.center
+          : allStageUnits(b).find((u) => donor && u.instanceId !== donor.instanceId);
+      if (donor && receiver) {
+        const y = donor.attachedYells.pop()!;
+        receiver.attachedYells.push(y);
+        pushLog(
+          s,
+          side,
+          `主推技能【${skName}】（-${sk.cost}⚡）：將「${cardLabel(y)}」從「${cardLabel(donor.card)}」移給「${cardLabel(receiver.card)}」！`,
+          'skill'
+        );
+      }
+    }
   } else if (sk.autoKind === 'set_opp_hp_50' && opp.center) {
     const maxHp = getEffectiveMaxHp(opp.center);
     opp.center.damage = Math.max(opp.center.damage, Math.max(0, maxHp - 50));
@@ -1769,7 +1993,13 @@ export function performAttack(
   targetSlot: 'center' | 'collab'
 ): DuelState {
   if (state.phase !== 'performance') return state;
-  if (state.pendingLifeAttachSide || state.pendingCenterPromoteSide || state.pendingDeckPick || state.pendingOppBackTarget) {
+  if (
+    state.pendingLifeAttachSide ||
+    state.pendingCenterPromoteSide ||
+    state.pendingDeckPick ||
+    state.pendingOppBackTarget ||
+    state.pendingOwnUnitTarget
+  ) {
     return state;
   }
   if (isFirstPlayerTurn1(state)) return state;
@@ -1925,7 +2155,13 @@ export function promoteToCenter(state: DuelState, backInstanceId: string): DuelS
 
 export function endTurn(state: DuelState): DuelState {
   if (state.phase === 'gameover' || state.phase === 'setup') return state;
-  if (state.pendingLifeAttachSide || state.pendingCenterPromoteSide || state.pendingDeckPick || state.pendingOppBackTarget) {
+  if (
+    state.pendingLifeAttachSide ||
+    state.pendingCenterPromoteSide ||
+    state.pendingDeckPick ||
+    state.pendingOppBackTarget ||
+    state.pendingOwnUnitTarget
+  ) {
     return state;
   }
   const s = cloneState(state);

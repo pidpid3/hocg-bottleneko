@@ -33,6 +33,7 @@ import {
   autoSetupPlayerAndStart,
   batonPass,
   bloomUnit,
+  canActivateOshiSkill,
   canAddToBack,
   canPlaySupport,
   canUnitBloomWith,
@@ -54,18 +55,21 @@ import {
   promoteToCenter,
   resolveDeckPick,
   resolveOppBackTarget,
+  resolveOwnUnitTarget,
   sandboxAddCheer,
   sandboxAddHoloPower,
   sandboxAdjustDamage,
   sandboxDraw,
 } from '../engine/hocgEngine';
 import {
+  getPassiveOshiGuideZh,
   hasOshiStageSkill,
   parseArts,
   parseBatonPassCost,
   parseOshiSkills,
   parseSupportEffect,
   resolveCardColor,
+  summarizeOshiSkillZh,
 } from '../engine/hocgParser';
 import type { CardRecord, SearchableDeckItem } from '../types';
 import { COLOR_META, displayCardName } from '../utils/format';
@@ -187,6 +191,9 @@ export const AiArenaPage: React.FC = () => {
   const [deckPickSelected, setDeckPickSelected] = useState<number[]>([]);
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
+  const [oshiGuideOpen, setOshiGuideOpen] = useState(false);
+  const [skillToast, setSkillToast] = useState<{ id: number; text: string } | null>(null);
+  const lastSkillToastLogIdRef = useRef<number>(0);
   const logEndRef = useRef<HTMLDivElement | null>(null);
   const mobileLogEndRef = useRef<HTMLDivElement | null>(null);
 
@@ -248,6 +255,20 @@ export const AiArenaPage: React.FC = () => {
     }
   }, [duel?.logs.length, mobileLogOpen]);
 
+  // Show non-blocking callout toast whenever a skill triggers
+  useEffect(() => {
+    if (!duel || duel.turn <= 0 || duel.logs.length === 0) return;
+    const latest = duel.logs[duel.logs.length - 1];
+    if (latest.highlight === 'skill' && latest.id > lastSkillToastLogIdRef.current) {
+      lastSkillToastLogIdRef.current = latest.id;
+      setSkillToast({ id: latest.id, text: latest.text });
+      const timer = window.setTimeout(() => {
+        setSkillToast((cur) => (cur?.id === latest.id ? null : cur));
+      }, 3400);
+      return () => window.clearTimeout(timer);
+    }
+  }, [duel?.logs.length, duel?.turn]);
+
   // Reset deckPick checkbox state whenever a new pendingDeckPick arrives
   useEffect(() => {
     setDeckPickSelected([]);
@@ -261,7 +282,8 @@ export const AiArenaPage: React.FC = () => {
       duel.pendingLifeAttachSide === 'player' ||
       duel.pendingCenterPromoteSide === 'player' ||
       duel.pendingDeckPick?.side === 'player' ||
-      duel.pendingOppBackTarget?.side === 'player'
+      duel.pendingOppBackTarget?.side === 'player' ||
+      duel.pendingOwnUnitTarget?.side === 'player'
     ) {
       return;
     }
@@ -337,6 +359,9 @@ export const AiArenaPage: React.FC = () => {
       setPendingCollabMode(false);
       setMobileLogOpen(false);
       setSandboxOpen(false);
+      setOshiGuideOpen(false);
+      setSkillToast(null);
+      lastSkillToastLogIdRef.current = 0;
     } catch (e) {
       notify(`啟動對戰失敗：${e instanceof Error ? e.message : String(e)}`);
     } finally {
@@ -356,6 +381,9 @@ export const AiArenaPage: React.FC = () => {
     setPendingCollabMode(false);
     setMobileLogOpen(false);
     setSandboxOpen(false);
+    setOshiGuideOpen(false);
+    setSkillToast(null);
+    lastSkillToastLogIdRef.current = 0;
   };
 
   const handleExitToLobby = () => {
@@ -370,6 +398,9 @@ export const AiArenaPage: React.FC = () => {
     setPendingCollabMode(false);
     setMobileLogOpen(false);
     setSandboxOpen(false);
+    setOshiGuideOpen(false);
+    setSkillToast(null);
+    lastSkillToastLogIdRef.current = 0;
   };
 
   // --- Computed helpers for live board ---
@@ -384,7 +415,8 @@ export const AiArenaPage: React.FC = () => {
         (duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard) ||
         duel.pendingLifeAttachSide === 'player' ||
         duel.pendingCenterPromoteSide === 'player' ||
-        duel.pendingOppBackTarget?.side === 'player')
+        duel.pendingOppBackTarget?.side === 'player' ||
+        duel.pendingOwnUnitTarget?.side === 'player')
   );
 
   const canPlayHandCard = (index: number): boolean => {
@@ -411,14 +443,8 @@ export const AiArenaPage: React.FC = () => {
 
   const canUseAnyOshiSkill = useMemo(() => {
     if (!duel || !isPlayerTurn) return false;
-    if (duel.phase !== 'main' && duel.phase !== 'performance') return false;
     const p = duel.players.player;
-    return parseOshiSkills(p.oshi).some(
-      (sk) =>
-        !sk.isPassive &&
-        p.holoPower.length >= sk.cost &&
-        !(sk.oncePerGame ? p.oshiSpUsedThisGame : p.oshiSkillUsedThisTurn)
-    );
+    return parseOshiSkills(p.oshi).some((sk) => canActivateOshiSkill(duel, 'player', sk).ok);
   }, [duel, isPlayerTurn]);
 
   const clearPendingModes = () => {
@@ -432,6 +458,20 @@ export const AiArenaPage: React.FC = () => {
     if (!duel) return;
 
     if (side === 'player') {
+      if (duel.pendingOwnUnitTarget?.side === 'player') {
+        const pt = duel.pendingOwnUnitTarget;
+        if (pt.kind === 'move_yell_from' && unit.attachedYells.length === 0) return;
+        if (pt.kind === 'move_yell_to' && unit.instanceId === pt.sourceInstanceId) return;
+        if (
+          pt.kind === 'oshi_heal' &&
+          allStageUnits(duel.players.player).some((u) => u.damage > 0) &&
+          unit.damage === 0
+        ) {
+          return;
+        }
+        setDuel(resolveOwnUnitTarget(duel, unit.instanceId));
+        return;
+      }
       if (duel.pendingLifeAttachSide === 'player') {
         setDuel(attachPendingLifeCard(duel, unit.instanceId));
         return;
@@ -970,8 +1010,34 @@ export const AiArenaPage: React.FC = () => {
     playerSlotEntries.push({ side: 'player', unit: u, slotLabel: `後${i + 1}` })
   );
 
+  const bloomableHandEntries =
+    isPlayerTurn && duel.phase === 'main' && pBoard.turnsTaken >= 2
+      ? pBoard.hand
+          .map((card, index) => ({ card, index }))
+          .filter(
+            ({ card }) =>
+              card.card_type === 'ホロメン' &&
+              (card.bloom_stage === '1st' || card.bloom_stage === '2nd') &&
+              allStageUnits(pBoard).some((u) => canUnitBloomWith(duel, 'player', u, card))
+          )
+      : [];
+
   const targetCandidates: { side: Side; unit: StageHolomen; slotLabel: string }[] = (() => {
     if (!isTargetingMode) return [];
+    if (duel.pendingOwnUnitTarget?.side === 'player') {
+      const pt = duel.pendingOwnUnitTarget;
+      if (pt.kind === 'oshi_cheer') return playerSlotEntries;
+      if (pt.kind === 'oshi_heal') {
+        const damaged = playerSlotEntries.filter((e) => e.unit.damage > 0);
+        return damaged.length > 0 ? damaged : playerSlotEntries;
+      }
+      if (pt.kind === 'move_yell_from') {
+        return playerSlotEntries.filter((e) => e.unit.attachedYells.length > 0);
+      }
+      if (pt.kind === 'move_yell_to') {
+        return playerSlotEntries.filter((e) => e.unit.instanceId !== pt.sourceInstanceId);
+      }
+    }
     if (duel.pendingOppBackTarget?.side === 'player') {
       return aiBoard.back.map((u, i) => ({ side: 'ai' as Side, unit: u, slotLabel: `敵後${i + 1}` }));
     }
@@ -1002,6 +1068,9 @@ export const AiArenaPage: React.FC = () => {
 
   const statusBanner = (() => {
     if (duel.phase === 'gameover') return `對戰結束：${duel.winReason}`;
+    if (duel.pendingOwnUnitTarget?.side === 'player') {
+      return `步驟引導：${duel.pendingOwnUnitTarget.title}`;
+    }
     if (duel.pendingOppBackTarget?.side === 'player') {
       return duel.pendingOppBackTarget.title;
     }
@@ -1124,6 +1193,319 @@ export const AiArenaPage: React.FC = () => {
     );
   };
 
+  const isOwnUnitTargetCandidate = (unitId: string): boolean => {
+    if (duel.pendingOwnUnitTarget?.side !== 'player') return false;
+    return targetCandidates.some((c) => c.side === 'player' && c.unit.instanceId === unitId);
+  };
+
+  const renderOshiSkillCards = (isMobileSheet: boolean) => {
+    const touchCls = isMobileSheet ? 'min-h-[46px] text-sm' : 'py-2 text-xs';
+    const passiveGuide = getPassiveOshiGuideZh(pBoard.oshi);
+    const allSkills = parseOshiSkills(pBoard.oshi);
+    const activeSkills = allSkills.filter((sk) => !sk.isPassive);
+    const passiveSkills = allSkills.filter((sk) => sk.isPassive);
+
+    return (
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-mono font-bold">
+            <Zap className="w-3 h-3" />
+            目前 {pBoard.holoPower.length}⚡
+          </span>
+          <span className="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/30 font-bold">
+            階段：{PHASE_SHORT[duel.phase]}
+          </span>
+          {!isPlayerTurn && (
+            <span className="px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/35 font-bold">
+              對手回合
+            </span>
+          )}
+        </div>
+
+        {passiveGuide && (
+          <div className="p-3 rounded-xl bg-violet-950/50 border border-violet-400/45 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="px-1.5 py-0.5 rounded bg-violet-500/30 text-violet-100 text-[10px] font-bold">
+                常駐 · {passiveGuide.timing}
+              </span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  pBoard.stageSkillUsedThisTurn
+                    ? 'bg-emerald-500/25 text-emerald-200'
+                    : passiveGuide.automated
+                      ? 'bg-sky-500/20 text-sky-200'
+                      : 'bg-amber-500/20 text-amber-200'
+                }`}
+              >
+                {pBoard.stageSkillUsedThisTurn
+                  ? '本回合已觸發'
+                  : passiveGuide.automated
+                    ? '自動監聽中'
+                    : '需沙盒輔助'}
+              </span>
+            </div>
+            <div className="text-xs font-bold text-white leading-snug">{passiveGuide.summary}</div>
+            {passiveSkills.map((psk, idx) => (
+              <div
+                key={idx}
+                className="text-[10.5px] text-slate-300/90 whitespace-pre-wrap leading-relaxed pt-1 border-t border-violet-400/20"
+              >
+                {showTranslation ? psk.effectZh || psk.effectJp : psk.effectJp || psk.effectZh}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeSkills.map((sk, i) => {
+          const check = canActivateOshiSkill(duel, 'player', sk);
+          const enoughPower = pBoard.holoPower.length >= sk.cost;
+          const summary = summarizeOshiSkillZh(sk);
+          return (
+            <div
+              key={`${sk.id}-${i}`}
+              className={`p-3 rounded-xl border space-y-2 ${
+                check.ok
+                  ? 'bg-sky-950/45 border-sky-400/60 shadow-[0_0_14px_rgba(56,189,248,0.16)]'
+                  : 'bg-bn-rail border-slate-700/60'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 space-y-1">
+                  <div className="text-xs font-extrabold text-sky-100 flex items-center gap-1 flex-wrap">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    <span className="truncate">{showTranslation ? sk.nameZh || sk.nameJp : sk.nameJp}</span>
+                    <span className="px-1.5 py-0.2 rounded bg-violet-500/25 text-violet-200 border border-violet-400/35 text-[9.5px] font-bold">
+                      {sk.oncePerGame ? 'SP 整場1次' : '每回合1次'}
+                    </span>
+                  </div>
+                </div>
+                <span
+                  className={`font-mono text-[11px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
+                    enoughPower
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35'
+                      : 'bg-rose-500/20 text-rose-200 border border-rose-400/35'
+                  }`}
+                >
+                  需 {sk.cost}⚡
+                </span>
+              </div>
+
+              <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/30 text-[11px] font-semibold text-amber-100">
+                效果預覽：{summary}
+              </div>
+
+              <div className="text-[11px] text-bn-muted whitespace-pre-wrap leading-relaxed">
+                {showTranslation ? sk.effectZh || sk.effectJp : sk.effectJp || sk.effectZh}
+              </div>
+
+              <button
+                onClick={() => {
+                  setDuel(activateOshiSkill(duel, sk.id));
+                  setOshiGuideOpen(false);
+                  if (isMobileSheet) setSelection(null);
+                }}
+                disabled={!check.ok}
+                className={`w-full ${touchCls} px-3 rounded-xl font-extrabold transition ${
+                  check.ok
+                    ? 'bg-gradient-to-r from-sky-400 to-violet-400 text-bn-rail hover:brightness-110 active:scale-[0.99]'
+                    : 'bg-bn-surface/70 border border-slate-600/60 text-slate-300 cursor-not-allowed'
+                }`}
+              >
+                {check.ok ? `✨ 立即發動（消耗 ${sk.cost}⚡）` : check.reason || '目前無法發動'}
+              </button>
+            </div>
+          );
+        })}
+
+        {allSkills.length === 0 && (
+          <div className="p-3 rounded-xl bg-bn-rail border border-slate-700/60 text-xs text-bn-muted text-center">
+            此主推卡暫無可解析的技能說明
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderGuidedPerformancePanel = (compact: boolean) => {
+    if (duel.phase !== 'performance' || !isPlayerTurn || isTargetingMode || duel.pendingDeckPick) {
+      return null;
+    }
+    const frontUnits: { slot: 'center' | 'collab'; label: string; unit: StageHolomen }[] = [];
+    if (pBoard.center) frontUnits.push({ slot: 'center', label: '中央', unit: pBoard.center });
+    if (pBoard.collab) frontUnits.push({ slot: 'collab', label: '連動', unit: pBoard.collab });
+
+    const tgt = aiBoard[attackTargetSlot] || aiBoard.center || aiBoard.collab;
+    const anyCanAttack =
+      Boolean(tgt) &&
+      frontUnits.some(({ unit }) =>
+        parseArts(unit.card).some((art) => canUnitUseArt(duel, 'player', unit, art).ok)
+      );
+
+    return (
+      <div className="space-y-2">
+        {/* Target Bar + Quick Oshi Skill */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-[11px] font-bold text-rose-200">🎯 攻擊目標：</span>
+            {aiBoard.center && (
+              <button
+                onClick={() => setAttackTargetSlot('center')}
+                className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-bold transition ${
+                  attackTargetSlot === 'center'
+                    ? 'bg-rose-500 text-white shadow'
+                    : 'bg-bn-rail border border-slate-600 text-slate-300'
+                }`}
+              >
+                中央 HP {Math.max(0, getEffectiveMaxHp(aiBoard.center) - aiBoard.center.damage)}
+              </button>
+            )}
+            {aiBoard.collab && (
+              <button
+                onClick={() => setAttackTargetSlot('collab')}
+                className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-bold transition ${
+                  attackTargetSlot === 'collab'
+                    ? 'bg-rose-500 text-white shadow'
+                    : 'bg-bn-rail border border-slate-600 text-slate-300'
+                }`}
+              >
+                連動 HP {Math.max(0, getEffectiveMaxHp(aiBoard.collab) - aiBoard.collab.damage)}
+              </button>
+            )}
+          </div>
+          {canUseAnyOshiSkill && (
+            <button
+              onClick={() => setOshiGuideOpen(true)}
+              className="min-h-[30px] px-2.5 rounded-lg bg-gradient-to-r from-amber-400/90 to-violet-400/90 text-bn-rail text-[11px] font-extrabold animate-pulse shrink-0"
+            >
+              ✨ 攻擊前可發動主推技！
+            </button>
+          )}
+        </div>
+
+        {/* Ready Art Cards */}
+        {frontUnits.length === 0 ? (
+          <div className="text-xs text-slate-300 py-2 text-center">
+            前場沒有可攻擊的成員，請結束回合。
+          </div>
+        ) : (
+          <div
+            className={`flex gap-2 overflow-x-auto pb-0.5 ${
+              compact ? 'snap-x snap-mandatory' : 'flex-wrap'
+            }`}
+          >
+            {frontUnits.map(({ slot, label, unit }) => {
+              const arts = parseArts(unit.card);
+              return (
+                <div
+                  key={unit.instanceId}
+                  className={`${
+                    compact ? 'snap-start shrink-0 min-w-[235px] max-w-[280px]' : 'flex-1 min-w-[220px]'
+                  } p-2 rounded-xl bg-bn-rail/90 border border-slate-700/70 space-y-1.5`}
+                >
+                  <div className="flex items-center gap-1.5">
+                    {unit.card.primary_image_url && (
+                      <img
+                        src={unit.card.primary_image_url}
+                        className="w-6 h-8 rounded object-cover border border-slate-500 shrink-0"
+                      />
+                    )}
+                    <span className="px-1.5 py-0.2 rounded bg-sky-500/25 text-sky-200 text-[9.5px] font-bold shrink-0">
+                      {label}
+                    </span>
+                    <span className="text-[11px] font-bold text-white truncate">
+                      {displayCardName(unit.card, showTranslation)}
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    {arts.map((art, artIdx) => {
+                      const useCheck = canUnitUseArt(duel, 'player', unit, art);
+                      const dmgCalc = tgt
+                        ? computeUnitArtDamage(duel, 'player', unit, art, tgt)
+                        : { total: art.damage, tokkouApplied: false, stageSkillBonus: 0 };
+                      const targetRemHp = tgt
+                        ? Math.max(0, getEffectiveMaxHp(tgt) - tgt.damage)
+                        : 9999;
+                      const isLethal = Boolean(tgt && dmgCalc.total >= targetRemHp);
+                      return (
+                        <button
+                          key={artIdx}
+                          disabled={!useCheck.ok || !tgt}
+                          onClick={() =>
+                            setDuel(performAttack(duel, slot, artIdx, attackTargetSlot))
+                          }
+                          className={`w-full min-h-[42px] px-2.5 py-1.5 rounded-lg border text-left transition active:scale-[0.98] ${
+                            useCheck.ok && tgt
+                              ? 'bg-gradient-to-r from-rose-500/25 to-amber-500/20 border-rose-400/55 hover:border-rose-300'
+                              : 'bg-bn-surface/50 border-slate-700/60 opacity-50 cursor-not-allowed'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11.5px] font-extrabold text-white truncate">
+                              {showTranslation ? art.nameZh || art.nameJp : art.nameJp}
+                            </span>
+                            <span className="font-mono text-xs font-extrabold text-amber-300 shrink-0">
+                              {dmgCalc.total}
+                              {dmgCalc.stageSkillBonus > 0 && (
+                                <span className="text-violet-300 ml-1 text-[9.5px]">
+                                  常駐+{dmgCalc.stageSkillBonus}
+                                </span>
+                              )}
+                              {dmgCalc.tokkouApplied && (
+                                <span className="text-rose-300 ml-1 text-[9.5px]">弱點+50!</span>
+                              )}
+                              {isLethal && (
+                                <span className="ml-1 px-1 rounded bg-rose-500 text-white text-[9px]">
+                                  擊倒!
+                                </span>
+                              )}
+                            </span>
+                          </div>
+                          <div className="flex items-center flex-wrap gap-1 mt-0.5">
+                            {art.cost.map((c, ci) => (
+                              <span
+                                key={ci}
+                                className={`w-2.5 h-2.5 rounded-full border border-white/40 ${COLOR_META[c]?.dot || 'bg-zinc-400'}`}
+                              />
+                            ))}
+                            <span className="text-[10px] text-slate-200 ml-0.5">
+                              {useCheck.isExtraTowaArt
+                                ? '常駐連擊：可再攻擊！'
+                                : useCheck.ok
+                                  ? '點擊發動攻擊'
+                                  : useCheck.reason || '無法攻擊'}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {!anyCanAttack && (
+          <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-sky-500/15 border border-sky-400/40">
+            <span className="text-[11px] font-semibold text-sky-100">
+              本回合前場皆已行動完畢 → 點擊「結束回合」
+            </span>
+            <button
+              onClick={() => {
+                clearPendingModes();
+                setSelection(null);
+                setDuel(endTurn(duel));
+              }}
+              className="min-h-[34px] px-3 rounded-lg bg-sky-400 text-bn-rail text-xs font-extrabold shrink-0"
+            >
+              結束回合
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   const renderPrimaryStageAction = (mobileCompact: boolean) => {
     const btnSize = mobileCompact ? 'min-h-[40px] px-3 text-xs' : 'px-3.5 py-1.5 text-xs';
     if (isTargetingMode) {
@@ -1187,8 +1569,22 @@ export const AiArenaPage: React.FC = () => {
     }
 
     if (isPlayerTurn && duel.phase === 'main') {
+      const hasAnyOshiSkill = Boolean(pBoard.oshi && parseOshiSkills(pBoard.oshi).length > 0);
       return (
         <div className="flex items-center gap-1.5 shrink-0">
+          {hasAnyOshiSkill && (
+            <button
+              onClick={() => setOshiGuideOpen(true)}
+              className={`${btnSize} flex items-center gap-1 rounded-xl font-bold whitespace-nowrap ${
+                canUseAnyOshiSkill
+                  ? 'bg-gradient-to-r from-amber-400 to-violet-400 text-bn-rail animate-pulse shadow'
+                  : 'bg-violet-500/20 border border-violet-400/45 text-violet-100'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              {canUseAnyOshiSkill ? '主推技(可用!)' : `主推技 ⚡${pBoard.holoPower.length}`}
+            </button>
+          )}
           {canQuickCollab && (
             <button
               onClick={() => {
@@ -1196,7 +1592,7 @@ export const AiArenaPage: React.FC = () => {
                 setSelection(null);
                 setPendingCollabMode(true);
               }}
-              className={`${btnSize} flex items-center gap-1 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/60 text-sky-100 font-bold`}
+              className={`${btnSize} flex items-center gap-1 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/60 text-sky-100 font-bold whitespace-nowrap`}
             >
               <Zap className="w-3.5 h-3.5 text-amber-300" />
               連動存能
@@ -1205,10 +1601,44 @@ export const AiArenaPage: React.FC = () => {
           <button
             onClick={() => {
               clearPendingModes();
-              setSelection(null);
-              setDuel(enterPerformancePhase(duel));
+              const nextDuel = enterPerformancePhase(duel);
+              setDuel(nextDuel);
+              if (nextDuel.phase === 'performance') {
+                const centerReady =
+                  nextDuel.players.player.center &&
+                  parseArts(nextDuel.players.player.center.card).some(
+                    (a) =>
+                      canUnitUseArt(
+                        nextDuel,
+                        'player',
+                        nextDuel.players.player.center!,
+                        a
+                      ).ok
+                  );
+                const collabReady =
+                  nextDuel.players.player.collab &&
+                  parseArts(nextDuel.players.player.collab.card).some(
+                    (a) =>
+                      canUnitUseArt(
+                        nextDuel,
+                        'player',
+                        nextDuel.players.player.collab!,
+                        a
+                      ).ok
+                  );
+                const pickUnit = centerReady
+                  ? nextDuel.players.player.center
+                  : collabReady
+                    ? nextDuel.players.player.collab
+                    : nextDuel.players.player.center || nextDuel.players.player.collab;
+                setSelection(
+                  pickUnit ? { kind: 'unit', side: 'player', instanceId: pickUnit.instanceId } : null
+                );
+              } else {
+                setSelection(null);
+              }
             }}
-            className={`${btnSize} flex items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-bn-rail font-extrabold shadow shrink-0`}
+            className={`${btnSize} flex items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-bn-rail font-extrabold shadow shrink-0 whitespace-nowrap`}
           >
             {isTurn1First ? '結束回合' : '藝能技'}
             {!isTurn1First && <ChevronRight className="w-3.5 h-3.5" />}
@@ -1218,18 +1648,38 @@ export const AiArenaPage: React.FC = () => {
     }
 
     if (isPlayerTurn && duel.phase === 'performance') {
+      const hasAnyOshiSkill = Boolean(pBoard.oshi && parseOshiSkills(pBoard.oshi).length > 0);
       return (
-        <button
-          onClick={() => {
-            clearPendingModes();
-            setSelection(null);
-            setDuel(endTurn(duel));
-          }}
-          disabled={Boolean(duel.pendingLifeAttachSide || duel.pendingCenterPromoteSide)}
-          className={`${btnSize} rounded-xl bg-sky-400 hover:bg-sky-300 text-bn-rail font-extrabold shadow disabled:opacity-40 shrink-0`}
-        >
-          結束回合
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {hasAnyOshiSkill && (
+            <button
+              onClick={() => setOshiGuideOpen(true)}
+              className={`${btnSize} flex items-center gap-1 rounded-xl font-bold whitespace-nowrap ${
+                canUseAnyOshiSkill
+                  ? 'bg-gradient-to-r from-amber-400 to-violet-400 text-bn-rail animate-pulse shadow'
+                  : 'bg-violet-500/20 border border-violet-400/45 text-violet-100'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              {canUseAnyOshiSkill ? '主推技(可用!)' : `主推技 ⚡${pBoard.holoPower.length}`}
+            </button>
+          )}
+          <button
+            onClick={() => {
+              clearPendingModes();
+              setSelection(null);
+              setDuel(endTurn(duel));
+            }}
+            disabled={Boolean(
+              duel.pendingLifeAttachSide ||
+                duel.pendingCenterPromoteSide ||
+                duel.pendingOwnUnitTarget
+            )}
+            className={`${btnSize} rounded-xl bg-sky-400 hover:bg-sky-300 text-bn-rail font-extrabold shadow disabled:opacity-40 shrink-0 whitespace-nowrap`}
+          >
+            結束回合
+          </button>
+        </div>
       );
     }
 
@@ -1288,23 +1738,46 @@ export const AiArenaPage: React.FC = () => {
                     </button>
                   )}
                 {(selectedHandCard.bloom_stage === '1st' ||
-                  selectedHandCard.bloom_stage === '2nd') && (
-                  <button
-                    onClick={() => {
-                      setPendingBloomHandIdx(selection.index);
-                      if (isMobileSheet) setSelection(null);
-                    }}
-                    disabled={
-                      pBoard.turnsTaken <= 1 ||
-                      !allStageUnits(pBoard).some((u) =>
-                        canUnitBloomWith(duel, 'player', u, selectedHandCard)
-                      )
-                    }
-                    className={`flex-1 ${touchCls} rounded-xl bg-gradient-to-r from-violet-400 to-sky-400 text-bn-rail font-extrabold disabled:opacity-40`}
-                  >
-                    {pBoard.turnsTaken <= 1 ? '雙方第 1 回合不可綻放' : '綻放升級 (Bloom)'}
-                  </button>
-                )}
+                  selectedHandCard.bloom_stage === '2nd') &&
+                  (() => {
+                    const validBloomTargets = allStageUnits(pBoard).filter((u) =>
+                      canUnitBloomWith(duel, 'player', u, selectedHandCard)
+                    );
+                    const canBloomNow = pBoard.turnsTaken > 1 && validBloomTargets.length > 0;
+                    return (
+                      <div className="flex-1 space-y-1.5">
+                        {canBloomNow && (
+                          <div className="text-[10.5px] text-violet-200 bg-violet-500/10 border border-violet-400/30 rounded-lg px-2.5 py-1">
+                            可綻放目標：
+                            {validBloomTargets
+                              .map((u) => displayCardName(u.card, showTranslation))
+                              .join('、')}
+                          </div>
+                        )}
+                        <button
+                          onClick={() => {
+                            if (validBloomTargets.length === 1) {
+                              setDuel(
+                                bloomUnit(duel, selection.index, validBloomTargets[0].instanceId)
+                              );
+                              setSelection(null);
+                            } else {
+                              setPendingBloomHandIdx(selection.index);
+                              if (isMobileSheet) setSelection(null);
+                            }
+                          }}
+                          disabled={!canBloomNow}
+                          className={`w-full ${touchCls} rounded-xl bg-gradient-to-r from-violet-400 to-sky-400 text-bn-rail font-extrabold disabled:opacity-40`}
+                        >
+                          {pBoard.turnsTaken <= 1
+                            ? '雙方第 1 回合不可綻放'
+                            : validBloomTargets.length === 1
+                              ? `綻放升級 → ${displayCardName(validBloomTargets[0].card, showTranslation)}`
+                              : '綻放升級 (Bloom)'}
+                        </button>
+                      </div>
+                    );
+                  })()}
               </div>
             )}
 
@@ -1515,52 +1988,8 @@ export const AiArenaPage: React.FC = () => {
         )}
 
         {/* Oshi Skill buttons */}
-        {selection?.kind === 'oshi' && selection.side === 'player' && (
-          <div className="space-y-2">
-            {parseOshiSkills(pBoard.oshi).map((sk, i) => (
-              <div
-                key={i}
-                className="p-3 rounded-xl bg-bn-rail border border-slate-700/60 space-y-2"
-              >
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-sky-200 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {showTranslation ? sk.nameZh || sk.nameJp : sk.nameJp}
-                  </span>
-                  {!sk.isPassive && (
-                    <span className="font-mono text-amber-300">HPwr -{sk.cost}</span>
-                  )}
-                </div>
-                <div className="text-[11px] text-bn-muted whitespace-pre-wrap leading-relaxed">
-                  {showTranslation ? sk.effectZh || sk.effectJp : sk.effectJp || sk.effectZh}
-                </div>
-                {!sk.isPassive &&
-                  isPlayerTurn &&
-                  (duel.phase === 'main' || duel.phase === 'performance') && (
-                    <button
-                      onClick={() => {
-                        setDuel(activateOshiSkill(duel, sk.id));
-                        if (isMobileSheet) setSelection(null);
-                      }}
-                      disabled={
-                        pBoard.holoPower.length < sk.cost ||
-                        (sk.oncePerGame
-                          ? pBoard.oshiSpUsedThisGame
-                          : pBoard.oshiSkillUsedThisTurn)
-                      }
-                      className={`w-full ${touchCls} rounded-xl bg-gradient-to-r from-sky-400 to-violet-400 text-bn-rail font-extrabold disabled:opacity-40`}
-                    >
-                      {sk.oncePerGame && pBoard.oshiSpUsedThisGame
-                        ? '本場已發動'
-                        : !sk.oncePerGame && pBoard.oshiSkillUsedThisTurn
-                          ? '本回合已發動'
-                          : `發動${sk.id === 'sp' ? ' SP ' : ' '}主推技能`}
-                    </button>
-                  )}
-              </div>
-            ))}
-          </div>
-        )}
+        {selection?.kind === 'oshi' && selection.side === 'player' &&
+          renderOshiSkillCards(isMobileSheet)}
       </>
     );
   };
@@ -1774,7 +2203,19 @@ export const AiArenaPage: React.FC = () => {
       {/* Main Arena Split */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-2.5 md:gap-3 items-start pb-[170px] lg:pb-0">
         {/* Left: Duel Mat */}
-        <div className="lg:col-span-8 space-y-2">
+        <div className="lg:col-span-8 space-y-2 relative">
+          {/* Non-blocking Floating Skill Activation Toast */}
+          {skillToast && (
+            <div className="sticky top-2 z-30 flex justify-center pointer-events-none px-2 -mb-2">
+              <button
+                onClick={() => setSkillToast(null)}
+                className="pointer-events-auto max-w-full flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-950/95 via-sky-950/95 to-violet-950/95 border border-amber-300/70 shadow-[0_8px_28px_rgba(139,92,246,0.45)] text-xs font-bold text-amber-100 backdrop-blur-md active:scale-95 transition"
+              >
+                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                <span className="truncate">{skillToast.text}</span>
+              </button>
+            </div>
+          )}
           {/* AI Half */}
           <div className="rounded-2xl bg-gradient-to-b from-violet-950/35 to-bn-rail/80 border border-violet-500/25 p-2 sm:p-3 space-y-2">
             <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-[11px]">
@@ -1861,8 +2302,29 @@ export const AiArenaPage: React.FC = () => {
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="text-[11px] sm:text-xs font-semibold text-sky-100 flex-1 min-w-0 leading-snug">
-                {statusBanner}
+              <div className="text-[11px] sm:text-xs font-semibold text-sky-100 flex-1 min-w-0 leading-snug flex items-center gap-2 flex-wrap">
+                <span>{statusBanner}</span>
+                {bloomableHandEntries.length > 0 && !isTargetingMode && (
+                  <button
+                    onClick={() => {
+                      const first = bloomableHandEntries[0];
+                      const validTargets = allStageUnits(pBoard).filter((u) =>
+                        canUnitBloomWith(duel, 'player', u, first.card)
+                      );
+                      if (bloomableHandEntries.length === 1 && validTargets.length > 1) {
+                        clearPendingModes();
+                        setSelection(null);
+                        setPendingBloomHandIdx(first.index);
+                      } else {
+                        clearPendingModes();
+                        setSelection({ kind: 'hand', index: first.index });
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-500/30 hover:bg-violet-500/45 border border-violet-300/60 text-violet-100 text-[10.5px] font-bold transition shrink-0"
+                  >
+                    🌸 可綻放 ({bloomableHandEntries.length})
+                  </button>
+                )}
               </div>
               <div className="hidden lg:flex items-center gap-2 shrink-0">
                 {renderPrimaryStageAction(false)}
@@ -1873,6 +2335,9 @@ export const AiArenaPage: React.FC = () => {
             </div>
             {isTargetingMode && (
               <div className="hidden lg:block">{renderTargetQuickPicker(false)}</div>
+            )}
+            {duel.phase === 'performance' && isPlayerTurn && !isTargetingMode && !duel.pendingDeckPick && (
+              <div className="hidden lg:block">{renderGuidedPerformancePanel(false)}</div>
             )}
           </div>
 
@@ -1889,6 +2354,7 @@ export const AiArenaPage: React.FC = () => {
                   pBoard.collab &&
                     ((duel.phase === 'cheer' && isPlayerTurn) ||
                       duel.pendingLifeAttachSide === 'player' ||
+                      isOwnUnitTargetCandidate(pBoard.collab.instanceId) ||
                       pendingEquipHandIdx !== null ||
                       (pendingBloomHandIdx !== null &&
                         canUnitBloomWith(
@@ -1908,6 +2374,7 @@ export const AiArenaPage: React.FC = () => {
                   pBoard.center &&
                     ((duel.phase === 'cheer' && isPlayerTurn) ||
                       duel.pendingLifeAttachSide === 'player' ||
+                      isOwnUnitTargetCandidate(pBoard.center.instanceId) ||
                       pendingEquipHandIdx !== null ||
                       (pendingBloomHandIdx !== null &&
                         canUnitBloomWith(
@@ -1932,6 +2399,7 @@ export const AiArenaPage: React.FC = () => {
                   u &&
                     ((duel.phase === 'cheer' && isPlayerTurn) ||
                       duel.pendingLifeAttachSide === 'player' ||
+                      isOwnUnitTargetCandidate(u.instanceId) ||
                       (promoteIds && promoteIds.has(u.instanceId)) ||
                       pendingBatonMode ||
                       (pendingCollabMode && !u.rested) ||
@@ -1951,7 +2419,13 @@ export const AiArenaPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2 text-[10.5px] sm:text-[11px] px-0.5">
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <button
-                  onClick={() => setSelection({ kind: 'oshi', side: 'player' })}
+                  onClick={() => {
+                    if (window.innerWidth < 1024) {
+                      setOshiGuideOpen(true);
+                    } else {
+                      setSelection({ kind: 'oshi', side: 'player' });
+                    }
+                  }}
                   className={`flex items-center gap-1.5 min-w-0 rounded-lg pr-1.5 transition ${
                     canUseAnyOshiSkill
                       ? 'ring-2 ring-amber-400/80 bg-amber-500/10'
@@ -2055,7 +2529,9 @@ export const AiArenaPage: React.FC = () => {
               <>
                 {renderCardDetails(displayCardForDesktop)}
                 <div className="pt-2 border-t border-slate-700/50">
-                  {renderActionButtons(false)}
+                  {selection === null && pBoard.oshi
+                    ? renderOshiSkillCards(false)
+                    : renderActionButtons(false)}
                 </div>
               </>
             ) : (
@@ -2119,10 +2595,20 @@ export const AiArenaPage: React.FC = () => {
             </div>
             {renderTargetQuickPicker(true)}
           </div>
+        ) : duel.phase === 'performance' && isPlayerTurn && !duel.pendingDeckPick ? (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="text-[11px] font-extrabold text-amber-200 truncate">
+                ⚔️ 藝能技攻擊面板
+              </div>
+              {renderPrimaryStageAction(true)}
+            </div>
+            {renderGuidedPerformancePanel(true)}
+          </div>
         ) : (
           <>
-            <div className="flex items-center justify-between gap-2 px-1">
-              <div className="text-[10.5px] text-bn-muted truncate">
+            <div className="flex items-center justify-between gap-2 px-1 overflow-x-auto">
+              <div className="text-[10.5px] text-bn-muted shrink-0">
                 手牌 {pBoard.hand.length} · 綠框可出
               </div>
               {!isTargetingMode && renderPrimaryStageAction(true)}
@@ -2359,6 +2845,49 @@ export const AiArenaPage: React.FC = () => {
                   ? `確認棄置 (${deckPickSelected.length})`
                   : `確認選擇 (${deckPickSelected.length})`}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Guided Oshi Skill Command Modal (Desktop & Mobile) */}
+      {oshiGuideOpen && pBoard.oshi && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setOshiGuideOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg max-h-[85dvh] rounded-t-3xl sm:rounded-3xl bg-bn-rail border-t sm:border border-violet-400/50 shadow-2xl flex flex-col overflow-hidden"
+            style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                {pBoard.oshi.primary_image_url && (
+                  <img
+                    src={pBoard.oshi.primary_image_url}
+                    className="w-9 h-12 rounded-lg object-cover border border-violet-400/60 shrink-0"
+                  />
+                )}
+                <div className="min-w-0">
+                  <div className="text-xs font-extrabold text-violet-200 flex items-center gap-1">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    主推技能指揮面板
+                  </div>
+                  <div className="text-sm font-extrabold text-white truncate">
+                    {displayCardName(pBoard.oshi, showTranslation)}
+                  </div>
+                </div>
+              </div>
+              <button
+                onClick={() => setOshiGuideOpen(false)}
+                className="p-1.5 rounded-full bg-bn-surface text-bn-muted hover:text-white shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4">
+              {renderOshiSkillCards(true)}
             </div>
           </div>
         </div>

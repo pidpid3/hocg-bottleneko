@@ -1126,6 +1126,75 @@ export function hasOshiStageSkill(oshi: CardRecord | null | undefined): boolean 
   return /推しステージスキル/.test(`${oshi.oshi_skill_jp || ''}\n${oshi.oshi_sp_skill_jp || ''}`);
 }
 
+export function summarizeOshiSkillZh(sk: ParsedOshiSkill): string {
+  if (sk.isPassive) return '常駐主推技（滿足條件時自動觸發）';
+  switch (sk.autoKind) {
+    case 'draw':
+      return `抽 ${sk.autoValue || 1} 張牌`;
+    case 'look_top_pick':
+      return `看牌庫頂 ${sk.autoTopCount || 3} 張，選 ${sk.autoValue || 1} 張入手`;
+    case 'search_event':
+      return '從牌庫檢索 1 張事件卡入手';
+    case 'damage_boost':
+      return `本回合藝能技傷害 +${sk.autoValue || 50}${
+        sk.autoColorBonus ? `（中央為${sk.autoColorBonus.color}色再 +${sk.autoColorBonus.bonus}）` : ''
+      }`;
+    case 'cheer':
+      return `從應援牌組補 ${sk.autoValue || 1} 張應援（自選目標角色）`;
+    case 'heal':
+      return `回復我方 1 位角色 ${sk.autoValue || 20} 點傷害`;
+    case 'heal_all':
+      return `我方全體成員回復 ${sk.autoValue || 50} 點傷害`;
+    case 'set_opp_hp_50':
+      return '將對手中央成員剩餘 HP 壓至 50';
+    case 'special_damage':
+      return `對對手前場（中央／連動）各造成 ${sk.autoValue || 20} 點特殊傷害`;
+    case 'swap_opp_center':
+      return `選對手 1 位後台與中央互換${sk.autoValue ? `，且本回合傷害 +${sk.autoValue}` : ''}`;
+    case 'move_yell':
+      return '將我方 1 張應援轉移至另一位成員（兩步引導）';
+    default:
+      return '消耗 Holo Power 發動特殊效果（可依說明搭配沙盒輔助）';
+  }
+}
+
+const PASSIVE_OSHI_GUIDE_MAP: Record<
+  string,
+  { timing: string; summary: string; automated: boolean }
+> = {
+  'hBP10-004': { timing: '開場前', summary: '開局自動將牌庫頂 10 張置入 Holo Power', automated: true },
+  'hSD21-001': { timing: '連動時', summary: '中央為熱千梅拉時，連動自動抽 1 張並彈窗棄 1 張手牌', automated: true },
+  'hSD20-001': { timing: '連動時', summary: '中央為百燈京子時，連動自動補 1 張應援給連動成員', automated: true },
+  'hBP07-006': { timing: '攻擊時', summary: '中央 AZKi 每持有 1⚡ Holo Power，藝能技傷害自動 +20', automated: true },
+  'hBP07-001': { timing: '攻擊後', summary: '角卷綿芽發動藝能技後自動 +1⚡ Holo Power', automated: true },
+  'hBP09-003': { timing: '使用牛丼', summary: '使用〈牛丼〉自動補應援給白銀諾艾爾；場上有 2nd 再抽 1', automated: true },
+  'hBP09-001': { timing: '招式費用', summary: '大空昴的藝能技白色應援費用自動 -1', automated: true },
+  'hBP10-002': { timing: '應援階段', summary: '中央為阿芸達·栗絲時，自動再執行 1 次應援充能（每回合 1 次）', automated: true },
+  'hBP10-001': { timing: '連擊次數', summary: '獅白牡丹本回合第 3 次招式抽 1、第 4 次招式傷害 +30', automated: true },
+  'hBP08-005': { timing: '回合結束', summary: '中央為鷹嶺琉依且有連動時，自動補抽手牌至 4 張', automated: true },
+  'hBP09-004': { timing: '裝備道具', summary: '卡埃拉裝備 #アームズ 道具時自動抽 2 張（每回合 1 次）', automated: true },
+  'hBP09-005': { timing: '攻擊連擊', summary: '中央常闇永遠可額外再施放 1 次不同名稱的招式（每回合 1 次）', automated: true },
+  'hBP09-007': { timing: '攻擊時', summary: '雪花菈米藝能技傷害 +20（棄牌區 #ラミィのお酒 ≥5 張改為 +50）', automated: true },
+  'hBP10-005': { timing: '回合結束', summary: '回合結束自動將 1 張生命卡放回應援底（生命≤3且連動莉莉華除外）', automated: true },
+  'hBP08-002': { timing: '重置階段', summary: '塞西莉亞在重置階段維持休息狀態', automated: true },
+  'hBP08-003': { timing: '招式費用', summary: 'フワワ／モココ 身上的紅應援自動視為藍應援', automated: true },
+  'hBP08-006': { timing: '招式費用', summary: '對手全場皆與對手主推不同色時，一伊那爾栖招式免費', automated: true },
+  'hEB01-001': { timing: '回合結束', summary: '中央與連動皆為時乃空時 +1⚡ Holo Power（有 2nd 再抽 1）', automated: true },
+  'hBP09-002': { timing: '交棒時', summary: '轟一交棒退場時自動 +1⚡ Holo Power（每回合 1 次）', automated: true },
+  'hBP07-004': { timing: '特殊常駐', summary: '赤井心從場上回牌組時抽 2（目前需搭配沙盒輔助）', automated: false },
+  'hEB01-002': { timing: '表演開始', summary: '表演階段開始額外藍卡綻放（目前需搭配沙盒輔助）', automated: false },
+  'hEB01-003': { timing: '公開檢索', summary: '依場上助手君增加公開張數（目前需搭配沙盒輔助）', automated: false },
+};
+
+export function getPassiveOshiGuideZh(
+  oshi: CardRecord | null | undefined
+): { timing: string; summary: string; automated: boolean } | null {
+  if (!hasOshiStageSkill(oshi)) return null;
+  const known = PASSIVE_OSHI_GUIDE_MAP[oshi!.card_id];
+  if (known) return known;
+  return { timing: '常駐觸發', summary: '滿足卡面條件時生效', automated: false };
+}
+
 export function getBaseMemberName(card: CardRecord): string {
   return (card.name_jp || '')
     .replace(/\s+/g, '')
