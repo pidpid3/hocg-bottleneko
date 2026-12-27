@@ -54,6 +54,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ route, onNavigate }) => {
     showPrice,
     togglePrice,
     setSettingsOpen,
+    hideMobileNav,
     health,
     activeDeck,
   } = useApp();
@@ -169,7 +170,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ route, onNavigate }) => {
       </aside>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-bn-rail/95 backdrop-blur-xl border-t border-slate-700/50 flex items-center gap-1 overflow-x-auto px-2 py-1.5">
+      {!hideMobileNav && (
+        <nav className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-bn-rail/95 backdrop-blur-xl border-t border-slate-700/50 flex items-center gap-1 overflow-x-auto px-2 py-1.5">
         {mobileItems.map(({ key, label, icon: Icon }) => {
           const active = route === key;
           const shortLabel = label
@@ -196,6 +198,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ route, onNavigate }) => {
           );
         })}
       </nav>
+      )}
     </>
   );
 };

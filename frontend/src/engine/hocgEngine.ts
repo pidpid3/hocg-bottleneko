@@ -395,6 +395,40 @@ export function confirmSetupAndStart(state: DuelState): DuelState {
   return s;
 }
 
+export function autoSetupPlayerAndStart(state: DuelState): DuelState {
+  if (state.phase !== 'setup') return state;
+  let s = cloneState(state);
+  const p = s.players.player;
+
+  // Pick highest HP Debut for center if not placed yet
+  if (!p.center) {
+    const debutIndices: number[] = [];
+    p.hand.forEach((c, i) => {
+      if (c.bloom_stage === 'Debut') debutIndices.push(i);
+    });
+    if (debutIndices.length > 0) {
+      debutIndices.sort((a, b) => (p.hand[b].hp || 0) - (p.hand[a].hp || 0));
+      const cIdx = debutIndices[0];
+      const cCard = p.hand.splice(cIdx, 1)[0];
+      p.center = makeUnit(s, cCard, false);
+      pushLog(s, 'player', `一鍵配置：將「${cardLabel(cCard)}」放到中央舞台。`);
+    } else {
+      return state;
+    }
+  }
+
+  // Fill up to 4 back stage slots with remaining Debuts (leave room for Spot/flexibility)
+  for (let i = p.hand.length - 1; i >= 0 && p.back.length < 4; i--) {
+    if (p.hand[i].bloom_stage === 'Debut') {
+      const bCard = p.hand.splice(i, 1)[0];
+      p.back.push(makeUnit(s, bCard, false));
+      pushLog(s, 'player', `一鍵配置：將「${cardLabel(bCard)}」放到後台。`);
+    }
+  }
+
+  return confirmSetupAndStart(s);
+}
+
 export function attachCheer(state: DuelState, targetInstanceId: string): DuelState {
   if (state.phase !== 'cheer' || !state.pendingCheerCard) return state;
   const s = cloneState(state);

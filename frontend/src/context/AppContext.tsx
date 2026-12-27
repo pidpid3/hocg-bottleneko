@@ -29,6 +29,8 @@ interface AppContextValue {
   setDeckDrawerOpen: (v: boolean) => void;
   settingsOpen: boolean;
   setSettingsOpen: (v: boolean) => void;
+  hideMobileNav: boolean;
+  setHideMobileNav: (v: boolean) => void;
   arenaPreset: ArenaDeckPreset | null;
   setArenaPreset: (p: ArenaDeckPreset | null) => void;
   addCardToDeck: (card: CardRecord) => Promise<void>;
@@ -61,6 +63,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
   const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [hideMobileNav, setHideMobileNav] = useState(false);
   const [arenaPreset, setArenaPreset] = useState<ArenaDeckPreset | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -224,6 +227,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setDeckDrawerOpen,
         settingsOpen,
         setSettingsOpen,
+        hideMobileNav,
+        setHideMobileNav,
         arenaPreset,
         setArenaPreset,
         addCardToDeck,

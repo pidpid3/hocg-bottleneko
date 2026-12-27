@@ -32,7 +32,7 @@ function parsePath(): { route: RouteKey; slug: string | null } {
 }
 
 const Shell: React.FC = () => {
-  const { toast } = useApp();
+  const { toast, hideMobileNav } = useApp();
   const [{ route, slug }, setNav] = useState(parsePath);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ const Shell: React.FC = () => {
     <div className="min-h-screen text-bn-text">
       <Sidebar route={route} onNavigate={handleRoute} />
 
-      <main className="md:pl-60 pb-16 md:pb-8 min-h-screen">
+      <main className={`md:pl-60 ${hideMobileNav ? 'pb-0' : 'pb-16'} md:pb-8 min-h-screen`}>
         {route === 'series' && slug ? (
           <SeriesDetailPage slug={slug} onBack={() => navigate('/series')} />
         ) : route === 'series' ? (
