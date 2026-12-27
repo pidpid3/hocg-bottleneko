@@ -5,6 +5,7 @@ import {
   attachCheer,
   batonPass,
   bloomUnit,
+  canActivateOshiSkill,
   canAddToBack,
   canPlaySupport,
   canUnitBloomWith,
@@ -85,7 +86,14 @@ export function decideAndRunNextAiStep(state: DuelState): DuelState {
         eff.kind === 'search_holomen' ||
         eff.kind === 'dice_mikkorone' ||
         eff.kind === 'bloom_stage' ||
-        eff.kind === 'archive_recover'
+        eff.kind === 'archive_recover' ||
+        eff.kind === 'holo_power' ||
+        eff.kind === 'center_shield' ||
+        eff.kind === 'ririka_cost_minus_1' ||
+        eff.kind === 'noel_gyudon_recover' ||
+        eff.kind === 'archive_cheer_support' ||
+        eff.kind === 'archive_yell_to_deck' ||
+        eff.kind === 'cheer_and_recover_tag'
       ) {
         return playSupportCard(state, i);
       }
@@ -153,24 +161,34 @@ export function decideAndRunNextAiStep(state: DuelState): DuelState {
       }
     }
 
-    // 2f. Use Oshi skill if smart and available
+    // 2f. Use Oshi skill if smart and strictly legal (prevents infinite loop!)
     if (smart && !turn1First) {
       const skills = parseOshiSkills(ai.oshi).filter((s) => !s.isPassive);
       for (const sk of skills) {
-        if (sk.oncePerGame && ai.oshiSpUsedThisGame) continue;
-        if (!sk.oncePerGame && ai.oshiSkillUsedThisTurn) continue;
-        if (ai.holoPower.length < sk.cost) continue;
+        if (!canActivateOshiSkill(state, 'ai', sk).ok) continue;
         if (
           sk.autoKind === 'draw' ||
           sk.autoKind === 'look_top_pick' ||
           sk.autoKind === 'search_event' ||
+          sk.autoKind === 'search_deck' ||
+          sk.autoKind === 'archive_recover' ||
+          sk.autoKind === 'archive_cheer' ||
+          sk.autoKind === 'summon_from_deck' ||
+          sk.autoKind === 'unrest' ||
           sk.autoKind === 'cheer' ||
           sk.autoKind === 'damage_boost' ||
           sk.autoKind === 'special_damage' ||
           sk.autoKind === 'set_opp_hp_50' ||
-          sk.autoKind === 'heal_all'
+          sk.autoKind === 'swap_opp_front' ||
+          sk.autoKind === 'extra_bloom' ||
+          sk.autoKind === 'extra_turn' ||
+          sk.autoKind === 'raden_pick_paid' ||
+          sk.autoKind === 'reactive_guard' ||
+          sk.autoKind === 'heal_all' ||
+          sk.autoKind === 'signature'
         ) {
-          return activateOshiSkill(state, sk.id);
+          const next = activateOshiSkill(state, sk.id);
+          if (next !== state) return next;
         }
       }
     }

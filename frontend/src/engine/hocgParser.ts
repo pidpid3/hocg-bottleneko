@@ -92,6 +92,15 @@ export type SupportEffectKind =
   | 'heal'
   | 'damage_boost'
   | 'equip'
+  | 'holo_power'
+  | 'move_yells_support'
+  | 'cheer_and_recover_tag'
+  | 'center_shield'
+  | 'ririka_cost_minus_1'
+  | 'noel_gyudon_recover'
+  | 'archive_cheer_support'
+  | 'archive_yell_to_deck'
+  | 'free_switch_center'
   | 'custom';
 
 export interface ParsedSupportEffect {
@@ -109,6 +118,9 @@ export interface ParsedSupportEffect {
   requireLifeLte: number | null;
   requireLifeLessThanOpp: boolean;
   requireEmptyOppCollab: boolean;
+  requireDownedLastTurn: boolean;
+  requireOwnCollab: boolean;
+  requireOshiName: string | null;
   topCount: number;
   pickFilter: '1st' | 'LIMITED' | 'Debut' | 'any' | null;
   oncePerTurnByName: boolean;
@@ -126,10 +138,38 @@ export interface ParsedTriggeredEffect {
     | 'special_damage'
     | 'heal'
     | 'damage_boost'
+    | 'search_tag_support'
+    | 'equip_from_deck'
+    | 'draw_then_discard'
+    | 'remove_opp_yell'
+    | 'mirror_damage'
     | 'none';
   value: number;
   topCount: number;
   summaryZh: string;
+  requireGoingSecondT1?: boolean;
+  requireOshiName?: string;
+  tag?: string;
+  equipName?: string;
+  secondaryValue?: number;
+}
+
+export interface ParsedGiftEffect {
+  artDamageReduction: number;
+  onArtDamagedDraw: number;
+  onDownDraw: number;
+  onDownTransferYells: number;
+  onDownRecoverArchiveName: string | null;
+  onAllyDownCheerId1: boolean;
+  onKillSplash50Id1: boolean;
+}
+
+export function isHolomenCard(card: CardRecord | null | undefined): boolean {
+  return Boolean(card && (card.card_type === 'ホロメン' || card.card_type === 'Buzzホロメン'));
+}
+
+export function isBuzzHolomen(card: CardRecord | null | undefined): boolean {
+  return Boolean(card && card.card_type === 'Buzzホロメン');
 }
 
 const YELL_COLOR_CHARS = new Set(['白', '緑', '赤', '青', '紫', '黄', '無']);
@@ -267,7 +307,7 @@ function parseArtBonus(text: string): ParsedArtBonus {
 }
 
 export function parseArts(card: CardRecord): ParsedArt[] {
-  if (card.card_type !== 'ホロメン') return [];
+  if (!isHolomenCard(card)) return [];
   const rawJp = (card.arts_jp || '').trim();
   const rawZhLines = (card.translation?.arts_zh || '')
     .split('\n')
@@ -894,17 +934,30 @@ export function parseSupportEffect(card: CardRecord): ParsedSupportEffect {
     requireLifeLte: null,
     requireLifeLessThanOpp: false,
     requireEmptyOppCollab: false,
+    requireDownedLastTurn: false,
+    requireOwnCollab: false,
+    requireOshiName: null,
     topCount: 0,
     pickFilter: null,
     oncePerTurnByName,
     summaryZh: '特殊效果（可依卡面說明搭配沙盒輔助執行）',
   };
 
-  // --- Life / Hand preconditions ---
+  // --- Life / Hand / Oshi / Stage preconditions ---
   const lifeLteM = combined.match(/ライフが(\d+)以下|生命值在(\d+)以下/);
   if (lifeLteM) base.requireLifeLte = parseInt(lifeLteM[1] || lifeLteM[2], 10);
   if (/ライフが相手より少|生命值比對手少/.test(combined)) base.requireLifeLessThanOpp = true;
   if (/手札が1枚以上|不包含這張牌，自己的手牌在1張以上/.test(combined)) base.minHandOther = 1;
+  if (/前の相手のターンに自分のホロメンがダウンしていなければ使えない/.test(combined)) {
+    base.requireDownedLastTurn = true;
+  }
+  if (/自分のコラボホロメンがいる時にしか使えない/.test(combined)) {
+    base.requireOwnCollab = true;
+  }
+  const oshiReqM =
+    combined.match(/自分の推しホロメンが〈([^〉]+)〉でなければ使えない/) ||
+    combined.match(/自分の推しホロメンが〈([^〉]+)〉で、/);
+  if (oshiReqM) base.requireOshiName = oshiReqM[1];
 
   // --- Equipment (Tool / Mascot / Fan) ---
   if (isEquipment) {
@@ -940,6 +993,94 @@ export function parseSupportEffect(card: CardRecord): ParsedSupportEffect {
       value: 1,
       searchStage: 'Debut',
       summaryZh: '從牌庫選 1 張 Debut 成員直接放到後台並洗牌',
+    };
+  }
+  if (card.card_id === 'hBP10-094' || nameJp === '儒烏風亭らでんの美術館巡り') {
+    return {
+      ...base,
+      kind: 'holo_power',
+      value: 1,
+      requireOshiName: '儒烏風亭らでん',
+      oncePerTurnByName: true,
+      summaryZh: '牌庫頂 1 張置入 Holo Power（每回合同名限 1 次）',
+    };
+  }
+  if (card.card_id === 'hBP09-093' || nameJp === '応援するホロリス') {
+    return {
+      ...base,
+      kind: 'move_yells_support',
+      value: 1,
+      summaryZh: '轉移場上 1 張應援；若已有 4 位以上成員帶應援，再從棄牌區補 1 應援',
+    };
+  }
+  if (card.card_id === 'hBP06-089' || nameJp === 'ドローイングストリーム') {
+    return {
+      ...base,
+      isLimited: true,
+      kind: 'cheer_and_recover_tag',
+      searchTag: '絵',
+      value: 1,
+      summaryZh: '從應援牌組補 1 應援給 #絵 成員，並從棄牌區撿 1 張 #絵 成員',
+    };
+  }
+  if (card.card_id === 'hBP08-094' || nameJp === 'パパは仕事を辞める') {
+    return {
+      ...base,
+      isLimited: true,
+      requireOwnCollab: true,
+      kind: 'center_shield',
+      value: 300,
+      summaryZh: '下次對手回合我方中央首次受到的藝能技傷害 -300',
+    };
+  }
+  if (card.card_id === 'hBP04-091' || nameJp === '限界飯') {
+    return {
+      ...base,
+      kind: 'ririka_cost_minus_1',
+      oncePerTurnByName: true,
+      summaryZh: '本回合一條莉莉華藝能技無色費用 -1（同名每回合限 1 次）',
+    };
+  }
+  if (card.card_id === 'hBP09-103' || nameJp === '変な動き') {
+    return {
+      ...base,
+      isLimited: true,
+      requireOshiName: '白銀ノエル',
+      kind: 'noel_gyudon_recover',
+      summaryZh: '從棄牌區各撿回 1 張〈白銀諾艾爾〉與〈牛丼〉',
+    };
+  }
+  if (card.card_id === 'hEB01-031' || nameJp === '水遊び') {
+    return {
+      ...base,
+      kind: 'archive_cheer_support',
+      searchTag: 'サマー',
+      value: 1,
+      summaryZh: '從棄牌區補 1 張應援給 #サマー 成員',
+    };
+  }
+  if (card.card_id === 'hBP09-099' || nameJp === 'スピード違反') {
+    return {
+      ...base,
+      requireOshiName: '大空スバル',
+      kind: 'archive_cheer_support',
+      value: 2,
+      summaryZh: '從棄牌區補 2 張應援給我方 1 位成員',
+    };
+  }
+  if (card.card_id === 'hBP01-107' || nameJp === 'アンコール') {
+    return {
+      ...base,
+      kind: 'archive_yell_to_deck',
+      value: 3,
+      summaryZh: '將棄牌區最多 3 張應援洗回應援牌組',
+    };
+  }
+  if (card.card_id === 'hBP01-106' || nameJp === 'あとは任せた！') {
+    return {
+      ...base,
+      kind: 'free_switch_center',
+      summaryZh: '免費用將中央成員與後台未休息成員互換',
     };
   }
   if (card.card_id === 'hBP05-074' || nameJp === 'フレンドリーパソコン') {
@@ -1253,64 +1394,160 @@ export function parseTriggeredEffect(
   const after = raw.slice(idx);
   const nextStop = after.slice(6).search(/(?:\[ブルームエフェクト\]|\[コラボエフェクト\]|\[ギフト\]|【ブルームエフェクト】|【コラボエフェクト】|【ギフト】|【天賦】|【聯動效果】|【Bloom 效果】)/i);
   const block = nextStop > 0 ? after.slice(0, nextStop + 6) : after;
+  const requireGoingSecondT1 = /自分が後攻で最初のターンなら|自分が後攻で最初のターンで/.test(block);
+  const requireOshiName = block.match(/自分の推しホロメンが〈([^〉]+)〉/)?.[1];
+  const reqMeta = {
+    ...(requireGoingSecondT1 ? { requireGoingSecondT1: true } : {}),
+    ...(requireOshiName ? { requireOshiName } : {}),
+  };
+
+  // Mirror damage (e.g. hBP06-053 Moona Collab)
+  if (/選んだホロメンが受けているダメージと同じ数値の特殊ダメージ/.test(block)) {
+    return { trigger, kind: 'mirror_damage', value: 0, topCount: 0, summaryZh: '造成等同目標已受傷害的特殊傷害', ...reqMeta };
+  }
+
+  // Remove opponent yell (e.g. hBP07-063 AZKi Collab)
+  if (/相手のステージのエール1枚をエールデッキの下に戻す/.test(block)) {
+    return { trigger, kind: 'remove_opp_yell', value: 1, topCount: 0, summaryZh: '將對手場上 1 張應援送回應援牌組底', ...reqMeta };
+  }
+
+  // Draw then discard (e.g. hBP06-041 Baelz Collab)
+  const dtdM = block.match(/(\d+)\s*枚引いた後、手札\s*(\d+)\s*枚をアーカイブ/);
+  if (dtdM) {
+    const dv = parseInt(dtdM[1], 10) || 1;
+    const disc = parseInt(dtdM[2], 10) || 1;
+    return {
+      trigger,
+      kind: 'draw_then_discard',
+      value: dv,
+      secondaryValue: disc,
+      topCount: 0,
+      summaryZh: `抽 ${dv} 張並棄置 ${disc} 張手牌`,
+      ...reqMeta,
+    };
+  }
+
+  // Search tag support (e.g. hBP10-051 Raden Collab)
+  const stsM = block.match(/自分のデッキから、#([^\sを持つ]+)を持つサポート\s*(\d+)\s*枚を公開し、手札に加える/);
+  if (stsM) {
+    const cnt = parseInt(stsM[2], 10) || 1;
+    return {
+      trigger,
+      kind: 'search_tag_support',
+      value: cnt,
+      tag: stsM[1],
+      topCount: 0,
+      summaryZh: `檢索 ${cnt} 張 #${stsM[1]} 支援卡入手`,
+      ...reqMeta,
+    };
+  }
+
+  // Equip from deck (e.g. hBP10-011 Botan Collab)
+  const eqM = block.match(/自分のデッキから、〈([^〉]+)〉1枚を.*?付ける/);
+  if (eqM) {
+    return {
+      trigger,
+      kind: 'equip_from_deck',
+      value: 1,
+      equipName: eqM[1],
+      topCount: 0,
+      summaryZh: `從牌庫檢索並裝備〈${eqM[1]}〉`,
+      ...reqMeta,
+    };
+  }
 
   // Special damage
   const sdm = block.match(/特殊ダメージ\s*(\d+)|(\d+)\s*點特殊傷害/);
   if (sdm) {
     const v = parseInt(sdm[1] || sdm[2], 10) || 20;
-    return { trigger, kind: 'special_damage', value: v, topCount: 0, summaryZh: `特殊傷害 ${v}` };
+    return { trigger, kind: 'special_damage', value: v, topCount: 0, summaryZh: `特殊傷害 ${v}`, ...reqMeta };
   }
 
   // Cheer from archive
   if (/アーカイブのエール|存檔區的吶喊/.test(block)) {
     const cm = block.match(/(\d+)\s*枚|(\d+)\s*張/);
     const v = Math.min(2, cm ? parseInt(cm[1] || cm[2], 10) || 1 : 1);
-    return { trigger, kind: 'cheer_from_archive', value: v, topCount: 0, summaryZh: `從棄牌區補 ${v} 張應援` };
+    return { trigger, kind: 'cheer_from_archive', value: v, topCount: 0, summaryZh: `從棄牌區補 ${v} 張應援`, ...reqMeta };
   }
 
-  // Cheer from yell deck
-  if (/エールデッキの上から|吶喊牌組上方/.test(block)) {
+  // Cheer from yell deck (covers hBP01-090 Moona Bloom & hBP06-049 Moona Collab)
+  if (/エールデッキの上から|吶喊牌組上方|自分のエールデッキから、.*?エール.*?1枚.*?送る/.test(block)) {
     const cm = block.match(/(\d+)\s*枚|(\d+)\s*張/);
     const v = Math.min(2, cm ? parseInt(cm[1] || cm[2], 10) || 1 : 1);
-    return { trigger, kind: 'cheer_from_yell', value: v, topCount: 0, summaryZh: `從應援牌組補 ${v} 張應援` };
+    return { trigger, kind: 'cheer_from_yell', value: v, topCount: 0, summaryZh: `從應援牌組補 ${v} 張應援`, ...reqMeta };
   }
 
   // Extra Holo Power
   if (/ホロパワーにする|改為 Holo Power|變成 Holo Power/i.test(block)) {
     const pm = block.match(/(\d+)\s*枚|(\d+)\s*張/);
     const v = Math.min(3, pm ? parseInt(pm[1] || pm[2], 10) || 1 : 1);
-    return { trigger, kind: 'holo_power', value: v, topCount: 0, summaryZh: `獲得 ${v} 張 Holo Power` };
+    return { trigger, kind: 'holo_power', value: v, topCount: 0, summaryZh: `獲得 ${v} 張 Holo Power`, ...reqMeta };
   }
 
   // Look top N pick 1
   const topM = block.match(/デッキの上から\s*(\d+)\s*枚を見|牌組上方(?:的)?\s*(\d+)\s*張/);
   if (topM) {
     const n = parseInt(topM[1] || topM[2], 10) || 3;
-    return { trigger, kind: 'look_top_pick', value: 1, topCount: n, summaryZh: `看牌頂 ${n} 張選 1 張入手` };
+    return { trigger, kind: 'look_top_pick', value: 1, topCount: n, summaryZh: `看牌頂 ${n} 張選 1 張入手`, ...reqMeta };
   }
 
   // Draw
   const dm = block.match(/(\d+)\s*枚引く|抽\s*(\d+)\s*張/);
   if (dm) {
     const v = Math.min(3, parseInt(dm[1] || dm[2], 10) || 1);
-    return { trigger, kind: 'draw', value: v, topCount: 0, summaryZh: `抽 ${v} 張牌` };
+    return { trigger, kind: 'draw', value: v, topCount: 0, summaryZh: `抽 ${v} 張牌`, ...reqMeta };
   }
 
   // Heal
   const hm = block.match(/(?:HP|ダメージを?)\s*(\d+)\s*回復|回復.*?(\d+)/);
   if (hm) {
     const v = parseInt(hm[1] || hm[2], 10) || 20;
-    return { trigger, kind: 'heal', value: v, topCount: 0, summaryZh: `回復 ${v} HP` };
+    return { trigger, kind: 'heal', value: v, topCount: 0, summaryZh: `回復 ${v} HP`, ...reqMeta };
   }
 
   // Damage boost
   const dgm = block.match(/(?:アーツ|ダメージ|藝能傷害).*?[+＋]\s*(\d+)/);
   if (dgm) {
     const v = parseInt(dgm[1], 10) || 20;
-    return { trigger, kind: 'damage_boost', value: v, topCount: 0, summaryZh: `本回合傷害 +${v}` };
+    return { trigger, kind: 'damage_boost', value: v, topCount: 0, summaryZh: `本回合傷害 +${v}`, ...reqMeta };
   }
 
   return none;
+}
+
+export function parseGiftEffect(card: CardRecord | null | undefined): ParsedGiftEffect {
+  const empty: ParsedGiftEffect = {
+    artDamageReduction: 0,
+    onArtDamagedDraw: 0,
+    onDownDraw: 0,
+    onDownTransferYells: 0,
+    onDownRecoverArchiveName: null,
+    onAllyDownCheerId1: false,
+    onKillSplash50Id1: false,
+  };
+  if (!card || !card.effect_jp) return empty;
+  const raw = card.effect_jp;
+  const idx = raw.search(/\[ギフト\]|【ギフト】/);
+  if (idx < 0) return empty;
+  const after = raw.slice(idx);
+  const nextStop = after.slice(5).search(/\[ブルームエフェクト\]|\[コラボエフェクト\]|【ブルームエフェクト】|【コラボエフェクト】/);
+  const sec = nextStop > 0 ? after.slice(0, nextStop + 5) : after;
+
+  const drM = sec.match(/このホロメンが受けるアーツダメージ\s*-\s*(\d+)/);
+  const damagedDrawM = sec.match(/このホロメンがアーツダメージを受けた時.*?(\d+)\s*枚引く/);
+  const downDrawM = sec.match(/このホロメンがダウンした時.*?(\d+)\s*枚引く/);
+  const downTransferM = sec.match(/このホロメンがダウンした時.*?エール(?:\d+[~〜～])?(\d+)\s*枚.*?付け替え/);
+  const downRecM = sec.match(/このホロメンがダウンした時.*?アーカイブの〈([^〉]+)〉1枚を手札に戻/);
+
+  return {
+    artDamageReduction: drM ? parseInt(drM[1], 10) || 0 : 0,
+    onArtDamagedDraw: damagedDrawM ? Math.min(3, parseInt(damagedDrawM[1], 10) || 0) : 0,
+    onDownDraw: downDrawM ? Math.min(3, parseInt(downDrawM[1], 10) || 0) : 0,
+    onDownTransferYells: downTransferM ? Math.min(3, parseInt(downTransferM[1], 10) || 0) : 0,
+    onDownRecoverArchiveName: downRecM ? downRecM[1] : null,
+    onAllyDownCheerId1: card.card_id === 'hBP09-059' || /月の歌い手/.test(sec),
+    onKillSplash50Id1: card.card_id === 'hBP09-062' || /夜を照らす光/.test(sec),
+  };
 }
 
 export interface YellCostOptions {
@@ -1546,7 +1783,7 @@ export function getBaseMemberName(card: CardRecord): string {
 }
 
 export function canBloom(baseCard: CardRecord, nextCard: CardRecord): boolean {
-  if (nextCard.card_type !== 'ホロメン') return false;
+  if (!isHolomenCard(nextCard)) return false;
   const bs = baseCard.bloom_stage;
   const ns = nextCard.bloom_stage;
   if (!bs || !ns) return false;

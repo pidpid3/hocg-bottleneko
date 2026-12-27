@@ -8,8 +8,11 @@ import {
   canBloom,
   canPayYellCost,
   getBaseMemberName,
+  isBuzzHolomen,
+  isHolomenCard,
   parseArts,
   parseBatonPassCost,
+  parseGiftEffect,
   parseOshiSkills,
   parseSupportEffect,
   parseTriggeredEffect,
@@ -37,6 +40,7 @@ export interface StageHolomen {
   bloomedThisTurn: boolean;
   bloomedFromDebutTo1stThisTurn: boolean;
   usedArtNamesThisTurn: string[];
+  giftUsedThisTurn: boolean;
 }
 
 export interface PlayerBoard {
@@ -74,6 +78,9 @@ export interface PlayerBoard {
   nextOppTurnDamageReduction: number;
   suiseiSplashPending: boolean;
   kiaraPhoenixArmed: boolean;
+  ririkaColorlessMinus1ThisTurn: boolean;
+  centerFirstArtShield: number;
+  allyDownGiftUsedThisTurn: boolean;
   downedLastOppTurn: boolean;
   downsScored: number;
 }
@@ -102,7 +109,14 @@ export interface PendingOppBackTarget {
 
 export interface PendingOwnUnitTarget {
   side: Side;
-  kind: 'oshi_cheer' | 'oshi_heal' | 'move_yell_from' | 'move_yell_to' | 'archive_cheer' | 'unrest';
+  kind:
+    | 'oshi_cheer'
+    | 'oshi_heal'
+    | 'move_yell_from'
+    | 'move_yell_to'
+    | 'archive_cheer'
+    | 'unrest'
+    | 'free_switch_center';
   title: string;
   remainingCount: number;
   amount?: number;
@@ -110,6 +124,8 @@ export interface PendingOwnUnitTarget {
   filterTag?: string;
   filterColor?: string;
   filterNameSubstr?: string;
+  allowFinishEarly?: boolean;
+  attachedSoFar?: number;
 }
 
 export interface BattleLogEntry {
@@ -131,6 +147,7 @@ export interface DuelState {
   pendingCheerCard: CardRecord | null;
   pendingLifeAttachSide: Side | null;
   pendingLifeCard: CardRecord | null;
+  pendingLifeQueue: CardRecord[];
   pendingCenterPromoteSide: Side | null;
   pendingTurnContinueSide: Side | null;
   pendingDeckPick: PendingDeckPick | null;
@@ -246,6 +263,7 @@ function cloneState(s: DuelState): DuelState {
   });
   return {
     ...s,
+    pendingLifeQueue: [...s.pendingLifeQueue],
     pendingDeckPick: s.pendingDeckPick
       ? { ...s.pendingDeckPick, candidates: [...s.pendingDeckPick.candidates] }
       : null,
@@ -283,6 +301,7 @@ function makeUnit(s: DuelState, card: CardRecord, placedThisTurn = true): StageH
     bloomedThisTurn: false,
     bloomedFromDebutTo1stThisTurn: false,
     usedArtNamesThisTurn: [],
+    giftUsedThisTurn: false,
   };
 }
 
@@ -347,6 +366,9 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     nextOppTurnDamageReduction: 0,
     suiseiSplashPending: false,
     kiaraPhoenixArmed: false,
+    ririkaColorlessMinus1ThisTurn: false,
+    centerFirstArtShield: 0,
+    allyDownGiftUsedThisTurn: false,
     downedLastOppTurn: false,
     downsScored: 0,
   };
@@ -407,6 +429,10 @@ function getYellCostOptionsForUnit(
   if (b.freeArtCostThisTurn && unit.card.tags.some((t) => t.includes('秘密結社holoX'))) {
     opts.freeCost = true;
   }
+  // hBP04-091 限界飯: Colorless -1 for 一条莉々華 this turn
+  if (b.ririkaColorlessMinus1ThisTurn && isMemberNamed(unit.card, '一条莉々華')) {
+    opts.reduceColorless = (opts.reduceColorless || 0) + 1;
+  }
   return opts;
 }
 
@@ -464,7 +490,7 @@ export function computeUnitArtDamage(
   attacker: StageHolomen,
   art: ParsedArt,
   target: StageHolomen | null
-): { total: number; tokkouApplied: boolean; stageSkillBonus: number } {
+): { total: number; tokkouApplied: boolean; stageSkillBonus: number; giftReduction: number } {
   const atkBoard = state.players[atkSide];
   const oid = getOshiId(atkBoard);
   let stageSkillBonus = 0;
@@ -504,7 +530,9 @@ export function computeUnitArtDamage(
     atkBoard.turnDamageBonus + stageSkillBonus,
     getEquipDamageBonus(attacker)
   );
-  return { ...base, stageSkillBonus };
+  const giftReduction = target ? parseGiftEffect(target.card).artDamageReduction : 0;
+  const total = Math.max(0, base.total - giftReduction);
+  return { total, tokkouApplied: base.tokkouApplied, stageSkillBonus, giftReduction };
 }
 
 function applyOpeningOshiPassives(s: DuelState, side: Side): void {
@@ -541,6 +569,7 @@ export function createInitialDuelState(
     pendingCheerCard: null,
     pendingLifeAttachSide: null,
     pendingLifeCard: null,
+    pendingLifeQueue: [],
     pendingCenterPromoteSide: null,
     pendingTurnContinueSide: null,
     pendingDeckPick: null,
@@ -675,6 +704,10 @@ function beginTurn(s: DuelState, side: Side): void {
   b.endTurnArchiveYells = 0;
   b.nextOppTurnDamageReduction = 0;
   b.suiseiSplashPending = false;
+  b.ririkaColorlessMinus1ThisTurn = false;
+  b.centerFirstArtShield = 0;
+  b.allyDownGiftUsedThisTurn = false;
+  s.players[otherSide(side)].allyDownGiftUsedThisTurn = false;
 
   // Reset Step (skipped on each player's very first turn per official rules!)
   if (b.turnsTaken >= 2) {
@@ -689,6 +722,7 @@ function beginTurn(s: DuelState, side: Side): void {
       u.bloomedThisTurn = false;
       u.bloomedFromDebutTo1stThisTurn = false;
       u.usedArtNamesThisTurn = [];
+      u.giftUsedThisTurn = false;
     });
 
     // Official rule: Collab unit returns to Back Position and becomes お休み (rested)
@@ -843,6 +877,141 @@ export function playDebutOrSpotToBack(state: DuelState, handIndex: number): Duel
   return s;
 }
 
+function resolveOnDownGiftsAndLife(
+  s: DuelState,
+  atkSide: Side,
+  defSide: Side,
+  downedUnit: StageHolomen
+): void {
+  const atkBoard = s.players[atkSide];
+  const defBoard = s.players[defSide];
+  const dGift = parseGiftEffect(downedUnit.card);
+
+  // hSD21-006 ご利益パワー: transfer 1-2 yells to another surviving own unit before archiving
+  if (dGift.onDownTransferYells > 0 && downedUnit.attachedYells.length > 0) {
+    const others = allStageUnits(defBoard).sort(
+      (a, c) => a.attachedYells.length - c.attachedYells.length
+    );
+    if (others.length > 0) {
+      const dest = others[0];
+      let moved = 0;
+      while (moved < dGift.onDownTransferYells && downedUnit.attachedYells.length > 0) {
+        dest.attachedYells.push(downedUnit.attachedYells.pop()!);
+        moved += 1;
+      }
+      if (moved > 0) {
+        pushLog(
+          s,
+          defSide,
+          `🎁 Gift【ご利益パワー】：將 ${moved} 張應援轉移給「${cardLabel(dest.card)}」！`,
+          'skill'
+        );
+      }
+    }
+  }
+
+  // hSD21-007 火消しのサラマンダー: draw on down
+  if (dGift.onDownDraw > 0 && defBoard.deck.length > 0) {
+    const dn = Math.min(dGift.onDownDraw, defBoard.deck.length);
+    for (let i = 0; i < dn; i++) defBoard.hand.push(defBoard.deck.shift()!);
+    pushLog(s, defSide, `🎁 Gift【火消しのサラマンダー】：陣亡抽 ${dn} 張牌！`, 'skill');
+  }
+
+  // hBP10-071 タダでは転ばない: recover matching card from archive on down
+  if (dGift.onDownRecoverArchiveName) {
+    const targetName = dGift.onDownRecoverArchiveName.replace(/\s+/g, '');
+    const recIdx = defBoard.archive.findIndex((c) =>
+      getBaseMemberName(c).includes(targetName)
+    );
+    if (recIdx >= 0) {
+      const rec = defBoard.archive.splice(recIdx, 1)[0];
+      defBoard.hand.push(rec);
+      pushLog(
+        s,
+        defSide,
+        `🎁 Gift【タダでは転ばない】：從棄牌區撿回「${cardLabel(rec)}」！`,
+        'skill'
+      );
+    }
+  }
+
+  // hBP09-059 月の歌い手: when ムーナ is downed on opponent's turn, cheer 1 #ID1期生 back unit
+  if (
+    defSide !== s.activeSide &&
+    isMemberNamed(downedUnit.card, 'ムーナ・ホシノヴァ') &&
+    !defBoard.allyDownGiftUsedThisTurn &&
+    defBoard.yellDeck.length > 0 &&
+    allStageUnits(defBoard).some((u) => parseGiftEffect(u.card).onAllyDownCheerId1)
+  ) {
+    const id1Back = defBoard.back.find((u) => u.card.tags.some((t) => t.includes('ID1期生')));
+    if (id1Back) {
+      const y = defBoard.yellDeck.shift()!;
+      id1Back.attachedYells.push(y);
+      defBoard.allyDownGiftUsedThisTurn = true;
+      pushLog(
+        s,
+        defSide,
+        `🎁 Gift【月の歌い手】：補 1 張應援「${cardLabel(y)}」給後台「${cardLabel(id1Back.card)}」！`,
+        'skill'
+      );
+    }
+  }
+
+  // Archive downed card + stack + remaining yells + tools
+  defBoard.archive.push(
+    downedUnit.card,
+    ...downedUnit.stack,
+    ...downedUnit.attachedYells,
+    ...downedUnit.attachedTools
+  );
+
+  // Official rule: Buzzホロメン loses 2 life on Down!
+  const lifeToLose = isBuzzHolomen(downedUnit.card) ? 2 : 1;
+  if (lifeToLose === 2) {
+    pushLog(s, defSide, `⚡ Buzz 成員被擊倒：需扣除 2 點生命！`, 'down');
+  }
+
+  if (defBoard.life.length <= lifeToLose) {
+    defBoard.life = [];
+    s.phase = 'gameover';
+    s.winner = atkSide;
+    s.winReason = `${defBoard.label} 生命值歸零！`;
+    pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+    return;
+  }
+
+  const flipped = defBoard.life.splice(0, lifeToLose);
+  if (allStageUnits(defBoard).length === 0) {
+    s.phase = 'gameover';
+    s.winner = atkSide;
+    s.winReason = `${defBoard.label} 場上已無成員！`;
+    pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+    return;
+  }
+
+  if (defSide === 'player') {
+    if (s.pendingLifeCard) {
+      s.pendingLifeQueue.push(...flipped);
+    } else {
+      s.pendingLifeAttachSide = 'player';
+      s.pendingLifeCard = flipped[0];
+      if (flipped.length > 1) s.pendingLifeQueue.push(...flipped.slice(1));
+    }
+  } else {
+    for (const lc of flipped) {
+      const pick = defBoard.center || defBoard.collab || defBoard.back[0];
+      if (pick) {
+        pick.attachedYells.push(lc);
+        pushLog(
+          s,
+          'ai',
+          `AI 將生命應援「${cardLabel(lc)}」附加給「${cardLabel(pick.card)}」。`
+        );
+      }
+    }
+  }
+}
+
 function applyBackSpecialDamage(
   s: DuelState,
   atkSide: Side,
@@ -876,32 +1045,16 @@ function applyBackSpecialDamage(
     defBoard.hand.push(target.card, ...target.stack);
     defBoard.archive.push(...target.attachedYells, ...target.attachedTools);
     pushLog(s, defSide, `🔥 主推 SP【Rise from the ashes】發動：免扣 1 點生命並將陣亡成員整疊回收至手牌！`, 'skill');
+    if (allStageUnits(defBoard).length === 0) {
+      s.phase = 'gameover';
+      s.winner = atkSide;
+      s.winReason = `${defBoard.label} 場上已無成員！`;
+      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+    }
     return;
   }
 
-  defBoard.archive.push(target.card, ...target.stack, ...target.attachedYells, ...target.attachedTools);
-  if (defBoard.life.length > 0) {
-    const lifeCard = defBoard.life.shift()!;
-    if (defBoard.life.length === 0) {
-      s.phase = 'gameover';
-      s.winner = atkSide;
-      s.winReason = `${defBoard.label} 生命值歸零！`;
-      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-      return;
-    }
-    if (defSide === 'player') {
-      s.pendingLifeAttachSide = 'player';
-      s.pendingLifeCard = lifeCard;
-    } else {
-      const pick = defBoard.center || defBoard.collab || defBoard.back[0];
-      if (pick) pick.attachedYells.push(lifeCard);
-    }
-  } else {
-    s.phase = 'gameover';
-    s.winner = atkSide;
-    s.winReason = `${defBoard.label} 生命值歸零！`;
-    pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-  }
+  resolveOnDownGiftsAndLife(s, atkSide, defSide, target);
 }
 
 function checkAndApplyDamageDown(
@@ -910,14 +1063,27 @@ function checkAndApplyDamageDown(
   defSide: Side,
   slot: 'center' | 'collab',
   amount: number,
-  sourceLabel: string
+  sourceLabel: string,
+  isArtDamage = false,
+  giftAlreadyReduced = false
 ): void {
   const atkBoard = s.players[atkSide];
   const defBoard = s.players[defSide];
   const target = defBoard[slot];
   if (!target || amount <= 0) return;
 
+  const tGift = parseGiftEffect(target.card);
   let actual = amount;
+  if (isArtDamage && !giftAlreadyReduced && tGift.artDamageReduction > 0) {
+    actual = Math.max(0, actual - tGift.artDamageReduction);
+    pushLog(s, defSide, `🎁 Gift 減傷 -${tGift.artDamageReduction}！`, 'skill');
+  }
+  if (isArtDamage && slot === 'center' && defSide !== s.activeSide && defBoard.centerFirstArtShield > 0) {
+    const sh = defBoard.centerFirstArtShield;
+    defBoard.centerFirstArtShield = 0;
+    actual = Math.max(0, actual - sh);
+    pushLog(s, defSide, `🛡️【爸爸辭去了工作】生效：首次藝能技傷害 -${sh}！`, 'skill');
+  }
   if (defSide !== s.activeSide && defBoard.nextOppTurnDamageReduction > 0) {
     actual = Math.max(0, actual - defBoard.nextOppTurnDamageReduction);
     pushLog(
@@ -939,6 +1105,20 @@ function checkAndApplyDamageDown(
     `${sourceLabel}對「${cardLabel(target.card)}」造成 ${actual} 點傷害！`,
     'attack'
   );
+
+  // hBP10-069 「アソビ」心: draw on taking Art damage (once/turn)
+  if (
+    isArtDamage &&
+    actual > 0 &&
+    tGift.onArtDamagedDraw > 0 &&
+    !target.giftUsedThisTurn &&
+    defBoard.deck.length > 0
+  ) {
+    target.giftUsedThisTurn = true;
+    const dn = Math.min(tGift.onArtDamagedDraw, defBoard.deck.length);
+    for (let i = 0; i < dn; i++) defBoard.hand.push(defBoard.deck.shift()!);
+    pushLog(s, defSide, `🎁 Gift 觸發：受到藝能技傷害抽 ${dn} 張牌！`, 'skill');
+  }
 
   const maxHp = getEffectiveMaxHp(target);
   if (target.damage < maxHp) return;
@@ -964,56 +1144,19 @@ function checkAndApplyDamageDown(
       `🔥 主推 SP【Rise from the ashes】發動：免扣 1 點生命並將陣亡成員整疊回收至手牌！`,
       'skill'
     );
-    return;
-  }
-
-  defBoard.archive.push(
-    target.card,
-    ...target.stack,
-    ...target.attachedYells,
-    ...target.attachedTools
-  );
-  if (slot === 'center') defBoard.center = null;
-  else defBoard.collab = null;
-
-  // Flip 1 life card
-  if (defBoard.life.length > 0) {
-    const lifeCard = defBoard.life.shift()!;
-    if (defBoard.life.length === 0) {
-      s.phase = 'gameover';
-      s.winner = atkSide;
-      s.winReason = `${defBoard.label} 生命值歸零！`;
-      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-      return;
-    }
     if (allStageUnits(defBoard).length === 0) {
       s.phase = 'gameover';
       s.winner = atkSide;
       s.winReason = `${defBoard.label} 場上已無成員！`;
       pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
-      return;
     }
-
-    if (defSide === 'player') {
-      s.pendingLifeAttachSide = 'player';
-      s.pendingLifeCard = lifeCard;
-    } else {
-      const pick = defBoard.center || defBoard.collab || defBoard.back[0];
-      if (pick) {
-        pick.attachedYells.push(lifeCard);
-        pushLog(
-          s,
-          'ai',
-          `AI 將生命應援「${cardLabel(lifeCard)}」附加給「${cardLabel(pick.card)}」。`
-        );
-      }
-    }
-  } else {
-    s.phase = 'gameover';
-    s.winner = atkSide;
-    s.winReason = `${defBoard.label} 生命值歸零！`;
-    pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+    return;
   }
+
+  if (slot === 'center') defBoard.center = null;
+  else defBoard.collab = null;
+
+  resolveOnDownGiftsAndLife(s, atkSide, defSide, target);
 }
 
 function executeTriggeredEffect(
@@ -1026,9 +1169,72 @@ function executeTriggeredEffect(
   const oppSide = otherSide(side);
   const eff = parseTriggeredEffect(unit.card, trigger);
   if (eff.kind === 'none') return;
+  if (eff.requireGoingSecondT1 && !(s.turn === 1 && side !== s.firstPlayer)) return;
+  if (eff.requireOshiName && !(b.oshi && isMemberNamed(b.oshi, eff.requireOshiName))) return;
 
   const label = trigger === 'bloom' ? '綻放效果' : '連動效果';
-  if (eff.kind === 'draw') {
+  if (eff.kind === 'mirror_damage') {
+    const opp = s.players[oppSide];
+    const slot = opp.center && opp.center.damage > 0 ? 'center' : opp.collab && opp.collab.damage > 0 ? 'collab' : null;
+    if (slot) {
+      const dmg = opp[slot]!.damage;
+      checkAndApplyDamageDown(s, side, oppSide, slot, dmg, `【${label}】「${cardLabel(unit.card)}」`);
+    }
+  } else if (eff.kind === 'remove_opp_yell') {
+    const opp = s.players[oppSide];
+    const holder = allStageUnits(opp).find((u) => u.attachedYells.length > 0);
+    if (holder) {
+      const removed = holder.attachedYells.pop()!;
+      opp.yellDeck.push(removed);
+      pushLog(s, side, `【${label}】「${cardLabel(unit.card)}」：將對手 1 張應援送回應援牌組底！`, 'skill');
+    }
+  } else if (eff.kind === 'draw_then_discard') {
+    const dn = Math.min(eff.value, b.deck.length);
+    for (let i = 0; i < dn; i++) b.hand.push(b.deck.shift()!);
+    const discN = Math.min(eff.secondaryValue || 1, b.hand.length);
+    pushLog(s, side, `【${label}】「${cardLabel(unit.card)}」：抽 ${dn} 張，需棄置 ${discN} 張手牌！`, 'skill');
+    if (discN > 0) {
+      if (side === 'ai') {
+        for (let i = 0; i < discN && b.hand.length > 0; i++) b.archive.push(b.hand.pop()!);
+      } else {
+        s.pendingDeckPick = {
+          side,
+          title: `【${label}】${cardLabel(unit.card)}：選擇 ${discN} 張手牌棄置`,
+          source: 'hand',
+          candidates: b.hand.map((card, idx) => ({ idx, card })),
+          minPick: discN,
+          maxPick: discN,
+          destination: 'archive',
+        };
+      }
+    }
+  } else if (eff.kind === 'search_tag_support' && eff.tag) {
+    const candidates = b.deck
+      .map((card, idx) => ({ idx, card }))
+      .filter(({ card }) => card.card_type === 'サポート' && card.tags.some((t) => t.includes(eff.tag!)));
+    if (candidates.length > 0) {
+      const pick: PendingDeckPick = {
+        side,
+        title: `【${label}】${cardLabel(unit.card)}：從牌庫選 ${eff.value} 張 #${eff.tag} 支援入手`,
+        source: 'deck',
+        candidates,
+        minPick: 0,
+        maxPick: eff.value,
+        destination: 'hand',
+        postAction: 'shuffle_deck',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (eff.kind === 'equip_from_deck' && eff.equipName) {
+    const eqIdx = b.deck.findIndex((c) => (c.name_jp || '').includes(eff.equipName!));
+    if (eqIdx >= 0) {
+      const eq = b.deck.splice(eqIdx, 1)[0];
+      b.deck = shuffle(b.deck);
+      unit.attachedTools.push(eq);
+      pushLog(s, side, `【${label}】「${cardLabel(unit.card)}」：從牌庫檢索並裝備「${cardLabel(eq)}」！`, 'skill');
+    }
+  } else if (eff.kind === 'draw') {
     const n = Math.min(eff.value, b.deck.length);
     for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
     pushLog(s, side, `【${label}】「${cardLabel(unit.card)}」：抽了 ${n} 張牌！`, 'skill');
@@ -1038,7 +1244,7 @@ function executeTriggeredEffect(
       const candidates = b.deck.slice(0, topN).map((card, idx) => ({ idx, card }));
       if (side === 'ai') {
         candidates.sort((a, c) =>
-          (c.card.card_type === 'ホロメン' ? 2 : 1) - (a.card.card_type === 'ホロメン' ? 2 : 1)
+          (isHolomenCard(c.card) ? 2 : 1) - (isHolomenCard(a.card) ? 2 : 1)
         );
         const picked = b.deck.splice(candidates[0].idx, 1)[0];
         b.hand.push(picked);
@@ -1308,11 +1514,23 @@ export function canPlaySupport(
   if (eff.minHandOther > 0 && b.hand.length - 1 < eff.minHandOther) {
     return { ok: false, reason: `除這張外需至少 ${eff.minHandOther} 張手牌` };
   }
+  if (eff.requireLifeLte !== null && b.life.length > eff.requireLifeLte) {
+    return { ok: false, reason: `需生命值 ≤ ${eff.requireLifeLte}` };
+  }
   if (eff.requireLifeLessThanOpp && b.life.length >= opp.life.length) {
     return { ok: false, reason: '需生命值比對手少' };
   }
   if (eff.requireEmptyOppCollab && opp.collab) {
     return { ok: false, reason: '對手已有連動成員' };
+  }
+  if (eff.requireDownedLastTurn && !b.downedLastOppTurn) {
+    return { ok: false, reason: '需前個對手回合有成員被擊倒' };
+  }
+  if (eff.requireOwnCollab && !b.collab) {
+    return { ok: false, reason: '需我方場上有連動成員' };
+  }
+  if (eff.requireOshiName && !(b.oshi && isMemberNamed(b.oshi, eff.requireOshiName))) {
+    return { ok: false, reason: `需主推為〈${eff.requireOshiName}〉` };
   }
   if (eff.kind === 'place_debut_to_back' && !canAddToBack(b)) {
     return { ok: false, reason: '場上已滿 6 人上限' };
@@ -1345,7 +1563,8 @@ function matchesOshiFilter(
   board: PlayerBoard
 ): boolean {
   if (!filter) return true;
-  if (filter.cardType && card.card_type !== filter.cardType) return false;
+  if (filter.cardType === 'ホロメン' && !isHolomenCard(card)) return false;
+  if (filter.cardType && filter.cardType !== 'ホロメン' && card.card_type !== filter.cardType) return false;
   if (filter.color && resolveCardColor(card) !== filter.color) return false;
   if (filter.bloomStage && card.bloom_stage !== filter.bloomStage) return false;
   if (filter.supportType && !(card.support_type || '').includes(filter.supportType)) return false;
@@ -1656,7 +1875,7 @@ export function playSupportCard(
     const candidates = b.deck
       .map((c, idx) => ({ idx, card: c }))
       .filter(({ card: c }) => {
-        if (c.card_type !== 'ホロメン' || c.bloom_stage !== 'Debut') return false;
+        if (!isHolomenCard(c) || c.bloom_stage !== 'Debut') return false;
         if (eff.unlimitedOnly && !c.unlimited_copies) return false;
         return true;
       });
@@ -1690,8 +1909,8 @@ export function playSupportCard(
         .slice(0, topN)
         .map((c, idx) => ({ idx, card: c }))
         .filter(({ card: c }) => {
-          if (eff.pickFilter === '1st') return c.card_type === 'ホロメン' && c.bloom_stage === '1st';
-          if (eff.pickFilter === 'Debut') return c.card_type === 'ホロメン' && c.bloom_stage === 'Debut';
+          if (eff.pickFilter === '1st') return isHolomenCard(c) && c.bloom_stage === '1st';
+          if (eff.pickFilter === 'Debut') return isHolomenCard(c) && c.bloom_stage === 'Debut';
           if (eff.pickFilter === 'LIMITED') {
             return c.card_type === 'サポート' && /LIMITED/i.test(c.support_type || '');
           }
@@ -1722,7 +1941,7 @@ export function playSupportCard(
     const candidates = b.deck
       .map((c, idx) => ({ idx, card: c }))
       .filter(({ card: c }) => {
-        if (c.card_type !== 'ホロメン') return false;
+        if (!isHolomenCard(c)) return false;
         if (eff.searchTag && !c.tags.some((t) => t.includes(eff.searchTag!.replace('#', '')))) {
           return false;
         }
@@ -1735,7 +1954,7 @@ export function playSupportCard(
     const finalCandidates =
       candidates.length > 0
         ? candidates
-        : b.deck.map((c, idx) => ({ idx, card: c })).filter(({ card: c }) => c.card_type === 'ホロメン');
+        : b.deck.map((c, idx) => ({ idx, card: c })).filter(({ card: c }) => isHolomenCard(c));
 
     if (finalCandidates.length === 0) {
       b.deck = shuffle(b.deck);
@@ -1794,7 +2013,7 @@ export function playSupportCard(
     if (roll === 3 || roll === 5 || roll === 6) {
       const candidates = b.deck
         .map((c, idx) => ({ idx, card: c }))
-        .filter(({ card: c }) => c.card_type === 'ホロメン' && c.bloom_stage === 'Debut');
+        .filter(({ card: c }) => isHolomenCard(c) && c.bloom_stage === 'Debut');
       if (candidates.length > 0) {
         const pick: PendingDeckPick = {
           side,
@@ -1838,7 +2057,7 @@ export function playSupportCard(
   } else if (eff.kind === 'archive_recover') {
     const candidates = b.archive
       .map((c, idx) => ({ idx, card: c }))
-      .filter(({ card: c }) => c.card_type === 'ホロメン');
+      .filter(({ card: c }) => isHolomenCard(c));
     if (candidates.length === 0) {
       pushLog(s, side, `發動支援「${cardLabel(card)}」：棄牌區目前沒有可撿回的成員。`);
     } else {
@@ -1868,6 +2087,143 @@ export function playSupportCard(
         `發動支援「${cardLabel(card)}」：回復「${cardLabel(target.card)}」${before - target.damage} 點傷害！`,
         'skill'
       );
+    }
+  } else if (eff.kind === 'holo_power') {
+    const n = Math.min(eff.value || 1, b.deck.length);
+    for (let i = 0; i < n; i++) b.holoPower.push(b.deck.shift()!);
+    pushLog(s, side, `發動支援「${cardLabel(card)}」：將牌庫頂 ${n} 張置入 Holo Power！`, 'skill');
+  } else if (eff.kind === 'center_shield') {
+    b.centerFirstArtShield = Math.max(b.centerFirstArtShield, eff.value || 300);
+    pushLog(s, side, `🛡️ 發動支援「${cardLabel(card)}」：下次對手回合我方中央首次受到的藝能技傷害 -${eff.value || 300}！`, 'skill');
+  } else if (eff.kind === 'ririka_cost_minus_1') {
+    b.ririkaColorlessMinus1ThisTurn = true;
+    pushLog(s, side, `發動支援「${cardLabel(card)}」：本回合一條莉莉華藝能技無色費用 -1！`, 'skill');
+  } else if (eff.kind === 'noel_gyudon_recover') {
+    const nIdx = b.archive.findIndex((c) => isMemberNamed(c, '白銀ノエル') && isHolomenCard(c));
+    const names: string[] = [];
+    if (nIdx >= 0) {
+      const nc = b.archive.splice(nIdx, 1)[0];
+      b.hand.push(nc);
+      names.push(cardLabel(nc));
+    }
+    const gIdx = b.archive.findIndex((c) => (c.name_jp || '').includes('牛丼'));
+    if (gIdx >= 0) {
+      const gc = b.archive.splice(gIdx, 1)[0];
+      b.hand.push(gc);
+      names.push(cardLabel(gc));
+    }
+    pushLog(
+      s,
+      side,
+      names.length
+        ? `發動支援「${cardLabel(card)}」：從棄牌區撿回「${names.join('、')}」！`
+        : `發動支援「${cardLabel(card)}」：棄牌區沒有可撿回的〈白銀諾艾爾〉或〈牛丼〉。`,
+      'skill'
+    );
+  } else if (eff.kind === 'cheer_and_recover_tag') {
+    const tag = eff.searchTag || '';
+    const matchingUnits = allStageUnits(b).filter((u) => !tag || u.card.tags.some((t) => t.includes(tag)));
+    if (b.yellDeck.length > 0 && matchingUnits.length > 0) {
+      const y = b.yellDeck.shift()!;
+      matchingUnits[0].attachedYells.push(y);
+      pushLog(s, side, `發動支援「${cardLabel(card)}」：補應援「${cardLabel(y)}」給「${cardLabel(matchingUnits[0].card)}」！`, 'skill');
+    }
+    const candidates = b.archive
+      .map((c, idx) => ({ idx, card: c }))
+      .filter(({ card: c }) => isHolomenCard(c) && (!tag || c.tags.some((t) => t.includes(tag))));
+    if (candidates.length > 0) {
+      const pick: PendingDeckPick = {
+        side,
+        title: `${cardLabel(card)}：從棄牌區撿回 1 張 #${tag} 成員`,
+        source: 'archive',
+        candidates,
+        minPick: 0,
+        maxPick: 1,
+        destination: 'hand',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (eff.kind === 'archive_cheer_support') {
+    const tag = eff.searchTag || '';
+    const matchingUnits = allStageUnits(b).filter((u) => !tag || u.card.tags.some((t) => t.includes(tag)));
+    const targets = matchingUnits.length > 0 ? matchingUnits : allStageUnits(b);
+    const avail = b.archive.filter((c) => c.card_type === 'エール').length;
+    const count = Math.min(eff.value || 1, avail);
+    if (count > 0 && targets.length > 0) {
+      if (side === 'player' && targets.length > 1) {
+        s.pendingOwnUnitTarget = {
+          side: 'player',
+          kind: 'archive_cheer',
+          title: `支援「${cardLabel(card)}」：選擇要從棄牌區充能的角色（剩餘 ${count} 張）`,
+          remainingCount: count,
+          filterTag: tag || undefined,
+          allowFinishEarly: count > 1,
+          attachedSoFar: 0,
+        };
+      } else {
+        let sent = 0;
+        for (let i = 0; i < count; i++) {
+          const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+          if (yIdx < 0) break;
+          targets[0].attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+          sent += 1;
+        }
+        pushLog(s, side, `發動支援「${cardLabel(card)}」：從棄牌區補了 ${sent} 張應援！`, 'skill');
+      }
+    }
+  } else if (eff.kind === 'archive_yell_to_deck') {
+    let returned = 0;
+    for (let i = 0; i < (eff.value || 3); i++) {
+      const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+      if (yIdx < 0) break;
+      b.yellDeck.push(b.archive.splice(yIdx, 1)[0]);
+      returned += 1;
+    }
+    b.yellDeck = shuffle(b.yellDeck);
+    pushLog(s, side, `發動支援「${cardLabel(card)}」：將 ${returned} 張棄牌應援洗回應援牌組！`, 'skill');
+  } else if (eff.kind === 'move_yells_support') {
+    const unitsWithYell = allStageUnits(b).filter((u) => u.attachedYells.length > 0);
+    if (unitsWithYell.length >= 4) {
+      const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+      if (yIdx >= 0) {
+        const tgt = b.center || unitsWithYell[0];
+        tgt.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+        pushLog(s, side, `支援「${cardLabel(card)}」追加效果：已有 4+ 成員帶應援，從棄牌區補 1 應援！`, 'skill');
+      }
+    }
+    if (side === 'player' && allStageUnits(b).length >= 2 && unitsWithYell.length > 0) {
+      s.pendingOwnUnitTarget = {
+        side: 'player',
+        kind: 'move_yell_from',
+        title: `支援「${cardLabel(card)}」（步驟 1/2）：選擇要移出 1 張應援的角色`,
+        remainingCount: 1,
+      };
+    } else if (side === 'ai' && b.center) {
+      const donor = b.back.find((u) => u.attachedYells.length > 0);
+      if (donor) {
+        b.center.attachedYells.push(donor.attachedYells.pop()!);
+        pushLog(s, side, `AI 發動「${cardLabel(card)}」轉移 1 張應援至中央。`, 'skill');
+      }
+    }
+  } else if (eff.kind === 'free_switch_center') {
+    const activeBack = b.back.filter((u) => !u.rested);
+    if (b.center && activeBack.length > 0) {
+      if (side === 'player' && activeBack.length > 1) {
+        s.pendingOwnUnitTarget = {
+          side: 'player',
+          kind: 'free_switch_center',
+          title: `支援「${cardLabel(card)}」：選擇 1 位未休息後台與中央互換`,
+          remainingCount: 1,
+        };
+      } else {
+        const swId = activeBack[0].instanceId;
+        const idx = b.back.findIndex((u) => u.instanceId === swId);
+        const oldCenter = b.center;
+        b.center = b.back.splice(idx, 1)[0];
+        b.back.push(oldCenter);
+        pushLog(s, side, `發動支援「${cardLabel(card)}」：免費用互換中央與「${cardLabel(b.center.card)}」！`, 'skill');
+      }
     }
   } else if (eff.kind === 'damage_boost') {
     b.turnDamageBonus += eff.value;
@@ -2022,6 +2378,16 @@ export function canActivateOshiSkill(
   return { ok: true, missingPower: 0 };
 }
 
+export function finishOwnUnitTarget(state: DuelState): DuelState {
+  if (!state.pendingOwnUnitTarget?.allowFinishEarly) return state;
+  const s = cloneState(state);
+  const side = s.pendingOwnUnitTarget!.side;
+  const n = s.pendingOwnUnitTarget!.attachedSoFar || 0;
+  s.pendingOwnUnitTarget = null;
+  pushLog(s, side, `完成充能（共附加 ${n} 張應援）。`, 'skill');
+  return s;
+}
+
 export function resolveOwnUnitTarget(state: DuelState, instanceId: string): DuelState {
   if (!state.pendingOwnUnitTarget) return state;
   const s = cloneState(state);
@@ -2045,6 +2411,7 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
       'skill'
     );
     const nextRem = pending.remainingCount - 1;
+    const nextAttached = (pending.attachedSoFar || 0) + 1;
     if (nextRem <= 0 || b.yellDeck.length === 0) {
       s.pendingOwnUnitTarget = null;
     } else {
@@ -2052,6 +2419,7 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
       s.pendingOwnUnitTarget = {
         ...pending,
         remainingCount: nextRem,
+        attachedSoFar: nextAttached,
         title: `${baseTitle}：選擇要充能的角色（剩餘 ${nextRem} 張）`,
       };
     }
@@ -2118,6 +2486,7 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
       'skill'
     );
     const nextRem = pending.remainingCount - 1;
+    const nextAttached = (pending.attachedSoFar || 0) + 1;
     const moreYells = b.archive.some((c) => c.card_type === 'エール');
     if (nextRem <= 0 || !moreYells) {
       s.pendingOwnUnitTarget = null;
@@ -2126,6 +2495,7 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
       s.pendingOwnUnitTarget = {
         ...pending,
         remainingCount: nextRem,
+        attachedSoFar: nextAttached,
         title: `${baseTitle}：選擇要充能的角色（剩餘 ${nextRem} 張）`,
       };
     }
@@ -2135,6 +2505,17 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
   if (pending.kind === 'unrest') {
     unit.rested = false;
     pushLog(s, pending.side, `主推技能：將「${cardLabel(unit.card)}」重置為直立（Active）！`, 'skill');
+    s.pendingOwnUnitTarget = null;
+    return s;
+  }
+
+  if (pending.kind === 'free_switch_center') {
+    const idx = b.back.findIndex((u) => u.instanceId === unit.instanceId);
+    if (idx < 0 || !b.center || unit.rested) return state;
+    const oldCenter = b.center;
+    b.center = b.back.splice(idx, 1)[0];
+    b.back.push(oldCenter);
+    pushLog(s, pending.side, `免費用換位：將「${cardLabel(b.center.card)}」換上中央！`, 'skill');
     s.pendingOwnUnitTarget = null;
     return s;
   }
@@ -2341,6 +2722,8 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
           filterTag: sk.autoFilter?.tag,
           filterColor: sk.autoFilter?.color,
           filterNameSubstr: sk.autoFilter?.nameSubstr,
+          allowFinishEarly: count > 1,
+          attachedSoFar: 0,
         };
         pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：請選擇要接收 ${count} 張棄牌應援的角色！`, 'skill');
       } else {
@@ -2359,7 +2742,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
     const key = sk.signatureKey;
     if (key === 'mela_boost') {
       const giftCount = b.archive.filter(
-        (c) => c.card_type === 'ホロメン' && /\[ギフト\]|ギフト/.test(c.effect_jp || '')
+        (c) => isHolomenCard(c) && /\[ギフト\]|ギフト/.test(c.effect_jp || '')
       ).length;
       const bonus = giftCount * 10;
       b.turnDamageBonus += bonus;
@@ -2411,7 +2794,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       const bonus = totalYells * 10;
       b.turnDamageBonus += bonus;
       let drawn = 0;
-      if (allStageUnits(b).some((u) => u.card.bloom_stage === 'Buzz')) {
+      if (allStageUnits(b).some((u) => isBuzzHolomen(u.card))) {
         drawn = Math.min(3, b.deck.length);
         for (let i = 0; i < drawn; i++) b.hand.push(b.deck.shift()!);
       }
@@ -2555,7 +2938,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       }
       if (hasRed) {
         const hIdx = b.archive.findIndex(
-          (c) => c.card_type === 'ホロメン' && c.tags.some((t) => t.includes('Advent'))
+          (c) => isHolomenCard(c) && c.tags.some((t) => t.includes('Advent'))
         );
         if (hIdx >= 0) {
           const c = b.archive.splice(hIdx, 1)[0];
@@ -2593,7 +2976,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       }
       const candidates = b.archive
         .map((card, idx) => ({ idx, card }))
-        .filter(({ card }) => card.card_type === 'ホロメン' && card.tags.some((t) => t.includes('EN')));
+        .filter(({ card }) => isHolomenCard(card) && card.tags.some((t) => t.includes('EN')));
       if (candidates.length > 0) {
         const pick: PendingDeckPick = {
           side,
@@ -2672,7 +3055,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       s.pendingOppBackTarget = pending;
     } else if (key === 'elizabeth_sp') {
       const hIdx = b.archive.findIndex(
-        (c) => c.card_type === 'ホロメン' && c.tags.some((t) => t.includes('Justice'))
+        (c) => isHolomenCard(c) && c.tags.some((t) => t.includes('Justice'))
       );
       if (hIdx >= 0 && canAddToBack(b)) {
         const revived = makeUnit(s, b.archive.splice(hIdx, 1)[0], true);
@@ -2784,6 +3167,8 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
         kind: 'oshi_cheer',
         title: `主推技能【${skName}】：選擇要充能的角色（剩餘 ${count} 張）`,
         remainingCount: count,
+        allowFinishEarly: count > 1,
+        attachedSoFar: 0,
       };
       pushLog(
         s,
@@ -2942,14 +3327,32 @@ export function performAttack(
   atkBoard.artsUsedThisTurn += 1;
 
   const stageNote = stageSkillBonus > 0 ? `（常駐技+${stageSkillBonus}）` : '';
+  const downsBefore = atkBoard.downsScored;
   checkAndApplyDamageDown(
     s,
     atkSide,
     defSide,
     actualTargetSlot,
     total,
-    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${stageNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
+    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${stageNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`,
+    true,
+    true
   );
+
+  // hBP09-062 夜を照らす光: on kill with >=5 #ID1期生 on stage -> 50 special dmg to an opp unit
+  if (
+    s.phase !== 'gameover' &&
+    atkBoard.downsScored > downsBefore &&
+    parseGiftEffect(attacker.card).onKillSplash50Id1 &&
+    allStageUnits(atkBoard).filter((u) => u.card.tags.some((t) => t.includes('ID1期生'))).length >= 5
+  ) {
+    const spSlot = defBoard.center ? 'center' : defBoard.collab ? 'collab' : null;
+    if (spSlot) {
+      checkAndApplyDamageDown(s, atkSide, defSide, spSlot, 50, '🎁 Gift【夜を照らす光】');
+    } else if (defBoard.back.length > 0) {
+      applyBackSpecialDamage(s, atkSide, defSide, defBoard.back[0].instanceId, 50, '🎁 Gift【夜を照らす光】');
+    }
+  }
 
   // hBP01-007 星街すいせい SP: シューティングスター splash damage to lowest-HP opp back holomen
   if (
@@ -3031,8 +3434,13 @@ export function attachPendingLifeCard(state: DuelState, targetInstanceId: string
     side,
     `將生命應援「${cardLabel(s.pendingLifeCard)}」附加給「${cardLabel(found.unit.card)}」。`
   );
-  s.pendingLifeAttachSide = null;
   s.pendingLifeCard = null;
+  if (s.pendingLifeQueue.length > 0) {
+    s.pendingLifeCard = s.pendingLifeQueue.shift()!;
+    s.pendingLifeAttachSide = side;
+  } else {
+    s.pendingLifeAttachSide = null;
+  }
   return s;
 }
 

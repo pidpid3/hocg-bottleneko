@@ -45,6 +45,7 @@ import {
   createInitialDuelState,
   endTurn,
   enterPerformancePhase,
+  finishOwnUnitTarget,
   getEffectiveMaxHp,
   getEligiblePromoteUnits,
   isFirstPlayerTurn1,
@@ -65,6 +66,8 @@ import {
 import {
   getPassiveOshiGuideZh,
   hasOshiStageSkill,
+  isBuzzHolomen,
+  isHolomenCard,
   parseArts,
   parseBatonPassCost,
   parseOshiSkills,
@@ -441,7 +444,7 @@ export const AiArenaPage: React.FC = () => {
       return c.bloom_stage === 'Debut' || c.bloom_stage === 'Spot';
     }
     if (!isPlayerTurn || duel.phase !== 'main') return false;
-    if (c.card_type === 'ホロメン') {
+    if (isHolomenCard(c)) {
       if ((c.bloom_stage === 'Debut' || c.bloom_stage === 'Spot') && canAddToBack(p)) return true;
       if (p.turnsTaken >= 2 && (c.bloom_stage === '1st' || c.bloom_stage === '2nd')) {
         return allStageUnits(p).some((u) => canUnitBloomWith(duel, 'player', u, c));
@@ -476,6 +479,12 @@ export const AiArenaPage: React.FC = () => {
         if (pt.kind === 'move_yell_from' && unit.attachedYells.length === 0) return;
         if (pt.kind === 'move_yell_to' && unit.instanceId === pt.sourceInstanceId) return;
         if (pt.kind === 'unrest' && !unit.rested) return;
+        if (pt.kind === 'free_switch_center') {
+          const isActiveBack = duel.players.player.back.some(
+            (u) => u.instanceId === unit.instanceId && !u.rested
+          );
+          if (!isActiveBack) return;
+        }
         if (
           pt.kind === 'oshi_heal' &&
           allStageUnits(duel.players.player).some((u) => u.damage > 0) &&
@@ -620,8 +629,14 @@ export const AiArenaPage: React.FC = () => {
 
         {/* Top badges: stage + color dot */}
         <div className="absolute top-0.5 left-0.5 right-0.5 sm:top-1 sm:left-1 sm:right-1 flex items-center justify-between gap-0.5 pointer-events-none">
-          <span className="px-1 rounded bg-black/75 text-[7.5px] sm:text-[8.5px] font-bold text-sky-200 border border-white/15 leading-tight truncate max-w-[72%]">
-            {unit.card.bloom_stage || slotLabel}
+          <span
+            className={`px-1 rounded text-[7.5px] sm:text-[8.5px] font-bold border leading-tight truncate max-w-[72%] ${
+              isBuzzHolomen(unit.card)
+                ? 'bg-amber-500/90 text-bn-rail border-amber-200'
+                : 'bg-black/75 text-sky-200 border-white/15'
+            }`}
+          >
+            {isBuzzHolomen(unit.card) ? 'Buzz' : unit.card.bloom_stage || slotLabel}
           </span>
           {cm && (
             <span
@@ -1030,7 +1045,7 @@ export const AiArenaPage: React.FC = () => {
           .map((card, index) => ({ card, index }))
           .filter(
             ({ card }) =>
-              card.card_type === 'ホロメン' &&
+              isHolomenCard(card) &&
               (card.bloom_stage === '1st' || card.bloom_stage === '2nd') &&
               allStageUnits(pBoard).some((u) => canUnitBloomWith(duel, 'player', u, card))
           )
@@ -1077,6 +1092,9 @@ export const AiArenaPage: React.FC = () => {
           return true;
         });
         return filtered.length > 0 ? filtered : playerSlotEntries.filter((e) => e.unit.rested);
+      }
+      if (pt.kind === 'free_switch_center') {
+        return playerSlotEntries.filter((e) => e.slotLabel.startsWith('後') && !e.unit.rested);
       }
     }
     if (duel.pendingOppBackTarget?.side === 'player') {
@@ -1557,6 +1575,20 @@ export const AiArenaPage: React.FC = () => {
     const btnSize = mobileCompact ? 'min-h-[40px] px-3 text-xs' : 'px-3.5 py-1.5 text-xs';
     if (isTargetingMode) {
       if (
+        duel.pendingOwnUnitTarget?.side === 'player' &&
+        duel.pendingOwnUnitTarget.allowFinishEarly &&
+        (duel.pendingOwnUnitTarget.attachedSoFar || 0) >= 1
+      ) {
+        return (
+          <button
+            onClick={() => setDuel(finishOwnUnitTarget(duel))}
+            className={`${btnSize} rounded-xl bg-bn-mint text-bn-rail font-extrabold shrink-0`}
+          >
+            完成充能
+          </button>
+        );
+      }
+      if (
         pendingBloomHandIdx !== null ||
         pendingEquipHandIdx !== null ||
         pendingBatonMode ||
@@ -1769,7 +1801,7 @@ export const AiArenaPage: React.FC = () => {
               </div>
             )}
 
-            {duel.phase === 'main' && isPlayerTurn && selectedHandCard.card_type === 'ホロメン' && (
+            {duel.phase === 'main' && isPlayerTurn && isHolomenCard(selectedHandCard) && (
               <div className="flex flex-wrap gap-2">
                 {(selectedHandCard.bloom_stage === 'Debut' ||
                   selectedHandCard.bloom_stage === 'Spot') && (
@@ -2069,7 +2101,7 @@ export const AiArenaPage: React.FC = () => {
       </div>
 
       <div className="pt-2 border-t border-slate-700/50 text-[11.5px] text-slate-300 whitespace-pre-wrap leading-relaxed space-y-2">
-        {card.card_type === 'ホロメン' && (
+        {isHolomenCard(card) && (
           <div className="space-y-1.5">
             <div className="text-sky-300 font-bold text-[11px]">藝能技（招式）</div>
             {parseArts(card).map((art, i) => {
@@ -2531,6 +2563,11 @@ export const AiArenaPage: React.FC = () => {
                     🛡️減傷-{pBoard.nextOppTurnDamageReduction}
                   </span>
                 )}
+                {pBoard.centerFirstArtShield > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-sky-500/25 text-sky-200 text-[9.5px] font-bold shrink-0">
+                    🛡️首擊-{pBoard.centerFirstArtShield}
+                  </span>
+                )}
                 {pBoard.suiseiSplashPending && (
                   <span className="px-1.5 py-0.5 rounded-full bg-blue-500/25 text-blue-200 text-[9.5px] font-bold shrink-0">
                     ☄️貫穿待發
@@ -2612,8 +2649,14 @@ export const AiArenaPage: React.FC = () => {
                           {cname}
                         </div>
                       )}
-                      <span className="absolute top-1 left-1 px-1 rounded bg-black/75 text-[8.5px] font-bold text-white">
-                        {card.bloom_stage || card.support_type || card.card_type}
+                      <span
+                        className={`absolute top-1 left-1 px-1 rounded text-[8.5px] font-bold ${
+                          isBuzzHolomen(card)
+                            ? 'bg-amber-500/90 text-bn-rail'
+                            : 'bg-black/75 text-white'
+                        }`}
+                      >
+                        {isBuzzHolomen(card) ? 'Buzz' : card.bloom_stage || card.support_type || card.card_type}
                       </span>
                       <div className="absolute inset-x-0 bottom-0 bg-black/80 px-1 py-0.5 text-[8.5px] text-white truncate">
                         {cname}
@@ -2745,8 +2788,16 @@ export const AiArenaPage: React.FC = () => {
                         {cname}
                       </div>
                     )}
-                    <span className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-bold text-white leading-tight">
-                      {card.bloom_stage || (card.card_type === 'サポート' ? '支援' : card.card_type)}
+                    <span
+                      className={`absolute top-0.5 left-0.5 px-1 rounded text-[8px] font-bold leading-tight ${
+                        isBuzzHolomen(card)
+                          ? 'bg-amber-500/90 text-bn-rail'
+                          : 'bg-black/80 text-white'
+                      }`}
+                    >
+                      {isBuzzHolomen(card)
+                        ? 'Buzz'
+                        : card.bloom_stage || (card.card_type === 'サポート' ? '支援' : card.card_type)}
                     </span>
                     {usable && (
                       <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-bn-mint ring-1 ring-black" />
@@ -2920,8 +2971,14 @@ export const AiArenaPage: React.FC = () => {
                           ✓
                         </span>
                       )}
-                      <span className="absolute top-1 left-1 px-1 rounded bg-black/75 text-[8.5px] font-bold text-white">
-                        {card.bloom_stage || card.support_type || card.card_type}
+                      <span
+                        className={`absolute top-1 left-1 px-1 rounded text-[8.5px] font-bold ${
+                          isBuzzHolomen(card)
+                            ? 'bg-amber-500/90 text-bn-rail'
+                            : 'bg-black/75 text-white'
+                        }`}
+                      >
+                        {isBuzzHolomen(card) ? 'Buzz' : card.bloom_stage || card.support_type || card.card_type}
                       </span>
                     </div>
                     <div className="p-1.5 bg-black/80">
@@ -2947,7 +3004,11 @@ export const AiArenaPage: React.FC = () => {
               >
                 {duel.pendingDeckPick.destination === 'archive'
                   ? `確認棄置 (${deckPickSelected.length})`
-                  : `確認選擇 (${deckPickSelected.length})`}
+                  : duel.pendingDeckPick.destination === 'bloom_from_archive'
+                    ? `確認綻放 (${deckPickSelected.length})`
+                    : duel.pendingDeckPick.destination === 'equip'
+                      ? `確認裝備 (${deckPickSelected.length})`
+                      : `確認選擇 (${deckPickSelected.length})`}
               </button>
             </div>
           </div>
@@ -2958,14 +3019,14 @@ export const AiArenaPage: React.FC = () => {
       {archiveModalSide !== null &&
         (() => {
           const cards = duel.players[archiveModalSide].archive;
-          const holomenCount = cards.filter((c) => c.card_type === 'ホロメン').length;
+          const holomenCount = cards.filter((c) => isHolomenCard(c)).length;
           const supportCount = cards.filter((c) => c.card_type === 'サポート').length;
           const yellCount = cards.filter((c) => c.card_type === 'エール').length;
           const reversed = cards
             .map((card, origIdx) => ({ card, order: cards.length - origIdx, origIdx }))
             .reverse();
           const filtered = reversed.filter(({ card }) => {
-            if (archiveFilter === 'holomen') return card.card_type === 'ホロメン';
+            if (archiveFilter === 'holomen') return isHolomenCard(card);
             if (archiveFilter === 'support') return card.card_type === 'サポート';
             if (archiveFilter === 'yell') return card.card_type === 'エール';
             return true;

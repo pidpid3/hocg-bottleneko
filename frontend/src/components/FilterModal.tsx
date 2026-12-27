@@ -12,7 +12,7 @@ interface FilterModalProps {
   availableTags?: string[];
 }
 
-const CARD_TYPES = ['推しホロメン', 'ホロメン', 'サポート', 'エール'];
+const CARD_TYPES = ['推しホロメン', 'ホロメン', 'Buzzホロメン', 'サポート', 'エール'];
 const COLORS = ['白', '緑', '赤', '青', '紫', '黄', '無'];
 const BLOOM_STAGES = ['Debut', '1st', '2nd', 'Spot'];
 const SUPPORT_TYPES = ['スタッフ', 'アイテム', 'イベント', 'ツール', 'マスコット', 'ファン'];
