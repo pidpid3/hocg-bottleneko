@@ -36,14 +36,15 @@ import {
   canAddToBack,
   canPlaySupport,
   canUnitBloomWith,
+  canUnitUseArt,
   collabUnit,
+  computeUnitArtDamage,
   confirmSetupAndStart,
   createInitialDuelState,
   endTurn,
   enterPerformancePhase,
   getEffectiveMaxHp,
   getEligiblePromoteUnits,
-  getEquipDamageBonus,
   isFirstPlayerTurn1,
   performAttack,
   performPlayerMulligan,
@@ -59,8 +60,7 @@ import {
   sandboxDraw,
 } from '../engine/hocgEngine';
 import {
-  calculateArtDamage,
-  canPayYellCost,
+  hasOshiStageSkill,
   parseArts,
   parseBatonPassCost,
   parseOshiSkills,
@@ -1418,20 +1418,22 @@ export const AiArenaPage: React.FC = () => {
                     </div>
                   </div>
                   {parseArts(selectedUnitInfo.unit.card).map((art, artIdx) => {
-                    const affordable = canPayYellCost(
-                      selectedUnitInfo.unit.attachedYells,
-                      art.cost
+                    const useCheck = canUnitUseArt(
+                      duel,
+                      'player',
+                      selectedUnitInfo.unit,
+                      art
                     );
                     const tgt = aiBoard[attackTargetSlot] || aiBoard.center || aiBoard.collab;
                     const dmgCalc = tgt
-                      ? calculateArtDamage(
+                      ? computeUnitArtDamage(
+                          duel,
+                          'player',
+                          selectedUnitInfo.unit,
                           art,
-                          resolveCardColor(selectedUnitInfo.unit.card),
-                          resolveCardColor(tgt.card),
-                          pBoard.turnDamageBonus,
-                          getEquipDamageBonus(selectedUnitInfo.unit)
+                          tgt
                         )
-                      : { total: art.damage, tokkouApplied: false };
+                      : { total: art.damage, tokkouApplied: false, stageSkillBonus: 0 };
                     const targetRemHp = tgt
                       ? Math.max(0, getEffectiveMaxHp(tgt) - tgt.damage)
                       : 9999;
@@ -1440,8 +1442,7 @@ export const AiArenaPage: React.FC = () => {
                       <button
                         key={artIdx}
                         disabled={
-                          selectedUnitInfo.unit.attackedThisTurn ||
-                          !affordable ||
+                          !useCheck.ok ||
                           !tgt ||
                           Boolean(duel.pendingLifeAttachSide)
                         }
@@ -1464,6 +1465,11 @@ export const AiArenaPage: React.FC = () => {
                           </span>
                           <span className="font-mono text-sm font-extrabold text-amber-300 shrink-0">
                             {dmgCalc.total}
+                            {dmgCalc.stageSkillBonus > 0 && (
+                              <span className="text-violet-300 ml-1 text-[10px]">
+                                常駐+{dmgCalc.stageSkillBonus}
+                              </span>
+                            )}
                             {dmgCalc.tokkouApplied && (
                               <span className="text-rose-300 ml-1 text-xs">弱點+50!</span>
                             )}
@@ -1488,11 +1494,11 @@ export const AiArenaPage: React.FC = () => {
                             </span>
                           )}
                           <span className="text-[11px] text-slate-200 ml-1">
-                            {selectedUnitInfo.unit.attackedThisTurn
-                              ? '本回合已攻擊'
-                              : affordable
+                            {useCheck.isExtraTowaArt
+                              ? '常駐連擊：可再攻擊！'
+                              : useCheck.ok
                                 ? '點擊發動攻擊'
-                                : '應援不足'}
+                                : useCheck.reason || '無法攻擊'}
                           </span>
                         </div>
                         {(showTranslation ? art.effectZh || art.effectJp : art.effectJp) && (
@@ -1961,6 +1967,11 @@ export const AiArenaPage: React.FC = () => {
                   <span className="font-bold text-white truncate max-w-[95px] sm:max-w-none">
                     {pBoard.label}
                   </span>
+                  {hasOshiStageSkill(pBoard.oshi) && (
+                    <span className="px-1 py-0.2 rounded bg-violet-500/25 text-violet-200 border border-violet-400/40 text-[9px] font-bold shrink-0">
+                      常駐
+                    </span>
+                  )}
                   {canUseAnyOshiSkill && (
                     <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0 animate-pulse" />
                   )}
@@ -2270,15 +2281,17 @@ export const AiArenaPage: React.FC = () => {
                   已選 {deckPickSelected.length} / {duel.pendingDeckPick.maxPick} 張
                 </div>
               </div>
-              <button
-                onClick={() => {
-                  setDuel(resolveDeckPick(duel, []));
-                  setDeckPickSelected([]);
-                }}
-                className="px-3 py-1.5 rounded-lg bg-bn-surface border border-slate-600 text-xs font-bold text-slate-300 shrink-0"
-              >
-                略過
-              </button>
+              {duel.pendingDeckPick.minPick === 0 && (
+                <button
+                  onClick={() => {
+                    setDuel(resolveDeckPick(duel, []));
+                    setDeckPickSelected([]);
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-bn-surface border border-slate-600 text-xs font-bold text-slate-300 shrink-0"
+                >
+                  略過
+                </button>
+              )}
             </div>
 
             <div className="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-3 sm:grid-cols-4 gap-2.5">
@@ -2336,9 +2349,15 @@ export const AiArenaPage: React.FC = () => {
                   setDeckPickSelected([]);
                 }}
                 disabled={deckPickSelected.length < duel.pendingDeckPick.minPick}
-                className="flex-1 min-h-[46px] rounded-xl bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail font-extrabold text-sm disabled:opacity-40"
+                className={`flex-1 min-h-[46px] rounded-xl font-extrabold text-sm disabled:opacity-40 ${
+                  duel.pendingDeckPick.destination === 'archive'
+                    ? 'bg-gradient-to-r from-rose-400 to-amber-400 text-bn-rail'
+                    : 'bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail'
+                }`}
               >
-                確認選擇 ({deckPickSelected.length})
+                {duel.pendingDeckPick.destination === 'archive'
+                  ? `確認棄置 (${deckPickSelected.length})`
+                  : `確認選擇 (${deckPickSelected.length})`}
               </button>
             </div>
           </div>

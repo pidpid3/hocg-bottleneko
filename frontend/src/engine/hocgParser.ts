@@ -348,7 +348,9 @@ function detectOshiEffect(text: string): Pick<
   'autoKind' | 'autoValue' | 'autoTopCount' | 'isOpeningHoloPower' | 'autoColorBonus'
 > {
   let isOpeningHoloPower = 0;
-  const openHp = text.match(/ゲーム開始時に.*?(\d+)\s*枚をホロパワー|遊戲開始時.*?(\d+)\s*張.*?Holo\s*Power/i);
+  const openHp = text.match(
+    /ゲーム開始(?:時|前)に.*?(\d+)\s*枚をホロパワー|遊戲開始(?:時|前).*?(\d+)\s*張.*?Holo\s*Power/i
+  );
   if (openHp) {
     isOpeningHoloPower = parseInt(openHp[1] || openHp[2], 10) || 0;
   }
@@ -1070,24 +1072,58 @@ export function parseTriggeredEffect(
   return none;
 }
 
-export function canPayYellCost(attachedYells: CardRecord[], cost: string[]): boolean {
-  if (!cost.length) return true;
+export interface YellCostOptions {
+  freeCost?: boolean;
+  reduceColor?: { color: string; amount: number };
+  redAsBlue?: boolean;
+}
+
+export function canPayYellCost(
+  attachedYells: CardRecord[],
+  cost: string[],
+  options?: YellCostOptions
+): boolean {
+  if (options?.freeCost || !cost.length) return true;
+
+  // Apply color cost reduction (e.g. 大空スバル: white -1)
+  let effectiveCost = [...cost];
+  if (options?.reduceColor && options.reduceColor.amount > 0) {
+    let rem = options.reduceColor.amount;
+    effectiveCost = effectiveCost.filter((c) => {
+      if (rem > 0 && c === options.reduceColor!.color) {
+        rem -= 1;
+        return false;
+      }
+      return true;
+    });
+  }
+  if (!effectiveCost.length) return true;
+
   const pool = attachedYells.map((y) => resolveCardColor(y));
   const used = new Array(pool.length).fill(false);
 
   let colorlessNeeded = 0;
-  for (const c of cost) {
+  for (const c of effectiveCost) {
     if (c === '無' || c === '◇') {
       colorlessNeeded += 1;
       continue;
     }
-    const idx = pool.findIndex((p, i) => !used[i] && p === c);
+    let idx = pool.findIndex((p, i) => !used[i] && p === c);
+    // FUWAMOCO: red yells also count as blue yells
+    if (idx === -1 && options?.redAsBlue && c === '青') {
+      idx = pool.findIndex((p, i) => !used[i] && p === '赤');
+    }
     if (idx === -1) return false;
     used[idx] = true;
   }
 
   const remaining = used.filter((u) => !u).length;
   return remaining >= colorlessNeeded;
+}
+
+export function hasOshiStageSkill(oshi: CardRecord | null | undefined): boolean {
+  if (!oshi) return false;
+  return /推しステージスキル/.test(`${oshi.oshi_skill_jp || ''}\n${oshi.oshi_sp_skill_jp || ''}`);
 }
 
 export function getBaseMemberName(card: CardRecord): string {

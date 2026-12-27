@@ -8,24 +8,22 @@ import {
   canAddToBack,
   canPlaySupport,
   canUnitBloomWith,
+  canUnitUseArt,
   collabUnit,
+  computeUnitArtDamage,
   endTurn,
   enterPerformancePhase,
   getEffectiveMaxHp,
-  getEquipDamageBonus,
   isFirstPlayerTurn1,
   performAttack,
   playDebutOrSpotToBack,
   playSupportCard,
 } from './hocgEngine';
 import {
-  calculateArtDamage,
-  canPayYellCost,
   parseArts,
   parseBatonPassCost,
   parseOshiSkills,
   parseSupportEffect,
-  resolveCardColor,
 } from './hocgParser';
 
 export function decideAndRunNextAiStep(state: DuelState): DuelState {
@@ -180,7 +178,7 @@ export function decideAndRunNextAiStep(state: DuelState): DuelState {
     return enterPerformancePhase(state);
   }
 
-  // 3. Performance step: attack with Center then Collab (using attackedThisTurn!)
+  // 3. Performance step: attack with Center then Collab (supports Towa repeat, Subaru -1, AZKi +20, etc.)
   if (state.phase === 'performance') {
     const slots: ('center' | 'collab')[] = ['center', 'collab'];
     const targetSlots: ('center' | 'collab')[] = [];
@@ -191,22 +189,16 @@ export function decideAndRunNextAiStep(state: DuelState): DuelState {
 
     for (const slot of slots) {
       const unit = ai[slot];
-      if (!unit || unit.attackedThisTurn) continue;
+      if (!unit) continue;
       const arts = parseArts(unit.card);
       let bestMove: { artIdx: number; target: 'center' | 'collab'; score: number } | null = null;
 
       for (let i = 0; i < arts.length; i++) {
-        if (!canPayYellCost(unit.attachedYells, arts[i].cost)) continue;
+        if (!canUnitUseArt(state, 'ai', unit, arts[i]).ok) continue;
         for (const tSlot of targetSlots) {
           const tUnit = opp[tSlot];
           if (!tUnit) continue;
-          const { total } = calculateArtDamage(
-            arts[i],
-            resolveCardColor(unit.card),
-            resolveCardColor(tUnit.card),
-            ai.turnDamageBonus,
-            getEquipDamageBonus(unit)
-          );
+          const { total } = computeUnitArtDamage(state, 'ai', unit, arts[i], tUnit);
           const remHp = getEffectiveMaxHp(tUnit) - tUnit.damage;
           const kills = total >= remHp;
           const score = total + (smart && kills ? 200 : 0) + (tSlot === 'center' ? 10 : 0);

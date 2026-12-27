@@ -1,8 +1,11 @@
 import type { CardRecord } from '../types';
 import {
+  type ParsedArt,
+  type YellCostOptions,
   calculateArtDamage,
   canBloom,
   canPayYellCost,
+  getBaseMemberName,
   parseArts,
   parseBatonPassCost,
   parseOshiSkills,
@@ -31,6 +34,7 @@ export interface StageHolomen {
   placedThisTurn: boolean;
   bloomedThisTurn: boolean;
   bloomedFromDebutTo1stThisTurn: boolean;
+  usedArtNamesThisTurn: string[];
 }
 
 export interface PlayerBoard {
@@ -52,6 +56,8 @@ export interface PlayerBoard {
   batonUsedThisTurn: boolean;
   oshiSkillUsedThisTurn: boolean;
   oshiSpUsedThisGame: boolean;
+  stageSkillUsedThisTurn: boolean;
+  artsUsedThisTurn: number;
   mulliganUsed: boolean;
   turnDamageBonus: number;
   extraBloomUnitIds: string[];
@@ -62,12 +68,12 @@ export interface PlayerBoard {
 export interface PendingDeckPick {
   side: Side;
   title: string;
-  source: 'deck' | 'top' | 'archive';
+  source: 'deck' | 'top' | 'archive' | 'hand';
   topCount?: number;
   candidates: { idx: number; card: CardRecord }[];
   minPick: number;
   maxPick: number;
-  destination: 'hand' | 'back';
+  destination: 'hand' | 'back' | 'archive';
   postAction?: 'shuffle_deck' | 'rest_to_bottom' | 'if_2_return_1_hand' | 'search_then_damage_bonus';
   bonusDamage?: number;
 }
@@ -194,6 +200,7 @@ function cloneState(s: DuelState): DuelState {
     stack: [...u.stack],
     attachedYells: [...u.attachedYells],
     attachedTools: [...u.attachedTools],
+    usedArtNamesThisTurn: [...u.usedArtNamesThisTurn],
   });
   const cloneBoard = (b: PlayerBoard): PlayerBoard => ({
     ...b,
@@ -246,6 +253,7 @@ function makeUnit(s: DuelState, card: CardRecord, placedThisTurn = true): StageH
     placedThisTurn,
     bloomedThisTurn: false,
     bloomedFromDebutTo1stThisTurn: false,
+    usedArtNamesThisTurn: [],
   };
 }
 
@@ -294,12 +302,143 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     batonUsedThisTurn: false,
     oshiSkillUsedThisTurn: false,
     oshiSpUsedThisGame: false,
+    stageSkillUsedThisTurn: false,
+    artsUsedThisTurn: 0,
     mulliganUsed: false,
     turnDamageBonus: 0,
     extraBloomUnitIds: [],
     downedLastOppTurn: false,
     downsScored: 0,
   };
+}
+
+function isMemberNamed(card: CardRecord | null | undefined, targetJp: string): boolean {
+  if (!card) return false;
+  return getBaseMemberName(card) === targetJp.replace(/\s+/g, '');
+}
+
+function getOshiId(board: PlayerBoard): string {
+  return board.oshi?.card_id || '';
+}
+
+function getYellCostOptionsForUnit(
+  state: DuelState,
+  side: Side,
+  unit: StageHolomen
+): YellCostOptions {
+  const b = state.players[side];
+  const opp = state.players[otherSide(side)];
+  const oid = getOshiId(b);
+  const opts: YellCostOptions = {};
+
+  // hBP09-001 大空スバル: all 大空スバル arts cost White -1
+  if (oid === 'hBP09-001' && isMemberNamed(unit.card, '大空スバル')) {
+    opts.reduceColor = { color: '白', amount: 1 };
+  }
+  // hBP08-003 FUWAMOCO: red yells on フワワ/モココ count as blue yells
+  if (
+    oid === 'hBP08-003' &&
+    (isMemberNamed(unit.card, 'フワワ・アビスガード') ||
+      isMemberNamed(unit.card, 'モココ・アビスガード'))
+  ) {
+    opts.redAsBlue = true;
+  }
+  // hBP08-006 一伊那尓栖: if all opponent stage holomen differ from opponent Oshi color, arts cost 0!
+  if (oid === 'hBP08-006' && isMemberNamed(unit.card, '一伊那尓栖') && opp.oshi) {
+    const oppOshiCol = resolveCardColor(opp.oshi);
+    const oppUnits = allStageUnits(opp);
+    if (
+      oppOshiCol &&
+      oppUnits.length > 0 &&
+      oppUnits.every((u) => resolveCardColor(u.card) !== oppOshiCol)
+    ) {
+      opts.freeCost = true;
+    }
+  }
+  return opts;
+}
+
+export function canUnitUseArt(
+  state: DuelState,
+  side: Side,
+  unit: StageHolomen,
+  art: ParsedArt
+): { ok: boolean; reason?: string; isExtraTowaArt?: boolean } {
+  const b = state.players[side];
+  const oid = getOshiId(b);
+
+  if (unit.attackedThisTurn) {
+    // hBP09-005 常闇トワ: [once per turn] Center トワ can use another art with a different name
+    const canTowaRepeat =
+      oid === 'hBP09-005' &&
+      b.center?.instanceId === unit.instanceId &&
+      isMemberNamed(unit.card, '常闇トワ') &&
+      !b.stageSkillUsedThisTurn &&
+      !unit.usedArtNamesThisTurn.includes(art.nameJp);
+    if (!canTowaRepeat) {
+      return { ok: false, reason: '本回合已攻擊' };
+    }
+    const opts = getYellCostOptionsForUnit(state, side, unit);
+    if (!canPayYellCost(unit.attachedYells, art.cost, opts)) {
+      return { ok: false, reason: '應援不足' };
+    }
+    return { ok: true, isExtraTowaArt: true };
+  }
+
+  const opts = getYellCostOptionsForUnit(state, side, unit);
+  if (!canPayYellCost(unit.attachedYells, art.cost, opts)) {
+    return { ok: false, reason: '應援不足' };
+  }
+  return { ok: true };
+}
+
+export function computeUnitArtDamage(
+  state: DuelState,
+  atkSide: Side,
+  attacker: StageHolomen,
+  art: ParsedArt,
+  target: StageHolomen | null
+): { total: number; tokkouApplied: boolean; stageSkillBonus: number } {
+  const atkBoard = state.players[atkSide];
+  const oid = getOshiId(atkBoard);
+  let stageSkillBonus = 0;
+
+  // hBP07-006 AZKi: +20 per Holo Power for center AZKi
+  if (
+    oid === 'hBP07-006' &&
+    atkBoard.center?.instanceId === attacker.instanceId &&
+    isMemberNamed(attacker.card, 'AZKi')
+  ) {
+    stageSkillBonus += atkBoard.holoPower.length * 20;
+  }
+
+  // hBP09-007 雪花ラミィ: +20 for all 雪花ラミィ (+50 if archive has >=5 #ラミィのお酒 supports)
+  if (oid === 'hBP09-007' && isMemberNamed(attacker.card, '雪花ラミィ')) {
+    const sakeCount = atkBoard.archive.filter(
+      (c) =>
+        c.card_type === 'サポート' &&
+        (c.tags.some((t) => t.includes('ラミィのお酒')) || c.text_jp.includes('ラミィのお酒'))
+    ).length;
+    stageSkillBonus += sakeCount >= 5 ? 50 : 20;
+  }
+
+  // hBP10-001 獅白ぼたん: 4th art this turn gets +30
+  if (
+    oid === 'hBP10-001' &&
+    isMemberNamed(attacker.card, '獅白ぼたん') &&
+    atkBoard.artsUsedThisTurn === 3
+  ) {
+    stageSkillBonus += 30;
+  }
+
+  const base = calculateArtDamage(
+    art,
+    resolveCardColor(attacker.card),
+    target ? resolveCardColor(target.card) : '',
+    atkBoard.turnDamageBonus + stageSkillBonus,
+    getEquipDamageBonus(attacker)
+  );
+  return { ...base, stageSkillBonus };
 }
 
 function applyOpeningOshiPassives(s: DuelState, side: Side): void {
@@ -312,7 +451,7 @@ function applyOpeningOshiPassives(s: DuelState, side: Side): void {
       pushLog(
         s,
         side,
-        `開場主推舞台技能【${sk.nameJp}】：將牌庫頂 ${n} 張置入 Holo Power！`,
+        `開場主推常駐技【${sk.nameZh || sk.nameJp}】：將牌庫頂 ${n} 張置入 Holo Power！`,
         'skill'
       );
     }
@@ -457,17 +596,24 @@ function beginTurn(s: DuelState, side: Side): void {
   b.collabUsedThisTurn = false;
   b.batonUsedThisTurn = false;
   b.oshiSkillUsedThisTurn = false;
+  b.stageSkillUsedThisTurn = false;
+  b.artsUsedThisTurn = 0;
   b.turnDamageBonus = 0;
   b.extraBloomUnitIds = [];
 
   // Reset Step (skipped on each player's very first turn per official rules!)
   if (b.turnsTaken >= 2) {
+    const keepCeciliaRested = getOshiId(b) === 'hBP08-002';
     allStageUnits(b).forEach((u) => {
-      u.rested = false;
+      // hBP08-002 セシリア・イマーグリーン: セシリア stays rested during Reset Step
+      if (!(keepCeciliaRested && isMemberNamed(u.card, 'セシリア・イマーグリーン'))) {
+        u.rested = false;
+      }
       u.attackedThisTurn = false;
       u.placedThisTurn = false;
       u.bloomedThisTurn = false;
       u.bloomedFromDebutTo1stThisTurn = false;
+      u.usedArtNamesThisTurn = [];
     });
 
     // Official rule: Collab unit returns to Back Position and becomes お休み (rested)
@@ -579,12 +725,33 @@ export function attachCheer(state: DuelState, targetInstanceId: string): DuelSta
   const yell = s.pendingCheerCard!;
   found.unit.attachedYells.push(yell);
   s.pendingCheerCard = null;
-  s.phase = 'main';
   pushLog(
     s,
     s.activeSide,
     `應援階段：將「${cardLabel(yell)}」附加給「${cardLabel(found.unit.card)}」。`
   );
+
+  // hBP10-002 アユンダ・リス: [once per turn] if center is アユンダ・リス, start a 2nd Cheer Step!
+  if (
+    getOshiId(b) === 'hBP10-002' &&
+    !b.stageSkillUsedThisTurn &&
+    b.center &&
+    isMemberNamed(b.center.card, 'アユンダ・リス') &&
+    b.yellDeck.length > 0
+  ) {
+    b.stageSkillUsedThisTurn = true;
+    s.pendingCheerCard = b.yellDeck.shift()!;
+    s.phase = 'cheer';
+    pushLog(
+      s,
+      s.activeSide,
+      `主推常駐技【酷阿雲達】：中央為阿芸達·栗絲，再開始 1 次應援階段！`,
+      'skill'
+    );
+    return s;
+  }
+
+  s.phase = 'main';
   return s;
 }
 
@@ -863,6 +1030,49 @@ export function collabUnit(state: DuelState, backInstanceId: string): DuelState 
     s.activeSide,
     `連動 (Collab)：「${cardLabel(unit.card)}」移至連動區，獲得 1 張 Holo Power！`
   );
+
+  const oid = getOshiId(b);
+  // hSD21-001 熱千めら: when collabing & center is 熱千めら -> draw 1, archive 1 from hand
+  if (oid === 'hSD21-001' && b.center && isMemberNamed(b.center.card, '熱千めら')) {
+    if (b.deck.length > 0) {
+      b.hand.push(b.deck.shift()!);
+      pushLog(s, s.activeSide, `主推常駐技【蠑螈的報恩】：抽 1 張牌，需棄置 1 張手牌！`, 'skill');
+      if (b.hand.length > 0) {
+        if (s.activeSide === 'ai') {
+          const disc = b.hand.pop()!;
+          b.archive.push(disc);
+          pushLog(s, 'ai', `AI 棄置了手牌「${cardLabel(disc)}」。`);
+        } else {
+          s.pendingDeckPick = {
+            side: 'player',
+            title: '主推常駐技【蠑螈的報恩】：選擇 1 張手牌棄置到棄牌區',
+            source: 'hand',
+            candidates: b.hand.map((card, idx) => ({ idx, card })),
+            minPick: 1,
+            maxPick: 1,
+            destination: 'archive',
+          };
+        }
+      }
+    }
+  }
+  // hSD20-001 百灯キョーコ: when collabing & center is 百灯キョーコ -> send top yell to collab
+  if (
+    oid === 'hSD20-001' &&
+    b.center &&
+    isMemberNamed(b.center.card, '百灯キョーコ') &&
+    b.yellDeck.length > 0
+  ) {
+    const y = b.yellDeck.shift()!;
+    unit.attachedYells.push(y);
+    pushLog(
+      s,
+      s.activeSide,
+      `主推常駐技【擴散的熱情】：將應援「${cardLabel(y)}」補給連動成員！`,
+      'skill'
+    );
+  }
+
   executeTriggeredEffect(s, s.activeSide, unit, 'collab');
   return s;
 }
@@ -889,6 +1099,18 @@ export function batonPass(state: DuelState, backInstanceId: string): DuelState {
     s.activeSide,
     `交棒 (Baton Pass)：「${cardLabel(oldCenter.card)}」支付 ${cost} 張應援退回後台，「${cardLabel(newCenter.card)}」上陣中央！`
   );
+
+  // hBP09-002 轟はじめ: [once per turn] when 轟はじめ baton passes, deck top 1 -> Holo Power
+  if (
+    getOshiId(b) === 'hBP09-002' &&
+    !b.stageSkillUsedThisTurn &&
+    isMemberNamed(oldCenter.card, '轟はじめ') &&
+    b.deck.length > 0
+  ) {
+    b.stageSkillUsedThisTurn = true;
+    b.holoPower.push(b.deck.shift()!);
+    pushLog(s, s.activeSide, `主推常駐技【宇宙第一的番長】：獲得 1 張 Holo Power！`, 'skill');
+  }
   return s;
 }
 
@@ -956,7 +1178,13 @@ function applyDeckPickIndices(
   const uniqueSortedDesc = Array.from(new Set(chosenIndices)).sort((a, c) => c - a);
 
   const pickedCards: CardRecord[] = [];
-  if (pick.source === 'archive') {
+  if (pick.source === 'hand') {
+    for (const idx of uniqueSortedDesc) {
+      if (idx >= 0 && idx < b.hand.length && pickedCards.length < pick.maxPick) {
+        pickedCards.push(b.hand.splice(idx, 1)[0]);
+      }
+    }
+  } else if (pick.source === 'archive') {
     for (const idx of uniqueSortedDesc) {
       if (idx >= 0 && idx < b.archive.length) {
         pickedCards.push(b.archive.splice(idx, 1)[0]);
@@ -988,7 +1216,10 @@ function applyDeckPickIndices(
 
   const placedNames: string[] = [];
   for (const c of pickedCards) {
-    if (pick.destination === 'back' && canAddToBack(b)) {
+    if (pick.destination === 'archive') {
+      b.archive.push(c);
+      placedNames.push(cardLabel(c));
+    } else if (pick.destination === 'back' && canAddToBack(b)) {
       b.back.push(makeUnit(s, c, true));
       placedNames.push(cardLabel(c));
     } else if (pick.destination === 'hand') {
@@ -1011,7 +1242,13 @@ function applyDeckPickIndices(
     s,
     pick.side,
     placedNames.length
-      ? `${pick.title.split('：')[0]}：選擇了「${placedNames.join('、')}」${pick.destination === 'back' ? '放到後台' : '加入手牌'}！`
+      ? `${pick.title.split('：')[0]}：選擇了「${placedNames.join('、')}」${
+          pick.destination === 'archive'
+            ? '棄置到棄牌區'
+            : pick.destination === 'back'
+              ? '放到後台'
+              : '加入手牌'
+        }！`
       : `${pick.title.split('：')[0]}：未選擇卡片。`,
     'skill'
   );
@@ -1099,6 +1336,18 @@ export function playSupportCard(
       `裝備支援「${cardLabel(card)}」→「${cardLabel(found.unit.card)}」（${eff.summaryZh}）`,
       'skill'
     );
+    // hBP09-004 カエラ・コヴァルスキア: [once per turn] attach #カエラ'sアームズ tool to カエラ -> draw 2
+    if (
+      getOshiId(b) === 'hBP09-004' &&
+      !b.stageSkillUsedThisTurn &&
+      isMemberNamed(found.unit.card, 'カエラ・コヴァルスキア') &&
+      card.tags.some((t) => t.includes('アームズ'))
+    ) {
+      b.stageSkillUsedThisTurn = true;
+      const dn = Math.min(2, b.deck.length);
+      for (let i = 0; i < dn; i++) b.hand.push(b.deck.shift()!);
+      pushLog(s, side, `主推常駐技【TO THE FORGE NOW】：抽了 ${dn} 張牌！`, 'skill');
+    }
     return s;
   }
 
@@ -1106,6 +1355,25 @@ export function playSupportCard(
   b.archive.push(card);
   if (eff.isLimited) b.limitedUsedThisTurn = true;
   if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
+
+  // hBP09-003 白銀ノエル: [once per turn] play 〈牛丼〉 -> send top yell to 白銀ノエル; if 2nd on stage, draw 1
+  if (
+    getOshiId(b) === 'hBP09-003' &&
+    !b.stageSkillUsedThisTurn &&
+    card.name_jp.includes('牛丼')
+  ) {
+    b.stageSkillUsedThisTurn = true;
+    const noelUnit = allStageUnits(b).find((u) => isMemberNamed(u.card, '白銀ノエル'));
+    if (noelUnit && b.yellDeck.length > 0) {
+      const y = b.yellDeck.shift()!;
+      noelUnit.attachedYells.push(y);
+      pushLog(s, side, `主推常駐技【鐵胃大魔神】：補給應援「${cardLabel(y)}」給白銀諾艾爾！`, 'skill');
+    }
+    if (allStageUnits(b).some((u) => u.card.bloom_stage === '2nd') && b.deck.length > 0) {
+      b.hand.push(b.deck.shift()!);
+      pushLog(s, side, `主推常駐技【鐵胃大魔神】：場上有 2nd 成員，額外抽 1 張！`, 'skill');
+    }
+  }
 
   // --- Dispatch concrete support effect ---
   if (eff.kind === 'draw') {
@@ -1513,10 +1781,12 @@ export function performAttack(
   const defBoard = s.players[defSide];
 
   const attacker = atkBoard[attackerSlot];
-  if (!attacker || attacker.attackedThisTurn) return state;
+  if (!attacker) return state;
   const arts = parseArts(attacker.card);
   const art = arts[artIndex];
-  if (!art || !canPayYellCost(attacker.attachedYells, art.cost)) return state;
+  if (!art) return state;
+  const useCheck = canUnitUseArt(s, atkSide, attacker, art);
+  if (!useCheck.ok) return state;
 
   const actualTargetSlot: 'center' | 'collab' = defBoard[targetSlot]
     ? targetSlot
@@ -1526,12 +1796,12 @@ export function performAttack(
   const target = defBoard[actualTargetSlot];
   if (!target) return state;
 
-  let { total, tokkouApplied } = calculateArtDamage(
+  let { total, tokkouApplied, stageSkillBonus } = computeUnitArtDamage(
+    s,
+    atkSide,
+    attacker,
     art,
-    resolveCardColor(attacker.card),
-    resolveCardColor(target.card),
-    atkBoard.turnDamageBonus,
-    getEquipDamageBonus(attacker)
+    target
   );
 
   // Dice damage bonus on Art
@@ -1550,15 +1820,43 @@ export function performAttack(
   }
 
   // Official rule: attacking sets attackedThisTurn = true (does NOT set お休み rested!)
+  if (useCheck.isExtraTowaArt) {
+    atkBoard.stageSkillUsedThisTurn = true;
+    pushLog(s, atkSide, `主推常駐技【魔彈的射手】：再發動不同名稱的藝能技！`, 'skill');
+  }
   attacker.attackedThisTurn = true;
+  attacker.usedArtNamesThisTurn.push(art.nameJp);
+  atkBoard.artsUsedThisTurn += 1;
+
+  const stageNote = stageSkillBonus > 0 ? `（常駐技+${stageSkillBonus}）` : '';
   checkAndApplyDamageDown(
     s,
     atkSide,
     defSide,
     actualTargetSlot,
     total,
-    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
+    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${stageNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
   );
+
+  // hBP07-001 角巻わため: whenever 角巻わため uses an Art -> deck top 1 -> Holo Power
+  if (
+    getOshiId(atkBoard) === 'hBP07-001' &&
+    isMemberNamed(attacker.card, '角巻わため') &&
+    atkBoard.deck.length > 0
+  ) {
+    atkBoard.holoPower.push(atkBoard.deck.shift()!);
+    pushLog(s, atkSide, `主推常駐技【ドドドライブ】：獲得 1 張 Holo Power！`, 'skill');
+  }
+  // hBP10-001 獅白ぼたん: 3rd art used this turn -> draw 1
+  if (
+    getOshiId(atkBoard) === 'hBP10-001' &&
+    isMemberNamed(attacker.card, '獅白ぼたん') &&
+    atkBoard.artsUsedThisTurn === 3 &&
+    atkBoard.deck.length > 0
+  ) {
+    atkBoard.hand.push(atkBoard.deck.shift()!);
+    pushLog(s, atkSide, `主推常駐技【蓄力條】：本回合第 3 次藝能技，抽 1 張牌！`, 'skill');
+  }
 
   // Extra Art bonus effects
   if (art.bonus.drawCount > 0 && atkBoard.deck.length > 0) {
@@ -1631,8 +1929,67 @@ export function endTurn(state: DuelState): DuelState {
     return state;
   }
   const s = cloneState(state);
+  const curSide = s.activeSide;
+  const curBoard = s.players[curSide];
+  const curOid = getOshiId(curBoard);
+
+  // --- End-of-turn Oshi Stage Skills ---
+  // hBP08-005 鷹嶺ルイ: if center is 鷹嶺ルイ & has collab -> draw until hand has 4
+  if (
+    curOid === 'hBP08-005' &&
+    curBoard.center &&
+    isMemberNamed(curBoard.center.card, '鷹嶺ルイ') &&
+    curBoard.collab &&
+    curBoard.hand.length < 4
+  ) {
+    let drawn = 0;
+    while (curBoard.hand.length < 4 && curBoard.deck.length > 0) {
+      curBoard.hand.push(curBoard.deck.shift()!);
+      drawn += 1;
+    }
+    if (drawn > 0) {
+      pushLog(s, curSide, `主推常駐技【已經星期五囉露依姊】：回合結束補抽 ${drawn} 張（手牌達 4 張）！`, 'skill');
+    }
+  }
+  // hEB01-001 ときのそら: if center & collab are ときのそら -> top deck to Holo Power; if 2nd on stage, draw 1
+  if (
+    curOid === 'hEB01-001' &&
+    curBoard.center &&
+    curBoard.collab &&
+    isMemberNamed(curBoard.center.card, 'ときのそら') &&
+    isMemberNamed(curBoard.collab.card, 'ときのそら')
+  ) {
+    if (curBoard.deck.length > 0) {
+      curBoard.holoPower.push(curBoard.deck.shift()!);
+      pushLog(s, curSide, `主推常駐技【海邊的維納斯】：獲得 1 張 Holo Power！`, 'skill');
+    }
+    if (allStageUnits(curBoard).some((u) => u.card.bloom_stage === '2nd') && curBoard.deck.length > 0) {
+      curBoard.hand.push(curBoard.deck.shift()!);
+      pushLog(s, curSide, `主推常駐技【海邊的維納斯】：場上有 2nd 成員，抽 1 張！`, 'skill');
+    }
+  }
+  // hBP10-005 一条莉々華: return top life to bottom of yell deck (unless life<=3 & collab is 一条莉々華)
+  if (curOid === 'hBP10-005' && curBoard.life.length > 0) {
+    const exempt =
+      curBoard.life.length <= 3 &&
+      curBoard.collab &&
+      isMemberNamed(curBoard.collab.card, '一条莉々華');
+    if (!exempt) {
+      const retLife = curBoard.life.shift()!;
+      curBoard.yellDeck.push(retLife);
+      pushLog(s, curSide, `主推常駐技【社長的一手】：將 1 張生命卡放回應援牌組底（剩餘生命 ${curBoard.life.length}）。`, 'skill');
+      if (curBoard.life.length === 0) {
+        s.phase = 'gameover';
+        s.winner = otherSide(curSide);
+        s.winReason = `${curBoard.label} 生命值歸零！`;
+        pushLog(s, 'system', `🏆 ${s.winReason}`, 'win');
+        return s;
+      }
+    }
+  }
+
   // Reset downedLastOppTurn flag on the player whose turn just ended
-  s.players[s.activeSide].downedLastOppTurn = false;
+  curBoard.downedLastOppTurn = false;
 
   // NOTE: Official rule! Collab unit does NOT return at End Step.
   // It stays in Collab Position during opponent's turn and returns (as rested/お休み)
