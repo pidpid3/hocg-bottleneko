@@ -1,12 +1,16 @@
 import { staticApi } from './staticApi';
 import type {
   AppSettingsView,
+  BanlistData,
   CardRecord,
   CardTranslation,
   Deck,
   DeckEntry,
   DriveStatus,
   HealthInfo,
+  MetaEvent,
+  MetaSummary,
+  ResolvedMetaDeck,
   SetSummary,
   SyncTaskStatus,
 } from './types';
@@ -93,6 +97,20 @@ const localApi = {
   drivePush: (force = false) =>
     req<Record<string, unknown>>(`/api/drive/push?force=${force}`, { method: 'POST' }),
   drivePull: () => req<Record<string, unknown>>('/api/drive/pull', { method: 'POST' }),
+  getBanlist: () => req<BanlistData>('/api/banlist'),
+  getMetaSummary: () => req<MetaSummary>('/api/meta/summary'),
+  getMetaEvents: (params?: { oshi?: string; q?: string; min_players?: number; limit?: number }) => {
+    const p = new URLSearchParams();
+    if (params?.oshi) p.set('oshi', params.oshi);
+    if (params?.q) p.set('q', params.q);
+    if (params?.min_players) p.set('min_players', String(params.min_players));
+    if (params?.limit) p.set('limit', String(params.limit));
+    const qs = p.toString();
+    return req<{ total: number; events: MetaEvent[] }>(`/api/meta/events${qs ? `?${qs}` : ''}`);
+  },
+  getMetaDeck: (code: string) =>
+    req<ResolvedMetaDeck>(`/api/meta/decks/${encodeURIComponent(code)}`),
+  syncMeta: () => req<{ task_id: string }>('/api/sync/meta', { method: 'POST' }),
   getSettings: () => req<AppSettingsView>('/api/settings'),
   updateSettings: (body: {
     translation_provider?: 'free' | 'gemini' | 'openai';

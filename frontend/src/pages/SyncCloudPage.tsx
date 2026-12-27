@@ -163,7 +163,7 @@ export const SyncCloudPage: React.FC = () => {
                   <div className="font-bold text-white">每日自動更新排程（24/7 公開網站）</div>
                   <div className="text-xs text-bn-muted mt-0.5">
                     每天台灣／香港時間 <span className="text-bn-mint font-mono font-bold">10:00</span>{' '}
-                    (UTC 02:00) 自動抓取 HOCG 官方新彈、補齊繁體中文翻譯與更新遊々亭全彈價格。
+                    (UTC 02:00) 自動抓取官方新彈、大賽上位卡組、環境 T 表、限卡表與遊々亭價格。
                   </div>
                 </div>
               </div>
@@ -323,6 +323,14 @@ export const SyncCloudPage: React.FC = () => {
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   完整同步全部系列
+                </button>
+                <button
+                  onClick={() => startTask(() => api.syncMeta(), '更新大賽・T表・限卡表')}
+                  disabled={activeTask?.status === 'running'}
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-300 text-xs font-bold hover:bg-violet-500/30 disabled:opacity-50"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  更新大賽與限卡表
                 </button>
                 <button
                   onClick={() => startTask(() => api.translateMissing(false), '補翻未翻譯卡片')}

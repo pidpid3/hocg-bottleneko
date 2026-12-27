@@ -21,6 +21,10 @@ SYNC_FILENAMES = [
     "glossary.json",
     "decks.json",
     "price_history.json",
+    "banlist.json",
+    "meta_events.json",
+    "meta_decks.json",
+    "meta_summary.json",
 ]
 
 

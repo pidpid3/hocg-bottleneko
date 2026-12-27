@@ -41,10 +41,11 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r backend/requirements.txt
 
-      - name: Update official cards, translations & Yuyu-tei prices
+      - name: Update official cards, translations, meta, banlist & Yuyu-tei prices
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.skip_scrape)
         run: |
           python -m backend.cli sync-official --translate
+          python -m backend.cli sync-meta
           python -m backend.cli refresh-prices
 
       - name: Commit updated data back to repository
@@ -52,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/manifest.json data/sets/ data/card_specs.json data/translations.json data/glossary.json data/price_history.json || true
+          git add data/manifest.json data/sets/ data/card_specs.json data/translations.json data/glossary.json data/price_history.json data/banlist.json data/meta_events.json data/meta_decks.json data/meta_summary.json || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: daily HOCG price & card update [skip ci]"
             git push

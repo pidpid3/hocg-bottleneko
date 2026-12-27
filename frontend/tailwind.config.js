@@ -5,16 +5,25 @@ export default {
     extend: {
       colors: {
         bn: {
-          rail: '#111317',
-          bg: '#181b20',
-          surface: '#1f2329',
-          surface2: '#262b34',
-          border: '#2e3440',
+          rail: '#0e1116',
+          bg: '#12161d',
+          surface: '#191e27',
+          surface2: '#222834',
+          border: '#2c3444',
           mint: '#3ecf8e',
           mintDark: '#2da871',
-          text: '#e6edf3',
-          muted: '#9aa4b2',
+          text: '#edf2f7',
+          muted: '#94a3b8',
         },
+        prism: {
+          cyan: '#38bdf8',
+          mint: '#3ecf8e',
+          violet: '#a78bfa',
+          pink: '#f472b6',
+        },
+      },
+      boxShadow: {
+        prism: '0 0 28px -8px rgba(56, 189, 248, 0.35), 0 0 18px -6px rgba(62, 207, 142, 0.25)',
       },
     },
   },

@@ -5,6 +5,7 @@ import asyncio
 import json
 
 from backend.drive_sync import drive_sync
+from backend.meta_sync import compute_meta_summary, sync_banlist, sync_tournaments
 from backend.official_sync import import_community_translations, sync_official_all
 from backend.scraper import RateLimitError, YuyuTeiScraper
 from backend.storage import storage
@@ -82,12 +83,49 @@ async def _cmd_translate(force: bool) -> None:
     print("TRANSLATE_SUMMARY:", json.dumps(tr_res, ensure_ascii=False), flush=True)
 
 
+async def _cmd_sync_meta(max_pages: int, max_new_details: int, max_new_decks: int) -> None:
+    try:
+        bl = sync_banlist(storage)
+        print(
+            "BANLIST_SUMMARY:",
+            json.dumps(
+                {
+                    "effective_date": bl.get("effective_date"),
+                    "forbidden": len(bl.get("forbidden", [])),
+                    "limited": len(bl.get("limited", [])),
+                },
+                ensure_ascii=False,
+            ),
+            flush=True,
+        )
+    except Exception as exc:
+        print(f"[banlist_skipped] {exc}", flush=True)
+
+    try:
+        mt = await sync_tournaments(
+            storage,
+            max_pages=max_pages,
+            max_new_details=max_new_details,
+            max_new_decks=max_new_decks,
+            progress=lambda ph, c, t, msg: print(f"[{ph}] {msg}", flush=True),
+        )
+        print("META_SUMMARY:", json.dumps(mt, ensure_ascii=False), flush=True)
+    except Exception as exc:
+        print(f"[meta_skipped] {exc}", flush=True)
+        compute_meta_summary(storage)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="HOCG BottleNeko CLI")
+    parser = argparse.ArgumentParser(description="HoloPrism 虹光牌譜 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_off = sub.add_parser("sync-official")
     p_off.add_argument("--translate", action="store_true")
+
+    p_meta = sub.add_parser("sync-meta")
+    p_meta.add_argument("--max-pages", type=int, default=6)
+    p_meta.add_argument("--max-details", type=int, default=160)
+    p_meta.add_argument("--max-decks", type=int, default=90)
 
     p_all = sub.add_parser("sync-all")
     p_all.add_argument("--prices-only", action="store_true")
@@ -112,6 +150,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.cmd == "sync-official":
         asyncio.run(_cmd_sync_official(args.translate))
+    elif args.cmd == "sync-meta":
+        asyncio.run(_cmd_sync_meta(args.max_pages, args.max_details, args.max_decks))
     elif args.cmd == "sync-all":
         asyncio.run(_cmd_sync_all("prices_only" if args.prices_only else "full", args.translate, args.slugs))
     elif args.cmd == "sync-set":

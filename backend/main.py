@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import uuid
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -12,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend.drive_sync import DriveSync
+from backend.meta_sync import compute_meta_summary, sync_banlist, sync_tournaments
 from backend.official_sync import import_community_translations, sync_official_all
 from backend.models import (
     AppSettings,
@@ -248,6 +250,34 @@ def validate_deck(deck: Deck, store: Storage) -> DeckValidation:
             errors.append(f"{cid} 不是應援卡（目前為 {sp.card_type}），不能放入應援牌組")
         if sp and sp.color:
             color_dist[sp.color] = color_dist.get(sp.color, 0) + qty
+
+    # Official banlist check
+    banlist_path = store.data_dir / "banlist.json"
+    if banlist_path.exists():
+        try:
+            bl = json.loads(banlist_path.read_text(encoding="utf-8"))
+            counts: dict[str, int] = {}
+            if deck.oshi_card_id:
+                counts[deck.oshi_card_id] = counts.get(deck.oshi_card_id, 0) + 1
+            for cid, qty in deck.main_cards.items():
+                if qty > 0:
+                    counts[cid] = counts.get(cid, 0) + qty
+            for cid, qty in deck.yell_cards.items():
+                if qty > 0:
+                    counts[cid] = counts.get(cid, 0) + qty
+            for item in bl.get("forbidden") or []:
+                cid = item.get("card_id", "")
+                if counts.get(cid, 0) > 0:
+                    errors.append(f"{item.get('name_zh') or cid} ({cid}) 為官方禁止卡，不可放入牌組")
+            for item in bl.get("limited") or []:
+                cid = item.get("card_id", "")
+                qty = counts.get(cid, 0)
+                if qty > 1:
+                    errors.append(
+                        f"{item.get('name_zh') or cid} ({cid}) 為官方限制卡，最多僅可放入 1 張（目前 {qty} 張）"
+                    )
+        except Exception:
+            pass
 
     return DeckValidation(
         deck_id=deck.id,
@@ -524,6 +554,123 @@ def create_app(store: Optional[Storage] = None) -> FastAPI:
         st.upsert_translation(tr, allow_overwrite_manual=True)
         _maybe_auto_push(bg)
         return {"translation": tr.model_dump()}
+
+    @app.get("/api/banlist")
+    def get_banlist() -> dict[str, Any]:
+        p = st.data_dir / "banlist.json"
+        if not p.exists():
+            return {"source_url": "", "effective_date": "", "updated_at": None, "forbidden": [], "limited": [], "history": []}
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    @app.get("/api/meta/summary")
+    def get_meta_summary() -> dict[str, Any]:
+        p = st.data_dir / "meta_summary.json"
+        if not p.exists():
+            return {"updated_at": None, "reference_date": "", "total_events": 0, "total_decks": 0, "windows": {}}
+        return json.loads(p.read_text(encoding="utf-8"))
+
+    @app.get("/api/meta/events")
+    def get_meta_events(
+        oshi: Optional[str] = None,
+        q: Optional[str] = None,
+        min_players: int = 0,
+        limit: int = Query(default=100, ge=1, le=300),
+    ) -> dict[str, Any]:
+        p = st.data_dir / "meta_events.json"
+        events: list[dict[str, Any]] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+        decks_p = st.data_dir / "meta_decks.json"
+        decks_map: dict[str, Any] = json.loads(decks_p.read_text(encoding="utf-8")) if decks_p.exists() else {}
+        out: list[dict[str, Any]] = []
+        for ev in events:
+            if (ev.get("joined_player_count") or 0) < min_players:
+                continue
+            rks = ev.get("rankings") or []
+            if oshi:
+                ol = oshi.lower()
+                if not any(ol in (r.get("oshi", "").lower() + " " + r.get("oshi_zh", "").lower()) for r in rks):
+                    continue
+            if q:
+                ql = q.strip().lower()
+                hay = " ".join(
+                    [
+                        ev.get("series_title", ""),
+                        ev.get("event_title", ""),
+                        ev.get("place", ""),
+                        " ".join(f"{r.get('player_name','')} {r.get('oshi','')} {r.get('oshi_zh','')}" for r in rks),
+                    ]
+                ).lower()
+                if ql not in hay:
+                    continue
+            enriched_rks = [{**r, "has_deck": bool(r.get("deck_code") in decks_map)} for r in rks]
+            out.append({**ev, "rankings": enriched_rks})
+            if len(out) >= limit:
+                break
+        return {"total": len(out), "events": out}
+
+    @app.get("/api/meta/decks/{code}")
+    def get_meta_deck(code: str) -> dict[str, Any]:
+        p = st.data_dir / "meta_decks.json"
+        decks_map: dict[str, Any] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        dk = decks_map.get(code)
+        if not dk:
+            raise HTTPException(status_code=404, detail="找不到此大賽卡表")
+        all_variants_by_card, specs, translations = _build_card_records_index(st)
+
+        def _resolve(cid: str) -> Optional[dict[str, Any]]:
+            vlist = all_variants_by_card.get(cid, [])
+            sp = specs.get(cid)
+            if not vlist and not sp:
+                return None
+            return _assemble_card_record(
+                cid, vlist[0].set_slug if vlist else "", vlist, vlist, sp, translations.get(cid)
+            ).model_dump()
+
+        total_price = 0
+        oshi_card = _resolve(dk["oshi_card_id"]) if dk.get("oshi_card_id") else None
+        if oshi_card:
+            total_price += oshi_card.get("min_price_jpy", 0)
+        main_list = []
+        for cid, qty in (dk.get("main_cards") or {}).items():
+            rec = _resolve(cid)
+            if rec:
+                total_price += rec.get("min_price_jpy", 0) * qty
+            main_list.append({"card_id": cid, "qty": qty, "card": rec})
+        yell_list = []
+        for cid, qty in (dk.get("yell_cards") or {}).items():
+            rec = _resolve(cid)
+            if rec:
+                total_price += rec.get("min_price_jpy", 0) * qty
+            yell_list.append({"card_id": cid, "qty": qty, "card": rec})
+        return {
+            "deck": dk,
+            "oshi_card": oshi_card,
+            "main_cards": main_list,
+            "yell_cards": yell_list,
+            "total_price_jpy": total_price,
+        }
+
+    @app.post("/api/sync/meta")
+    async def trigger_sync_meta() -> dict[str, Any]:
+        task = _new_task("sync_meta", "正在更新官方限卡表、大賽成績與環境 T 表…")
+
+        async def _runner() -> None:
+            try:
+                bl = sync_banlist(st)
+                mt = await sync_tournaments(
+                    st, progress=lambda ph, c, t, m: _log(task, ph, c, t, m)
+                )
+                task.result = {"banlist_date": bl.get("effective_date"), "meta": mt}
+                task.status = "completed"
+                task.finished_at = now_iso()
+                _log(task, "done", 1, 1, f"更新完成：{mt['events_total']} 場賽事 / {mt['decks_total']} 份卡表")
+            except Exception as exc:
+                task.status = "failed"
+                task.error = str(exc)
+                task.finished_at = now_iso()
+                _log(task, "failed", 0, 1, f"失敗：{exc}")
+
+        asyncio.create_task(_runner())
+        return {"task_id": task.task_id}
 
     @app.get("/api/glossary")
     def get_glossary() -> dict[str, dict[str, str]]:

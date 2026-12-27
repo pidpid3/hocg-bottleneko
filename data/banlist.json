@@ -1,0 +1,105 @@
+{
+  "source_url": "https://hololive-official-cardgame.com/rules/deck-building-rule/",
+  "effective_date": "2026-06-19",
+  "updated_at": "2026-12-27T14:15:50+08:00",
+  "forbidden": [],
+  "limited": [
+    {
+      "card_id": "hBP01-030",
+      "name_jp": "IRyS",
+      "name_zh": "IRyS",
+      "max_copies": 1,
+      "card_type": "ホロメン",
+      "reason_zh": "依官方標準賽制規則，為維持對戰環境平衡，此卡在牌組中最多僅可放入 1 張。"
+    },
+    {
+      "card_id": "hBP07-101",
+      "name_jp": "ASMRマイク",
+      "name_zh": "ASMRマイク",
+      "max_copies": 1,
+      "card_type": "サポート",
+      "reason_zh": "依官方標準賽制規則，為維持對戰環境平衡，此卡在牌組中最多僅可放入 1 張。"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-06-19",
+      "title": "環境平衡調整（最新施行）",
+      "added_limited": [
+        {
+          "card_id": "hBP07-101",
+          "name_zh": "ASMR 麥克風",
+          "note": "限制 1 張"
+        }
+      ],
+      "removed": [
+        {
+          "card_id": "hBP02-094",
+          "name_zh": "Tatang",
+          "note": "解除限制"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-08",
+      "title": "限制解除調整",
+      "added_limited": [],
+      "removed": [
+        {
+          "card_id": "hBP01-010",
+          "name_zh": "天音彼方（Debut）",
+          "note": "解除限制"
+        },
+        {
+          "card_id": "hBP01-014",
+          "name_zh": "天音彼方（2nd）",
+          "note": "解除限制"
+        },
+        {
+          "card_id": "hBP01-019",
+          "name_zh": "七詩無名（1st）",
+          "note": "解除限制"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-21",
+      "title": "第二波制限改訂",
+      "added_limited": [
+        {
+          "card_id": "hBP01-030",
+          "name_zh": "IRyS（1st）",
+          "note": "限制 1 張"
+        },
+        {
+          "card_id": "hBP01-019",
+          "name_zh": "七詩無名（1st）",
+          "note": "限制 1 張"
+        },
+        {
+          "card_id": "hBP02-094",
+          "name_zh": "Tatang",
+          "note": "限制 1 張"
+        }
+      ],
+      "removed": []
+    },
+    {
+      "date": "2024-12-20",
+      "title": "首次制限改訂",
+      "added_limited": [
+        {
+          "card_id": "hBP01-010",
+          "name_zh": "天音彼方（Debut）",
+          "note": "限制 1 張"
+        },
+        {
+          "card_id": "hBP01-014",
+          "name_zh": "天音彼方（2nd）",
+          "note": "限制 1 張"
+        }
+      ],
+      "removed": []
+    }
+  ]
+}

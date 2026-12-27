@@ -178,3 +178,98 @@ export const EMPTY_FILTERS: FilterState = {
   in_stock_only: false,
   sort: 'card_id',
 };
+
+export interface BanlistEntry {
+  card_id: string;
+  name_jp: string;
+  name_zh: string;
+  max_copies: number;
+  card_type: string;
+  reason_zh: string;
+}
+
+export interface BanlistHistoryItem {
+  date: string;
+  title: string;
+  added_limited: { card_id: string; name_zh: string; note: string }[];
+  removed: { card_id: string; name_zh: string; note: string }[];
+}
+
+export interface BanlistData {
+  source_url: string;
+  effective_date: string;
+  updated_at: string | null;
+  forbidden: BanlistEntry[];
+  limited: BanlistEntry[];
+  history: BanlistHistoryItem[];
+}
+
+export interface MetaArchetype {
+  oshi_jp: string;
+  oshi_zh: string;
+  top_cuts: number;
+  wins: number;
+  top4: number;
+  share_pct: number;
+  win_share_pct: number;
+  weighted_score: number;
+  tier: 'T1' | 'T2' | 'T3' | 'Rogue';
+  oshi_card_id: string;
+  oshi_image: string;
+  color: string;
+  sample_deck_codes: string[];
+}
+
+export interface MetaWindowData {
+  events_count: number;
+  total_entries: number;
+  archetypes: MetaArchetype[];
+}
+
+export interface MetaSummary {
+  updated_at: string | null;
+  reference_date: string;
+  total_events: number;
+  total_decks: number;
+  windows: Record<string, { all: MetaWindowData; major: MetaWindowData }>;
+}
+
+export interface MetaRanking {
+  rank: number;
+  player_name: string;
+  oshi: string;
+  oshi_zh: string;
+  deck_code: string;
+  decklog_url: string;
+  has_deck?: boolean;
+}
+
+export interface MetaEvent {
+  event_id: number;
+  series_title: string;
+  event_title: string;
+  event_date: string;
+  place: string;
+  game_format: string;
+  joined_player_count: number;
+  max_join_count: number;
+  source_url: string;
+  rankings: MetaRanking[];
+}
+
+export interface MetaDeckRaw {
+  deck_code: string;
+  title: string;
+  deck_url: string;
+  oshi_card_id: string | null;
+  main_cards: Record<string, number>;
+  yell_cards: Record<string, number>;
+}
+
+export interface ResolvedMetaDeck {
+  deck: MetaDeckRaw;
+  oshi_card: CardRecord | null;
+  main_cards: { card_id: string; qty: number; card: CardRecord | null }[];
+  yell_cards: { card_id: string; qty: number; card: CardRecord | null }[];
+  total_price_jpy: number;
+}

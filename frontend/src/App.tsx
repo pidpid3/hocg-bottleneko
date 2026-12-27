@@ -6,6 +6,8 @@ import { Sidebar, type RouteKey } from './components/Sidebar';
 import { AppProvider, useApp } from './context/AppContext';
 import { DecksPage } from './pages/DecksPage';
 import { GlobalSearchPage } from './pages/GlobalSearchPage';
+import { MetaArenaPage } from './pages/MetaArenaPage';
+import { RulesBanlistPage } from './pages/RulesBanlistPage';
 import { SeriesDetailPage } from './pages/SeriesDetailPage';
 import { SeriesListPage } from './pages/SeriesListPage';
 import { SyncCloudPage } from './pages/SyncCloudPage';
@@ -18,6 +20,8 @@ function parsePath(): { route: RouteKey; slug: string | null } {
     return { route: 'series', slug: decodeURIComponent(raw.replace('/series/', '').split('/')[0]) };
   }
   if (raw.startsWith('/search')) return { route: 'search', slug: null };
+  if (raw.startsWith('/meta')) return { route: 'meta', slug: null };
+  if (raw.startsWith('/rules')) return { route: 'rules', slug: null };
   if (raw.startsWith('/decks')) return { route: 'decks', slug: null };
   if (raw.startsWith('/sync')) return { route: 'sync', slug: null };
   return { route: 'series', slug: null };
@@ -51,16 +55,20 @@ const Shell: React.FC = () => {
   const handleOpenSet = (s: string) => navigate(`/series/${encodeURIComponent(s)}`);
 
   return (
-    <div className="min-h-screen bg-bn-bg text-bn-text">
+    <div className="min-h-screen text-bn-text">
       <Sidebar route={route} onNavigate={handleRoute} />
 
-      <main className="md:pl-56 pb-16 md:pb-6 min-h-screen">
+      <main className="md:pl-60 pb-16 md:pb-8 min-h-screen">
         {route === 'series' && slug ? (
           <SeriesDetailPage slug={slug} onBack={() => navigate('/series')} />
         ) : route === 'series' ? (
           <SeriesListPage onOpenSet={handleOpenSet} />
         ) : route === 'search' ? (
           <GlobalSearchPage />
+        ) : route === 'meta' ? (
+          <MetaArenaPage />
+        ) : route === 'rules' ? (
+          <RulesBanlistPage />
         ) : route === 'decks' ? (
           <DecksPage />
         ) : (

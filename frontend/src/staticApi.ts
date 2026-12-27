@@ -1,5 +1,6 @@
 import type {
   AppSettingsView,
+  BanlistData,
   CardRecord,
   CardTranslation,
   CardVariant,
@@ -8,6 +9,10 @@ import type {
   DeckValidation,
   DriveStatus,
   HealthInfo,
+  MetaDeckRaw,
+  MetaEvent,
+  MetaSummary,
+  ResolvedMetaDeck,
   SetSummary,
   SyncTaskStatus,
 } from './types';
@@ -56,6 +61,10 @@ let specsPromise: Promise<Record<string, CardSpecRaw>> | null = null;
 let trPromise: Promise<Record<string, CardTranslation>> | null = null;
 let bundlePromise: Promise<Record<string, SetDataRaw>> | null = null;
 let historyPromise: Promise<Record<string, { date: string; price: number }[]>> | null = null;
+let banlistPromise: Promise<BanlistData> | null = null;
+let metaSummaryPromise: Promise<MetaSummary> | null = null;
+let metaEventsPromise: Promise<MetaEvent[]> | null = null;
+let metaDecksPromise: Promise<Record<string, MetaDeckRaw>> | null = null;
 let variantsByCardCache: Record<string, CardVariant[]> | null = null;
 const setCache = new Map<string, Promise<SetDataRaw | null>>();
 
@@ -102,6 +111,49 @@ function loadPriceHistory(): Promise<Record<string, { date: string; price: numbe
     ).catch(() => ({}));
   }
   return historyPromise;
+}
+
+function loadBanlist(): Promise<BanlistData> {
+  if (!banlistPromise) {
+    banlistPromise = fetchJson<BanlistData>(`${DATA_URL}/banlist.json`).catch(() => ({
+      source_url: '',
+      effective_date: '',
+      updated_at: null,
+      forbidden: [],
+      limited: [],
+      history: [],
+    }));
+  }
+  return banlistPromise;
+}
+
+function loadMetaSummary(): Promise<MetaSummary> {
+  if (!metaSummaryPromise) {
+    metaSummaryPromise = fetchJson<MetaSummary>(`${DATA_URL}/meta_summary.json`).catch(() => ({
+      updated_at: null,
+      reference_date: '',
+      total_events: 0,
+      total_decks: 0,
+      windows: {},
+    }));
+  }
+  return metaSummaryPromise;
+}
+
+function loadMetaEvents(): Promise<MetaEvent[]> {
+  if (!metaEventsPromise) {
+    metaEventsPromise = fetchJson<MetaEvent[]>(`${DATA_URL}/meta_events.json`).catch(() => []);
+  }
+  return metaEventsPromise;
+}
+
+function loadMetaDecks(): Promise<Record<string, MetaDeckRaw>> {
+  if (!metaDecksPromise) {
+    metaDecksPromise = fetchJson<Record<string, MetaDeckRaw>>(`${DATA_URL}/meta_decks.json`).catch(
+      () => ({})
+    );
+  }
+  return metaDecksPromise;
 }
 
 function loadSet(slug: string): Promise<SetDataRaw | null> {
@@ -272,7 +324,8 @@ function cardSearchText(rec: CardRecord): string {
 function validateDeck(
   deck: Deck,
   variantsByCard: Record<string, CardVariant[]>,
-  specs: Record<string, CardSpecRaw>
+  specs: Record<string, CardSpecRaw>,
+  banlist?: BanlistData
 ): DeckValidation {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -336,6 +389,30 @@ function validateDeck(
     }
     if (sp && sp.color) colorDist[sp.color] = (colorDist[sp.color] || 0) + qty;
   });
+
+  if (banlist) {
+    const counts: Record<string, number> = {};
+    if (deck.oshi_card_id) counts[deck.oshi_card_id] = (counts[deck.oshi_card_id] || 0) + 1;
+    Object.entries(deck.main_cards).forEach(([c, q]) => {
+      if (q > 0) counts[c] = (counts[c] || 0) + q;
+    });
+    Object.entries(deck.yell_cards).forEach(([c, q]) => {
+      if (q > 0) counts[c] = (counts[c] || 0) + q;
+    });
+    banlist.forbidden.forEach((it) => {
+      if ((counts[it.card_id] || 0) > 0) {
+        errors.push(`${it.name_zh || it.card_id} (${it.card_id}) 為官方禁止卡，不可放入牌組`);
+      }
+    });
+    banlist.limited.forEach((it) => {
+      const q = counts[it.card_id] || 0;
+      if (q > 1) {
+        errors.push(
+          `${it.name_zh || it.card_id} (${it.card_id}) 為官方限制卡，最多僅可放入 1 張（目前 ${q} 張）`
+        );
+      }
+    });
+  }
 
   return {
     deck_id: deck.id,
@@ -590,15 +667,23 @@ export const staticApi = {
   },
 
   async listDecks(): Promise<{ decks: DeckEntry[] }> {
-    const [allV, specs] = await Promise.all([getAllVariantsByCard(), loadCardSpecs()]);
+    const [allV, specs, banlist] = await Promise.all([
+      getAllVariantsByCard(),
+      loadCardSpecs(),
+      loadBanlist(),
+    ]);
     const decks = readLocalDecks();
     return {
-      decks: decks.map((deck) => ({ deck, validation: validateDeck(deck, allV, specs) })),
+      decks: decks.map((deck) => ({ deck, validation: validateDeck(deck, allV, specs, banlist) })),
     };
   },
 
   async createDeck(body: Partial<Deck> & { name: string }): Promise<DeckEntry> {
-    const [allV, specs] = await Promise.all([getAllVariantsByCard(), loadCardSpecs()]);
+    const [allV, specs, banlist] = await Promise.all([
+      getAllVariantsByCard(),
+      loadCardSpecs(),
+      loadBanlist(),
+    ]);
     const ts = new Date().toISOString();
     const deck: Deck = {
       id: Math.random().toString(36).slice(2, 10),
@@ -614,11 +699,15 @@ export const staticApi = {
     const decks = readLocalDecks();
     decks.push(deck);
     writeLocalDecks(decks);
-    return { deck, validation: validateDeck(deck, allV, specs) };
+    return { deck, validation: validateDeck(deck, allV, specs, banlist) };
   },
 
   async updateDeck(id: string, body: Partial<Deck> & { name: string }): Promise<DeckEntry> {
-    const [allV, specs] = await Promise.all([getAllVariantsByCard(), loadCardSpecs()]);
+    const [allV, specs, banlist] = await Promise.all([
+      getAllVariantsByCard(),
+      loadCardSpecs(),
+      loadBanlist(),
+    ]);
     const decks = readLocalDecks();
     const idx = decks.findIndex((d) => d.id === id);
     if (idx < 0) throw new Error('找不到此牌組');
@@ -638,7 +727,7 @@ export const staticApi = {
     };
     decks[idx] = updated;
     writeLocalDecks(decks);
-    return { deck: updated, validation: validateDeck(updated, allV, specs) };
+    return { deck: updated, validation: validateDeck(updated, allV, specs, banlist) };
   },
 
   async deleteDeck(id: string): Promise<{ ok: boolean }> {
@@ -690,6 +779,110 @@ export const staticApi = {
 
   async drivePull(): Promise<Record<string, unknown>> {
     throw new Error('公開版請使用下方「匯入個人備份」');
+  },
+
+  async getBanlist(): Promise<BanlistData> {
+    return loadBanlist();
+  },
+
+  async getMetaSummary(): Promise<MetaSummary> {
+    return loadMetaSummary();
+  },
+
+  async getMetaEvents(params?: {
+    oshi?: string;
+    q?: string;
+    min_players?: number;
+    limit?: number;
+  }): Promise<{ total: number; events: MetaEvent[] }> {
+    const [events, decks] = await Promise.all([loadMetaEvents(), loadMetaDecks()]);
+    const minP = params?.min_players || 0;
+    const oshi = (params?.oshi || '').trim().toLowerCase();
+    const q = (params?.q || '').trim().toLowerCase();
+    const limit = params?.limit || 120;
+    const out: MetaEvent[] = [];
+    for (const ev of events) {
+      if ((ev.joined_player_count || 0) < minP) continue;
+      if (
+        oshi &&
+        !ev.rankings.some(
+          (r) =>
+            r.oshi.toLowerCase().includes(oshi) || (r.oshi_zh || '').toLowerCase().includes(oshi)
+        )
+      ) {
+        continue;
+      }
+      if (q) {
+        const hay = [
+          ev.series_title,
+          ev.event_title,
+          ev.place,
+          ev.rankings.map((r) => `${r.player_name} ${r.oshi} ${r.oshi_zh}`).join(' '),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+      out.push({
+        ...ev,
+        rankings: ev.rankings.map((r) => ({ ...r, has_deck: Boolean(r.deck_code && decks[r.deck_code]) })),
+      });
+      if (out.length >= limit) break;
+    }
+    return { total: out.length, events: out };
+  },
+
+  async getMetaDeck(code: string): Promise<ResolvedMetaDeck> {
+    const [decks, allV, specs, baseTr] = await Promise.all([
+      loadMetaDecks(),
+      getAllVariantsByCard(),
+      loadCardSpecs(),
+      loadTranslations(),
+    ]);
+    const manuals = readLocalManualTr();
+    const dk = decks[code];
+    if (!dk) throw new Error('找不到此大賽卡表');
+
+    const resolve = (cid: string): CardRecord | null => {
+      const vlist = allV[cid] || [];
+      const sp = specs[cid];
+      if (!vlist.length && !sp) return null;
+      return assembleCardRecord(
+        cid,
+        vlist[0]?.set_slug || '',
+        vlist,
+        vlist,
+        sp,
+        manuals[cid] || baseTr[cid]
+      );
+    };
+
+    let totalPrice = 0;
+    const oshiCard = dk.oshi_card_id ? resolve(dk.oshi_card_id) : null;
+    if (oshiCard) totalPrice += oshiCard.min_price_jpy || 0;
+
+    const mainList = Object.entries(dk.main_cards || {}).map(([cid, qty]) => {
+      const card = resolve(cid);
+      if (card) totalPrice += (card.min_price_jpy || 0) * qty;
+      return { card_id: cid, qty, card };
+    });
+    const yellList = Object.entries(dk.yell_cards || {}).map(([cid, qty]) => {
+      const card = resolve(cid);
+      if (card) totalPrice += (card.min_price_jpy || 0) * qty;
+      return { card_id: cid, qty, card };
+    });
+
+    return {
+      deck: dk,
+      oshi_card: oshiCard,
+      main_cards: mainList,
+      yell_cards: yellList,
+      total_price_jpy: totalPrice,
+    };
+  },
+
+  async syncMeta(): Promise<{ task_id: string }> {
+    throw new Error('公開版由系統每日自動更新');
   },
 
   async getSettings(): Promise<AppSettingsView> {

@@ -39,6 +39,11 @@ def export_static(out_dir: Path = PUBLIC_DATA_DIR) -> dict[str, int]:
     price_history = storage.load_price_history()
     _write_min_json(out_dir / "price_history.json", price_history)
 
+    for extra_name in ("banlist.json", "meta_events.json", "meta_decks.json", "meta_summary.json"):
+        src = storage.data_dir / extra_name
+        if src.exists():
+            _write_min_json(out_dir / extra_name, json.loads(src.read_text(encoding="utf-8")))
+
     all_sets = storage.load_all_sets_data()
     bundle = {}
     for slug, sd in all_sets.items():
