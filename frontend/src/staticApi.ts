@@ -284,8 +284,12 @@ async function buildSearchableDecksIndex() {
   return searchableDecksCache;
 }
 
+const BUILD_VER = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '';
+
 async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+  const sep = url.includes('?') ? '&' : '?';
+  const busted = BUILD_VER ? `${url}${sep}v=${BUILD_VER}` : url;
+  const res = await fetch(busted);
   if (!res.ok) throw new Error(`無法載入靜態資料：${url} (${res.status})`);
   return res.json() as Promise<T>;
 }

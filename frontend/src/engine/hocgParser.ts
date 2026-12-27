@@ -122,8 +122,8 @@ const ZH_TAIL_DMG_RE = /\s*\d+\s*[+＋±]?\s*(?:[（(\[][白綠緑紅赤藍青�
 function cleanZhArtName(line: string, fallback: string): string {
   // Remove inline effect if merged on one line (e.g. "指導應援 240（藍+50）【中央位置限定】...")
   let s = line.split(/[【\[](?:中央|連動|聯動|後台|每回合|每場)/)[0].trim();
-  // Strip bracketed cost icons like [紫色][◇]
-  s = s.replace(/^(?:\[[白綠緑紅赤藍青紫黃黄無◇色]+\]\s*)+/, '').trim();
+  // Strip bracketed cost icons like [紫色][◇] or 【紫色】
+  s = s.replace(/^(?:[\[【][白綠緑紅赤藍青紫黃黄無◇色]+[\]】]\s*)+/, '').trim();
   // Strip trailing damage & tokkou suffix
   s = s.replace(ZH_TAIL_DMG_RE, '').trim();
   // Strip leading auto-translated color words if name remains meaningful

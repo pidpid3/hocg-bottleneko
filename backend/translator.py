@@ -14,7 +14,27 @@ from backend.storage import Storage, now_iso, storage as default_storage
 GOOGLE_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 BATCH_SEP = "\nZXQSEPQXZ\n"
 BATCH_SEP_RE = re.compile(r"\s*ZXQSEPQXZ\s*", re.IGNORECASE)
-MAX_BATCH_CHARS = 3000
+MAX_BATCH_CHARS = 1200
+
+_UNTRANSLATED_JP_RE = re.compile(
+    r"(?:この|自分の|相手の|デッキ|ホロメン|ダメージを受け|枚引く|見る|送る|アーカイブ|ターンに|ことができる|シャッフル|公開し)"
+)
+
+
+def _looks_untranslated_jp(field_name: str, text: str) -> bool:
+    """Detect effect/skill fields that accidentally still contain untranslated Japanese rules text."""
+    if field_name not in ("effect_zh", "text_zh", "oshi_skill_zh", "oshi_sp_skill_zh"):
+        return False
+    val = (text or "").strip()
+    if not val:
+        return False
+    lines = val.split("\n")
+    body = (
+        "\n".join(lines[1:])
+        if len(lines) > 1 and field_name in ("effect_zh", "oshi_skill_zh", "oshi_sp_skill_zh")
+        else val
+    )
+    return len(_UNTRANSLATED_JP_RE.findall(body)) >= 2
 
 ProgressCallback = Optional[Callable[[int, int, str], None]]
 
@@ -89,10 +109,15 @@ def _only_tokens_and_punct(text: str) -> bool:
 async def _gtx_translate_single(client: httpx.AsyncClient, text: str) -> str:
     if not text.strip():
         return ""
-    params = {"client": "gtx", "sl": "ja", "tl": "zh-TW", "dt": "t", "q": text}
+    params = {"client": "gtx", "sl": "ja", "tl": "zh-TW", "dt": "t"}
     for attempt in range(3):
         try:
-            r = await client.get(GOOGLE_TRANSLATE_URL, params=params, timeout=20.0)
+            r = await client.post(
+                GOOGLE_TRANSLATE_URL,
+                params=params,
+                data={"q": text},
+                timeout=20.0,
+            )
             if r.status_code in (429, 500, 502, 503, 504):
                 await asyncio.sleep(1.5 * (2**attempt))
                 continue
@@ -239,7 +264,10 @@ class CardTranslator:
             if cur and not force:
                 has_missing = any(
                     bool((getattr(sp, src_f, "") or "").strip())
-                    and not bool((getattr(cur, dst_f, "") or "").strip())
+                    and (
+                        not bool((getattr(cur, dst_f, "") or "").strip())
+                        or _looks_untranslated_jp(dst_f, getattr(cur, dst_f, "") or "")
+                    )
                     for src_f, dst_f in fields
                 )
                 if not has_missing and (cur.name_zh or not sp.name_jp):
@@ -303,7 +331,7 @@ class CardTranslator:
                     )
                     continue
                 cur_val = (getattr(cur, dst_f, "") or "").strip() if cur and not force else ""
-                if cur_val:
+                if cur_val and not _looks_untranslated_jp(dst_f, cur_val):
                     results_map[sp.card_id][dst_f] = cur_val
                     continue
                 protected, ph = protect_terms(raw_val, sorted_terms)
@@ -337,12 +365,23 @@ class CardTranslator:
                     texts = [it[2] for it in batch]
                     try:
                         translated_texts = await _gtx_translate_batch(client, texts)
-                        for (cid, dst_f, _prot, ph), tr_text in zip(batch, translated_texts):
-                            results_map[cid][dst_f] = restore_terms(tr_text, ph)
+                        for (cid, dst_f, prot, ph), tr_text in zip(batch, translated_texts):
+                            restored = restore_terms(tr_text, ph)
+                            if _looks_untranslated_jp(dst_f, restored):
+                                retry_tr = await _gtx_translate_single(client, prot)
+                                restored = restore_terms(retry_tr, ph)
+                                await asyncio.sleep(0.1)
+                            results_map[cid][dst_f] = restored
                     except Exception:
+                        # Fallback to individual calls so one bad batch never leaves raw JP
                         for cid, dst_f, prot, ph in batch:
-                            results_map[cid][dst_f] = restore_terms(prot, ph)
-                            failed_count += 1
+                            try:
+                                single = await _gtx_translate_single(client, prot)
+                                results_map[cid][dst_f] = restore_terms(single, ph)
+                            except Exception:
+                                results_map[cid][dst_f] = restore_terms(prot, ph)
+                                failed_count += 1
+                            await asyncio.sleep(0.15)
                     if progress:
                         progress(b_idx, total_batches, f"翻譯批次 {b_idx}/{total_batches}…")
                     # Save periodically so progress is never lost
