@@ -1,0 +1,101 @@
+name: Daily HOCG Price Update & Deploy Pages
+
+on:
+  schedule:
+    # 每天 02:00 UTC（台灣／香港時間 10:00）自動更新一次
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_scrape:
+        description: '跳過遊々亭與官方抓取，僅重新建置部署'
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Update official cards, translations & Yuyu-tei prices
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.skip_scrape)
+        run: |
+          python -m backend.cli sync-official --translate
+          python -m backend.cli refresh-prices
+
+      - name: Commit updated data back to repository
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.skip_scrape)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json data/sets/ data/card_specs.json data/translations.json data/glossary.json data/price_history.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: daily HOCG price & card update [skip ci]"
+            git push
+          else
+            echo "No data changes to commit."
+          fi
+
+      - name: Export minified static JSON data
+        run: python -m backend.export_static
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build static frontend for GitHub Pages
+        working-directory: frontend
+        env:
+          VITE_STATIC_MODE: 'true'
+          VITE_BASE_PATH: '/hocg-bottleneko/'
+        run: npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

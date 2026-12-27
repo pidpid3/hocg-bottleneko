@@ -1,0 +1,21 @@
+# Python
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/public/data/
+
+# Local secrets & personal state (NEVER commit)
+data/settings.json
+data/.drive_state.json
+data/decks.json
+data/sets_bundle.json
+
+# OS / Temp
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,180 @@
+export type SetCategory = 'booster' | 'starter' | 'extra' | 'yell' | 'promo';
+export type ViewMode = 'info' | 'grid' | 'table';
+
+export interface SetSummary {
+  slug: string;
+  code: string;
+  title_jp: string;
+  title_zh: string;
+  category: SetCategory;
+  cover_image: string;
+  card_count: number;
+  unique_card_count: number;
+  synced_at: string | null;
+  price_updated_at: string | null;
+  synced: boolean;
+}
+
+export interface CardVariant {
+  item_id: string;
+  set_slug: string;
+  card_id: string;
+  name_jp: string;
+  rarity: string;
+  variant_label: string;
+  price_jpy: number;
+  stock_text: string;
+  in_stock: boolean;
+  thumb_url: string;
+  image_url: string;
+  yuyutei_url: string;
+  updated_at: string | null;
+}
+
+export interface CardTranslation {
+  card_id: string;
+  name_zh: string;
+  effect_zh: string;
+  arts_zh: string;
+  oshi_skill_zh: string;
+  oshi_sp_skill_zh: string;
+  text_zh: string;
+  extra_zh: string;
+  tags_zh: string[];
+  source: 'auto' | 'manual' | 'llm';
+  updated_at: string | null;
+}
+
+export interface CardRecord {
+  card_id: string;
+  set_slug: string;
+  name_jp: string;
+  card_type: string;
+  color: string;
+  bloom_stage: string;
+  hp: number | null;
+  life: number | null;
+  effect_jp: string;
+  arts_jp: string;
+  oshi_skill_jp: string;
+  oshi_sp_skill_jp: string;
+  support_type: string;
+  text_jp: string;
+  tags: string[];
+  baton_pass: string;
+  extra_jp: string;
+  unlimited_copies: boolean;
+  translation: CardTranslation | null;
+  variants: CardVariant[];
+  all_variants: CardVariant[];
+  min_price_jpy: number;
+  max_price_jpy: number;
+  rarities: string[];
+  primary_image_url: string;
+  primary_thumb_url: string;
+  in_stock: boolean;
+}
+
+export interface Deck {
+  id: string;
+  name: string;
+  oshi_card_id: string | null;
+  main_cards: Record<string, number>;
+  yell_cards: Record<string, number>;
+  preferred_variants: Record<string, string>;
+  notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DeckValidation {
+  deck_id: string;
+  valid: boolean;
+  oshi_count: number;
+  main_count: number;
+  yell_count: number;
+  errors: string[];
+  warnings: string[];
+  total_price_jpy: number;
+  color_distribution: Record<string, number>;
+  bloom_distribution: Record<string, number>;
+  type_distribution: Record<string, number>;
+}
+
+export interface DeckEntry {
+  deck: Deck;
+  validation: DeckValidation;
+}
+
+export interface SyncTaskStatus {
+  task_id: string;
+  kind: string;
+  status: 'pending' | 'running' | 'completed' | 'failed';
+  phase: string;
+  current: number;
+  total: number;
+  message: string;
+  logs: string[];
+  started_at: string;
+  finished_at: string | null;
+  error: string | null;
+  result: Record<string, unknown>;
+}
+
+export interface DriveStatus {
+  cli_available: boolean;
+  cli_version: string | null;
+  folder_name: string;
+  folder_id: string | null;
+  folder_url: string | null;
+  last_push_at: string | null;
+  last_pull_at: string | null;
+  synced_files: string[];
+}
+
+export interface AppSettingsView {
+  translation_provider: 'free' | 'gemini' | 'openai';
+  gemini_api_key_masked: string;
+  openai_api_key_masked: string;
+  has_gemini_key: boolean;
+  has_openai_key: boolean;
+  currency_enabled: boolean;
+  currency_code: string;
+  currency_rate: number;
+  auto_sync_drive: boolean;
+}
+
+export interface HealthInfo {
+  ok: boolean;
+  sets_total: number;
+  sets_synced: number;
+  unique_cards: number;
+  translated_cards: number;
+  manual_translations: number;
+}
+
+export interface FilterState {
+  q: string;
+  match: 'and' | 'or';
+  card_type: string;
+  color: string;
+  bloom_stage: string;
+  support_type: string;
+  rarity: string;
+  tag: string;
+  in_stock_only: boolean;
+  sort: 'card_id' | 'price_asc' | 'price_desc' | 'hp_desc';
+}
+
+export const EMPTY_FILTERS: FilterState = {
+  q: '',
+  match: 'and',
+  card_type: '',
+  color: '',
+  bloom_stage: '',
+  support_type: '',
+  rarity: '',
+  tag: '',
+  in_stock_only: false,
+  sort: 'card_id',
+};
