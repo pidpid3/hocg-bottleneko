@@ -82,7 +82,7 @@ export const MetaArenaPage: React.FC = () => {
 
   useEffect(() => {
     setLoading(true);
-    Promise.all([api.getMetaSummary(), api.getMetaEvents({ limit: 200 })])
+    Promise.all([api.getMetaSummary(), api.getMetaEvents({ limit: 500 })])
       .then(([s, e]) => {
         setSummary(s);
         setEvents(e.events);
@@ -480,7 +480,7 @@ export const MetaArenaPage: React.FC = () => {
             <div className="text-xs text-bn-muted font-mono">共顯示 {filteredEvents.length} 場賽事</div>
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-              {filteredEvents.slice(0, 60).map((ev) => (
+              {filteredEvents.slice(0, 120).map((ev) => (
                 <div
                   key={ev.event_id}
                   className="prism-card border prism-border rounded-2xl p-4 space-y-3"

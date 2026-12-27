@@ -574,7 +574,7 @@ def create_app(store: Optional[Storage] = None) -> FastAPI:
         oshi: Optional[str] = None,
         q: Optional[str] = None,
         min_players: int = 0,
-        limit: int = Query(default=100, ge=1, le=300),
+        limit: int = Query(default=100, ge=1, le=500),
     ) -> dict[str, Any]:
         p = st.data_dir / "meta_events.json"
         events: list[dict[str, Any]] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
