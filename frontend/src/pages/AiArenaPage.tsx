@@ -475,6 +475,7 @@ export const AiArenaPage: React.FC = () => {
         const pt = duel.pendingOwnUnitTarget;
         if (pt.kind === 'move_yell_from' && unit.attachedYells.length === 0) return;
         if (pt.kind === 'move_yell_to' && unit.instanceId === pt.sourceInstanceId) return;
+        if (pt.kind === 'unrest' && !unit.rested) return;
         if (
           pt.kind === 'oshi_heal' &&
           allStageUnits(duel.players.player).some((u) => u.damage > 0) &&
@@ -1050,6 +1051,33 @@ export const AiArenaPage: React.FC = () => {
       if (pt.kind === 'move_yell_to') {
         return playerSlotEntries.filter((e) => e.unit.instanceId !== pt.sourceInstanceId);
       }
+      if (pt.kind === 'archive_cheer') {
+        const filtered = playerSlotEntries.filter((e) => {
+          if (pt.filterTag && !e.unit.card.tags.some((t) => t.includes(pt.filterTag!))) return false;
+          if (pt.filterColor && resolveCardColor(e.unit.card) !== pt.filterColor) return false;
+          if (
+            pt.filterNameSubstr &&
+            !(e.unit.card.name_jp || '').replace(/\s+/g, '').includes(pt.filterNameSubstr.replace(/\s+/g, ''))
+          ) {
+            return false;
+          }
+          return true;
+        });
+        return filtered.length > 0 ? filtered : playerSlotEntries;
+      }
+      if (pt.kind === 'unrest') {
+        const filtered = playerSlotEntries.filter((e) => {
+          if (!e.unit.rested) return false;
+          if (
+            pt.filterNameSubstr &&
+            !(e.unit.card.name_jp || '').replace(/\s+/g, '').includes(pt.filterNameSubstr.replace(/\s+/g, ''))
+          ) {
+            return false;
+          }
+          return true;
+        });
+        return filtered.length > 0 ? filtered : playerSlotEntries.filter((e) => e.unit.rested);
+      }
     }
     if (duel.pendingOppBackTarget?.side === 'player') {
       return aiBoard.back.map((u, i) => ({ side: 'ai' as Side, unit: u, slotLabel: `敵後${i + 1}` }));
@@ -1303,8 +1331,14 @@ export const AiArenaPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/30 text-[11px] font-semibold text-amber-100">
-                效果預覽：{summary}
+              <div
+                className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold ${
+                  sk.autoKind === 'custom'
+                    ? 'bg-slate-800/70 border-slate-600/60 text-slate-200'
+                    : 'bg-amber-500/10 border-amber-400/30 text-amber-100'
+                }`}
+              >
+                {sk.autoKind === 'custom' ? `手動輔助效果：${summary}` : `效果預覽：${summary}`}
               </div>
 
               <div className="text-[11px] text-bn-muted whitespace-pre-wrap leading-relaxed">
@@ -2485,6 +2519,41 @@ export const AiArenaPage: React.FC = () => {
                 {pBoard.turnDamageBonus > 0 && (
                   <span className="px-1.5 py-0.5 rounded-full bg-bn-mint/20 text-bn-mint font-mono font-bold shrink-0">
                     +{pBoard.turnDamageBonus}
+                  </span>
+                )}
+                {pBoard.extraTurnGranted && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 text-[9.5px] font-bold shrink-0">
+                    ⏳額外回合
+                  </span>
+                )}
+                {pBoard.nextOppTurnDamageReduction > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-sky-500/25 text-sky-200 text-[9.5px] font-bold shrink-0">
+                    🛡️減傷-{pBoard.nextOppTurnDamageReduction}
+                  </span>
+                )}
+                {pBoard.suiseiSplashPending && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-blue-500/25 text-blue-200 text-[9.5px] font-bold shrink-0">
+                    ☄️貫穿待發
+                  </span>
+                )}
+                {pBoard.kiaraPhoenixArmed && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 text-[9.5px] font-bold shrink-0">
+                    🔥不死鳥
+                  </span>
+                )}
+                {pBoard.limitedLimitThisTurn > 1 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[9.5px] font-bold shrink-0">
+                    LIMITED×{pBoard.limitedLimitThisTurn}
+                  </span>
+                )}
+                {pBoard.freeArtCostThisTurn && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-200 text-[9.5px] font-bold shrink-0">
+                    ⚡招式免費
+                  </span>
+                )}
+                {(pBoard.melaColorlessMinus1ThisTurn || pBoard.nerissaColorlessMinus1) && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-violet-500/25 text-violet-200 text-[9.5px] font-bold shrink-0">
+                    ◇-1
                   </span>
                 )}
               </div>

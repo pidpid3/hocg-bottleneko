@@ -1,5 +1,6 @@
 import type { CardRecord } from '../types';
 import {
+  type OshiSkillFilter,
   type ParsedArt,
   type ParsedOshiSkill,
   type YellCostOptions,
@@ -52,6 +53,8 @@ export interface PlayerBoard {
   back: StageHolomen[];
   turnsTaken: number;
   limitedUsedThisTurn: boolean;
+  limitedUsedCountThisTurn: number;
+  limitedLimitThisTurn: number;
   usedOncePerTurnNames: string[];
   collabUsedThisTurn: boolean;
   batonUsedThisTurn: boolean;
@@ -62,6 +65,15 @@ export interface PlayerBoard {
   mulliganUsed: boolean;
   turnDamageBonus: number;
   extraBloomUnitIds: string[];
+  extraTurnGranted: boolean;
+  melaColorlessMinus1ThisTurn: boolean;
+  freeArtCostThisTurn: boolean;
+  nerissaColorlessMinus1: boolean;
+  centerExtraSameArtThisTurn: boolean;
+  endTurnArchiveYells: number;
+  nextOppTurnDamageReduction: number;
+  suiseiSplashPending: boolean;
+  kiaraPhoenixArmed: boolean;
   downedLastOppTurn: boolean;
   downsScored: number;
 }
@@ -69,30 +81,35 @@ export interface PlayerBoard {
 export interface PendingDeckPick {
   side: Side;
   title: string;
-  source: 'deck' | 'top' | 'archive' | 'hand';
+  source: 'deck' | 'top' | 'archive' | 'hand' | 'paid_holo';
   topCount?: number;
   candidates: { idx: number; card: CardRecord }[];
   minPick: number;
   maxPick: number;
-  destination: 'hand' | 'back' | 'archive';
+  destination: 'hand' | 'back' | 'archive' | 'bloom_from_archive' | 'equip';
   postAction?: 'shuffle_deck' | 'rest_to_bottom' | 'if_2_return_1_hand' | 'search_then_damage_bonus';
   bonusDamage?: number;
+  paidPool?: CardRecord[];
 }
 
 export interface PendingOppBackTarget {
   side: Side;
-  kind: 'swap_center' | 'force_collab';
+  kind: 'swap_center' | 'force_collab' | 'su_special_damage';
   title: string;
   afterDamageBonus?: number;
+  damageAmount?: number;
 }
 
 export interface PendingOwnUnitTarget {
   side: Side;
-  kind: 'oshi_cheer' | 'oshi_heal' | 'move_yell_from' | 'move_yell_to';
+  kind: 'oshi_cheer' | 'oshi_heal' | 'move_yell_from' | 'move_yell_to' | 'archive_cheer' | 'unrest';
   title: string;
   remainingCount: number;
   amount?: number;
   sourceInstanceId?: string;
+  filterTag?: string;
+  filterColor?: string;
+  filterNameSubstr?: string;
 }
 
 export interface BattleLogEntry {
@@ -309,6 +326,8 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     back: [],
     turnsTaken: 0,
     limitedUsedThisTurn: false,
+    limitedUsedCountThisTurn: 0,
+    limitedLimitThisTurn: 1,
     usedOncePerTurnNames: [],
     collabUsedThisTurn: false,
     batonUsedThisTurn: false,
@@ -319,6 +338,15 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     mulliganUsed: false,
     turnDamageBonus: 0,
     extraBloomUnitIds: [],
+    extraTurnGranted: false,
+    melaColorlessMinus1ThisTurn: false,
+    freeArtCostThisTurn: false,
+    nerissaColorlessMinus1: false,
+    centerExtraSameArtThisTurn: false,
+    endTurnArchiveYells: 0,
+    nextOppTurnDamageReduction: 0,
+    suiseiSplashPending: false,
+    kiaraPhoenixArmed: false,
     downedLastOppTurn: false,
     downsScored: 0,
   };
@@ -367,6 +395,18 @@ function getYellCostOptionsForUnit(
       opts.freeCost = true;
     }
   }
+  // hSD21-001 熱千めら active skill: Colorless -1 for 熱千めら this turn
+  if (b.melaColorlessMinus1ThisTurn && isMemberNamed(unit.card, '熱千めら')) {
+    opts.reduceColorless = (opts.reduceColorless || 0) + 1;
+  }
+  // hBP05-006 ネリッサ SP: permanent Colorless -1 for ネリッサ
+  if (b.nerissaColorlessMinus1 && isMemberNamed(unit.card, 'ネリッサ・レイヴンクロフト')) {
+    opts.reduceColorless = (opts.reduceColorless || 0) + 1;
+  }
+  // hBP04-005 ラプラス SP: free art cost for #秘密結社holoX this turn
+  if (b.freeArtCostThisTurn && unit.card.tags.some((t) => t.includes('秘密結社holoX'))) {
+    opts.freeCost = true;
+  }
   return opts;
 }
 
@@ -375,11 +415,25 @@ export function canUnitUseArt(
   side: Side,
   unit: StageHolomen,
   art: ParsedArt
-): { ok: boolean; reason?: string; isExtraTowaArt?: boolean } {
+): { ok: boolean; reason?: string; isExtraTowaArt?: boolean; isExtraCalliArt?: boolean } {
   const b = state.players[side];
   const oid = getOshiId(b);
 
   if (unit.attackedThisTurn) {
+    // hBP02-007 森美聲 SP: center 森カリオペ can reuse same Art once this turn
+    const canCalliRepeat =
+      b.centerExtraSameArtThisTurn &&
+      b.center?.instanceId === unit.instanceId &&
+      isMemberNamed(unit.card, '森カリオペ') &&
+      unit.usedArtNamesThisTurn.length === 1 &&
+      unit.usedArtNamesThisTurn[0] === art.nameJp;
+    if (canCalliRepeat) {
+      const opts = getYellCostOptionsForUnit(state, side, unit);
+      if (!canPayYellCost(unit.attachedYells, art.cost, opts)) {
+        return { ok: false, reason: '應援不足' };
+      }
+      return { ok: true, isExtraCalliArt: true };
+    }
     // hBP09-005 常闇トワ: [once per turn] Center トワ can use another art with a different name
     const canTowaRepeat =
       oid === 'hBP09-005' &&
@@ -605,6 +659,8 @@ function beginTurn(s: DuelState, side: Side): void {
   s.activeSide = side;
   b.turnsTaken += 1;
   b.limitedUsedThisTurn = false;
+  b.limitedUsedCountThisTurn = 0;
+  b.limitedLimitThisTurn = 1;
   b.usedOncePerTurnNames = [];
   b.collabUsedThisTurn = false;
   b.batonUsedThisTurn = false;
@@ -613,6 +669,12 @@ function beginTurn(s: DuelState, side: Side): void {
   b.artsUsedThisTurn = 0;
   b.turnDamageBonus = 0;
   b.extraBloomUnitIds = [];
+  b.melaColorlessMinus1ThisTurn = false;
+  b.freeArtCostThisTurn = false;
+  b.centerExtraSameArtThisTurn = false;
+  b.endTurnArchiveYells = 0;
+  b.nextOppTurnDamageReduction = 0;
+  b.suiseiSplashPending = false;
 
   // Reset Step (skipped on each player's very first turn per official rules!)
   if (b.turnsTaken >= 2) {
@@ -781,6 +843,67 @@ export function playDebutOrSpotToBack(state: DuelState, handIndex: number): Duel
   return s;
 }
 
+function applyBackSpecialDamage(
+  s: DuelState,
+  atkSide: Side,
+  defSide: Side,
+  backInstanceId: string,
+  amount: number,
+  sourceLabel: string
+): void {
+  const atkBoard = s.players[atkSide];
+  const defBoard = s.players[defSide];
+  const idx = defBoard.back.findIndex((u) => u.instanceId === backInstanceId);
+  if (idx < 0 || amount <= 0) return;
+  const target = defBoard.back[idx];
+  let actual = amount;
+  if (defSide !== s.activeSide && defBoard.nextOppTurnDamageReduction > 0) {
+    actual = Math.max(0, actual - defBoard.nextOppTurnDamageReduction);
+    pushLog(s, defSide, `🛡️ 主推防禦技生效：傷害減免 -${defBoard.nextOppTurnDamageReduction}！`, 'skill');
+  }
+  if (actual <= 0) return;
+  target.damage += actual;
+  pushLog(s, atkSide, `${sourceLabel}對後台「${cardLabel(target.card)}」造成 ${actual} 點傷害！`, 'attack');
+  if (target.damage < getEffectiveMaxHp(target)) return;
+
+  atkBoard.downsScored += 1;
+  defBoard.downedLastOppTurn = true;
+  pushLog(s, defSide, `後台「${cardLabel(target.card)}」被擊倒 (Down)！`, 'down');
+  defBoard.back.splice(idx, 1);
+
+  if (defSide !== s.activeSide && defBoard.kiaraPhoenixArmed && resolveCardColor(target.card) === '赤') {
+    defBoard.kiaraPhoenixArmed = false;
+    defBoard.hand.push(target.card, ...target.stack);
+    defBoard.archive.push(...target.attachedYells, ...target.attachedTools);
+    pushLog(s, defSide, `🔥 主推 SP【Rise from the ashes】發動：免扣 1 點生命並將陣亡成員整疊回收至手牌！`, 'skill');
+    return;
+  }
+
+  defBoard.archive.push(target.card, ...target.stack, ...target.attachedYells, ...target.attachedTools);
+  if (defBoard.life.length > 0) {
+    const lifeCard = defBoard.life.shift()!;
+    if (defBoard.life.length === 0) {
+      s.phase = 'gameover';
+      s.winner = atkSide;
+      s.winReason = `${defBoard.label} 生命值歸零！`;
+      pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+      return;
+    }
+    if (defSide === 'player') {
+      s.pendingLifeAttachSide = 'player';
+      s.pendingLifeCard = lifeCard;
+    } else {
+      const pick = defBoard.center || defBoard.collab || defBoard.back[0];
+      if (pick) pick.attachedYells.push(lifeCard);
+    }
+  } else {
+    s.phase = 'gameover';
+    s.winner = atkSide;
+    s.winReason = `${defBoard.label} 生命值歸零！`;
+    pushLog(s, 'system', `🏆 ${s.winReason} ${atkBoard.label} 獲勝！`, 'win');
+  }
+}
+
 function checkAndApplyDamageDown(
   s: DuelState,
   atkSide: Side,
@@ -794,11 +917,26 @@ function checkAndApplyDamageDown(
   const target = defBoard[slot];
   if (!target || amount <= 0) return;
 
-  target.damage += amount;
+  let actual = amount;
+  if (defSide !== s.activeSide && defBoard.nextOppTurnDamageReduction > 0) {
+    actual = Math.max(0, actual - defBoard.nextOppTurnDamageReduction);
+    pushLog(
+      s,
+      defSide,
+      `🛡️ 主推防禦技生效：傷害減免 -${defBoard.nextOppTurnDamageReduction}！`,
+      'skill'
+    );
+  }
+  if (actual <= 0) {
+    pushLog(s, defSide, `${sourceLabel}傷害被完全擋下！`, 'skill');
+    return;
+  }
+
+  target.damage += actual;
   pushLog(
     s,
     atkSide,
-    `${sourceLabel}對「${cardLabel(target.card)}」造成 ${amount} 點傷害！`,
+    `${sourceLabel}對「${cardLabel(target.card)}」造成 ${actual} 點傷害！`,
     'attack'
   );
 
@@ -809,6 +947,25 @@ function checkAndApplyDamageDown(
   atkBoard.downsScored += 1;
   defBoard.downedLastOppTurn = true;
   pushLog(s, defSide, `「${cardLabel(target.card)}」被擊倒 (Down)！`, 'down');
+
+  const phoenixSaved =
+    defSide !== s.activeSide &&
+    defBoard.kiaraPhoenixArmed &&
+    resolveCardColor(target.card) === '赤';
+  if (phoenixSaved) {
+    defBoard.kiaraPhoenixArmed = false;
+    defBoard.hand.push(target.card, ...target.stack);
+    defBoard.archive.push(...target.attachedYells, ...target.attachedTools);
+    if (slot === 'center') defBoard.center = null;
+    else defBoard.collab = null;
+    pushLog(
+      s,
+      defSide,
+      `🔥 主推 SP【Rise from the ashes】發動：免扣 1 點生命並將陣亡成員整疊回收至手牌！`,
+      'skill'
+    );
+    return;
+  }
 
   defBoard.archive.push(
     target.card,
@@ -1142,7 +1299,7 @@ export function canPlaySupport(
   if (eff.isLimited && isFirstPlayerTurn1(state)) {
     return { ok: false, reason: '先攻第 1 回合不可使用 LIMITED' };
   }
-  if (eff.isLimited && b.limitedUsedThisTurn) {
+  if (eff.isLimited && b.limitedUsedCountThisTurn >= b.limitedLimitThisTurn) {
     return { ok: false, reason: '本回合已使用 LIMITED' };
   }
   if (eff.oncePerTurnByName && b.usedOncePerTurnNames.includes(card.name_jp)) {
@@ -1182,6 +1339,31 @@ function autoPickFromDeck(s: DuelState, side: Side, pick: PendingDeckPick): void
   applyDeckPickIndices(s, pick, chosenIdxs);
 }
 
+function matchesOshiFilter(
+  card: CardRecord,
+  filter: OshiSkillFilter | undefined,
+  board: PlayerBoard
+): boolean {
+  if (!filter) return true;
+  if (filter.cardType && card.card_type !== filter.cardType) return false;
+  if (filter.color && resolveCardColor(card) !== filter.color) return false;
+  if (filter.bloomStage && card.bloom_stage !== filter.bloomStage) return false;
+  if (filter.supportType && !(card.support_type || '').includes(filter.supportType)) return false;
+  if (filter.tag && !(card.tags || []).some((t) => t.includes(filter.tag!))) return false;
+  if (filter.sameAsCollab) {
+    if (!board.collab) return false;
+    if (getBaseMemberName(card) !== getBaseMemberName(board.collab.card)) return false;
+  }
+  if (filter.nameSubstr) {
+    const cleanTarget = filter.nameSubstr.replace(/\s+/g, '');
+    const matchName =
+      getBaseMemberName(card).includes(cleanTarget) ||
+      (card.name_jp || '').replace(/\s+/g, '').includes(cleanTarget);
+    if (!matchName) return false;
+  }
+  return true;
+}
+
 function applyDeckPickIndices(
   s: DuelState,
   pick: PendingDeckPick,
@@ -1191,7 +1373,19 @@ function applyDeckPickIndices(
   const uniqueSortedDesc = Array.from(new Set(chosenIndices)).sort((a, c) => c - a);
 
   const pickedCards: CardRecord[] = [];
-  if (pick.source === 'hand') {
+  if (pick.source === 'paid_holo') {
+    const pool = pick.paidPool || [];
+    const chosen = new Set<number>();
+    for (const idx of uniqueSortedDesc) {
+      if (idx >= 0 && idx < pool.length && pickedCards.length < pick.maxPick) {
+        pickedCards.push(pool[idx]);
+        chosen.add(idx);
+      }
+    }
+    pool.forEach((c, i) => {
+      if (!chosen.has(i)) b.archive.push(c);
+    });
+  } else if (pick.source === 'hand') {
     for (const idx of uniqueSortedDesc) {
       if (idx >= 0 && idx < b.hand.length && pickedCards.length < pick.maxPick) {
         pickedCards.push(b.hand.splice(idx, 1)[0]);
@@ -1232,6 +1426,28 @@ function applyDeckPickIndices(
     if (pick.destination === 'archive') {
       b.archive.push(c);
       placedNames.push(cardLabel(c));
+    } else if (pick.destination === 'bloom_from_archive') {
+      const targetUnit = allStageUnits(b).find(
+        (u) => u.card.tags.some((t) => t.includes('ID2期生')) && canBloom(u.card, c)
+      ) || allStageUnits(b).find((u) => canBloom(u.card, c));
+      if (targetUnit) {
+        targetUnit.stack.push(targetUnit.card);
+        targetUnit.card = c;
+        targetUnit.bloomedThisTurn = true;
+        placedNames.push(cardLabel(c));
+        pushLog(s, pick.side, `🧟 主推技能【ゾンビ戦術】：從棄牌區將「${cardLabel(c)}」直接綻放升級！`, 'skill');
+      } else {
+        b.archive.push(c);
+      }
+    } else if (pick.destination === 'equip') {
+      const eqTarget = b.center || allStageUnits(b)[0];
+      if (eqTarget) {
+        eqTarget.attachedTools.push(c);
+        placedNames.push(cardLabel(c));
+      } else {
+        b.hand.push(c);
+        placedNames.push(cardLabel(c));
+      }
     } else if (pick.destination === 'back' && canAddToBack(b)) {
       b.back.push(makeUnit(s, c, true));
       placedNames.push(cardLabel(c));
@@ -1286,6 +1502,17 @@ export function resolveOppBackTarget(state: DuelState, oppBackInstanceId: string
   if (idx < 0) return state;
 
   s.pendingOppBackTarget = null;
+  if (pending.kind === 'su_special_damage') {
+    applyBackSpecialDamage(
+      s,
+      pending.side,
+      oppSide,
+      oppBackInstanceId,
+      pending.damageAmount || 0,
+      '主推 SP【いけいけどんどん！】'
+    );
+    return s;
+  }
   if (pending.kind === 'swap_center' && opp.center) {
     const oldCenter = opp.center;
     const pulled = opp.back.splice(idx, 1)[0];
@@ -1341,7 +1568,10 @@ export function playSupportCard(
     if (!found) return state;
     b.hand.splice(handIndex, 1);
     found.unit.attachedTools.push(card);
-    if (eff.isLimited) b.limitedUsedThisTurn = true;
+    if (eff.isLimited) {
+      b.limitedUsedCountThisTurn += 1;
+      b.limitedUsedThisTurn = b.limitedUsedCountThisTurn >= b.limitedLimitThisTurn;
+    }
     if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
     pushLog(
       s,
@@ -1366,7 +1596,10 @@ export function playSupportCard(
 
   b.hand.splice(handIndex, 1);
   b.archive.push(card);
-  if (eff.isLimited) b.limitedUsedThisTurn = true;
+  if (eff.isLimited) {
+    b.limitedUsedCountThisTurn += 1;
+    b.limitedUsedThisTurn = b.limitedUsedCountThisTurn >= b.limitedLimitThisTurn;
+  }
   if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
 
   // hBP09-003 白銀ノエル: [once per turn] play 〈牛丼〉 -> send top yell to 白銀ノエル; if 2nd on stage, draw 1
@@ -1695,6 +1928,9 @@ export function canActivateOshiSkill(
   if (sk.autoKind === 'swap_opp_center' && (!opp.center || opp.back.length === 0)) {
     return { ok: false, reason: '對手場上沒有可互換的後台成員', missingPower: 0 };
   }
+  if (sk.autoKind === 'swap_opp_front' && (!opp.center || !opp.collab)) {
+    return { ok: false, reason: '需對手中央與連動區皆有成員', missingPower: 0 };
+  }
   if (sk.autoKind === 'set_opp_hp_50' && !opp.center) {
     return { ok: false, reason: '對手中央目前沒有成員', missingPower: 0 };
   }
@@ -1706,6 +1942,82 @@ export function canActivateOshiSkill(
     (allStageUnits(b).length < 2 || !allStageUnits(b).some((u) => u.attachedYells.length > 0))
   ) {
     return { ok: false, reason: '需至少 2 位場上成員且有可轉移的應援', missingPower: 0 };
+  }
+  if (
+    sk.autoKind === 'raden_pick_paid' &&
+    !(b.collab && b.collab.card.tags.some((t) => t.includes('ReGLOSS')))
+  ) {
+    return { ok: false, reason: '需場上連動區有 #ReGLOSS 成員', missingPower: 0 };
+  }
+  if (
+    sk.autoKind === 'extra_turn' &&
+    !(b.center && b.center.card.bloom_stage === '2nd' && isMemberNamed(b.center.card, 'オーロ・クロニー'))
+  ) {
+    return { ok: false, reason: '需中央為 2nd 奧羅·克洛尼', missingPower: 0 };
+  }
+  if (
+    sk.autoKind === 'extra_bloom' &&
+    !allStageUnits(b).some(
+      (u) => u.bloomedThisTurn && (!sk.autoFilter?.tag || u.card.tags.some((t) => t.includes(sk.autoFilter!.tag!)))
+    )
+  ) {
+    return { ok: false, reason: '需本回合已綻放過的 #3期生 成員', missingPower: 0 };
+  }
+  if (sk.autoKind === 'archive_cheer' && !b.archive.some((c) => c.card_type === 'エール')) {
+    return { ok: false, reason: '棄牌區目前沒有應援卡', missingPower: 0 };
+  }
+  if (
+    sk.autoKind === 'archive_recover' &&
+    !b.archive.some((c) => matchesOshiFilter(c, sk.autoFilter, b))
+  ) {
+    return { ok: false, reason: '棄牌區沒有符合條件的卡片', missingPower: 0 };
+  }
+  if (sk.autoKind === 'unrest') {
+    const hasRested = allStageUnits(b).some((u) => {
+      if (!u.rested) return false;
+      if (sk.autoFilter?.nameSubstr) {
+        return getBaseMemberName(u.card).includes(sk.autoFilter.nameSubstr.replace(/\s+/g, ''));
+      }
+      return true;
+    });
+    if (!hasRested) return { ok: false, reason: '場上沒有處於休息狀態的目標成員', missingPower: 0 };
+  }
+  if (sk.autoKind === 'summon_from_deck' && !canAddToBack(b)) {
+    return { ok: false, reason: '舞台已滿 6/6 人上限', missingPower: 0 };
+  }
+  if (sk.signatureKey === 'calli_normal' && b.hand.length < 2) {
+    return { ok: false, reason: '手牌需至少 2 張才能棄置', missingPower: 0 };
+  }
+  if (
+    sk.signatureKey === 'kanade_sp' &&
+    !(b.center && isMemberNamed(b.center.card, '音乃瀬奏') && b.yellDeck.length > 0)
+  ) {
+    return { ok: false, reason: '需中央為音乃瀨奏且應援牌組有牌', missingPower: 0 };
+  }
+  if (
+    sk.signatureKey === 'cecilia_spin' &&
+    !(
+      allStageUnits(b).some((u) => u.rested && isMemberNamed(u.card, 'セシリア・イマーグリーン')) &&
+      b.yellDeck.length > 0
+    )
+  ) {
+    return { ok: false, reason: '需場上有休息中的塞西莉亞且應援牌組有牌', missingPower: 0 };
+  }
+  if (sk.signatureKey === 'ollie_zombie') {
+    const canZ = allStageUnits(b).some(
+      (u) =>
+        u.card.tags.some((t) => t.includes('ID2期生')) &&
+        b.archive.some((c) => canBloom(u.card, c))
+    );
+    if (!canZ) {
+      return { ok: false, reason: '棄牌區沒有可讓 #ID2期生 綻放的成員', missingPower: 0 };
+    }
+  }
+  if (sk.signatureKey === 'subaru_police' && (!canAddToBack(b) || allStageUnits(opp).length === 0)) {
+    return { ok: false, reason: '舞台已滿或對手無場上成員', missingPower: 0 };
+  }
+  if (sk.signatureKey === 'su_sp' && (!opp.center || opp.center.damage <= 0 || opp.back.length === 0)) {
+    return { ok: false, reason: '需對手中央有受傷且對手有後台成員', missingPower: 0 };
   }
   return { ok: true, missingPower: 0 };
 }
@@ -1791,6 +2103,42 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
     return s;
   }
 
+  if (pending.kind === 'archive_cheer') {
+    const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+    if (yIdx < 0) {
+      s.pendingOwnUnitTarget = null;
+      return s;
+    }
+    const y = b.archive.splice(yIdx, 1)[0];
+    unit.attachedYells.push(y);
+    pushLog(
+      s,
+      pending.side,
+      `棄牌區充能：將「${cardLabel(y)}」附加給「${cardLabel(unit.card)}」！`,
+      'skill'
+    );
+    const nextRem = pending.remainingCount - 1;
+    const moreYells = b.archive.some((c) => c.card_type === 'エール');
+    if (nextRem <= 0 || !moreYells) {
+      s.pendingOwnUnitTarget = null;
+    } else {
+      const baseTitle = pending.title.split('：')[0];
+      s.pendingOwnUnitTarget = {
+        ...pending,
+        remainingCount: nextRem,
+        title: `${baseTitle}：選擇要充能的角色（剩餘 ${nextRem} 張）`,
+      };
+    }
+    return s;
+  }
+
+  if (pending.kind === 'unrest') {
+    unit.rested = false;
+    pushLog(s, pending.side, `主推技能：將「${cardLabel(unit.card)}」重置為直立（Active）！`, 'skill');
+    s.pendingOwnUnitTarget = null;
+    return s;
+  }
+
   return s;
 }
 
@@ -1811,12 +2159,543 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
   const sk = skills.find((x) => x.id === skillId && !x.isPassive)!;
 
   const paid = b.holoPower.splice(0, sk.cost);
-  b.archive.push(...paid);
+  if (sk.autoKind !== 'raden_pick_paid') {
+    b.archive.push(...paid);
+  }
   if (sk.oncePerGame) b.oshiSpUsedThisGame = true;
   else b.oshiSkillUsedThisTurn = true;
 
   const skName = sk.nameZh || sk.nameJp;
-  if (sk.autoKind === 'draw' && b.deck.length > 0) {
+  if (sk.autoKind === 'raden_pick_paid') {
+    if (paid.length === 0) {
+      pushLog(s, side, `主推技能【${skName}】：沒有可挑選的 Holo Power。`);
+    } else if (side === 'ai') {
+      const chosen = paid.shift()!;
+      b.hand.push(chosen);
+      b.archive.push(...paid);
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：從支付的 Holo Power 選回「${cardLabel(chosen)}」！`, 'skill');
+    } else {
+      s.pendingDeckPick = {
+        side,
+        title: `主推技能【${skName}】：從支付的 ${paid.length} 張 Holo Power 選 1 張入手`,
+        source: 'paid_holo',
+        paidPool: paid,
+        candidates: paid.map((card, idx) => ({ idx, card })),
+        minPick: 1,
+        maxPick: 1,
+        destination: 'hand',
+      };
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：請從支付的 Holo Power 中選 1 張加入手牌！`, 'skill');
+    }
+  } else if (sk.autoKind === 'extra_turn') {
+    b.extraTurnGranted = true;
+    pushLog(s, side, `⏳ 主推 SP【${skName}】（-${sk.cost}⚡）：本回合結束後將額外再開始 1 個你的回合！`, 'skill');
+  } else if (sk.autoKind === 'reactive_guard') {
+    b.nextOppTurnDamageReduction += sk.autoValue || 20;
+    pushLog(
+      s,
+      side,
+      `🛡️ 主推防禦技【${skName}】（-${sk.cost}⚡）：下次對手回合受到的傷害 -${sk.autoValue || 20}！`,
+      'skill'
+    );
+  } else if (sk.autoKind === 'swap_opp_front' && opp.center && opp.collab) {
+    const oldCenter = opp.center;
+    opp.center = opp.collab;
+    opp.collab = oldCenter;
+    pushLog(
+      s,
+      side,
+      `主推技能【${skName}】（-${sk.cost}⚡）：將對手的中央與連動成員互換位置！`,
+      'skill'
+    );
+  } else if (sk.autoKind === 'extra_bloom') {
+    let cnt = 0;
+    allStageUnits(b).forEach((u) => {
+      if (
+        u.bloomedThisTurn &&
+        (!sk.autoFilter?.tag || u.card.tags.some((t) => t.includes(sk.autoFilter!.tag!))) &&
+        !b.extraBloomUnitIds.includes(u.instanceId)
+      ) {
+        b.extraBloomUnitIds.push(u.instanceId);
+        cnt += 1;
+      }
+    });
+    pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：${cnt} 位成員本回合可再綻放升級 1 次！`, 'skill');
+  } else if (sk.autoKind === 'unrest') {
+    const rested = allStageUnits(b).filter((u) => {
+      if (!u.rested) return false;
+      if (sk.autoFilter?.nameSubstr) {
+        return getBaseMemberName(u.card).includes(sk.autoFilter.nameSubstr.replace(/\s+/g, ''));
+      }
+      return true;
+    });
+    if (side === 'player' && rested.length > 1) {
+      s.pendingOwnUnitTarget = {
+        side: 'player',
+        kind: 'unrest',
+        title: `主推技能【${skName}】：選擇要重置為直立的休息成員`,
+        remainingCount: 1,
+        filterNameSubstr: sk.autoFilter?.nameSubstr,
+      };
+    } else if (rested[0]) {
+      rested[0].rested = false;
+      pushLog(
+        s,
+        side,
+        `主推技能【${skName}】（-${sk.cost}⚡）：將「${cardLabel(rested[0].card)}」重置為直立（Active）！`,
+        'skill'
+      );
+    }
+  } else if (sk.autoKind === 'search_deck') {
+    const candidates = b.deck
+      .map((card, idx) => ({ idx, card }))
+      .filter(({ card }) => matchesOshiFilter(card, sk.autoFilter, b));
+    if (candidates.length === 0) {
+      pushLog(s, side, `主推技能【${skName}】：牌庫中沒有符合條件的卡片。`);
+    } else {
+      const pick: PendingDeckPick = {
+        side,
+        title: `主推技能【${skName}】：從牌庫選最多 ${sk.autoValue || 1} 張加入手牌`,
+        source: 'deck',
+        candidates,
+        minPick: 0,
+        maxPick: sk.autoValue || 1,
+        destination: 'hand',
+        postAction: 'shuffle_deck',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (sk.autoKind === 'summon_from_deck') {
+    const candidates = b.deck
+      .map((card, idx) => ({ idx, card }))
+      .filter(({ card }) => matchesOshiFilter(card, sk.autoFilter, b));
+    const slots = Math.max(0, Math.min(5 - b.back.length, MAX_STAGE_MEMBERS - allStageUnits(b).length));
+    if (candidates.length === 0 || slots <= 0) {
+      pushLog(s, side, `主推技能【${skName}】：牌庫中無符合成員或場上已滿。`);
+    } else {
+      const pick: PendingDeckPick = {
+        side,
+        title: `主推技能【${skName}】：從牌庫選最多 ${Math.min(sk.autoValue || 1, slots)} 張直接上場`,
+        source: 'deck',
+        candidates,
+        minPick: 0,
+        maxPick: Math.min(sk.autoValue || 1, slots),
+        destination: 'back',
+        postAction: 'shuffle_deck',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (sk.autoKind === 'archive_recover') {
+    const candidates = b.archive
+      .map((card, idx) => ({ idx, card }))
+      .filter(({ card }) => matchesOshiFilter(card, sk.autoFilter, b));
+    if (candidates.length === 0) {
+      pushLog(s, side, `主推技能【${skName}】：棄牌區沒有符合條件的卡片。`);
+    } else {
+      const pick: PendingDeckPick = {
+        side,
+        title: `主推技能【${skName}】：從棄牌區撿回最多 ${sk.autoValue || 1} 張入手`,
+        source: 'archive',
+        candidates,
+        minPick: 0,
+        maxPick: sk.autoValue || 1,
+        destination: 'hand',
+      };
+      if (side === 'ai') autoPickFromDeck(s, side, pick);
+      else s.pendingDeckPick = pick;
+    }
+  } else if (sk.autoKind === 'archive_cheer') {
+    const units = allStageUnits(b);
+    const matchingUnits = units.filter((u) => {
+      if (sk.autoFilter?.tag && !u.card.tags.some((t) => t.includes(sk.autoFilter!.tag!))) return false;
+      if (sk.autoFilter?.color && resolveCardColor(u.card) !== sk.autoFilter.color) return false;
+      if (sk.autoFilter?.bloomStage && u.card.bloom_stage !== sk.autoFilter.bloomStage) return false;
+      if (sk.autoFilter?.nameSubstr) {
+        return getBaseMemberName(u.card).includes(sk.autoFilter.nameSubstr.replace(/\s+/g, ''));
+      }
+      return true;
+    });
+    const finalTargets = matchingUnits.length > 0 ? matchingUnits : units;
+    const availYells = b.archive.filter((c) => c.card_type === 'エール').length;
+    if (availYells === 0 || finalTargets.length === 0) {
+      pushLog(s, side, `主推技能【${skName}】：棄牌區無應援卡或無目標成員。`);
+    } else if (sk.autoTargetAll) {
+      let sent = 0;
+      for (const u of finalTargets) {
+        const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+        if (yIdx < 0) break;
+        u.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+        sent += 1;
+      }
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：從棄牌區補了 ${sent} 張應援給符合成員各 1 張！`, 'skill');
+    } else {
+      const count = Math.min(sk.autoValue || 1, availYells);
+      if (side === 'player' && finalTargets.length > 1) {
+        s.pendingOwnUnitTarget = {
+          side: 'player',
+          kind: 'archive_cheer',
+          title: `主推技能【${skName}】：選擇要從棄牌區充能的角色（剩餘 ${count} 張）`,
+          remainingCount: count,
+          filterTag: sk.autoFilter?.tag,
+          filterColor: sk.autoFilter?.color,
+          filterNameSubstr: sk.autoFilter?.nameSubstr,
+        };
+        pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：請選擇要接收 ${count} 張棄牌應援的角色！`, 'skill');
+      } else {
+        let sent = 0;
+        const tgt = finalTargets[0];
+        for (let i = 0; i < count; i++) {
+          const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+          if (yIdx < 0) break;
+          tgt.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+          sent += 1;
+        }
+        pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：從棄牌區補了 ${sent} 張應援給「${cardLabel(tgt.card)}」！`, 'skill');
+      }
+    }
+  } else if (sk.autoKind === 'signature' && sk.signatureKey) {
+    const key = sk.signatureKey;
+    if (key === 'mela_boost') {
+      const giftCount = b.archive.filter(
+        (c) => c.card_type === 'ホロメン' && /\[ギフト\]|ギフト/.test(c.effect_jp || '')
+      ).length;
+      const bonus = giftCount * 10;
+      b.turnDamageBonus += bonus;
+      b.melaColorlessMinus1ThisTurn = true;
+      pushLog(
+        s,
+        side,
+        `主推技能【${skName}】（-${sk.cost}⚡）：棄牌區 ${giftCount} 張ギフト成員，本回合傷害 +${bonus}，熱千梅拉無色費用 -1！`,
+        'skill'
+      );
+    } else if (key === 'mio_sp') {
+      allStageUnits(b).forEach((u) => {
+        u.damage = Math.max(0, u.damage - 50);
+      });
+      const topN = Math.min(6, b.deck.length);
+      if (topN > 0) {
+        const pick: PendingDeckPick = {
+          side,
+          title: `主推 SP【${skName}】：牌頂 ${topN} 張選最多 3 張入手（已全體回 50 HP）`,
+          source: 'top',
+          topCount: topN,
+          candidates: b.deck.slice(0, topN).map((card, idx) => ({ idx, card })),
+          minPick: 0,
+          maxPick: Math.min(3, topN),
+          destination: 'hand',
+          postAction: 'rest_to_bottom',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：全體回復 50 HP 並檢視牌頂 ${topN} 張！`, 'skill');
+    } else if (key === 'noel_gyudon') {
+      const gyudonCount = b.archive.filter((c) => (c.name_jp || '').includes('牛丼')).length;
+      const maxY = gyudonCount >= 3 ? 2 : 1;
+      const noels = allStageUnits(b).filter((u) => isMemberNamed(u.card, '白銀ノエル'));
+      const tgt = noels[0] || b.center || allStageUnits(b)[0];
+      let sent = 0;
+      if (tgt) {
+        for (let i = 0; i < maxY; i++) {
+          const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+          if (yIdx < 0) break;
+          tgt.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+          sent += 1;
+        }
+      }
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：棄牌區牛丼 ${gyudonCount} 張，補了 ${sent} 張應援！`, 'skill');
+    } else if (key === 'iroha_sp') {
+      const totalYells = allStageUnits(b).reduce((acc, u) => acc + u.attachedYells.length, 0);
+      const bonus = totalYells * 10;
+      b.turnDamageBonus += bonus;
+      let drawn = 0;
+      if (allStageUnits(b).some((u) => u.card.bloom_stage === 'Buzz')) {
+        drawn = Math.min(3, b.deck.length);
+        for (let i = 0; i < drawn; i++) b.hand.push(b.deck.shift()!);
+      }
+      pushLog(
+        s,
+        side,
+        `主推 SP【${skName}】（-${sk.cost}⚡）：場上共 ${totalYells} 張應援，傷害 +${bonus}${drawn ? `，並抽了 ${drawn} 張牌` : ''}！`,
+        'skill'
+      );
+    } else if (key === 'subaru_police') {
+      const oppStages = new Set(allStageUnits(opp).map((u) => u.card.bloom_stage).filter(Boolean));
+      const candidates = b.deck
+        .map((card, idx) => ({ idx, card }))
+        .filter(({ card }) => isMemberNamed(card, '大空スバル') && oppStages.has(card.bloom_stage));
+      if (candidates.length === 0) {
+        pushLog(s, side, `主推技能【${skName}】：牌庫中沒有對應 Bloom 等級的大空昴。`);
+      } else {
+        const pick: PendingDeckPick = {
+          side,
+          title: `主推技能【${skName}】：選 1 張對應對手等級的大空昴直接上場`,
+          source: 'deck',
+          candidates,
+          minPick: 0,
+          maxPick: 1,
+          destination: 'back',
+          postAction: 'shuffle_deck',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+    } else if (key === 'risu_normal') {
+      let sent = 0;
+      if (b.center) {
+        for (let i = b.archive.length - 1; i >= 0; i--) {
+          const c = b.archive[i];
+          if (c.card_type === 'エール' && ['緑', '青', '黄'].includes(resolveCardColor(c))) {
+            b.center.attachedYells.push(b.archive.splice(i, 1)[0]);
+            sent += 1;
+          }
+        }
+      }
+      b.turnDamageBonus += 50;
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：將棄牌區 ${sent} 張綠/藍/黃應援送至中央，本回合傷害 +50！`, 'skill');
+    } else if (key === 'kyoko_normal') {
+      const dmg = allStageUnits(b).reduce((acc, u) => acc + u.attachedYells.length, 0) * 10;
+      if (opp.center && opp.center.card.bloom_stage !== 'Debut') {
+        checkAndApplyDamageDown(s, side, oppSide, 'center', dmg, `主推技能【${skName}】`);
+      }
+      if (opp.collab && opp.collab.card.bloom_stage !== 'Debut') {
+        checkAndApplyDamageDown(s, side, oppSide, 'collab', dmg, `主推技能【${skName}】`);
+      }
+      if (dmg === 0) pushLog(s, side, `主推技能【${skName}】：場上目前無應援。`);
+    } else if (key === 'towa_normal') {
+      const n = Math.min(Math.max(1, b.artsUsedThisTurn), b.deck.length);
+      for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
+      pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：本回合已攻 ${b.artsUsedThisTurn} 次，抽了 ${n} 張牌！`, 'skill');
+    } else if (key === 'marine_sp') {
+      const stackN = b.center ? b.center.stack.length + 1 : 0;
+      const dmg = stackN * 50;
+      const slot = opp.center ? 'center' : opp.collab ? 'collab' : null;
+      if (slot && dmg > 0) {
+        checkAndApplyDamageDown(s, side, oppSide, slot, dmg, `主推 SP【${skName}】`);
+      }
+    } else if (key === 'suisei_sp') {
+      b.suiseiSplashPending = true;
+      pushLog(s, side, `☄️ 主推 SP【${skName}】（-${sk.cost}⚡）：本回合下次藍成員攻擊將對後台造成貫穿特殊傷害！`, 'skill');
+    } else if (key === 'kiara_sp') {
+      b.kiaraPhoenixArmed = true;
+      pushLog(s, side, `🔥 主推 SP【${skName}】（-${sk.cost}⚡）：預約成功！下次對手回合紅成員擊倒時免扣 1 生命並回收至手牌！`, 'skill');
+    } else if (key === 'kanade_sp') {
+      let sent = 0;
+      if (b.center) {
+        for (let i = 0; i < 3 && b.yellDeck.length > 0; i++) {
+          b.center.attachedYells.push(b.yellDeck.shift()!);
+          sent += 1;
+        }
+      }
+      b.endTurnArchiveYells += 3;
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：補了 ${sent} 張應援給中央音乃瀨奏（回合結束將棄置 3 張應援）！`, 'skill');
+    } else if (key === 'gigi_sp') {
+      const slots = Math.max(0, Math.min(2, 5 - b.back.length, MAX_STAGE_MEMBERS - allStageUnits(b).length));
+      for (let i = 0; i < slots; i++) {
+        const gIdx = b.deck.findIndex(
+          (c) => c.bloom_stage === '2nd' && isMemberNamed(c, 'ジジ・ムリン')
+        );
+        if (gIdx < 0) break;
+        b.back.push(makeUnit(s, b.deck.splice(gIdx, 1)[0], true));
+      }
+      b.deck = shuffle(b.deck);
+      let sent = 0;
+      for (const u of allStageUnits(b)) {
+        const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+        if (yIdx < 0) break;
+        u.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+        sent += 1;
+      }
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：召喚 2nd 琪琪·沐林並從棄牌區補了 ${sent} 張應援！`, 'skill');
+    } else if (key === 'ollie_zombie') {
+      const id2Units = allStageUnits(b).filter((u) => u.card.tags.some((t) => t.includes('ID2期生')));
+      const candidates = b.archive
+        .map((card, idx) => ({ idx, card }))
+        .filter(({ card }) => id2Units.some((u) => canBloom(u.card, card)));
+      if (candidates.length > 0) {
+        const pick: PendingDeckPick = {
+          side,
+          title: `主推技能【${skName}】：選擇 1 張棄牌區成員直接綻放升級`,
+          source: 'archive',
+          candidates,
+          minPick: 1,
+          maxPick: 1,
+          destination: 'bloom_from_archive',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+    } else if (key === 'cecilia_spin') {
+      const restedC = allStageUnits(b).filter(
+        (u) => u.rested && isMemberNamed(u.card, 'セシリア・イマーグリーン')
+      );
+      if (restedC.length > 0) {
+        let sent = 0;
+        for (let i = 0; i < 2 && b.yellDeck.length > 0; i++) {
+          const tgt = restedC[i % restedC.length];
+          tgt.attachedYells.push(b.yellDeck.shift()!);
+          tgt.rested = false;
+          sent += 1;
+        }
+        pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：補了 ${sent} 張應援並重置塞西莉亞為直立！`, 'skill');
+      }
+    } else if (key === 'fuwamoco_normal') {
+      const stageYells = allStageUnits(b).flatMap((u) => u.attachedYells);
+      const hasRed = stageYells.some((y) => resolveCardColor(y) === '赤');
+      const hasBlue = stageYells.some((y) => resolveCardColor(y) === '青');
+      if (hasBlue) {
+        const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+        const tgt = allStageUnits(b).find((u) => u.card.tags.some((t) => t.includes('Advent'))) || b.center;
+        if (yIdx >= 0 && tgt) {
+          tgt.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+          pushLog(s, side, `主推技能【${skName}】：場上有藍應援，從棄牌區補 1 張應援給「${cardLabel(tgt.card)}」！`, 'skill');
+        }
+      }
+      if (hasRed) {
+        const hIdx = b.archive.findIndex(
+          (c) => c.card_type === 'ホロメン' && c.tags.some((t) => t.includes('Advent'))
+        );
+        if (hIdx >= 0) {
+          const c = b.archive.splice(hIdx, 1)[0];
+          b.hand.push(c);
+          pushLog(s, side, `主推技能【${skName}】：場上有紅應援，撿回「${cardLabel(c)}」！`, 'skill');
+        }
+      }
+    } else if (key === 'matsuri_normal') {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      if (roll <= b.life.length && b.deck.length > 0) {
+        b.holoPower.push(b.deck.shift()!);
+        pushLog(s, side, `🎲 主推技能【${skName}】（骰 ${roll} ≤ 生命 ${b.life.length}）：獲得 1⚡ Holo Power！`, 'skill');
+      }
+      if (roll >= b.life.length && b.deck.length > 0) {
+        const pick: PendingDeckPick = {
+          side,
+          title: `主推技能【${skName}】（骰 ${roll} ≥ 生命）：從牌庫選 1 張牌入手`,
+          source: 'deck',
+          candidates: b.deck.map((card, idx) => ({ idx, card })),
+          minPick: 0,
+          maxPick: 1,
+          destination: 'hand',
+          postAction: 'shuffle_deck',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+    } else if (key === 'matsuri_sp') {
+      b.limitedLimitThisTurn = 2;
+      b.limitedUsedThisTurn = b.limitedUsedCountThisTurn >= b.limitedLimitThisTurn;
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：本回合可使用 LIMITED 支援卡上限提升為 2 張！`, 'skill');
+    } else if (key === 'calli_normal') {
+      for (let i = 0; i < 2 && b.hand.length > 0; i++) {
+        b.archive.push(b.hand.pop()!);
+      }
+      const candidates = b.archive
+        .map((card, idx) => ({ idx, card }))
+        .filter(({ card }) => card.card_type === 'ホロメン' && card.tags.some((t) => t.includes('EN')));
+      if (candidates.length > 0) {
+        const pick: PendingDeckPick = {
+          side,
+          title: `主推技能【${skName}】：已棄 2 手牌，從棄牌區撿回最多 2 張 #EN 成員`,
+          source: 'archive',
+          candidates,
+          minPick: 0,
+          maxPick: Math.min(2, candidates.length),
+          destination: 'hand',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+    } else if (key === 'calli_sp') {
+      b.centerExtraSameArtThisTurn = true;
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：本回合中央森美聲可再發動 1 次相同名稱的藝能技！`, 'skill');
+    } else if (key === 'luna_sp' || key === 'anya_normal' || key === 'aki_normal') {
+      const targetName = key === 'luna_sp' ? 'ルーナイト' : key === 'anya_normal' ? '古代武器' : '石の斧';
+      const maxC = key === 'luna_sp' ? 4 : 1;
+      const candidates = b.deck
+        .map((card, idx) => ({ idx, card }))
+        .filter(({ card }) => (card.name_jp || '').includes(targetName));
+      if (candidates.length === 0) {
+        pushLog(s, side, `主推技能【${skName}】：牌庫中找不到〈${targetName}〉。`);
+      } else {
+        const pick: PendingDeckPick = {
+          side,
+          title: `主推技能【${skName}】：選擇最多 ${maxC} 張〈${targetName}〉裝備至場上`,
+          source: 'deck',
+          candidates,
+          minPick: 0,
+          maxPick: Math.min(maxC, candidates.length),
+          destination: 'equip',
+          postAction: 'shuffle_deck',
+        };
+        if (side === 'ai') autoPickFromDeck(s, side, pick);
+        else s.pendingDeckPick = pick;
+      }
+    } else if (key === 'miko_normal') {
+      const roll = Math.floor(Math.random() * 6) + 1;
+      const cnt = roll === 3 || roll === 5 ? 2 : 1;
+      let got = 0;
+      for (let i = 0; i < cnt; i++) {
+        const idx = b.archive.findIndex((c) => (c.name_jp || '').includes('35P'));
+        if (idx < 0) break;
+        b.hand.push(b.archive.splice(idx, 1)[0]);
+        got += 1;
+      }
+      pushLog(s, side, `🎲 主推技能【${skName}】（骰 ${roll}）：從棄牌區撿回 ${got} 張〈35P〉！`, 'skill');
+    } else if (key === 'miko_sp') {
+      b.deck.push(...b.hand.splice(0, b.hand.length));
+      let drawn = 0;
+      while (b.hand.length < 5 && b.deck.length > 0) {
+        b.hand.push(b.deck.shift()!);
+        drawn += 1;
+      }
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：手牌放回牌庫底，抽了 ${drawn} 張補至 5 張！`, 'skill');
+    } else if (key === 'laplus_sp') {
+      b.freeArtCostThisTurn = true;
+      pushLog(s, side, `⚡ 主推 SP【${skName}】（-${sk.cost}⚡）：本回合 #秘密結社holoX 成員藝能技免費發動！`, 'skill');
+    } else if (key === 'nerissa_sp') {
+      b.nerissaColorlessMinus1 = true;
+      pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：本場對戰納瑞莎·雷文克羅夫特藝能技無色費用永久 -1！`, 'skill');
+    } else if (key === 'su_sp' && opp.center && opp.back.length > 0) {
+      const dmg = opp.center.damage;
+      const pending: PendingOppBackTarget = {
+        side,
+        kind: 'su_special_damage',
+        title: `主推 SP【${skName}】：選擇對手 1 位後台造成 ${dmg} 點特殊傷害`,
+        damageAmount: dmg,
+      };
+      if (side === 'ai') {
+        s.pendingOppBackTarget = pending;
+        return resolveOppBackTarget(s, opp.back[0].instanceId);
+      }
+      s.pendingOppBackTarget = pending;
+    } else if (key === 'elizabeth_sp') {
+      const hIdx = b.archive.findIndex(
+        (c) => c.card_type === 'ホロメン' && c.tags.some((t) => t.includes('Justice'))
+      );
+      if (hIdx >= 0 && canAddToBack(b)) {
+        const revived = makeUnit(s, b.archive.splice(hIdx, 1)[0], true);
+        let sent = 0;
+        for (let i = 0; i < 5; i++) {
+          const yIdx = b.archive.findIndex((c) => c.card_type === 'エール');
+          if (yIdx < 0) break;
+          revived.attachedYells.push(b.archive.splice(yIdx, 1)[0]);
+          sent += 1;
+        }
+        b.back.push(revived);
+        pushLog(s, side, `主推 SP【${skName}】（-${sk.cost}⚡）：復活「${cardLabel(revived.card)}」並補了 ${sent} 張應援！`, 'skill');
+      }
+    } else if (key === 'flare_normal' && b.collab) {
+      const fIdx = b.back.findIndex((u) => isMemberNamed(u.card, '不知火フレア'));
+      if (fIdx >= 0) {
+        const oldCollab = b.collab;
+        b.collab = b.back.splice(fIdx, 1)[0];
+        b.back.push(oldCollab);
+        pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：將連動與後台不知火芙蕾雅互換位置！`, 'skill');
+      }
+    }
+  } else if (sk.autoKind === 'draw' && b.deck.length > 0) {
     const n = Math.min(sk.autoValue || 1, b.deck.length);
     for (let i = 0; i < n; i++) b.hand.push(b.deck.shift()!);
     pushLog(s, side, `主推技能【${skName}】（-${sk.cost}⚡）：抽了 ${n} 張牌！`, 'skill');
@@ -2050,6 +2929,10 @@ export function performAttack(
   }
 
   // Official rule: attacking sets attackedThisTurn = true (does NOT set お休み rested!)
+  if (useCheck.isExtraCalliArt) {
+    atkBoard.centerExtraSameArtThisTurn = false;
+    pushLog(s, atkSide, `主推 SP【死神ラップ】：相同藝能技再發動一次！`, 'skill');
+  }
   if (useCheck.isExtraTowaArt) {
     atkBoard.stageSkillUsedThisTurn = true;
     pushLog(s, atkSide, `主推常駐技【魔彈的射手】：再發動不同名稱的藝能技！`, 'skill');
@@ -2067,6 +2950,28 @@ export function performAttack(
     total,
     `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${stageNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`
   );
+
+  // hBP01-007 星街すいせい SP: シューティングスター splash damage to lowest-HP opp back holomen
+  if (
+    s.phase !== 'gameover' &&
+    atkBoard.suiseiSplashPending &&
+    resolveCardColor(attacker.card) === '青' &&
+    defBoard.back.length > 0 &&
+    total > 0
+  ) {
+    atkBoard.suiseiSplashPending = false;
+    const sortedBack = [...defBoard.back].sort(
+      (a, c) => (getEffectiveMaxHp(a) - a.damage) - (getEffectiveMaxHp(c) - c.damage)
+    );
+    applyBackSpecialDamage(
+      s,
+      atkSide,
+      defSide,
+      sortedBack[0].instanceId,
+      total,
+      '☄️ 主推 SP【シューティングスター】'
+    );
+  }
 
   // hBP07-001 角巻わため: whenever 角巻わため uses an Art -> deck top 1 -> Holo Power
   if (
@@ -2224,8 +3129,33 @@ export function endTurn(state: DuelState): DuelState {
     }
   }
 
+  // hBP08-007 音乃瀬奏 SP: archive 3 yells from stage at EOT
+  if (curBoard.endTurnArchiveYells > 0) {
+    let archived = 0;
+    const order = [...(curBoard.center ? [curBoard.center] : []), ...(curBoard.collab ? [curBoard.collab] : []), ...curBoard.back];
+    for (const u of order) {
+      while (archived < curBoard.endTurnArchiveYells && u.attachedYells.length > 0) {
+        curBoard.archive.push(u.attachedYells.pop()!);
+        archived += 1;
+      }
+    }
+    if (archived > 0) {
+      pushLog(s, curSide, `主推 SP【ぱちぱちありがとう！】回合結束副作用：將場上 ${archived} 張應援送入棄牌區。`, 'skill');
+    }
+    curBoard.endTurnArchiveYells = 0;
+  }
+
   // Reset downedLastOppTurn flag on the player whose turn just ended
   curBoard.downedLastOppTurn = false;
+
+  // hBP07-005 オーロ・クロニー SP: Extra Turn!
+  if (curBoard.extraTurnGranted) {
+    curBoard.extraTurnGranted = false;
+    s.turn += 1;
+    pushLog(s, curSide, `⏳ 主推 SP【時間的典獄】發動：跳過對手回合，立刻開始你的額外回合！`, 'skill');
+    beginTurn(s, curSide);
+    return s;
+  }
 
   // NOTE: Official rule! Collab unit does NOT return at End Step.
   // It stays in Collab Position during opponent's turn and returns (as rested/お休み)

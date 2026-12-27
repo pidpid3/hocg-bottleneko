@@ -23,6 +23,16 @@ export interface ParsedArt {
   bonus: ParsedArtBonus;
 }
 
+export interface OshiSkillFilter {
+  color?: string;
+  tag?: string;
+  cardType?: string;
+  supportType?: string;
+  nameSubstr?: string;
+  bloomStage?: string;
+  sameAsCollab?: boolean;
+}
+
 export interface ParsedOshiSkill {
   id: 'normal' | 'sp';
   nameJp: string;
@@ -37,6 +47,11 @@ export interface ParsedOshiSkill {
     | 'draw'
     | 'look_top_pick'
     | 'search_event'
+    | 'search_deck'
+    | 'archive_recover'
+    | 'archive_cheer'
+    | 'summon_from_deck'
+    | 'unrest'
     | 'damage_boost'
     | 'cheer'
     | 'heal'
@@ -44,11 +59,20 @@ export interface ParsedOshiSkill {
     | 'set_opp_hp_50'
     | 'special_damage'
     | 'swap_opp_center'
+    | 'swap_opp_front'
     | 'move_yell'
+    | 'extra_bloom'
+    | 'extra_turn'
+    | 'raden_pick_paid'
+    | 'reactive_guard'
+    | 'signature'
     | 'custom';
   autoValue: number;
   autoTopCount: number;
   autoColorBonus?: { color: string; bonus: number };
+  autoFilter?: OshiSkillFilter;
+  autoTargetAll?: boolean;
+  signatureKey?: string;
 }
 
 export type SupportEffectKind =
@@ -343,9 +367,133 @@ export function parseBatonPassCost(card: CardRecord): number {
   return 1;
 }
 
-function detectOshiEffect(text: string): Pick<
+function parseOshiFilterFromText(text: string): OshiSkillFilter | undefined {
+  const f: OshiSkillFilter = {};
+  const colM = text.match(/([白緑赤青紫黄])(?:ホロメン|エール)/);
+  if (colM) f.color = colM[1];
+  const tagM = text.match(/#([^\sを持つに、。]+)/);
+  if (tagM) f.tag = tagM[1].trim();
+  if (/自分のコラボホロメンと同じカード名/.test(text)) f.sameAsCollab = true;
+  const nameInBracketsM = text.match(/カード名に「([^」]+)」/);
+  if (nameInBracketsM) {
+    f.nameSubstr = nameInBracketsM[1];
+  } else {
+    const memberM = text.match(/〈([^〉]+)〉/);
+    if (memberM) f.nameSubstr = memberM[1];
+  }
+  if (/2nd(?:ホロメン)?/.test(text)) f.bloomStage = '2nd';
+  else if (/1st(?:ホロメン)?/.test(text)) f.bloomStage = '1st';
+  else if (/Debut(?:ホロメン)?/.test(text)) f.bloomStage = 'Debut';
+
+  if (/マスコット/.test(text)) {
+    f.cardType = 'サポート';
+    f.supportType = 'マスコット';
+  } else if (/ファン/.test(text)) {
+    f.cardType = 'サポート';
+    f.supportType = 'ファン';
+  } else if (/ツール/.test(text)) {
+    f.cardType = 'サポート';
+    f.supportType = 'ツール';
+  } else if (/アイテム/.test(text)) {
+    f.cardType = 'サポート';
+    f.supportType = 'アイテム';
+  } else if (/サポート/.test(text)) {
+    f.cardType = 'サポート';
+  } else if (/ホロメン/.test(text)) {
+    f.cardType = 'ホロメン';
+  }
+
+  return Object.keys(f).length > 0 ? f : undefined;
+}
+
+const SIGNATURE_OSHI_SKILLS: Record<
+  string,
+  Pick<
+    ParsedOshiSkill,
+    'autoKind' | 'autoValue' | 'autoTopCount' | 'autoFilter' | 'autoTargetAll' | 'signatureKey'
+  >
+> = {
+  'hSD21-001:normal': { autoKind: 'signature', signatureKey: 'mela_boost', autoValue: 10, autoTopCount: 0 },
+  'hBP10-004:normal': { autoKind: 'raden_pick_paid', autoValue: 1, autoTopCount: 0 },
+  'hBP07-003:sp': { autoKind: 'signature', signatureKey: 'mio_sp', autoValue: 50, autoTopCount: 6 },
+  'hBP07-005:sp': { autoKind: 'extra_turn', autoValue: 1, autoTopCount: 0 },
+  'hBP09-003:normal': { autoKind: 'signature', signatureKey: 'noel_gyudon', autoValue: 2, autoTopCount: 0 },
+  'hBP06-003:sp': { autoKind: 'signature', signatureKey: 'iroha_sp', autoValue: 10, autoTopCount: 0 },
+  'hBP09-001:normal': { autoKind: 'signature', signatureKey: 'subaru_police', autoValue: 1, autoTopCount: 0 },
+  'hBP10-002:normal': { autoKind: 'signature', signatureKey: 'risu_normal', autoValue: 50, autoTopCount: 0 },
+  'hBP01-008:sp': {
+    autoKind: 'archive_cheer',
+    autoValue: 5,
+    autoTopCount: 0,
+    autoFilter: { tag: 'ID' },
+  },
+  'hBP03-006:normal': {
+    autoKind: 'unrest',
+    autoValue: 1,
+    autoTopCount: 0,
+    autoFilter: { nameSubstr: '戌神ころね' },
+  },
+  'hSD20-001:normal': { autoKind: 'signature', signatureKey: 'kyoko_normal', autoValue: 10, autoTopCount: 0 },
+  'hBP09-005:normal': { autoKind: 'signature', signatureKey: 'towa_normal', autoValue: 1, autoTopCount: 0 },
+  'hBP07-007:normal': {
+    autoKind: 'archive_cheer',
+    autoValue: 1,
+    autoTopCount: 0,
+    autoTargetAll: true,
+    autoFilter: { tag: '5期生', bloomStage: '2nd' },
+  },
+  'hBP07-007:sp': {
+    autoKind: 'summon_from_deck',
+    autoValue: 4,
+    autoTopCount: 0,
+    autoFilter: { cardType: 'ホロメン', bloomStage: 'Debut', nameSubstr: '桃鈴ねね' },
+  },
+  'hBP02-003:normal': {
+    autoKind: 'extra_bloom',
+    autoValue: 1,
+    autoTopCount: 0,
+    autoFilter: { tag: '3期生' },
+  },
+  'hBP02-003:sp': { autoKind: 'signature', signatureKey: 'marine_sp', autoValue: 50, autoTopCount: 0 },
+  'hBP01-007:sp': { autoKind: 'signature', signatureKey: 'suisei_sp', autoValue: 1, autoTopCount: 0 },
+  'hBP01-006:sp': { autoKind: 'signature', signatureKey: 'kiara_sp', autoValue: 1, autoTopCount: 0 },
+  'hBP08-007:sp': { autoKind: 'signature', signatureKey: 'kanade_sp', autoValue: 3, autoTopCount: 0 },
+  'hSD13-002:normal': { autoKind: 'swap_opp_front', autoValue: 1, autoTopCount: 0 },
+  'hSD13-002:sp': { autoKind: 'signature', signatureKey: 'gigi_sp', autoValue: 2, autoTopCount: 0 },
+  'hBP02-006:normal': { autoKind: 'signature', signatureKey: 'ollie_zombie', autoValue: 1, autoTopCount: 0 },
+  'hBP08-002:normal': { autoKind: 'signature', signatureKey: 'cecilia_spin', autoValue: 2, autoTopCount: 0 },
+  'hBP08-003:normal': { autoKind: 'signature', signatureKey: 'fuwamoco_normal', autoValue: 1, autoTopCount: 0 },
+  'hBP06-008:normal': { autoKind: 'signature', signatureKey: 'matsuri_normal', autoValue: 1, autoTopCount: 0 },
+  'hBP06-008:sp': { autoKind: 'signature', signatureKey: 'matsuri_sp', autoValue: 2, autoTopCount: 0 },
+  'hBP02-007:normal': { autoKind: 'signature', signatureKey: 'calli_normal', autoValue: 2, autoTopCount: 0 },
+  'hBP02-007:sp': { autoKind: 'signature', signatureKey: 'calli_sp', autoValue: 1, autoTopCount: 0 },
+  'hBP03-001:sp': { autoKind: 'signature', signatureKey: 'luna_sp', autoValue: 4, autoTopCount: 0 },
+  'hBP04-007:normal': { autoKind: 'signature', signatureKey: 'anya_normal', autoValue: 1, autoTopCount: 0 },
+  'hBP01-003:normal': { autoKind: 'signature', signatureKey: 'aki_normal', autoValue: 1, autoTopCount: 0 },
+  'hBP01-003:sp': { autoKind: 'heal', autoValue: 999, autoTopCount: 0 },
+  'hBP03-003:normal': { autoKind: 'signature', signatureKey: 'miko_normal', autoValue: 1, autoTopCount: 0 },
+  'hBP03-003:sp': { autoKind: 'signature', signatureKey: 'miko_sp', autoValue: 5, autoTopCount: 0 },
+  'hBP04-005:sp': { autoKind: 'signature', signatureKey: 'laplus_sp', autoValue: 1, autoTopCount: 0 },
+  'hBP05-006:sp': { autoKind: 'signature', signatureKey: 'nerissa_sp', autoValue: 1, autoTopCount: 0 },
+  'hBP08-004:sp': { autoKind: 'signature', signatureKey: 'su_sp', autoValue: 1, autoTopCount: 0 },
+  'hSD13-001:sp': { autoKind: 'signature', signatureKey: 'elizabeth_sp', autoValue: 5, autoTopCount: 0 },
+  'hBP05-007:normal': { autoKind: 'signature', signatureKey: 'flare_normal', autoValue: 1, autoTopCount: 0 },
+};
+
+function detectOshiEffect(
+  text: string,
+  cardId = '',
+  skillId: 'normal' | 'sp' = 'normal'
+): Pick<
   ParsedOshiSkill,
-  'autoKind' | 'autoValue' | 'autoTopCount' | 'isOpeningHoloPower' | 'autoColorBonus'
+  | 'autoKind'
+  | 'autoValue'
+  | 'autoTopCount'
+  | 'isOpeningHoloPower'
+  | 'autoColorBonus'
+  | 'autoFilter'
+  | 'autoTargetAll'
+  | 'signatureKey'
 > {
   let isOpeningHoloPower = 0;
   const openHp = text.match(
@@ -353,6 +501,12 @@ function detectOshiEffect(text: string): Pick<
   );
   if (openHp) {
     isOpeningHoloPower = parseInt(openHp[1] || openHp[2], 10) || 0;
+  }
+
+  // Exact card-ID signature overrides (prevents loose regex misparses)
+  const sigKey = `${cardId}:${skillId}`;
+  if (cardId && SIGNATURE_OSHI_SKILLS[sigKey]) {
+    return { ...SIGNATURE_OSHI_SKILLS[sigKey], isOpeningHoloPower };
   }
 
   // Swap opponent center & back (e.g. ときのそら SP)
@@ -366,12 +520,44 @@ function detectOshiEffect(text: string): Pick<
     };
   }
 
+  // Swap opponent center & collab
+  if (/相手のセンターポジションとコラボポジションのホロメンを入れ替える/.test(text)) {
+    return {
+      autoKind: 'swap_opp_front',
+      autoValue: 1,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
   // Force opponent center HP to 50 (e.g. 天音かなた)
   if (/HP(?:が|を|残|剩).*?50/.test(text) && /センター|中心/.test(text)) {
     return {
       autoKind: 'set_opp_hp_50',
       autoValue: 50,
       autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Reactive damage reduction (クイックガード / 文明の守護者 / メンタル！フィジカル！パッション！ / 助手くん)
+  const guardM = text.match(/相手のターンで.*?受けるダメージ\s*-\s*(\d+)/);
+  if (guardM) {
+    return {
+      autoKind: 'reactive_guard',
+      autoValue: parseInt(guardM[1], 10) || 20,
+      autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Unrest rested unit
+  if (/お休みしている.*?アクティブにする/.test(text)) {
+    return {
+      autoKind: 'unrest',
+      autoValue: 1,
+      autoTopCount: 0,
+      autoFilter: parseOshiFilterFromText(text),
       isOpeningHoloPower,
     };
   }
@@ -414,6 +600,54 @@ function detectOshiEffect(text: string): Pick<
       autoKind: 'search_event',
       autoValue: 1,
       autoTopCount: 0,
+      isOpeningHoloPower,
+    };
+  }
+
+  // Archive yell recovery (covers AZKi SP, Niko, Raden BP04, Botan BP03, Subaru SD19 SP, Anya SP, etc.)
+  const archCheerM = text.match(/自分のアーカイブのエール(?:(?:\d+[~〜～])?(\d+)枚)?を/);
+  if (archCheerM) {
+    const maxCount = archCheerM[1]
+      ? Math.min(5, parseInt(archCheerM[1], 10) || 1)
+      : text.includes('好きな枚数')
+        ? 5
+        : 1;
+    return {
+      autoKind: 'archive_cheer',
+      autoValue: maxCount,
+      autoTopCount: 0,
+      autoTargetAll: /全員に1枚ずつ/.test(text),
+      autoFilter: parseOshiFilterFromText(text),
+      isOpeningHoloPower,
+    };
+  }
+
+  // Archive holomen recovery (Kiara BP01, Ayame/Marine/Kiara SD SP, Subaru SD19)
+  const archRecM = text.match(/自分のアーカイブの([白緑赤青紫黄])?ホロメン(\d+)枚を手札に戻す/);
+  if (archRecM) {
+    return {
+      autoKind: 'archive_recover',
+      autoValue: parseInt(archRecM[2], 10) || 1,
+      autoTopCount: 0,
+      autoFilter: {
+        cardType: 'ホロメン',
+        ...(archRecM[1] ? { color: archRecM[1] } : {}),
+      },
+      isOpeningHoloPower,
+    };
+  }
+
+  // Search deck to hand (covers ALL 67 Birthday Gift SP skills + tag/support/name searches!)
+  const searchDeckM = text.match(/自分のデッキから、(.+?)を公開し、手札に加える/);
+  if (searchDeckM) {
+    const clause = searchDeckM[1];
+    const cntM = clause.match(/(?:\d+[~〜～])?(\d+)\s*枚/);
+    const count = cntM ? Math.min(4, parseInt(cntM[1], 10) || 1) : 1;
+    return {
+      autoKind: 'search_deck',
+      autoValue: count,
+      autoTopCount: 0,
+      autoFilter: parseOshiFilterFromText(clause),
       isOpeningHoloPower,
     };
   }
@@ -485,7 +719,8 @@ function detectOshiEffect(text: string): Pick<
 function parseSingleOshiBlock(
   rawJp: string,
   rawZh: string,
-  defaultId: 'normal' | 'sp'
+  defaultId: 'normal' | 'sp',
+  cardId = ''
 ): ParsedOshiSkill[] {
   const sourceText = rawJp.trim() || rawZh.trim();
   if (!sourceText) return [];
@@ -599,27 +834,33 @@ function parseSingleOshiBlock(
       if (zb.name) sk.nameZh = zb.name;
       if (zb.body) sk.effectZh = zb.body;
     }
-    const det = detectOshiEffect(`${sk.nameJp}\n${sk.effectJp}\n${sk.effectZh}`);
+    const det = detectOshiEffect(`${sk.nameJp}\n${sk.effectJp}\n${sk.effectZh}`, cardId, sk.id);
     sk.autoKind = det.autoKind;
     sk.autoValue = det.autoValue;
     sk.autoTopCount = det.autoTopCount;
     sk.isOpeningHoloPower = det.isOpeningHoloPower;
     sk.autoColorBonus = det.autoColorBonus;
+    sk.autoFilter = det.autoFilter;
+    sk.autoTargetAll = det.autoTargetAll;
+    sk.signatureKey = det.signatureKey;
   }
   return skills;
 }
 
 export function parseOshiSkills(oshi: CardRecord | null): ParsedOshiSkill[] {
   if (!oshi) return [];
+  const cid = oshi.card_id || '';
   const normal = parseSingleOshiBlock(
     oshi.oshi_skill_jp || '',
     oshi.translation?.oshi_skill_zh || '',
-    'normal'
+    'normal',
+    cid
   );
   const sp = parseSingleOshiBlock(
     oshi.oshi_sp_skill_jp || '',
     oshi.translation?.oshi_sp_skill_zh || '',
-    'sp'
+    'sp',
+    cid
   );
   return [...normal, ...sp];
 }
@@ -1075,6 +1316,7 @@ export function parseTriggeredEffect(
 export interface YellCostOptions {
   freeCost?: boolean;
   reduceColor?: { color: string; amount: number };
+  reduceColorless?: number;
   redAsBlue?: boolean;
 }
 
@@ -1118,7 +1360,8 @@ export function canPayYellCost(
   }
 
   const remaining = used.filter((u) => !u).length;
-  return remaining >= colorlessNeeded;
+  const effectiveColorless = Math.max(0, colorlessNeeded - (options?.reduceColorless || 0));
+  return remaining >= effectiveColorless;
 }
 
 export function hasOshiStageSkill(oshi: CardRecord | null | undefined): boolean {
@@ -1128,6 +1371,70 @@ export function hasOshiStageSkill(oshi: CardRecord | null | undefined): boolean 
 
 export function summarizeOshiSkillZh(sk: ParsedOshiSkill): string {
   if (sk.isPassive) return '常駐主推技（滿足條件時自動觸發）';
+  if (sk.signatureKey) {
+    switch (sk.signatureKey) {
+      case 'mela_boost':
+        return '依棄牌區含ギフト成員數 × +10 傷害，且本回合熱千梅拉無色費用 -1';
+      case 'mio_sp':
+        return '看牌庫頂 6 張選 3 張入手，並回復我方全體 50 HP';
+      case 'noel_gyudon':
+        return '從棄牌區補 1 張應援給白銀諾艾爾（棄牌區有≥3張〈牛丼〉改補 2 張）';
+      case 'iroha_sp':
+        return '依我方場上應援總數 × +10 傷害；場上有 Buzz 成員時再抽 3 張';
+      case 'subaru_police':
+        return '從牌庫檢索與對手場上相同 Bloom 等級的大空昴直接出場';
+      case 'risu_normal':
+        return '棄牌區所有綠／藍／黃應援送給中央，且本回合傷害 +50';
+      case 'kyoko_normal':
+        return '依我方場上應援總數 × 10 對對手前場造成特殊傷害';
+      case 'towa_normal':
+        return '依本回合已使用藝能技次數抽牌';
+      case 'marine_sp':
+        return '依中央寶鐘瑪琳堆疊張數 × 50 對對手前場造成特殊傷害';
+      case 'suisei_sp':
+        return '本回合下次藍色成員攻擊時，對對手後台造成同等貫穿特殊傷害';
+      case 'kiara_sp':
+        return '預約不死鳥：下次對手回合紅成員擊倒時免扣 1 生命並整疊回收至手牌';
+      case 'kanade_sp':
+        return '補 3 張應援給中央音乃瀨奏（回合結束時棄置場上 3 張應援）';
+      case 'gigi_sp':
+        return '從牌庫派出最多 2 張 2nd 琪琪·沐林出場，再從棄牌區補全員各 1 應援';
+      case 'ollie_zombie':
+        return '從棄牌區選擇成員，直接將我方 #ID2期生 綻放升級';
+      case 'cecilia_spin':
+        return '補 2 張應援給休息中的塞西莉亞並全部重置為直立';
+      case 'fuwamoco_normal':
+        return '有紅應援則從棄牌區撿 #Advent 成員；有藍應援則從棄牌區補 1 應援';
+      case 'matsuri_normal':
+        return '擲骰：≥生命從牌庫檢索任 1 張卡入手；≤生命獲得 1⚡ Holo Power';
+      case 'matsuri_sp':
+        return '本回合可使用 LIMITED 支援卡上限提升為 2 張';
+      case 'calli_normal':
+        return '棄置 2 張手牌，從棄牌區撿回最多 2 張 #EN 成員';
+      case 'calli_sp':
+        return '中央森美聲本回合可再使用 1 次相同名稱的藝能技';
+      case 'luna_sp':
+        return '從牌庫檢索最多 4 張〈ルーナイト〉裝備至場上成員';
+      case 'anya_normal':
+        return '從牌庫檢索 1 張〈古代武器〉裝備至場上成員';
+      case 'aki_normal':
+        return '從牌庫檢索 1 張〈石の斧〉裝備至綠色成員';
+      case 'miko_normal':
+        return '擲骰：依點數從棄牌區撿回 1 或 2 張〈35P〉';
+      case 'miko_sp':
+        return '手牌洗回牌庫底，補抽至 5 張';
+      case 'laplus_sp':
+        return '本回合 #秘密結社holoX 成員藝能技免費發動';
+      case 'nerissa_sp':
+        return '本場對戰納瑞莎·雷文克羅夫特藝能技無色費用永久 -1';
+      case 'su_sp':
+        return '對對手 1 位後台造成等同對手中央受傷數值的特殊傷害';
+      case 'elizabeth_sp':
+        return '從棄牌區復活 1 張 #Justice 成員出場並補最多 5 張棄牌應援';
+      case 'flare_normal':
+        return '將連動成員與後台 1 位不知火芙蕾雅互換位置';
+    }
+  }
   switch (sk.autoKind) {
     case 'draw':
       return `抽 ${sk.autoValue || 1} 張牌`;
@@ -1135,6 +1442,37 @@ export function summarizeOshiSkillZh(sk: ParsedOshiSkill): string {
       return `看牌庫頂 ${sk.autoTopCount || 3} 張，選 ${sk.autoValue || 1} 張入手`;
     case 'search_event':
       return '從牌庫檢索 1 張事件卡入手';
+    case 'search_deck': {
+      const f = sk.autoFilter;
+      const desc = [
+        f?.color ? `${f.color}色` : '',
+        f?.tag ? `#${f.tag}` : '',
+        f?.nameSubstr ? `〈${f.nameSubstr}〉` : '',
+        f?.bloomStage || '',
+        f?.supportType || (f?.cardType === 'ホロメン' ? '成員' : f?.cardType === 'サポート' ? '支援' : '卡片'),
+      ]
+        .filter(Boolean)
+        .join(' ');
+      return `從牌庫檢索最多 ${sk.autoValue || 1} 張 ${desc || '指定卡'} 入手`;
+    }
+    case 'archive_recover':
+      return `從棄牌區撿回最多 ${sk.autoValue || 1} 張${sk.autoFilter?.color ? `${sk.autoFilter.color}色` : ''}成員至手牌`;
+    case 'archive_cheer':
+      return sk.autoTargetAll
+        ? '從棄牌區補應援給符合條件的每位成員各 1 張'
+        : `從棄牌區補最多 ${sk.autoValue || 1} 張應援至場上成員`;
+    case 'summon_from_deck':
+      return `從牌庫派出最多 ${sk.autoValue || 1} 張指定成員直接上場`;
+    case 'unrest':
+      return '將場上 1 位休息狀態的成員重置為直立（Active）';
+    case 'raden_pick_paid':
+      return '從這次支付的 Holo Power 中選 1 張加入手牌（需有 #ReGLOSS 連動）';
+    case 'extra_bloom':
+      return '本回合已綻放過的 #3期生 可再綻放升級 1 次';
+    case 'extra_turn':
+      return '中央為 2nd 奧羅·克洛尼時，這回合結束後再獲得 1 個額外回合！';
+    case 'reactive_guard':
+      return `預約防禦：下次對手回合受到的傷害 -${sk.autoValue || 20}`;
     case 'damage_boost':
       return `本回合藝能技傷害 +${sk.autoValue || 50}${
         sk.autoColorBonus ? `（中央為${sk.autoColorBonus.color}色再 +${sk.autoColorBonus.bonus}）` : ''
@@ -1142,7 +1480,9 @@ export function summarizeOshiSkillZh(sk: ParsedOshiSkill): string {
     case 'cheer':
       return `從應援牌組補 ${sk.autoValue || 1} 張應援（自選目標角色）`;
     case 'heal':
-      return `回復我方 1 位角色 ${sk.autoValue || 20} 點傷害`;
+      return sk.autoValue >= 500
+        ? '將我方中央成員 HP 全部回復'
+        : `回復我方 1 位角色 ${sk.autoValue || 20} 點傷害`;
     case 'heal_all':
       return `我方全體成員回復 ${sk.autoValue || 50} 點傷害`;
     case 'set_opp_hp_50':
@@ -1151,10 +1491,12 @@ export function summarizeOshiSkillZh(sk: ParsedOshiSkill): string {
       return `對對手前場（中央／連動）各造成 ${sk.autoValue || 20} 點特殊傷害`;
     case 'swap_opp_center':
       return `選對手 1 位後台與中央互換${sk.autoValue ? `，且本回合傷害 +${sk.autoValue}` : ''}`;
+    case 'swap_opp_front':
+      return '將對手的中央成員與連動成員互換位置';
     case 'move_yell':
       return '將我方 1 張應援轉移至另一位成員（兩步引導）';
     default:
-      return '消耗 Holo Power 發動特殊效果（可依說明搭配沙盒輔助）';
+      return '特殊條件技能（可依卡面說明搭配右上角「沙盒輔助」操作）';
   }
 }
 
