@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:26:29+08:00",
+  "updated_at": "2026-12-27T14:34:39+08:00",
   "sets": [
     {
       "slug": "hbp10",
@@ -135,7 +135,7 @@
       "slug": "hsd21",
       "code": "hSD21",
       "title_jp": "熱千めら",
-      "title_zh": "熱千玫拉",
+      "title_zh": "熱千梅拉",
       "category": "starter",
       "cover_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
       "card_count": 8,
@@ -148,7 +148,7 @@
       "slug": "hsd20",
       "code": "hSD20",
       "title_jp": "百灯キョーコ",
-      "title_zh": "百燈響子",
+      "title_zh": "百燈京子",
       "category": "starter",
       "cover_image": "https://card.yuyu-tei.jp/hocg/front/hsd20/10001.jpg",
       "card_count": 15,

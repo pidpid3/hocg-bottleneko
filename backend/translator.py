@@ -385,25 +385,59 @@ class CardTranslator:
 
 
 WRONG_NAME_REPLACEMENTS: dict[str, str] = {
+    # Exact corrections to match zh.wikipedia.org/zh-tw/Hololive_production verbatim
     "鐘形拼寫": "鈴鳴綴",
-    "索拉西娜·索皮亞": "宙科索菲婭",
-    "百燈京子": "百燈響子",
-    "熱千梅拉": "熱千玫拉",
-    "暮娜·星之瓦": "穆娜·霍希諾瓦",
+    "索拉西娜·索皮亞": "宙科索比亞",
+    "宙科索菲婭": "宙科索比亞",
+    "百燈響子": "百燈京子",
+    "熱千玫拉": "熱千梅拉",
+    "穆娜·霍希諾瓦": "暮娜·惑星諾瓦",
+    "暮娜·星之瓦": "暮娜·惑星諾瓦",
     "艾拉妮·伊歐菲十五": "艾拉妮·伊歐菲芙婷",
-    "阿芸達·栗絲": "阿芸達·麗絲",
-    "可波·卡娜埃露": "可波·卡娜埃魯",
+    "阿芸達·麗絲": "阿芸達·栗絲",
+    "可波·卡娜埃魯": "可波·卡娜埃露",
+    "貝絲蒂亞·澤塔": "維斯提亞·澤塔",
+    "拉普拉斯·達克妮絲": "拉普拉斯·暗黑",
+    "沙花叉克蘿耶": "沙花叉克蘿伊",
+    "一伊那爾棲": "一伊那爾栖",
+    "華生·艾米莉亞": "華生·阿米莉亞",
+    "塞萊絲·法娜": "塞萊希·法娜",
+    "哈科斯·貝爾絲": "哈珂斯·貝爾絲",
+    "奧羅·克洛妮": "奧羅·克洛尼",
+    "七詩無名": "七詩無銘",
+    "芙瓦瓦·阿比斯加德": "軟軟·阿比斯加德",
+    "莫可可·阿比斯加德": "茸茸·阿比斯加德",
+    "伊莉莎白·蘿絲·布拉德弗雷姆": "伊麗莎白·露絲·布拉德弗雷姆",
+    "琪琪·穆林": "琪琪·沐林",
 }
 
 
-def fix_member_translations(store: Optional[Storage] = None) -> dict[str, int]:
-    """Refresh glossary.json, fix inaccurate member names in translations & manifest."""
-    from backend.glossary import MEMBERS_ZH, SET_TITLES_ZH, default_glossary, translate_set_title
+def fix_member_translations(
+    store: Optional[Storage] = None,
+    fetch_wiki: bool = True,
+) -> dict[str, int]:
+    """Sync authoritative zh-TW names from Chinese Wikipedia and apply across all data."""
+    from backend.glossary import (
+        MEMBERS_ZH,
+        SET_TITLES_ZH,
+        default_glossary,
+        fetch_wiki_member_names,
+        translate_set_title,
+    )
 
     st = store or default_storage
     glossary = st.load_glossary()
     base = default_glossary()
-    glossary["members"] = {**glossary.get("members", {}), **MEMBERS_ZH}
+
+    wiki_names: dict[str, str] = {}
+    if fetch_wiki:
+        try:
+            wiki_names = fetch_wiki_member_names()
+        except Exception:
+            wiki_names = {}
+
+    merged_members = {**glossary.get("members", {}), **wiki_names, **MEMBERS_ZH}
+    glossary["members"] = merged_members
     glossary["sets"] = {**glossary.get("sets", {}), **SET_TITLES_ZH}
     for sec, vals in base.items():
         if sec not in glossary:
@@ -454,12 +488,14 @@ def fix_member_translations(store: Optional[Storage] = None) -> dict[str, int]:
                 changed = True
 
         if changed:
-            translations[cid] = tr.model_copy(update={"name_zh": new_name, **updates, "updated_at": now_iso()})
+            translations[cid] = tr.model_copy(
+                update={"name_zh": new_name, **updates, "updated_at": now_iso()}
+            )
             fixed_cards += 1
 
     st.save_translations(translations)
 
-    # Also update manifest & set JSONs' title_zh
+    # Update manifest & set JSONs' title_zh
     manifest = st.load_manifest()
     fixed_sets = 0
     updated_manifest = []
@@ -475,4 +511,35 @@ def fix_member_translations(store: Optional[Storage] = None) -> dict[str, int]:
             updated_manifest.append(s)
     st.save_manifest(updated_manifest)
 
-    return {"fixed_cards": fixed_cards, "fixed_sets": fixed_sets, "skipped_manual": skipped_manual}
+    # Refresh meta events & meta summary with authoritative Wikipedia names
+    for meta_file in ("meta_events.json", "meta_events_archive.json"):
+        mp = st.data_dir / meta_file
+        if mp.exists():
+            try:
+                evts = json.loads(mp.read_text(encoding="utf-8"))
+                for ev in evts:
+                    for rk in ev.get("rankings") or []:
+                        jp = str(rk.get("oshi") or "").strip()
+                        if jp in merged_members:
+                            rk["oshi_zh"] = merged_members[jp]
+                        else:
+                            clean = re.sub(r"[（(][^()（）]+[）)]$", "", jp).strip()
+                            rk["oshi_zh"] = merged_members.get(clean, _apply_repl(str(rk.get("oshi_zh") or jp)))
+                mp.write_text(json.dumps(evts, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
+
+    if (st.data_dir / "meta_events_archive.json").exists() or (st.data_dir / "meta_events.json").exists():
+        try:
+            from backend.meta_sync import compute_meta_summary
+
+            compute_meta_summary(st)
+        except Exception:
+            pass
+
+    return {
+        "wiki_fetched": len(wiki_names),
+        "fixed_cards": fixed_cards,
+        "fixed_sets": fixed_sets,
+        "skipped_manual": skipped_manual,
+    }

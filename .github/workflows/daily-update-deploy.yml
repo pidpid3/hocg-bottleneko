@@ -41,10 +41,11 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r backend/requirements.txt
 
-      - name: Update official cards, translations, meta, banlist & Yuyu-tei prices
+      - name: Update official cards, Wikipedia names, meta, banlist & Yuyu-tei prices
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.skip_scrape)
         run: |
           python -m backend.cli sync-official --translate
+          python -m backend.cli fix-names
           python -m backend.cli sync-meta
           python -m backend.cli refresh-prices
 

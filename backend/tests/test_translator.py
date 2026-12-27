@@ -74,25 +74,47 @@ def test_fix_member_translations(tmp_path):
             "C4": CardSpec(card_id="C4", name_jp="百灯キョーコ"),
             "C5": CardSpec(card_id="C5", name_jp="熱千めら"),
             "C6": CardSpec(card_id="C6", name_jp="宙科そぴあ"),
+            "C7": CardSpec(card_id="C7", name_jp="ラプラス・ダークネス"),
+            "C8": CardSpec(card_id="C8", name_jp="フワワ・アビスガード"),
         }
     )
     st.save_translations(
         {
             "C1": CardTranslation(card_id="C1", name_zh="鐘形拼寫", source="auto"),
-            "C2": CardTranslation(card_id="C2", name_zh="暮娜·星之瓦", source="auto"),
+            "C2": CardTranslation(card_id="C2", name_zh="穆娜·霍希諾瓦", source="auto"),
             "C3": CardTranslation(card_id="C3", name_zh="艾拉妮·伊歐菲十五", source="auto"),
-            "C4": CardTranslation(card_id="C4", name_zh="百燈京子", source="auto"),
-            "C5": CardTranslation(card_id="C5", name_zh="熱千梅拉", source="auto"),
-            "C6": CardTranslation(card_id="C6", name_zh="索拉西娜·索皮亞", effect_zh="與鐘形拼寫聯動", source="auto"),
+            "C4": CardTranslation(card_id="C4", name_zh="百燈響子", source="auto"),
+            "C5": CardTranslation(card_id="C5", name_zh="熱千玫拉", source="auto"),
+            "C6": CardTranslation(card_id="C6", name_zh="宙科索菲婭", effect_zh="與鐘形拼寫聯動", source="auto"),
+            "C7": CardTranslation(card_id="C7", name_zh="拉普拉斯·達克妮絲", source="auto"),
+            "C8": CardTranslation(card_id="C8", name_zh="芙瓦瓦·阿比斯加德", source="auto"),
         }
     )
-    res = fix_member_translations(st)
-    assert res["fixed_cards"] == 6
+    res = fix_member_translations(st, fetch_wiki=False)
+    assert res["fixed_cards"] == 8
     saved = st.load_translations()
     assert saved["C1"].name_zh == "鈴鳴綴"
-    assert saved["C2"].name_zh == "穆娜·霍希諾瓦"
+    assert saved["C2"].name_zh == "暮娜·惑星諾瓦"
     assert saved["C3"].name_zh == "艾拉妮·伊歐菲芙婷"
-    assert saved["C4"].name_zh == "百燈響子"
-    assert saved["C5"].name_zh == "熱千玫拉"
-    assert saved["C6"].name_zh == "宙科索菲婭"
+    assert saved["C4"].name_zh == "百燈京子"
+    assert saved["C5"].name_zh == "熱千梅拉"
+    assert saved["C6"].name_zh == "宙科索比亞"
     assert "鈴鳴綴" in saved["C6"].effect_zh
+    assert saved["C7"].name_zh == "拉普拉斯·暗黑"
+    assert saved["C8"].name_zh == "軟軟·阿比斯加德"
+
+
+def test_parse_wiki_member_html():
+    from backend.glossary import parse_wiki_member_html
+
+    sample = """
+    <table>
+      <tr><td>暮娜·惑星諾瓦</td><td>ムーナ・ホシノヴァ ／Moona Hoshinova</td><td>2020年</td></tr>
+      <tr><td>沙花叉克蘿伊</td><td>沙花叉クロヱ ／Sakamata Chloe &#91; 69 &#93;</td><td>2021年</td></tr>
+      <tr><td>埃莉絲</td><td>アイリス ／IRyS</td><td>2021年</td></tr>
+    </table>
+    """
+    m = parse_wiki_member_html(sample)
+    assert m["ムーナ・ホシノヴァ"] == "暮娜·惑星諾瓦"
+    assert m["沙花叉クロヱ"] == "沙花叉克蘿伊"
+    assert "アイリス" not in m

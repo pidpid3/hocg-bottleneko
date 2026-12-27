@@ -63,10 +63,10 @@ MEMBERS_ZH: dict[str, str] = {
     "獅白ぼたん": "獅白牡丹",
     "尾丸ポルカ": "尾丸波爾卡",
     # JP 6期生 / holoX
-    "ラプラス・ダークネス": "拉普拉斯·達克妮絲",
+    "ラプラス・ダークネス": "拉普拉斯·暗黑",
     "鷹嶺ルイ": "鷹嶺琉依",
     "博衣こより": "博衣小夜璃",
-    "沙花叉クロヱ": "沙花叉克蘿耶",
+    "沙花叉クロヱ": "沙花叉克蘿伊",
     "風真いろは": "風真伊呂波",
     # DEV_IS ReGLOSS
     "火威青": "火威青",
@@ -80,58 +80,58 @@ MEMBERS_ZH: dict[str, str] = {
     "水宮枢": "水宮樞",
     "輪堂千速": "輪堂千速",
     "綺々羅々ヴィヴィ": "綺綺羅羅薇薇",
-    # DEV_IS / アソビ☆まわり隊！ (2026)
-    "百灯キョーコ": "百燈響子",
-    "熱千めら": "熱千玫拉",
+    # アソビ★まわり隊！ (zh.wikipedia.org/zh-tw/Hololive_production)
+    "百灯キョーコ": "百燈京子",
+    "熱千めら": "熱千梅拉",
     "鈴鳴つづり": "鈴鳴綴",
-    "宙科そぴあ": "宙科索菲婭",
+    "宙科そぴあ": "宙科索比亞",
     # Special / Unit / Alt cards
     "魔法少女かなた": "魔法少女彼方",
     "魔法少女みこ": "魔法少女巫女",
-    "魔法少女クロヱ": "魔法少女克蘿耶",
+    "魔法少女クロヱ": "魔法少女克蘿伊",
     "魔法少女シオン": "魔法少女詩音",
     "魔法少女マリン": "魔法少女瑪琳",
     "魔法少女ルーナ": "魔法少女璐娜",
     "AIこより": "AI 小夜璃",
-    "ラムダック": "拉姆達克",
+    "ラムダック": "ラムダック",
     "FUWAMOCO": "FUWAMOCO",
     "SorAZ": "SorAZ",
     "miComet": "miComet",
-    # EN Myth
+    # EN Myth (zh.wikipedia.org/zh-tw/Hololive_production)
     "森カリオペ": "森美聲",
     "小鳥遊キアラ": "小鳥遊琪亞拉",
-    "一伊那尓栖": "一伊那爾棲",
-    "一伊那爾栖": "一伊那爾棲",
+    "一伊那尓栖": "一伊那爾栖",
+    "一伊那爾栖": "一伊那爾栖",
     "がうる・ぐら": "噶嗚·古拉",
-    "ワトソン・アメリア": "華生·艾米莉亞",
-    # EN Promise / Council
+    "ワトソン・アメリア": "華生·阿米莉亞",
+    # EN Promise / Council (zh.wikipedia.org/zh-tw/Hololive_production)
     "IRyS": "IRyS",
-    "オーロ・クロニー": "奧羅·克洛妮",
-    "ハコス・ベールズ": "哈科斯·貝爾絲",
-    "七詩ムメイ": "七詩無名",
-    "セレス・ファウナ": "塞萊絲·法娜",
+    "オーロ・クロニー": "奧羅·克洛尼",
+    "ハコス・ベールズ": "哈珂斯·貝爾絲",
+    "七詩ムメイ": "七詩無銘",
+    "セレス・ファウナ": "塞萊希·法娜",
     "九十九佐命": "九十九佐命",
-    # EN Advent
+    # EN Advent (zh.wikipedia.org/zh-tw/Hololive_production)
     "シオリ・ノヴェラ": "詩織·諾薇拉",
     "古石ビジュー": "古石碧珠",
     "ネリッサ・レイヴンクロフト": "納瑞莎·雷文克羅夫特",
-    "フワワ・アビスガード": "芙瓦瓦·阿比斯加德",
-    "モココ・アビスガード": "莫可可·阿比斯加德",
-    # EN Justice
-    "エリザベス・ローズ・ブラッドフレイム": "伊莉莎白·蘿絲·布拉德弗雷姆",
-    "ジジ・ムリン": "琪琪·穆林",
+    "フワワ・アビスガード": "軟軟·阿比斯加德",
+    "モココ・アビスガード": "茸茸·阿比斯加德",
+    # EN Justice (zh.wikipedia.org/zh-tw/Hololive_production)
+    "エリザベス・ローズ・ブラッドフレイム": "伊麗莎白·露絲·布拉德弗雷姆",
+    "ジジ・ムリン": "琪琪·沐林",
     "セシリア・イマーグリーン": "塞西莉亞·伊默格林",
     "ラオーラ・パンテーラ": "拉歐拉·潘特拉",
-    # ID Gen 1-3
-    "アユンダ・リス": "阿芸達·麗絲",
-    "ムーナ・ホシノヴァ": "穆娜·霍希諾瓦",
+    # ID Gen 1-3 (zh.wikipedia.org/zh-tw/Hololive_production)
+    "アユンダ・リス": "阿芸達·栗絲",
+    "ムーナ・ホシノヴァ": "暮娜·惑星諾瓦",
     "アイラニ・イオフィフティーン": "艾拉妮·伊歐菲芙婷",
     "クレイジー・オリー": "克蕾西·奧莉",
     "アーニャ・メルフィッサ": "阿妮婭·梅爾菲莎",
     "パヴォリア・レイネ": "帕沃莉亞·蕾內",
-    "ベスティア・ゼータ": "貝絲蒂亞·澤塔",
+    "ベスティア・ゼータ": "維斯提亞·澤塔",
     "カエラ・コヴァルスキア": "卡埃拉·科瓦爾斯基亞",
-    "こぼ・かなえる": "可波·卡娜埃魯",
+    "こぼ・かなえる": "可波·卡娜埃露",
     # Staff
     "春先のどか": "春先和香",
     "友人A": "友人A",
@@ -319,3 +319,62 @@ def strip_variant_suffix(raw_name: str) -> tuple[str, str]:
         ):
             return base, label
     return s, ""
+
+
+WIKI_API_URL = "https://zh.wikipedia.org/w/api.php"
+WIKI_KEEP_ENGLISH = {"AZKi", "IRyS", "アイリス"}
+
+
+def parse_wiki_member_html(html: str) -> dict[str, str]:
+    """Parse zh-tw Wikipedia Hololive_production HTML table into {jp_name: zh_tw_name}."""
+    out: dict[str, str] = {}
+    rows = re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", html)
+    for row in rows:
+        raw_cells = re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", row)
+        if len(raw_cells) < 2:
+            continue
+        c0 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_cells[0])).strip()
+        c1 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_cells[1])).strip()
+        if "／" not in c1 and "/" not in c1:
+            continue
+        # Clean footnote refs like &#91; 38 &#93; or [38] and （ 日語 ： ... ）
+        zh = re.sub(r"&#91;.*?&#93;|\[.*?\]", "", c0)
+        zh = re.sub(r"[（(]\s*日語\s*[：:].*?[）)]", "", zh).strip()
+        if not zh or len(zh) > 30:
+            continue
+        jp_part = re.split(r"[／/]", c1, maxsplit=1)[0].strip()
+        jp_part = re.sub(r"\s+", "", jp_part)
+        if not jp_part or len(jp_part) > 30:
+            continue
+        if jp_part in WIKI_KEEP_ENGLISH:
+            continue
+        if zh in ("AZKi", "IRyS"):
+            continue
+        # Ignore rows that are headers/dates/non-names
+        if re.search(r"期生|年|月|組|holo", jp_part, re.I) and "holo" in jp_part.lower():
+            continue
+        out[jp_part] = zh
+    return out
+
+
+def fetch_wiki_member_names() -> dict[str, str]:
+    """Fetch verbatim zh-TW Hololive talent names directly from Chinese Wikipedia."""
+    import httpx
+
+    r = httpx.get(
+        WIKI_API_URL,
+        params={
+            "action": "parse",
+            "page": "Hololive_production",
+            "prop": "text",
+            "format": "json",
+            "variant": "zh-tw",
+            "redirects": 1,
+        },
+        headers={"User-Agent": "HoloPrism/1.0 (https://github.com/pidpid3/hocg-bottleneko)"},
+        timeout=20.0,
+        follow_redirects=True,
+    )
+    r.raise_for_status()
+    html = r.json().get("parse", {}).get("text", {}).get("*", "")
+    return parse_wiki_member_html(html)
