@@ -1,0 +1,42 @@
+{
+  "slug": "promo-heb10",
+  "code": "PROMO-HEB10",
+  "title_jp": "hEB01～hEB10",
+  "title_zh": "hEB01～hEB10",
+  "category": "promo",
+  "cover_image": "https://card.yuyu-tei.jp/hocg/front/promo-heb10/10001.jpg",
+  "variants": [
+    {
+      "item_id": "10001",
+      "set_slug": "promo-heb10",
+      "card_id": "hEB01-012",
+      "name_jp": "宝鐘マリン",
+      "rarity": "P",
+      "variant_label": "パラレル/Vジャンプ",
+      "price_jpy": 420,
+      "stock_text": "在庫 : ×",
+      "in_stock": false,
+      "thumb_url": "https://card.yuyu-tei.jp/hocg/100_140/promo-heb10/10001.jpg",
+      "image_url": "https://card.yuyu-tei.jp/hocg/front/promo-heb10/10001.jpg",
+      "yuyutei_url": "https://yuyu-tei.jp/sell/hocg/card/promo-heb10/10001",
+      "updated_at": "2026-12-27T14:07:25+08:00"
+    },
+    {
+      "item_id": "10002",
+      "set_slug": "promo-heb10",
+      "card_id": "hEB01-013",
+      "name_jp": "宝鐘マリン",
+      "rarity": "P",
+      "variant_label": "パラレル/ホロドリPRパック vol.2",
+      "price_jpy": 1480,
+      "stock_text": "在庫 : 8 点",
+      "in_stock": true,
+      "thumb_url": "https://card.yuyu-tei.jp/hocg/100_140/promo-heb10/10002.jpg",
+      "image_url": "https://card.yuyu-tei.jp/hocg/front/promo-heb10/10002.jpg",
+      "yuyutei_url": "https://yuyu-tei.jp/sell/hocg/card/promo-heb10/10002",
+      "updated_at": "2026-12-27T14:07:25+08:00"
+    }
+  ],
+  "synced_at": "2026-12-27T14:07:25+08:00",
+  "price_updated_at": "2026-12-27T14:07:25+08:00"
+}

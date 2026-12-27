@@ -45,8 +45,8 @@ async def _cmd_sync_all(mode: str, do_translate: bool, slugs: list[str] | None) 
             json.dumps({k: v for k, v in res.items() if k != "details"}, ensure_ascii=False),
             flush=True,
         )
-    except RateLimitError as exc:
-        print(f"[rate_limited] {exc}", flush=True)
+    except (RateLimitError, RuntimeError) as exc:
+        print(f"[yuyutei_skipped] {exc}", flush=True)
 
 
 async def _cmd_sync_set(slug: str, mode: str, do_translate: bool) -> None:
