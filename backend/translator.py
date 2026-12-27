@@ -218,6 +218,16 @@ class CardTranslator:
         existing = self.store.load_translations()
         sorted_terms = _build_sorted_terms(glossary)
 
+        fields = [
+            ("name_jp", "name_zh"),
+            ("effect_jp", "effect_zh"),
+            ("arts_jp", "arts_zh"),
+            ("oshi_skill_jp", "oshi_skill_zh"),
+            ("oshi_sp_skill_jp", "oshi_sp_skill_zh"),
+            ("text_jp", "text_zh"),
+            ("extra_jp", "extra_zh"),
+        ]
+
         pending: list[CardSpec] = []
         skipped_manual = 0
         skipped_existing = 0
@@ -226,9 +236,15 @@ class CardTranslator:
             if cur and cur.source == "manual":
                 skipped_manual += 1
                 continue
-            if cur and not force and (cur.name_zh or not sp.name_jp):
-                skipped_existing += 1
-                continue
+            if cur and not force:
+                has_missing = any(
+                    bool((getattr(sp, src_f, "") or "").strip())
+                    and not bool((getattr(cur, dst_f, "") or "").strip())
+                    for src_f, dst_f in fields
+                )
+                if not has_missing and (cur.name_zh or not sp.name_jp):
+                    skipped_existing += 1
+                    continue
             pending.append(sp)
 
         if not pending:
@@ -271,27 +287,24 @@ class CardTranslator:
             }
 
         # Free glossary-protected batched translation pipeline
-        fields = [
-            ("name_jp", "name_zh"),
-            ("effect_jp", "effect_zh"),
-            ("arts_jp", "arts_zh"),
-            ("oshi_skill_jp", "oshi_skill_zh"),
-            ("oshi_sp_skill_jp", "oshi_sp_skill_zh"),
-            ("text_jp", "text_zh"),
-            ("extra_jp", "extra_zh"),
-        ]
-
-        # Prepare items and offline-resolvable hits
+        # Prepare items and offline-resolvable hits (keep already-translated fields when not force)
         results_map: dict[str, dict[str, str]] = {}
         # queue items: (card_id, target_field, protected_text, placeholders)
         queue: list[tuple[str, str, str, dict[str, str]]] = []
 
         for sp in pending:
+            cur = existing.get(sp.card_id)
             results_map[sp.card_id] = {}
             for src_f, dst_f in fields:
                 raw_val = getattr(sp, src_f, "") or ""
                 if not raw_val.strip():
-                    results_map[sp.card_id][dst_f] = ""
+                    results_map[sp.card_id][dst_f] = (
+                        getattr(cur, dst_f, "") or "" if cur and not force else ""
+                    )
+                    continue
+                cur_val = (getattr(cur, dst_f, "") or "").strip() if cur and not force else ""
+                if cur_val:
+                    results_map[sp.card_id][dst_f] = cur_val
                     continue
                 protected, ph = protect_terms(raw_val, sorted_terms)
                 # Fast offline path: exact match or only glossary tokens/punctuation

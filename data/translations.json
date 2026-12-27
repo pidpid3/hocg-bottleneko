@@ -1291,13 +1291,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-028": {
     "card_id": "hBP01-028",
@@ -1701,13 +1701,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-052": {
     "card_id": "hBP01-052",
@@ -2046,14 +2046,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#5期生",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-072": {
     "card_id": "hBP01-072",
@@ -2380,14 +2380,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID1期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-092": {
     "card_id": "hBP01-092",
@@ -2461,14 +2461,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-097": {
     "card_id": "hBP01-097",
@@ -2478,14 +2478,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-098": {
     "card_id": "hBP01-098",
@@ -2495,14 +2495,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-099": {
     "card_id": "hBP01-099",
@@ -2512,7 +2512,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#3期生",
@@ -2520,7 +2520,7 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-100": {
     "card_id": "hBP01-100",
@@ -2530,14 +2530,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#EN",
       "#Myth",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-101": {
     "card_id": "hBP01-101",
@@ -2547,13 +2547,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#EN",
       "#Myth"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP01-102": {
     "card_id": "hBP01-102",
@@ -3144,14 +3144,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-018": {
     "card_id": "hBP02-018",
@@ -3323,7 +3323,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#GAMERS",
@@ -3331,7 +3331,7 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-028": {
     "card_id": "hBP02-028",
@@ -3450,14 +3450,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#2期生",
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-035": {
     "card_id": "hBP02-035",
@@ -3569,7 +3569,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#GAMERS",
@@ -3577,7 +3577,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-042": {
     "card_id": "hBP02-042",
@@ -3888,14 +3888,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#2期生",
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-061": {
     "card_id": "hBP02-061",
@@ -3959,7 +3959,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Myth",
@@ -3967,7 +3967,7 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-065": {
     "card_id": "hBP02-065",
@@ -4049,14 +4049,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#ホロウィッチ",
       "#0期生",
       "#魔法"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-070": {
     "card_id": "hBP02-070",
@@ -4066,14 +4066,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#ホロウィッチ",
       "#4期生",
       "#魔法"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-071": {
     "card_id": "hBP02-071",
@@ -4083,14 +4083,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#ホロウィッチ",
       "#4期生",
       "#魔法"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-072": {
     "card_id": "hBP02-072",
@@ -4100,14 +4100,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#ホロウィッチ",
       "#2期生",
       "#魔法"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-073": {
     "card_id": "hBP02-073",
@@ -4117,14 +4117,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#ホロウィッチ",
       "#3期生",
       "#魔法"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-074": {
     "card_id": "hBP02-074",
@@ -4134,14 +4134,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#ホロウィッチ",
       "#秘密結社holoX",
       "#魔法"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP02-075": {
     "card_id": "hBP02-075",
@@ -4864,7 +4864,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#1期生",
@@ -4872,7 +4872,7 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-023": {
     "card_id": "hBP03-023",
@@ -4882,14 +4882,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-024": {
     "card_id": "hBP03-024",
@@ -5068,14 +5068,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#1期生",
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-035": {
     "card_id": "hBP03-035",
@@ -5085,7 +5085,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX",
@@ -5093,7 +5093,7 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-036": {
     "card_id": "hBP03-036",
@@ -5154,14 +5154,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Advent",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-040": {
     "card_id": "hBP03-040",
@@ -5256,13 +5256,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-046": {
     "card_id": "hBP03-046",
@@ -5323,14 +5323,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#DEV_IS",
       "#ReGLOSS",
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-050": {
     "card_id": "hBP03-050",
@@ -5340,14 +5340,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "此 成員 也被視為 <軟軟·阿比斯加德> <茸茸·阿比斯加德>",
     "tags_zh": [
       "#EN",
       "#Advent",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-051": {
     "card_id": "hBP03-051",
@@ -5851,14 +5851,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-080": {
     "card_id": "hBP03-080",
@@ -5919,14 +5919,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#DEV_IS",
       "#ReGLOSS",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP03-084": {
     "card_id": "hBP03-084",
@@ -6540,14 +6540,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Promise",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-016": {
     "card_id": "hBP04-016",
@@ -7009,13 +7009,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-043": {
     "card_id": "hBP04-043",
@@ -7198,13 +7198,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Advent"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-054": {
     "card_id": "hBP04-054",
@@ -7316,13 +7316,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#2期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-061": {
     "card_id": "hBP04-061",
@@ -7349,14 +7349,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Myth",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-063": {
     "card_id": "hBP04-063",
@@ -7779,14 +7779,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#EN",
       "#Justice",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-088": {
     "card_id": "hBP04-088",
@@ -7796,13 +7796,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#EN",
       "#Justice"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP04-089": {
     "card_id": "hBP04-089",
@@ -8302,14 +8302,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#4期生",
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-018": {
     "card_id": "hBP05-018",
@@ -8420,14 +8420,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#0期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-025": {
     "card_id": "hBP05-025",
@@ -8491,7 +8491,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#5期生",
@@ -8499,7 +8499,7 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-029": {
     "card_id": "hBP05-029",
@@ -8509,14 +8509,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#DEV_IS",
       "#ReGLOSS",
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-030": {
     "card_id": "hBP05-030",
@@ -8679,7 +8679,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#DEV_IS",
       "#ReGLOSS",
@@ -8687,7 +8687,7 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-040": {
     "card_id": "hBP05-040",
@@ -8697,7 +8697,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "此 成員 也被視為 <櫻巫女> <星街彗星>",
     "tags_zh": [
       "#JP",
       "#0期生",
@@ -8705,7 +8705,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-041": {
     "card_id": "hBP05-041",
@@ -8866,14 +8866,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Advent",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-051": {
     "card_id": "hBP05-051",
@@ -9253,7 +9253,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#4期生",
@@ -9261,7 +9261,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP05-073": {
     "card_id": "hBP05-073",
@@ -9651,7 +9651,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Justice",
@@ -9659,7 +9659,7 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-014": {
     "card_id": "hBP06-014",
@@ -9864,13 +9864,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-027": {
     "card_id": "hBP06-027",
@@ -10306,14 +10306,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID1期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-053": {
     "card_id": "hBP06-053",
@@ -10528,14 +10528,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#0期生",
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-066": {
     "card_id": "hBP06-066",
@@ -10715,14 +10715,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#1期生",
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-077": {
     "card_id": "hBP06-077",
@@ -10834,7 +10834,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "此 成員 也被視為 <角卷綿芽> <大空昴>",
     "tags_zh": [
       "#JP",
       "#2期生",
@@ -10844,7 +10844,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-084": {
     "card_id": "hBP06-084",
@@ -10854,14 +10854,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP06-085": {
     "card_id": "hBP06-085",
@@ -11416,13 +11416,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP07-020": {
     "card_id": "hBP07-020",
@@ -11623,14 +11623,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#ID",
       "#ID1期生",
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP07-032": {
     "card_id": "hBP07-032",
@@ -11857,14 +11857,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Promise",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP07-046": {
     "card_id": "hBP07-046",
@@ -11908,14 +11908,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Justice",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP07-049": {
     "card_id": "hBP07-049",
@@ -12006,13 +12006,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Promise"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP07-055": {
     "card_id": "hBP07-055",
@@ -12374,7 +12374,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Advent",
@@ -12382,7 +12382,7 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP07-077": {
     "card_id": "hBP07-077",
@@ -12896,14 +12896,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#0期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hPR-002": {
     "card_id": "hPR-002",
@@ -13003,14 +13003,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#0期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD01-007": {
     "card_id": "hSD01-007",
@@ -13122,14 +13122,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "此 成員 也被視為 <時乃空> <AZKi>",
     "tags_zh": [
       "#JP",
       "#0期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD01-014": {
     "card_id": "hSD01-014",
@@ -13139,14 +13139,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#4期生",
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD01-015": {
     "card_id": "hSD01-015",
@@ -13156,14 +13156,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD01-016": {
     "card_id": "hSD01-016",
@@ -13366,14 +13366,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#2期生",
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD02-009": {
     "card_id": "hSD02-009",
@@ -13400,7 +13400,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#1期生",
@@ -13409,7 +13409,7 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD02-011": {
     "card_id": "hSD02-011",
@@ -13419,7 +13419,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#GAMERS",
@@ -13427,7 +13427,7 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD02-012": {
     "card_id": "hSD02-012",
@@ -13594,14 +13594,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#GAMERS",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD03-009": {
     "card_id": "hSD03-009",
@@ -13628,14 +13628,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#GAMERS",
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD03-011": {
     "card_id": "hSD03-011",
@@ -13645,14 +13645,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX",
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD03-012": {
     "card_id": "hSD03-012",
@@ -13816,14 +13816,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#2期生",
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD04-009": {
     "card_id": "hSD04-009",
@@ -13850,13 +13850,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#2期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:26+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD04-011": {
     "card_id": "hSD04-011",
@@ -13866,13 +13866,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#JP",
       "#4期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD04-012": {
     "card_id": "hSD04-012",
@@ -14038,14 +14038,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#DEV_IS",
       "#ReGLOSS",
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD05-009": {
     "card_id": "hSD05-009",
@@ -14230,13 +14230,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#秘密結社holoX"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD06-007": {
     "card_id": "hSD06-007",
@@ -14455,14 +14455,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#3期生",
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD07-009": {
     "card_id": "hSD07-009",
@@ -14736,7 +14736,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#JP",
       "#3期生",
@@ -14744,7 +14744,7 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD09-004": {
     "card_id": "hSD09-004",
@@ -14967,13 +14967,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#DEV_IS",
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD10-011": {
     "card_id": "hSD10-011",
@@ -15237,13 +15237,13 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "當這個成員做擊倒時，我的生命值-2",
     "tags_zh": [
       "#EN",
       "#Advent"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD12-007": {
     "card_id": "hSD12-007",
@@ -15622,14 +15622,14 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#EN",
       "#Justice",
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD13-015": {
     "card_id": "hSD13-015",
@@ -15639,7 +15639,7 @@
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
-    "extra_zh": "",
+    "extra_zh": "這個成員不能開花",
     "tags_zh": [
       "#EN",
       "#Justice",
@@ -15647,7 +15647,7 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T21:17:24+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD13-016": {
     "card_id": "hSD13-016",
@@ -18005,7 +18005,7 @@
   "hBP10-008": {
     "card_id": "hBP10-008",
     "name_zh": "獅白牡丹",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]ｽﾃﾝﾊﾞｰｲ\n自分が後攻で最初のターンなら、自分のデッキから、［1st〈獅白牡丹〉と〈獅白牡丹のアケコン〉］1枚ずつを公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[◇] 佐壽司 10\n您可以用您的另一台 成員 取代此 成員 中的一個 應援。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18018,12 +18018,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-012": {
     "card_id": "hBP10-012",
     "name_zh": "獅白牡丹",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]ねぽらぼの絆\n自分のデッキから、#5期生を持つ2nd成員1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[白]衝啊！　20[紫+50]\n[每回合1次] 使用此藝能技後，您可以再次使用相同的藝能技。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18036,12 +18036,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-014": {
     "card_id": "hBP10-014",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]国際部からの応援\n自分の舞台に〈哈珂斯·貝爾絲〉がいるなら、この成員の藝能技に必要な無色-1。",
     "arts_zh": "[白][◇][◇] 不要小看昴的隱藏實力！　70+[紅+50]\n如果您的 舞台 中有 4 個或更多 <大空昴>，則為 藝能技+70。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18053,12 +18053,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-015": {
     "card_id": "hBP10-015",
     "name_zh": "兔田佩克拉",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]あんたたち、いくわよ！ぺこ！\n自分のデッキから、〈野うさぎ同盟〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[◇]佩科拉伊佈時間20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18070,12 +18070,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-020": {
     "card_id": "hBP10-020",
     "name_zh": "阿芸達·栗絲",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]幅広い声質\n自分の舞台に[緑青黄]應援があるなら、自分のデッキから、Debut〈阿芸達·栗絲〉1枚を舞台に出す。そしてデッキをシャッフルする。",
     "arts_zh": "[◇] 聽松鼠的歌！　20\n此 成員 附有綠色 應援 的場合，從自己的牌組抽 1 張。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18088,12 +18088,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-021": {
     "card_id": "hBP10-021",
     "name_zh": "阿芸達·栗絲",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]かわいいもの大好き！\n自分が後攻で最初のターンなら、自分の應援牌組の上から2枚を見る。その中から、應援1枚を自分の成員に送る。そして残った應援を棄牌區する。",
     "arts_zh": "[◇] 把它帶回森林吧！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18106,12 +18106,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-022": {
     "card_id": "hBP10-022",
     "name_zh": "阿芸達·栗絲",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]ホロIDのやんちゃ娘\n自分の舞台の成員1人を選ぶ。自分の舞台に[緑青黄]應援があるなら、選んだ成員のHP30回復。",
     "arts_zh": "[綠色][◇]我就是喜歡惡作劇40+\n如果這成員有一個藍色的應援，這個藝能技+20。這張成員上有黃色應援的場合，從自己的牌組抽1張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18124,7 +18124,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-023": {
     "card_id": "hBP10-023",
@@ -18147,7 +18147,7 @@
   "hBP10-025": {
     "card_id": "hBP10-025",
     "name_zh": "阿芸達·栗絲",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]見て見て、雪だるま！\n自分の舞台の應援1～3枚を選び、自分の成員に割り振って付け替えられる。",
     "arts_zh": "[綠色][◇][◇]冬季奇蹟140[黃色+50]\n這個成員有「綠·藍·黃」應援的話，從牌組抽2張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18160,12 +18160,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-027": {
     "card_id": "hBP10-027",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]団長と過ごす甘いひととき\n自分のHolo Power1～2枚を棄牌區できる:棄牌區したHolo Power1枚につき、自分のデッキから、〈牛丼〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[綠色][◇]這是大家的秘密100+[黃色+50]\n如果這個回合你使用了<牛丼>，則這個藝能技+60。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18177,12 +18177,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-028": {
     "card_id": "hBP10-028",
     "name_zh": "姬森璐娜",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]これあげるのらね\n自分の主推成員が〈姬森璐娜〉なら、自分の棄牌區のカード名に「パソコン」を含むアイテム1枚を手札に戻せる。",
     "arts_zh": "[◇]等價交換~20\n你的棄牌區中有卡名含有「PC」的道具的話，從牌組抽1張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18194,12 +18194,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-033": {
     "card_id": "hBP10-033",
     "name_zh": "亞綺·羅森塔爾",
-    "effect_zh": "",
+    "effect_zh": "[ギフト]恐竜愛\n[聯動位置限定]相手のターンで、この成員が擊倒した時、自分の中央成員に#恐竜を持つツールが付いているなら、自分の減る生命值-1。",
     "arts_zh": "[◇] 生存的開始20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18212,12 +18212,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-034": {
     "card_id": "hBP10-034",
     "name_zh": "亞綺·羅森塔爾",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]にもパン\n自分が後攻で最初のターンなら、自分のデッキから、［2nd〈亞綺·羅森塔爾〉とツール］1枚ずつを公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[◇]治療半精靈20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18230,12 +18230,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-035": {
     "card_id": "hBP10-035",
     "name_zh": "亞綺·羅森塔爾",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]もっと心のくすぐったい部分から仲良くなりたいな\n自分の舞台の成員が3人以下なら、自分のデッキから、#1期生を持つDebut成員1枚を舞台に出す。そしてデッキをシャッフルする。",
     "arts_zh": "[紅]不要放棄！尷尬了！我不會放棄！　40\n棄牌區 從你的手牌中抽一張卡，並從你的牌組中抽一張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18248,12 +18248,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-036": {
     "card_id": "hBP10-036",
     "name_zh": "亞綺·羅森塔爾",
-    "effect_zh": "",
+    "effect_zh": "[ギフト]熟練のサバイバル術\n[聯動位置限定]自分の中央成員に#恐竜を持つツールが付いているなら、相手の成員の藝能技は、自分の中央成員しか対象にできない。",
     "arts_zh": "[紅][◇]值得信賴的夥伴50",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18266,12 +18266,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-038": {
     "card_id": "hBP10-038",
     "name_zh": "亞綺·羅森塔爾",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]神加護\n自分の#恐竜を持つツールが付いている〈亞綺·羅森塔爾〉全員のHP30回復。",
     "arts_zh": "[紅][◇]希望馴服順利100+[紫+50]\n如果你有一個 成員 和一個工具來擁有你自己的#dinosaur，這個 藝能技+40。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18284,12 +18284,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-041": {
     "card_id": "hBP10-041",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]holoh3ro集合！\n自分のデッキの上から3枚を見る。その中から、#ID3期生を持つ成員1枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。",
     "arts_zh": "[◇]凱拉很酷30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18300,12 +18300,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-043": {
     "card_id": "hBP10-043",
     "name_zh": "百燈京子",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]考えてるヒマなんてない！\n自分の舞台に應援が2枚以上あるなら、自分のデッキを1枚引く。",
     "arts_zh": "[紅]警察上班啦！　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18315,7 +18315,7 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-046": {
     "card_id": "hBP10-046",
@@ -18337,7 +18337,7 @@
   "hBP10-047": {
     "card_id": "hBP10-047",
     "name_zh": "儒烏風亭螺鈿",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]さて、お立ち会い\n自分のHolo Powerを見る。その中から、#文化を持つ支援卡1枚を公開し、手札に加える。そしてHolo Powerをシャッフルする。自分が後攻で最初のターンなら、自分のデッキを1枚引く。",
     "arts_zh": "[◇]說明開始20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18349,12 +18349,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-048": {
     "card_id": "hBP10-048",
     "name_zh": "儒烏風亭螺鈿",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]小粋なおすそわけ\n自分のHolo Power1枚を棄牌區できる:自分の應援牌組の上から1枚を自分の#ReGLOSSを持つ成員に送る。",
     "arts_zh": "【藍色】優雅回歸30\n您可以使用 #ReGLOSS 將 棄牌區 中的 1 個 應援 傳送到您的 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18366,12 +18366,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-049": {
     "card_id": "hBP10-049",
     "name_zh": "儒烏風亭螺鈿",
-    "effect_zh": "",
+    "effect_zh": "[ギフト]伝統の申し子\n自分の棄牌區に#文化を持つ支援卡が3枚以上あるなら、この成員のHP+30。",
     "arts_zh": "[藍色][◇]創新的體現40\n如果您的 棄牌區 有 3 個或更多具有 #culture 的 支援卡，則將特殊的 傷害30 給予一名對手的 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18383,12 +18383,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-051": {
     "card_id": "hBP10-051",
     "name_zh": "儒烏風亭螺鈿",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]いい質問ですねぇ\n自分のデッキから、#文化を持つ支援卡1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[藍][◇]我加入hololive就是為了說這句話！　60+【白+50】您可以 棄牌區 1-2 個您自己的 Holo Power：對於您的每個 Holo Power 棄牌區，您將獲得這個 藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18400,12 +18400,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-053": {
     "card_id": "hBP10-053",
     "name_zh": "常闇永遠",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]一緒に歌おう！\n自分の舞台の#歌を持つ2nd成員1人を選ぶ。このターンの間、選んだ成員の藝能技+20。",
     "arts_zh": "[◇]互相促進的歌手20\n這張藝能技是本回合使用的第3張藝能技的話，從你的牌組中展示1張第2張<常闇永遠>並將其加入手牌。然後洗牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18418,12 +18418,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-056": {
     "card_id": "hBP10-056",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]8の段言ってみて\n相手の中央成員の接力に必要な無色が3つ以上なら、相手の成員1人に特殊傷害20を与える。自分のBloomエフェクト「8の段言ってみて」はターンに1回しか使えない。",
     "arts_zh": "【藍色】8×5=45　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18434,7 +18434,7 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-059": {
     "card_id": "hBP10-059",
@@ -18457,7 +18457,7 @@
   "hBP10-060": {
     "card_id": "hBP10-060",
     "name_zh": "一條莉莉華",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]しごできっぽいでしょ？\n自分が後攻で最初のターンなら、自分のデッキから、[1st〈一條莉莉華〉と〈限界飯〉]1枚ずつを公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[◇] 社長生意興隆！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18470,7 +18470,7 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-061": {
     "card_id": "hBP10-061",
@@ -18493,7 +18493,7 @@
   "hBP10-062": {
     "card_id": "hBP10-062",
     "name_zh": "一條莉莉華",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]リラックスプレジデント\n自分のデッキから、〈莉々華が作ったご飯食べられるよね？〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
     "arts_zh": "[紫色][◇]Tekoyafu 50+\n您的 棄牌區 的每份<限量餐>為 藝能技+10。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18506,12 +18506,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-064": {
     "card_id": "hBP10-064",
     "name_zh": "一條莉莉華",
-    "effect_zh": "",
+    "effect_zh": "[ギフト]料理系VTuber？\nこの成員が擊倒した時、自分の棄牌區の〈限界飯〉1枚を手札に戻せる。",
     "arts_zh": "[紫色][◇][◇]超出限制100+[綠色+50]\n您的 棄牌區 的每份<限餐>這 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18524,12 +18524,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-068": {
     "card_id": "hBP10-068",
     "name_zh": "綺綺羅羅薇薇",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]お金取るで？\n自分の棄牌區の#FLOW GLOWを持つ成員1枚を手札に戻せる。戻したなら、相手は、自身のデッキを1枚引く。自分のBloomエフェクト「お金取るで？」はターンに1回しか使えない。",
     "arts_zh": "[紫][紫]耶！　70+\n對手的手牌有7張以上的話，這張藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18540,12 +18540,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-069": {
     "card_id": "hBP10-069",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "[ギフト]「アソビ」心\n[每回合1次]この成員が藝能技傷害を受けた時、自分のデッキを1枚引く。",
     "arts_zh": "【紫色】帶面具的女孩30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18555,7 +18555,7 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-072": {
     "card_id": "hBP10-072",
@@ -18575,7 +18575,7 @@
   "hBP10-073": {
     "card_id": "hBP10-073",
     "name_zh": "鈴鳴綴",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]荷物のお届け\n自分が後攻で最初のターンなら、自分のデッキから、〈鈴鳴綴〉2枚を公開し、手札に加える。そしてデッキをシャッフルする。さらに、相手の應援牌組の上から1枚を相手の成員に送る。",
     "arts_zh": "[◇]我們也會帶給你微笑20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18585,12 +18585,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:26:29+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-074": {
     "card_id": "hBP10-074",
     "name_zh": "鈴鳴綴",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]渡す手紙はどこだっけ？\n自分のデッキを1枚引く。自分の舞台の應援の枚数が相手より少ないなら、かわりに、自分のデッキを2枚引き、手札1枚をデッキの下に戻す。",
     "arts_zh": "[黃]沒看就吃了！　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18600,12 +18600,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:26:29+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-075": {
     "card_id": "hBP10-075",
     "name_zh": "鈴鳴綴",
-    "effect_zh": "",
+    "effect_zh": "[Bloomエフェクト]どんどん届けちゃいますよ？\n相手の應援牌組の上から1枚を相手の成員に送れる:この能力で應援を送られた成員に特殊傷害30を与える。自分のBloomエフェクト「どんどん届けちゃいますよ？」はターンに1回しか使えない。",
     "arts_zh": "[黃色] [◇] 送貨目的地（目標）是您 40+\n如果對手的舞台有5個或更多應援，則這個藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18615,12 +18615,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:26:29+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-077": {
     "card_id": "hBP10-077",
     "name_zh": "鈴鳴綴",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]最高のアソビを求めて\n相手の棄牌區の應援1～3枚を相手の成員1人に送る。",
     "arts_zh": "[黃]我給你做60+[白+50]\n如果你的舞台中的應援的數量少於對手，則選擇你的舞台中的一張成員。在這個回合中，選擇的成員獲得藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18630,12 +18630,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:26:29+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-079": {
     "card_id": "hBP10-079",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "[ギフト]酒は百薬の長\n[聯動位置限定][每回合1次]自分のターンで、自分の#ラミィのお酒を持つ支援卡が棄牌區に置かれた時、自分のデッキを1枚引く。",
     "arts_zh": "【黃】越喝越強10+\n如果您的 棄牌區 有 5 個或更多帶有 #Rummy 酒精的 支援卡，則此 藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18648,12 +18648,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-082": {
     "card_id": "hBP10-082",
     "name_zh": "虎金妃笑虎",
-    "effect_zh": "",
+    "effect_zh": "[聯動エフェクト]虎と繋がりたい\n自分の主推成員が〈虎金妃笑虎〉なら、自分の應援牌組の上から1枚を棄牌區できる:自分のデッキを1枚引く。",
     "arts_zh": "[◇] 與虎同行30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18664,7 +18664,7 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-085": {
     "card_id": "hBP10-085",
@@ -18673,11 +18673,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "サイコロを1回振る。1なら、自分のデッキから、1st成員1枚を公開し、手札に加える。1以外なら、自分のデッキから、エクストラを持つDebut成員1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-086": {
     "card_id": "hBP10-086",
@@ -18686,11 +18686,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈阿芸達·栗絲〉でなければ使えない。\n以下の能力から1つを選んで使う。\n■相手の棄牌區の應援以外のカードを1枚選ぶ。選んだカードを相手のデッキの下に戻す。\n■相手は、自身の舞台のツール1枚を棄牌區する。\n自分の〈アユンダモード〉はターンに1回しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-087": {
     "card_id": "hBP10-087",
@@ -18699,11 +18699,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "自分の棄牌區のファン1～2枚を選び、自分の成員に割り振って付ける。その後、自分の舞台にファンが3枚以上あるなら、相手の中央成員に特殊傷害50を与える。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-088": {
     "card_id": "hBP10-088",
@@ -18712,11 +18712,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の舞台の成員全員が#アソビ★まわり隊を持つ成員でなければ使えない。\n自分のデッキを2枚引く。自分の舞台の應援の枚数が相手より少ないなら、相手の成員1人に特殊傷害20を与える。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-089": {
     "card_id": "hBP10-089",
@@ -18725,11 +18725,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "自分の舞台の成員1人を選ぶ。このターンの間、選んだ成員の藝能技+20。その後、自分の舞台に同じカード名の[Debutと1stと2nd]成員がいるなら、自分のデッキを2枚引く。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-090": {
     "card_id": "hBP10-090",
@@ -18738,11 +18738,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "自分のデッキを2枚引く。その後、自分のデッキの上から5枚を見る。その中から、[マスコットとファン]1枚ずつを公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-091": {
     "card_id": "hBP10-091",
@@ -18751,11 +18751,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈音乃瀨奏〉でなければ使えない。\nこのターンの間、自分の舞台の〈音乃瀨奏〉全員の藝能技+20。その後、自分の棄牌區の應援1～3枚を選び、自分の〈音乃瀨奏〉に割り振って送る。この能力で應援を送られた成員1人につき、自分のデッキを1枚引く。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-092": {
     "card_id": "hBP10-092",
@@ -18764,11 +18764,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈獅白牡丹〉でなければ使えない。\nこのターンの間、自分の舞台の〈獅白牡丹〉全員の藝能技+20し、自分の舞台の〈獅白牡丹〉が藝能技傷害で相手の中央成員を擊倒させた時、相手は、自身の後台成員1人を選ぶ。選んだ成員と相手の中央成員を交代させる。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-093": {
     "card_id": "hBP10-093",
@@ -18777,13 +18777,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈儒烏風亭螺鈿〉でなければ使えない。\n自分のデッキを2枚引き、手札1枚をHolo Powerにする。その後、自分の棄牌區に#文化を持つ支援卡が3枚以上あるなら、自分の應援牌組の上から1枚を自分の#ReGLOSSを持つ成員に送る。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [
       "#文化"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-094": {
     "card_id": "hBP10-094",
@@ -18792,13 +18792,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈儒烏風亭螺鈿〉でなければ使えない。\n自分のデッキの上から1枚をHolo Powerにする。\n自分の〈儒烏風亭螺鈿の美術館巡り〉はターンに1回しか使えない。",
     "extra_zh": "",
     "tags_zh": [
       "#文化"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-095": {
     "card_id": "hBP10-095",
@@ -18807,11 +18807,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、前の相手のターンに自分の成員が擊倒していなければ使えない。\n自分の中央成員を選ぶ。次の相手のパフォーマンスステップが開始する時、自分の聯動成員がいるなら、選んだ成員をお休みさせて後台位置に移動させる。その成員は、次の自分のリセットステップでアクティブにならない。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-096": {
     "card_id": "hBP10-096",
@@ -18820,11 +18820,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈阿芸達·栗絲〉でなければ使えない。\n自分のデッキを4枚引く。次の自分のパフォーマンスステップが開始する時、自分の手札2枚を棄牌區する。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-097": {
     "card_id": "hBP10-097",
@@ -18833,11 +18833,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "自分の舞台の〈一條莉莉華〉1人を選ぶ。このターンの間、選んだ成員の藝能技+10。その後、自分の棄牌區に〈限界飯〉が3枚以上あるなら、自分の棄牌區の應援1枚を自分の〈一條莉莉華〉に送る。\n自分の〈莉々華が作ったご飯食べられるよね？〉はターンに1回しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-098": {
     "card_id": "hBP10-098",
@@ -18846,11 +18846,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このカードは、自分の主推成員が〈一條莉莉華〉で、自分の生命值が初期生命值から7以上減っていなければ使えない。\n相手は、自身のHolo Powerの上から2枚を棄牌區する。その後、自分のデッキの上から2枚をHolo Powerにする。\nLIMITED:ターンに1枚しか使えない。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-099": {
     "card_id": "hBP10-099",
@@ -18859,11 +18859,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "このツールが付いている〈獅白牡丹〉の藝能技+20。\n相手のターンで、このツールが付いている成員が擊倒した時、自分の手札1枚を棄牌區できる:このツールを手札に戻す。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-100": {
     "card_id": "hBP10-100",
@@ -18872,13 +18872,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "◆2nd〈亞綺·羅森塔爾〉に付いていたら能力追加\n■この成員のHP+300。\n■この成員の藝能技は、自分の聯動成員がいなければ使えない。\n■この成員が擊倒した時、さらに自分の生命值-2。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#恐竜"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-101": {
     "card_id": "hBP10-101",
@@ -18887,13 +18887,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "◆〈亞綺·羅森塔爾〉に付いていたら能力追加\n■この成員が聯動した時、自分のデッキの上から4枚を見る。その中から、〈亞綺·羅森塔爾〉1枚を公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。\n■この成員が擊倒した時、この成員に付いている〈プテラノドン〉1枚をデッキの下に戻す。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#恐竜"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP10-102": {
     "card_id": "hBP10-102",
@@ -18902,11 +18902,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "<鈴鳴綴> 的 藝能技+10 隨附此工具。\n◆安裝1級以上<鈴鳴綴>時追加能力\n■當本成員使用藝能技時，對手身上有3個或更多應援的成員將獲得特殊的傷害20。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY01-016": {
     "card_id": "hY01-016",
@@ -18989,7 +18989,7 @@
   "hSD20-008": {
     "card_id": "hSD20-008",
     "name_zh": "宙科索比亞",
-    "effect_zh": "",
+    "effect_zh": "【禮物】夢想就是大爆炸！\n對手回合中，這張成員做出擊倒時，從自己的牌組抽1張牌。",
     "arts_zh": "【◇】我要親眼看見一切！　10",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -18999,12 +18999,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-009": {
     "card_id": "hSD20-009",
     "name_zh": "宙科索比亞",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】探索樂趣\n#Asobi★轉動你的舞台！ 成員有3張以上的話，可以棄牌區這張成員中的1張應援：從自己的牌組抽2張卡。",
     "arts_zh": "[◇] 不可抗拒的求知欲 30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19014,12 +19014,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-010": {
     "card_id": "hSD20-010",
     "name_zh": "宙科索比亞",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 來找朋友吧！\n看看你牌組頂部的三張牌。其中，#Asobi★Mawaritai！用 展示1張成員，並將其加入你的手牌。然後將剩餘的牌依任何順序放回牌堆底部。",
     "arts_zh": "[藍][◇]我發現了一些有趣的事情！　50\n將這款 成員 中的一個 應援 帶到您的其他 #Asobi★ 團隊！可以用 成員 替換",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19029,12 +19029,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-011": {
     "card_id": "hSD20-011",
     "name_zh": "宙科索比亞",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】（自稱天才太空人）\n將您自己的 棄牌區 中的 2 個 應援 帶到您的 #Asobi★ 團隊！可以用 成員 傳送給 1 人。",
     "arts_zh": "[藍色][◇]「靈感」80+[白色+50]\n您可以从该 成員 的 1 至 3 块 應援 中获得 棄牌區：对于 棄牌區 的每块 應援，该 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19044,7 +19044,7 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-012": {
     "card_id": "hSD20-012",
@@ -19053,11 +19053,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "這張卡不包括在內，手牌只有6張以下才能使用。\n看看你牌組頂部的四張牌。其中，#Asobi★Mawaritai！展示任意數量的 成員，並將展示的 成員 加入你的手牌。然後將剩餘的牌依任何順序放回牌堆底部。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-013": {
     "card_id": "hSD20-013",
@@ -19066,29 +19066,29 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "這張卡擁有您所有的 舞台 的 成員 作為#Asobi★Mawaritai！只能與 成員 一起使用。\n選擇一名對手 後台成員。將所選的成員與對手的中央成員交換。之後與對手玩石頭、剪子、布，直至決勝負。如果你贏了，從你的牌庫中抽 3 張牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-001": {
     "card_id": "hSD21-001",
     "name_zh": "熱千梅拉",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 火蜥蜴回來 當你的成員變成聯動時，如果你的中心是<熱千梅拉>，從你的牌組抽一張卡，從你的手牌抽一張棄牌區卡。\n[Holo Power:-2]這是祝福！ [每回合1次]從您的舞台中選擇一個成員。每位擁有 棄牌區 禮物的 成員，本回合所選 成員 的 藝能技+10。此外，如果選擇的成員是<熱千梅拉>，則該成員的藝能技需要無色-1。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-002": {
     "card_id": "hSD21-002",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "【禮物】防火措施的基礎知識！\n此 成員 接收 藝能技傷害-10。",
     "arts_zh": "[◇] 注意火災！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19098,12 +19098,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-003": {
     "card_id": "hSD21-003",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】平息火焰的神秘力量\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中展示 2 張帶有禮物的 <熱千梅拉> 卡。將其中一張卡加入手牌，將剩餘的卡片加入棄牌區。然後洗牌。",
     "arts_zh": "[◇]發聲隔板20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19113,12 +19113,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-004": {
     "card_id": "hSD21-004",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "【禮物】防火措施已落實！\n此 成員 接收 藝能技傷害-20。",
     "arts_zh": "【紫色】精力充沛勤奮30\n從你的牌組抽 1 張卡，從你的手牌抽 1 張 棄牌區 卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19128,12 +19128,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-005": {
     "card_id": "hSD21-005",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]爆炸的遊戲漩渦\n如果你的棄牌區有3個或更多的成員有禮物，則將特殊的傷害20送給對手的中央成員或聯動成員。",
     "arts_zh": "[紫色]致最佳非凡40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19143,12 +19143,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-006": {
     "card_id": "hSD21-006",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "【禮物】祝福的力量\n當這個成員變成擊倒時，你可以選擇這個成員中的1到2個應援並將它們分配給你的另一個成員。",
     "arts_zh": "[紫色][◇]展現你的消防技巧！　60",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19158,12 +19158,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-007": {
     "card_id": "hSD21-007",
     "name_zh": "熱千梅拉",
-    "effect_zh": "",
+    "effect_zh": "[禮物]消防員火蜥蜴\n當這張成員做了擊倒時，從你的牌組抽2張牌。",
     "arts_zh": "[紫色][◇]「福利」100+[黃色+50]\n如果你的棄牌區有3個或更多成員帶禮物，這個藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19173,7 +19173,7 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD21-008": {
     "card_id": "hSD21-008",
@@ -19182,107 +19182,107 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "<熱千梅拉> 的 藝能技+20 隨附此工具。\n◆安裝1級以上<熱千梅拉>時追加能力\n這張成員讓對手的成員變成擊倒時，從自己的牌組抽一張卡，從手牌抽一張棄牌區。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-001": {
     "card_id": "hBP09-001",
     "name_zh": "大空昴",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 保護你的<大空昴>的所有藝能技所需的命令White-1。\n[Holo Power:-2] 大空警察出動！選擇舞台中[每回合1次]的對手成員。從你的牌組中，發送一張與所選 成員 至 舞台 具有相同綻放等級的 <大空昴>。然後洗牌。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-002": {
     "card_id": "hBP09-002",
     "name_zh": "轟一",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 目標是成為宇宙第一名！ [每回合1次]當你的<轟一>變成接力時，將你牌組頂的1張卡改為Holo Power。\n[Holo Power:-X]流行就更好，流暢就更好。 [每回合1次] 選擇你的中心<轟一>。在本回合中，每有一個具有此能力的 Holo Power 棄牌區，所選的 成員 獲得 藝能技+10。另外，卡片有7張以上的話，這個回合中，你的舞台<轟一>全部獲得藝能技+100。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-003": {
     "card_id": "hBP09-003",
     "name_zh": "白銀諾艾爾",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 鐵胃魔神 [每回合1次] 使用《牛丼》時，將你的應援牌組最上面的卡送至你的〈白銀諾艾爾〉。另外，你的舞台有第2張成員的話，從你的牌組抽1張卡。\n[Holo Power:-2] 溢出的牛肉碗愛[每回合1次] 將你的棄牌區中的1個應援發送到你的<白銀諾艾爾>。如果你的棄牌區中有3個或更多的〈牛丼〉，請將你的棄牌區中的1到2個應援送到你的〈白銀諾艾爾〉。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-004": {
     "card_id": "hBP09-004",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 立即前往熔爐[每回合1次] 當您將 #Kaela's Arms 工具附加到 <卡埃拉·科瓦爾斯基亞> 時，從牌組中抽 2 張卡片。\n[Holo Power:-2] 發現稀有物品！ [每回合1次] 棄牌區 舞台 中兩個帶有 #Kaela 手臂的工具。如果你用這個能力得到2個棄牌區，則將特殊的傷害100給予對手除Debut以外的[中央成員或聯動成員]。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-005": {
     "card_id": "hBP09-005",
     "name_zh": "常闇永遠",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 魔彈弓箭手 [每回合1次] 使用 藝能技 後，您中心的 <常闇永遠> 可以再次使用 藝能技，並使用與 成員 不同的 藝能技 名稱。\n[Holo Power:-2] 極端過衝射擊 [每回合1次] 當你的表演步驟結束時可以使用：本回合中，帶有你自己的 #song 的 成員 每次使用 藝能技 時，從你的牌組中抽一張卡。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-006": {
     "card_id": "hBP09-006",
     "name_zh": "綺綺羅羅薇薇",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "[Holo Power:-2] 傳說中的美女(V) [每回合1次] 從自己的牌組抽3張卡，對手從自己的牌組抽2張卡。",
     "oshi_sp_skill_zh": "[Holo Power:-3]奈維維！伊克維維！酷薇薇！ [每場遊戲1次] 如果你的中心是第二位<綺綺羅羅薇薇>，则将每位玩家的[所有手牌以及棄牌區中的所有成員和支援卡]返回牌堆并洗牌。然後從每副牌中抽 7 張牌。",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-007": {
     "card_id": "hBP09-007",
     "name_zh": "雪花菈米",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 幸福的時刻 我的 舞台 <雪花菈米> 每個人的 藝能技 + 20。如果您的 棄牌區 有 5 個或更多帶有 #Rummy 酒精的 支援卡，則您的 舞台 的所有 <雪花菈米> 都會獲得 藝能技 +50。\n[Holo Power:-2] 被你喜歡的東西包圍，[每回合1次] 從你的牌組中，展示 1-2 張帶有#Rummy's酒精的 支援卡 並將它們添加到你的手牌中。然後洗牌。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-008": {
     "card_id": "hBP09-008",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 休閒斯巴魯\n在[每回合1次]對手回合中，當該成員一次收到40個或更多藝能技傷害時，將特殊的傷害30給予對手的中央成員。",
     "arts_zh": "[白]你覺得長髮好看嗎？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19294,12 +19294,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-009": {
     "card_id": "hBP09-009",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]少女昴\n如果你是第二個玩家，而這是你的第一回合，那麼在對手的下一個回合中，你所有的<大空昴>將從第一個成員獲得藝能技傷害-100。",
     "arts_zh": "[◇]柔和的陽光20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19311,12 +19311,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-010": {
     "card_id": "hBP09-010",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 日益緊張\n從你的牌庫中抽 2 張卡，然後將 2 張手牌以任何順序放回牌庫底。",
     "arts_zh": "[白][◇]從這裡開始將會變得令人興奮！　30\n棄牌區 來自對手 舞台 的工具。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19328,12 +19328,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-011": {
     "card_id": "hBP09-011",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "【禮物】雨中的陽光\n[每回合1次] 對手回合中，這張成員同時收到100張以上的藝能技傷害時，從牌組抽2張卡。",
     "arts_zh": "[白][◇]不被雨打敗，不被風打敗40\n從你的牌庫抽一張牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19345,12 +19345,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-012": {
     "card_id": "hBP09-012",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] BIG3社交聚會S面\n你的主推成員是<大空昴>並且對手的Holo Power有2張以上的話，將你卡組最上面的卡變更為Holo Power。你的Bloom效果「BIG3聯誼面S」1回合只能使用1次。",
     "arts_zh": "[白][白][◇]請補充內臟80+\n如果你的 成員 在前一個對手的回合中做了 擊倒，則此 藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19362,12 +19362,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-013": {
     "card_id": "hBP09-013",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 雛雞室內穿著\n從你的牌組中展示1張〈天空警察〉或〈超速駕駛〉，將其加入手牌。然後洗牌。",
     "arts_zh": "[白色][◇]放鬆假期100[紅色+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19379,12 +19379,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-014": {
     "card_id": "hBP09-014",
     "name_zh": "大空昴",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 沒收了！\n在[每回合1次]的對手回合中，當該成員一次收到200個或更多藝能技傷害時，對手將應援牌組下的自己的中央成員的所有應援以任意順序返回。",
     "arts_zh": "[白][白][白]永不落日160+[紫+50]\n對於在前一個對手的回合中執行 擊倒 的每個 成員 人來說，這 藝能技+40。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19396,12 +19396,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-015": {
     "card_id": "hBP09-015",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "【禮物】持續的舞蹈訓練\n如果你的舞台中有3個或更多成員，則此成員中的接力需要無色-1。",
     "arts_zh": "【白色】輕步20+\n如果你的 成員 本回合正在做 接力，則這個 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19413,12 +19413,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-016": {
     "card_id": "hBP09-016",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "【聯動效應】第一競技精神\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中展示兩張<轟一>卡，其中包含一張接力所需的無色卡，並將它們添加到你的手牌中。然後洗牌。",
     "arts_zh": "[◇] 領先！　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19430,12 +19430,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-017": {
     "card_id": "hBP09-017",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "【禮物】喧囂中的秘密\n此 成員 接收 藝能技傷害-30。",
     "arts_zh": "[◇] 會議角30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19447,12 +19447,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-018": {
     "card_id": "hBP09-018",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]第一件夾克\n[中央位置 限定] 從你的牌組抽 2 張牌。",
     "arts_zh": "[◇]禦田福莊 30+【聯動位置限量】這款藝能技+20個。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19464,12 +19464,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-019": {
     "card_id": "hBP09-019",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] Hajime Ai Cha\n[後台位置 有限] 選擇您的 舞台 中的一台 成員。在本回合中，所選成員的接力需要無色-2。",
     "arts_zh": "[白色] 包子包子包曹 40+\n[中央位置 限制] 如果你的 成員 本回合正在做 接力，則此 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19481,12 +19481,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-020": {
     "card_id": "hBP09-020",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "【禮物】精美的板面\n該 成員 不會停留在重設步驟。",
     "arts_zh": "[白]你只要明白就好了！　60[紫+50]\n[聯動位置限定] 本回合中，你的中央成員的藝能技需要白-1。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19498,12 +19498,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-021": {
     "card_id": "hBP09-021",
     "name_zh": "轟一",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 堅忍的舞者\n這張成員讓對手的成員變成擊倒時，將你牌組最上面的卡片變更為Holo Power。",
     "arts_zh": "【白色】【白色】無盡激情80+【紅色+50】如果我的成員本回合做接力，則這個藝能技+80。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19515,12 +19515,12 @@
       "#ベイビー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-022": {
     "card_id": "hBP09-022",
     "name_zh": "角卷綿芽",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]若明藤的天堂\n選擇對手舞台中的一張成員。如果你有10個或更多Holo Power，則選擇的成員在本回合中也被視為第2個成員。",
     "arts_zh": "[白色][白色]花很漂亮100+[紫色+50]\n如果有 4 個或更多 Holo Power，則為 藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19533,12 +19533,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-023": {
     "card_id": "hBP09-023",
     "name_zh": "維斯提亞·澤塔",
-    "effect_zh": "",
+    "effect_zh": "[禮物]哥特澤塔\n當這支成員讓對手的成員 擊倒時，如果你的主推成員是<維斯提亞·澤塔>，則擲骰子兩次。若擲出的總數與雙方生命值的總數相同，則對手的生命值-1。",
     "arts_zh": "[白色][白色][◇]墨黑智能120+\n[中央位置 限定] 如果您使用了 主推技能「祝你好運，holoh3ro！」本回合，此 藝能技 +80。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19549,12 +19549,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-024": {
     "card_id": "hBP09-024",
     "name_zh": "響咲莉歐娜",
-    "effect_zh": "",
+    "effect_zh": "【禮物】害羞的微笑【中央位置限定】用自己的#FLOW GLOW將聯動成員的藝能技所需的應援的所有顏色變成無色。",
     "arts_zh": "[白][白]回歸領袖70+\n[中央位置 有限] 如果您的 舞台 有 <虎金妃笑虎>、<水宮樞>、<輪堂千速> 和 <綺綺羅羅薇薇>，則此 藝能技+100。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19565,12 +19565,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-025": {
     "card_id": "hBP09-025",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "[禮物]休閒諾埃爾\n如果你的主推成員有主推舞台技能，那麼這個成員的HP+20。",
     "arts_zh": "[◇]今天是私人的！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19582,12 +19582,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-026": {
     "card_id": "hBP09-026",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]肌肉優雅\n你是第二個玩家且是你的第一回合的話，從你的牌組中將[Debut〈白銀諾艾爾〉和〈牛丼〉]各1張展示並加入你的手牌。然後洗牌。",
     "arts_zh": "【綠色】仁慈之鎚20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19599,12 +19599,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-027": {
     "card_id": "hBP09-027",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "【禮物】領袖出戰！\n如果該成員的生命值沒有減少，則該成員將從1st成員處獲得藝能技傷害-50。",
     "arts_zh": "[綠色][◇]善良又堅強！　40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19616,12 +19616,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-028": {
     "card_id": "hBP09-028",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]諾艾爾的冒險\n從你的牌組中展示1張<牛肉蓋飯>並將其加入手牌。然後洗牌。",
     "arts_zh": "[◇]白銀聖騎士集結！　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19633,7 +19633,7 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-029": {
     "card_id": "hBP09-029",
@@ -19655,7 +19655,7 @@
   "hBP09-030": {
     "card_id": "hBP09-030",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]背負銀色聖騎士的人\n你的棄牌區的每<牛丼>，你的成員的HP恢復10。",
     "arts_zh": "[綠色][◇]可靠肌力100+[黃色+50]\n棄牌區 的〈牛頭〉各一份為 藝能技+10。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19667,12 +19667,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-031": {
     "card_id": "hBP09-031",
     "name_zh": "白銀諾艾爾",
-    "effect_zh": "",
+    "effect_zh": "【禮物】終極牛肉蓋飯\n[每回合1次] 成員的<牛丼>能力使HP恢復+100。",
     "arts_zh": "[綠][綠][綠][◇]牛肉蓋飯是～飲料！　10+[藍+50]\n如果你的主推成員是<白銀諾艾爾>而這個成員的剩餘生命值是200或更多，那麼這個藝能技+200。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19684,12 +19684,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-032": {
     "card_id": "hBP09-032",
     "name_zh": "大神澪",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 黑髮kemomi女孩\n從你的手牌中展示 1 張 [吉祥物或粉絲] 卡並將其返回你的牌組頂：將你的 應援牌組 頂部的 1 張卡發送到你的 #Gamers 的 成員。",
     "arts_zh": "[綠色]伊特明20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19702,12 +19702,12 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-033": {
     "card_id": "hBP09-033",
     "name_zh": "大神澪",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 濕髮Miosha\n你可以將你牌組最上面的牌棄牌區：如果棄牌區牌是支援卡，則將你的應援牌組最上面的牌送到你的成員。",
     "arts_zh": "[綠色][◇]熱水浴 50",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19720,12 +19720,12 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-034": {
     "card_id": "hBP09-034",
     "name_zh": "大神澪",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] Miosha的路徑\n你可以將總共 2 個 棄牌區 的[吉祥物和粉絲]以任意順序回到牌組頂部：為 1 個 成員 恢復 100 點生命值。",
     "arts_zh": "[綠][綠][◇]我們一起去吧！ 110",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19738,12 +19738,12 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-035": {
     "card_id": "hBP09-035",
     "name_zh": "大神澪",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]治癒空間\n你的主推成員是<大神澪>的話，從你的牌組抽3張卡，並將2張手牌依任一順序回到牌組頂。",
     "arts_zh": "[綠色][◇][◇][◇]烹飪是愛180+[藍色+50]\n你可以棄牌區你牌組頂的兩張牌：從你的舞台中選一張成員。對於具有此能力的 支援卡 和 棄牌區，選定的 成員 在本回合中獲得 藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19756,12 +19756,12 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-036": {
     "card_id": "hBP09-036",
     "name_zh": "風真伊呂波",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 百萬一心\n選擇 舞台 中的一個 <AZKi>。從您的 應援牌組 傳送一個與所選 成員 顏色相同的 應援 到所選 成員。然後洗牌 應援牌組。",
     "arts_zh": "[◇] 非常感謝你，助立！　20+\n這個 藝能技+20 對應到您中心的 <AZKi> 的每個 應援。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19772,12 +19772,12 @@
       "#秘密結社holoX"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-037": {
     "card_id": "hBP09-037",
     "name_zh": "輪堂千速",
-    "effect_zh": "",
+    "effect_zh": "[禮物]優秀的司機\n當這支成員讓對手的成員 擊倒時，選出一個擁有自己#FLOW GLOW的後台成員。您可以將所有重疊的成員（包括所選的成員）放回您的手牌。",
     "arts_zh": "[綠][綠][◇]勝利饗宴：80+[黃色+50]\n如果您的主推成員是<輪堂千速>，則除舞台的首秀之外，每個成員的藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19788,12 +19788,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-038": {
     "card_id": "hBP09-038",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]鐵匠\n如果這個成員有工具，從你的牌組抽1張卡。",
     "arts_zh": "[紅色]鍛造感想30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19804,12 +19804,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-039": {
     "card_id": "hBP09-039",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】工作狂！\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中展示 2 個工具並將它們添加到你的手上。然後洗牌。",
     "arts_zh": "[◇] 素材的蒐集就交給我們吧！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19820,12 +19820,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-040": {
     "card_id": "hBP09-040",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 克拉弗工人\n您可以將帶有 #Kaela's Arms 的 棄牌區 中的 1 個工具返回您的手上。",
     "arts_zh": "[紅]無盡的任務40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19836,12 +19836,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-041": {
     "card_id": "hBP09-041",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "【禮物】衣著精美的工匠\n如果此 成員 具有帶有 #Kaela's Arms 的工具，則此 成員 的 藝能技 需要 Red-1。",
     "arts_zh": "【紅色】冷靜與熱情結合30+\n如果您的 Buzz成員 或 2nd成員 有帶有#Kaela's Arms 的工具，則此 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19852,12 +19852,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-042": {
     "card_id": "hBP09-042",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "[禮物]森林鼠尾草\n這個成員讓對手的成員變成擊倒時，將自己的棄牌區中的1張成員放回手牌。",
     "arts_zh": "[紅][紅]隱藏在樹林中的謎團70\n將帶有 #Kaela's Arms 的工具從 棄牌區 附加到此 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19868,12 +19868,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-043": {
     "card_id": "hBP09-043",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 夏日快樂\n如果您的 舞台 有 2 個或更多帶有 #Kaela's Arms 的工具，請將 1 個 應援 從您的 棄牌區 發送到您的 成員。",
     "arts_zh": "[紅]海島度假：60[黃+50]\n將特殊的傷害30給予對手的聯動成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19884,12 +19884,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-044": {
     "card_id": "hBP09-044",
     "name_zh": "卡埃拉·科瓦爾斯基亞",
-    "effect_zh": "",
+    "effect_zh": "【禮物】老師傳承的東西\n如果這個 成員 有一個工具，這個 成員 還可以用#Kaela's Arms附加最多一個工具。",
     "arts_zh": "[紅][紅]鐵匠的真愛100+[綠+50]\n如果這個 成員 有一個帶有 #Kaela's Arms 的工具，那麼這個 藝能技+60。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19900,12 +19900,12 @@
       "#ID3期生"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-045": {
     "card_id": "hBP09-045",
     "name_zh": "赤井心",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 甜的是achama\n擲骰子一次。如果是奇數，就給對方的中央成員一個特殊的傷害30。如果數量是偶數，則從你的牌庫抽 2 張牌。",
     "arts_zh": "[紅][紅][◇]製作美味的甜點！　170[黃+50]\n將 棄牌區 的一張 Debut〈赤井心〉 寄至 舞台。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19917,12 +19917,12 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-046": {
     "card_id": "hBP09-046",
     "name_zh": "百鬼綾目",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 惡魔的遊戲\n可以將自己的應援牌組最上面的卡棄牌區：從牌組將1張出道〈百鬼綾目〉放置到舞台上。然後洗牌。",
     "arts_zh": "【紅】惡魔的盛宴20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19934,12 +19934,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-047": {
     "card_id": "hBP09-047",
     "name_zh": "哈珂斯·貝爾絲",
-    "effect_zh": "",
+    "effect_zh": "[聯動 效果] 有趣的老鼠\n你的中心是<大空昴>的話，從你的牌組抽1張卡。",
     "arts_zh": "[◇]氣球怎麼樣？　20+\n如果你的舞台有<大空昴>，則這個藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19951,12 +19951,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-048": {
     "card_id": "hBP09-048",
     "name_zh": "哈珂斯·貝爾絲",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]混亂的邀請\n你的主推成員是<大空昴>的話，從你的牌組中公開1張[<大空昴>和<哈珂斯·貝爾絲>]並將它們加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]跟我一起玩吧！　30\n擲骰子一次。如果是奇數，就給對方的聯動成員一個特殊的傷害20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19968,12 +19968,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-049": {
     "card_id": "hBP09-049",
     "name_zh": "哈珂斯·貝爾絲",
-    "effect_zh": "",
+    "effect_zh": "【禮物】火熱審訊\n如果你的主推成員是<大空昴>，那麼這成員的藝能技就需要無色-3。",
     "arts_zh": "[◇][◇][◇]閉嘴！　80[綠色+50]\n如果你的主推成員是<大空昴>，則將你的棄牌區[<大空昴>或<哈珂斯·貝爾絲>]中的一張送回你的手牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -19985,12 +19985,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-050": {
     "card_id": "hBP09-050",
     "name_zh": "哈珂斯·貝爾絲",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 大空警察國際課代表\n如果你的主推成員是<大空昴>，選擇對手的後台成員。將所選的成員與對手的聯動成員交換。如果對手沒有聯動成員，則將所選的成員移到聯動位置。",
     "arts_zh": "[◇][◇][◇]大老鼠抓100+[紫色+50]\n藝能技+20 對應於 舞台 的每個 <大空昴>。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20002,7 +20002,7 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-051": {
     "card_id": "hBP09-051",
@@ -20025,7 +20025,7 @@
   "hBP09-052": {
     "card_id": "hBP09-052",
     "name_zh": "常闇永遠",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 分發結束時刻\n如果你是第二個玩家並且這是你的第一回合，則將你的應援牌組頂牌發送到你的<常闇永遠>。",
     "arts_zh": "[◇]這之後我們該怎麼辦？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20038,7 +20038,7 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-053": {
     "card_id": "hBP09-053",
@@ -20061,7 +20061,7 @@
   "hBP09-054": {
     "card_id": "hBP09-054",
     "name_zh": "常闇永遠",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]絢麗紫羅蘭\n將你的應援牌組最上面的牌送到你的<常闇永遠>。",
     "arts_zh": "[◇]激情調色盤30\n如果您的 舞台 有第二個帶有 #song 的 成員，則將特殊的 傷害20 給予一名對手的 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20074,7 +20074,7 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-055": {
     "card_id": "hBP09-055",
@@ -20133,7 +20133,7 @@
   "hBP09-058": {
     "card_id": "hBP09-058",
     "name_zh": "貓又小粥",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】醉粥\n如果你的主推成員是<貓又小粥>，則將你的應援牌組最上面的卡片送到你的<貓又小粥>。",
     "arts_zh": "[藍色] 與貓咪共眠之夜 30\n將特殊的 傷害10 給予一名對手 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20145,12 +20145,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-059": {
     "card_id": "hBP09-059",
     "name_zh": "暮娜·惑星諾瓦",
-    "effect_zh": "",
+    "effect_zh": "【禮物】月亮歌手\n在對手的回合中，當你的<暮娜·惑星諾瓦>變成擊倒時，將你的應援牌組最上面的卡發送給除了這個成員之外擁有你的#ID1評分者的後台成員。你的禮物「月之歌者」每回合只能使用一次。",
     "arts_zh": "[藍色]震撼靈魂的吶喊30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20162,12 +20162,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-060": {
     "card_id": "hBP09-060",
     "name_zh": "暮娜·惑星諾瓦",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 成熟大學生\n看看你牌組頂部的三張牌。從其中展示 1 張 #ID1 年級學生的 成員 並將其加入你的手牌。然後將剩餘的牌依任何順序放回牌堆底部。",
     "arts_zh": "[藍][藍]今天是姐姐模式50\n將特殊的傷害10給予對手的中央成員和聯動成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20179,12 +20179,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-061": {
     "card_id": "hBP09-061",
     "name_zh": "暮娜·惑星諾瓦",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 月亮女神\n如果你的主推成員是<暮娜·惑星諾瓦>，則將你的應援牌組最上面的卡片送到這張成員。",
     "arts_zh": "[藍色] [藍色] [藍色] 月光照亮的路標 80\n將 成員 中的這兩個 應援 替換為具有您自己的 #ID1 代的 後台成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20196,12 +20196,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-062": {
     "card_id": "hBP09-062",
     "name_zh": "暮娜·惑星諾瓦",
-    "effect_zh": "",
+    "effect_zh": "【禮物】照亮黑夜的光\n當此成員使對手的成員 擊倒時，如果你的舞台中有5個或更多具有#ID1世代的成員，則將特殊的傷害50給予對手的一個成員。",
     "arts_zh": "[藍][藍][藍][藍][藍]迷人外觀120+[紅+50]\n如果你的主推成員是<暮娜·惑星諾瓦>，你可以棄牌區這個成員的5個藍色應援：對於每個擁有#ID1代你的舞台的成員，這個藝能技 +20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20213,12 +20213,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-063": {
     "card_id": "hBP09-063",
     "name_zh": "奧羅·克洛尼",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]時間的學生\n從你的牌庫底部抽一張牌。你的Bloom效果「時之學生」1回合只能使用1次。",
     "arts_zh": "[藍色]一起學習吧！ 30\n從你的牌組將1張[Boros或Kronies]附加到你的奧羅·克洛尼上。然後洗牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20229,7 +20229,7 @@
       "#Promise"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-064": {
     "card_id": "hBP09-064",
@@ -20250,7 +20250,7 @@
   "hBP09-065": {
     "card_id": "hBP09-065",
     "name_zh": "綺綺羅羅薇薇",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 閃閃發光的禮物\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中展示 2 張<綺綺羅羅薇薇>並將它們加入你的手牌。然後洗牌。你的對手從他們的牌庫抽一張牌。",
     "arts_zh": "[◇]你幸福Vivi也會幸福！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20261,12 +20261,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-066": {
     "card_id": "hBP09-066",
     "name_zh": "綺綺羅羅薇薇",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 幸運召喚\n這個回合中，這張成員的藝能技+20。對手的手牌有7張以上的場合，這個回合中，你的舞台<綺綺羅羅薇薇>全部獲得藝能技+20。",
     "arts_zh": "[紫色]我們一起去逛街吧！　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20277,12 +20277,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-067": {
     "card_id": "hBP09-067",
     "name_zh": "綺綺羅羅薇薇",
-    "effect_zh": "",
+    "effect_zh": "[Bloom 效果] Amaama Vivi\n你的主推成員是<綺綺羅羅薇薇>的話，從你的牌堆抽2張卡，對手從牌堆抽1張卡。你的Bloom效果「海瑪薇薇」1回合只能使用1次。",
     "arts_zh": "[紫色][◇]快點過來~50",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20293,7 +20293,7 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-068": {
     "card_id": "hBP09-068",
@@ -20314,7 +20314,7 @@
   "hBP09-069": {
     "card_id": "hBP09-069",
     "name_zh": "綺綺羅羅薇薇",
-    "effect_zh": "",
+    "effect_zh": "[禮物]第12名選手\n對手的手牌有7張以上的話，這張成員獲得藝能技傷害-50。",
     "arts_zh": "[紫色][◇]薇薇是防守迷！　100[綠色+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20325,12 +20325,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-070": {
     "card_id": "hBP09-070",
     "name_zh": "綺綺羅羅薇薇",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 溝通能力強\n[中央位置限制]如果對手手牌有7張或更多，則此成員的藝能技需要-2無色。",
     "arts_zh": "[紫色][◇][◇]Viveacious Vision 120+[黃色+50]\n對手的手牌有7張以上的話，這張藝能技+70。對手的手牌有10張以上的場合，改為這張藝能技+100。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20341,12 +20341,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-071": {
     "card_id": "hBP09-071",
     "name_zh": "AZKi",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 一個女孩的成長之旅\n選擇 舞台 中的一個 <風真伊呂波>。在這個回合中，對於你擁有的每一個Holo Power，選擇的成員獲得藝能技+10。",
     "arts_zh": "[◇] 閃耀的邂逅40\n你的舞台有<風真伊呂波>的話，從你的牌組抽1張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20358,12 +20358,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-072": {
     "card_id": "hBP09-072",
     "name_zh": "克蕾西·奧莉",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 舞蹈恐怖\n如果這回合你的成員從棄牌區綻放，則從你的牌組抽2張卡。你的Bloom效果「死亡之舞」1回合只能使用1次。",
     "arts_zh": "【紫色】藍花暴風雪的祝福30+\n如果你的成員本回合從棄牌區綻放，則這個藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20375,12 +20375,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-073": {
     "card_id": "hBP09-073",
     "name_zh": "納瑞莎·雷文克羅夫特",
-    "effect_zh": "",
+    "effect_zh": "[禮物]把願望寫成一首歌\n[中央位置 有限] 如果您有 2 個或更多 Holo Power，您的所有 <納瑞莎·雷文克羅夫特> 將收到 藝能技傷害-30。",
     "arts_zh": "[◇] 魔法檢驗20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20393,12 +20393,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-074": {
     "card_id": "hBP09-074",
     "name_zh": "納瑞莎·雷文克羅夫特",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 魔人的秘密\n您可以將棄牌區的1張帶有#Advent的[Debut成員或1st成員]放回手牌。",
     "arts_zh": "[◇][◇]神秘保護 50+\n如果這個藝能技的目標是第1個或更高的成員，則這個藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20411,12 +20411,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-075": {
     "card_id": "hBP09-075",
     "name_zh": "納瑞莎·雷文克羅夫特",
-    "effect_zh": "",
+    "effect_zh": "[禮物]魔人的關閉模式\n[中央位置限定]當你使用你的主推技能時，在這個回合中，你的聯動的<納瑞莎·雷文克羅夫特>的藝能技所需的紫色-1。",
     "arts_zh": "【紫色】和平之歌40\n你的主推成員是<納瑞莎·雷文克羅夫特>的話，從你的牌組抽1張卡，將1張手牌變成Holo Power。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20429,12 +20429,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-076": {
     "card_id": "hBP09-076",
     "name_zh": "納瑞莎·雷文克羅夫特",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]魔人的臥室\n你可以 棄牌區 1 到 3 個你的 Holo Power：對於你 棄牌區 的每個 Holo Power，所有帶有你的 舞台 的 #song 的 成員 在本回合中獲得 藝能技 +30。",
     "arts_zh": "【紫】【紫】【◇】妖音140【綠色+50】使用這張藝能技將對手的成員變成擊倒時，將自己的棄牌區中的1張<納瑞莎·雷文克羅夫特>回到手牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20447,12 +20447,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-077": {
     "card_id": "hBP09-077",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "[聯動 效果] 休閒拉米紙牌\n擲骰子一次。如果是6，則該成員本回合的藝能技+20。如果是1，則該成員靜止不動。",
     "arts_zh": "[黃色]等等？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20465,12 +20465,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-078": {
     "card_id": "hBP09-078",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 眼睛發熱\n如果你是第二個玩家並且這是你的第一回合，則從你的牌庫中抽 3 張牌，並從你的手牌中抽 1 張 棄牌區 卡。如果 棄牌區 卡沒有 #Rummy's 酒精，則 棄牌區 從你的手牌中取出另一張卡。",
     "arts_zh": "[◇]飲酒請函10",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20483,12 +20483,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-079": {
     "card_id": "hBP09-079",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 掌管Neporabonora\n看看你牌組頂部的五張牌。從其中展示 1 張帶有 #Rummy 酒精的 支援卡 並將其添加到您的手上。然後將剩餘的牌依任何順序放回牌堆底部。",
     "arts_zh": "[◇]女兒的眼色30\n如果你的 支援卡 上有一張 成員，則從你的牌組抽 1 張。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20501,12 +20501,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-080": {
     "card_id": "hBP09-080",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 燒餅Unilia\n將您的 棄牌區 中的 1 應援 傳送給擁有您的 #alcohol 的 成員。",
     "arts_zh": "[◇] 你不是只能愛拉米嗎？　20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20519,12 +20519,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-081": {
     "card_id": "hBP09-081",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "【禮物】BIG3社交聚會側L\n如果你的棄牌區有1個或更少的支援卡與#Rummy's酒精，這個成員的藝能技需要無色+1。",
     "arts_zh": "[黃][黃]哈！太好了！　60\n您可以 棄牌區 這個 成員 中的兩個 應援：將一個特殊的 傷害40 給除了對手的 Debut 之外的一個 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20537,12 +20537,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-082": {
     "card_id": "hBP09-082",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】訓練完成\n如果你的棄牌區有一張帶有#Rummy酒精的支援卡，請將你的應援牌組的頂牌送到你的<雪花菈米>。",
     "arts_zh": "[黃][◇][◇]此後一杯幸福130[藍+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20555,12 +20555,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-083": {
     "card_id": "hBP09-083",
     "name_zh": "雪花菈米",
-    "effect_zh": "",
+    "effect_zh": "【禮物】臉是肝\n如果你的棄牌區有4個或更少的支援卡與#Rami的酒精，這個成員的藝能技需要無色+2。",
     "arts_zh": "[黃色]清酒，清酒，小吃，清酒，清酒，清酒！　160±[白+50]\n擲骰子一次。如果是6，則為藝能技+100。如果為1，則為藝能技-100。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20573,12 +20573,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-084": {
     "card_id": "hBP09-084",
     "name_zh": "夏色祭",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】驚喜禮物\n可將手牌中的1張有限支援卡變成棄牌區：將牌組中的1張或2張Debut〈夏色祭〉放入舞台。然後洗牌。",
     "arts_zh": "[◇] 絲帶讓我快樂20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20590,12 +20590,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-085": {
     "card_id": "hBP09-085",
     "name_zh": "夏色祭",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 上課時偷偷...\n如果你的主推成員是<夏色祭>，你可以將你的棄牌區中的1張有限的支援卡返回牌堆底部：選擇你的舞台中的1張<夏色祭>。在這個回合中，所選的成員的藝能技+30。",
     "arts_zh": "[黃色][◇]看我畫得多可愛~ 50",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20607,12 +20607,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-086": {
     "card_id": "hBP09-086",
     "name_zh": "夏色祭",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 節慶騷動\n如果你的主推成員是<夏色祭>，看看你牌組頂的5張卡。從其中公開1張限定支援卡並將其加入手牌。然後將剩餘的牌依任何順序放回牌堆底部。",
     "arts_zh": "[黃色] Wasshoi 與鼓！　40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20624,12 +20624,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-087": {
     "card_id": "hBP09-087",
     "name_zh": "夏色祭",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】負責整潔整潔\n你的主推成員為黃色<夏色祭>且你的舞台的成員全部為<夏色祭>的話，你可以將你的Holo Power最上面的卡棄牌區：這個回合中，你可以使用的有限支援卡數量變為2。",
     "arts_zh": "【黃色】夏色祭 乾淨整潔！ ？　60+【白+50】如果您的 棄牌區 中有 5 個或更多 LIMITED 支援卡，則這是 藝能技+60。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20641,12 +20641,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-088": {
     "card_id": "hBP09-088",
     "name_zh": "桃鈴音音",
-    "effect_zh": "",
+    "effect_zh": "【禮物】再跟你一起睡\n如果你的主推成員是<桃鈴音音>，那麼這個成員一次就不會收到超過200個藝能技傷害。",
     "arts_zh": "[黃色][黃色]我們爬進蒲團吧100[藍色+50]\n將您的 棄牌區 的 應援 的副本發送給 成員1~2 名擁有您的 #5 等級的人。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20659,12 +20659,12 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-089": {
     "card_id": "hBP09-089",
     "name_zh": "阿芸達·栗絲",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】這份熱情就是我們！\n如果您的 舞台 有 [綠色、藍色和黃色] 應援，請選擇具有您的 #ID1 代的 成員。在這個回合中，選擇的成員獲得藝能技+30。",
     "arts_zh": "[黃色][◇]在世界各地引起共鳴的美麗聲音50\n如果你的主推成員的顏色是綠色、藍色或黃色，則將你的應援牌組的頂牌送給擁有你的#ID1同學的成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -20677,7 +20677,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-090": {
     "card_id": "hBP09-090",
@@ -20686,11 +20686,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你棄牌區你自己的Holo Power，否則這張卡不能使用。\n從你的牌組中公開1張與你的主推成員同名且具有聯動效果的成員，將其加入手牌。然後洗牌。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-091": {
     "card_id": "hBP09-091",
@@ -20699,11 +20699,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<AZKi>或<風真伊呂波>，而且你的成員在對手的上一回合不是擊倒，否則這張卡不能使用。\n從你的牌組將一張第一張卡[<AZKi>和<風真伊呂波>]送至舞台。然後洗牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-092": {
     "card_id": "hBP09-092",
@@ -20712,11 +20712,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<綺綺羅羅薇薇>，否則這張卡不能使用。\n每位玩家從自己的牌庫中抽兩張牌。之後，對手的手牌有7張以上的話，這個回合中，你的舞台<綺綺羅羅薇薇>全部獲得藝能技+30。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-093": {
     "card_id": "hBP09-093",
@@ -20725,11 +20725,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "選擇您的舞台中的1或2個應援，將其指派給您的成員並替換。之後，如果有 4 個或更多 成員 附有您的 應援，請將您的 棄牌區 中的 1 個 應援 發送到您的 成員。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-094": {
     "card_id": "hBP09-094",
@@ -20738,11 +20738,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<大空昴>而你的成員在對手的上一回合不是擊倒，否則這張卡不能使用。\n選擇一名對手 後台成員。讓選定的成員休息。該 成員 將不會在對手的下一個重置步驟中變成活動狀態。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-095": {
     "card_id": "hBP09-095",
@@ -20751,13 +20751,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<雪花菈米>，否則這張卡不能使用。\n選擇對手的 中央成員 或 聯動成員。將特殊的 傷害10 給予選定的 成員。如果你的棄牌區有兩張或更多的<為你乾杯>卡，則給選中的成員一張特殊的傷害40。\n你的「為你乾杯」每回合只能使用一次。",
     "extra_zh": "",
     "tags_zh": [
       "#ラミィのお酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-096": {
     "card_id": "hBP09-096",
@@ -20766,11 +20766,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "選擇一位對您的 舞台 有 #ReGLOSS 的 成員 人。在本回合中，所選成員的接力需要無色-1。之後，將棄牌區中的一張應援送到包包中的<轟一>。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-097": {
     "card_id": "hBP09-097",
@@ -20779,11 +20779,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "從你的牌庫中抽 2 張牌。之後，將你的舞台中的1個應援放回應援牌組下面，並將你的應援牌組中的1個應援發送到你的成員。然後洗牌 應援牌組。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-098": {
     "card_id": "hBP09-098",
@@ -20792,11 +20792,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "從你的牌庫中抽 4 張牌。之後，如果你的棄牌區的支援卡有限，則將4張手牌按任意順序返回牌組底。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-099": {
     "card_id": "hBP09-099",
@@ -20805,11 +20805,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "這張卡只有在自己的主推成員為<大空昴>且自己的舞台中的應援的數量少於對手的情況下才能使用。\n將您的 棄牌區 中的 2 個 應援 發送給您的 成員 中的 1 個人。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-100": {
     "card_id": "hBP09-100",
@@ -20818,13 +20818,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "選擇您的 舞台 中的一個 <白銀諾艾爾>。在這個回合中，選擇的成員獲得藝能技+10。此外，如果選擇的成員是Buzz成員或2nd成員，則恢復該成員 50 HP。",
     "extra_zh": "",
     "tags_zh": [
       "#食べ物"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-101": {
     "card_id": "hBP09-101",
@@ -20833,11 +20833,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<常闇永遠>，否則這張卡不能使用。\n將特殊的傷害20給予對手的中央成員。之後，在這個回合中，你的<常闇永遠>的第三張藝能技也可以選擇對手的出道以外的後台成員。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-102": {
     "card_id": "hBP09-102",
@@ -20846,11 +20846,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<轟一>，否則這張卡不能使用。\n將你牌組頂的兩張牌改為 Holo Power。然後看看你的Holo Power。將其中一兩個加到你的手上。然後洗牌 Holo Power。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-103": {
     "card_id": "hBP09-103",
@@ -20859,11 +20859,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<白銀諾艾爾>，否則這張卡不能使用。\n將你的 棄牌區 [<白銀諾艾爾> 和 <牛肉碗>] 各一張回到你的手牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-104": {
     "card_id": "hBP09-104",
@@ -20872,11 +20872,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "本回合中，舞台剩餘生命值最高的所有成員，藝能技+30。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-105": {
     "card_id": "hBP09-105",
@@ -20885,11 +20885,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<大空昴>、<白銀諾艾爾>或<雪花菈米>，否則這張卡不能使用。\n從你的牌庫中抽 2 張牌。然後，看看你牌組頂部的三張牌。從其中公開1張與自己的主推成員同名的成員，加入手牌。然後將剩餘的牌依任何順序放回牌堆底部。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-106": {
     "card_id": "hBP09-106",
@@ -20898,13 +20898,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "[嗡嗡聲或第二]使用此工具的<卡埃拉·科瓦爾斯基亞>HP+40。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#カエラ'sアームズ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-107": {
     "card_id": "hBP09-107",
@@ -20913,13 +20913,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "[嗡嗡聲或第二] <卡埃拉·科瓦爾斯基亞> 藝能技+40 使用此工具。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#カエラ'sアームズ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-108": {
     "card_id": "hBP09-108",
@@ -20928,11 +20928,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "<常闇永遠> 的 藝能技+20 隨附此工具。\n◆附屬第2個〈常闇永遠〉時追加能力\n所有連接到此 成員 的藍色 應援 也被視為紫色 應援。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-109": {
     "card_id": "hBP09-109",
@@ -20941,11 +20941,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "<綺綺羅羅薇薇> 的 藝能技+20 隨附此工具。\n◆安裝1級以上<綺綺羅羅薇薇>時追加能力\n[中央位置限定]當你的表演步驟結束時，你可以使用手中的成員用本回合綻放的#FLOW GLOW再綻放一張成員。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-110": {
     "card_id": "hBP09-110",
@@ -20954,13 +20954,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "◆附屬於<雪花菈米>時的追加能力\n當你的表演步驟結束時，如果這個成員在這個回合中使用了藝能技，則將棄牌區 1張<雪夜月>附加到這個成員上，並從你的卡組中抽1張卡。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#ラミィのお酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP09-111": {
     "card_id": "hBP09-111",
@@ -20969,11 +20969,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "在對手回合中，當有此風扇的 成員 變成 擊倒 時，將 成員 中的 1 個 應援 替換為你另一台 成員 上的此風扇。\n這把扇子只能貼在自己的<卡埃拉·科瓦爾斯基亞>上，每個人可以貼任意數量的扇子。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY01-015": {
     "card_id": "hY01-015",
@@ -21058,39 +21058,39 @@
     "name_zh": "時乃空",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 沙灘上的維納斯 你的回合結束時，你的中央成員和聯動成員是<時乃空>的場合，將你牌組頂的1張卡變更為Holo Power。另外，你的舞台有第2張成員的話，從你的牌組抽1張卡。\n[Holo Power:-4] 浪漫突然選擇了[每回合1次]自己的舞台<時乃空>之一。使用牌組中的<時乃空>使選定的成員綻放。然後洗牌。在本回合中，所選成員的藝能技需要無色-1。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-002": {
     "card_id": "hEB01-002",
     "name_zh": "寶鐘瑪琳",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 惡魔重播 當你的表演步驟開始時，如果你有聯動成員，你可以使用手中的藍色成員來綻放本回合綻放的中心<寶鐘瑪琳>。\n[Holo Power:-2]呃~是不是太刺激了？將一張特殊的 傷害50 送給除 Debut [每回合1次] 對手之外的一名 後台成員。之後，如果有 3 個或更多 成員 與您的 中央成員 重疊，則將特殊的 傷害50 給予對手出道以外的 1 個 後台成員。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-003": {
     "card_id": "hEB01-003",
     "name_zh": "博衣小夜璃",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 助手君限定「巨色觀察」 你的 舞台 每有一張<小賴助手君>，你的 主推技能 和黃色<博衣小夜璃>的能力從牌堆頂公開的卡張數+1。\n[Holo Power:-2]分析完成！兩人專屬水域 [每回合1次] 從你的牌組頂部展示與 舞台 的 應援 相同數量的牌。其中成員有3張以上的話，本回合中你的舞台全部<博衣小夜璃>為藝能技+30。然後，將除已公開的出道以外的全部成員加入手牌，將剩餘的卡片加入手牌棄牌區。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-004": {
     "card_id": "hEB01-004",
@@ -21113,7 +21113,7 @@
   "hEB01-005": {
     "card_id": "hEB01-005",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 是啊是啊，下次不去海邊嗎？\n如果你是第二個玩家，而這是你的第一回合，則從你的牌組中打出 1 到 3 張 Debut〈時乃空〉 牌以及額外的牌到 舞台。然後洗牌。如果你打出了 3 張卡，則將 1 張手牌放回你的牌組底部。",
     "arts_zh": "[◇]好吧！我很高興你邀請我！　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21126,12 +21126,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-006": {
     "card_id": "hEB01-006",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "[禮物]我穿著浴衣...你覺得怎麼樣？\n對手回合中，這張成員進行擊倒時，可以將這張成員上附加的1張支援卡卡回手牌。",
     "arts_zh": "[紅][◇]不要分開好嗎？　50+\n如果這個藝能技的目標是第1個或更高的成員，則這個藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21144,12 +21144,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-007": {
     "card_id": "hEB01-007",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 只屬於我們兩個人的特別旅行！\n從你的牌組中抽 1 張卡，並將 1 張手牌放回你的牌組底部。",
     "arts_zh": "[◇] 別把目光移開，好嗎？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21162,12 +21162,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-008": {
     "card_id": "hEB01-008",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】你想嘗試我引以為傲的創作嗎？\n從你的牌組中展示1張<STAR STAR☆T>並將其加入手牌。然後洗牌。",
     "arts_zh": "[紅][紅]都怪夏天太熱70",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21180,12 +21180,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-009": {
     "card_id": "hEB01-009",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "[聯動 效果] 這首歌是給你的。\n從你的牌組中展示1張第2<時乃空>並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[紅][◇]你意識到你比任何人都特別嗎？　50[紫+50]\n將你的 棄牌區 中的 1 至 3 張 成員 返回牌庫並洗牌。然後，從你的牌庫抽一張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21198,12 +21198,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-010": {
     "card_id": "hEB01-010",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】今天，連平常的路都變得特別了。\n[中央位置 限定] 骰子只能擲一次。如果數字是奇數，則選擇一名對手 後台成員。將對手的 中央成員 與選定的 成員 交換。",
     "arts_zh": "[紅][◇][◇]回首往事，始終是你。　100[綠色+50]\n您可以將一個活動的第二個<時乃空>放在您的背部休息：此成員使用藝能技後，再次使用相同的藝能技。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21216,7 +21216,7 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-011": {
     "card_id": "hEB01-011",
@@ -21240,7 +21240,7 @@
   "hEB01-012": {
     "card_id": "hEB01-012",
     "name_zh": "寶鐘瑪琳",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】你想跟船長一起出海嗎？\n如果你是第二個玩家且這是你的第一回合，則從你的牌組中展示1張具有Bloom效果的<寶鐘瑪琳>並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[◇] 船長泳裝秀♡30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21254,12 +21254,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-013": {
     "card_id": "hEB01-013",
     "name_zh": "寶鐘瑪琳",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】你是故意給我看空當嗎？\n您可以 棄牌區 與此 成員 重疊的 1 個 成員：將您的 應援牌組 的頂部 1 傳送到您的 成員。",
     "arts_zh": "[◇][◇]我們穿過人群…我們會孤獨嗎？　50",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21273,12 +21273,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-014": {
     "card_id": "hEB01-014",
     "name_zh": "寶鐘瑪琳",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】是陽光刺眼嗎？或者……海軍陸戰隊？\n將特殊的 傷害10 給予一名對手 後台成員。",
     "arts_zh": "[藍色]別害羞，一切都交給海軍陸戰隊，好嗎？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21292,7 +21292,7 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-015": {
     "card_id": "hEB01-015",
@@ -21335,7 +21335,7 @@
   "hEB01-017": {
     "card_id": "hEB01-017",
     "name_zh": "寶鐘瑪琳",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】我也給你咬一口吧♡\n將您的 棄牌區 中的 1 個 應援 傳送到此 成員。",
     "arts_zh": "[藍][藍][◇][◇] 嘿，你能把嘴裡的巧克力拿走嗎…？ ♡【100+[紅+50]\n如果你的主推成員是<寶鐘瑪琳>，你可以棄牌區與此成員重疊的所有成員：如果你的棄牌區大於1，則此藝能技 + 100。如果你的棄牌區大於5，將特殊的傷害100給予對手出道之外的一個後台成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21349,12 +21349,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-018": {
     "card_id": "hEB01-018",
     "name_zh": "博衣小夜璃",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 你能帶紅葉去參加夏日祭嗎？\n對手回合中，這張成員進行擊倒時，可以將這張成員上的1張帶有#Koyolabo的支援卡卡放回手牌。",
     "arts_zh": "[◇]我的心在狂跳♡20+\n如果這個成員有一張帶有#koyolab的支援卡卡，那麼這個藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21367,12 +21367,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-019": {
     "card_id": "hEB01-019",
     "name_zh": "博衣小夜璃",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 怎麼，第二天休息想去海邊嗎？\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中展示一張[Debut成員和#支援卡與Koyo Lab的卡]並將它們添加到你的手牌中。然後洗牌。",
     "arts_zh": "[◇]期待紅葉的泳裝♡10",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21385,7 +21385,7 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-020": {
     "card_id": "hEB01-020",
@@ -21408,7 +21408,7 @@
   "hEB01-021": {
     "card_id": "hEB01-021",
     "name_zh": "博衣小夜璃",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】小陽獨自度過了助理君的夏天♡\n你的舞台每有一個〈小賴的助手〉，你的成員就會恢復20點HP。",
     "arts_zh": "[◇]我抓住了！哇！　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21421,12 +21421,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-022": {
     "card_id": "hEB01-022",
     "name_zh": "博衣小夜璃",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】Koyo來打掃了！\n你可以將棄牌區的1或2張〈小賴助手〉回你的手牌。",
     "arts_zh": "[黃色]助理君，這是什麼？　30+\n如果你的舞台有2nd成員，這藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21439,12 +21439,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-023": {
     "card_id": "hEB01-023",
     "name_zh": "博衣小夜璃",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】助手君在等你，紅葉穿泳裝了！\n你可以將你的棄牌區中的1到4張<博衣小夜璃>以任意順序回到你的牌組底部。如果您退回 4 張卡，您可以將一張帶有 棄牌區 的 #koyolab 的 支援卡 卡附加到您的 <博衣小夜璃> 上。",
     "arts_zh": "[◇][◇]除了紅葉我什麼也看不見！ ♡　50[白+50]\n抽卡組直至手牌張數達到舞台中<小賴的助手>的數量為止。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21457,12 +21457,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-024": {
     "card_id": "hEB01-024",
     "name_zh": "博衣小夜璃",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 讓我們沉浸其中吧！\n本成員上每附有<小賴的助手君>，該成員的HP+10，該成員的藝能技所需的無色-1。",
     "arts_zh": "[黃色][◇][◇]對每個人來說都是秘密的特殊時刻...♡ 120+[白色+50]\n從你的牌庫頂展示與你的 舞台 中的 應援 相同數量的卡牌。每亮出一張成員，這張藝能技+20和一張成員的HP恢復20。然後亮出的牌返回牌庫並洗牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21475,7 +21475,7 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-025": {
     "card_id": "hEB01-025",
@@ -21484,11 +21484,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "如果你的 生命值 為 2 或更多，則從你的牌組中將 1 張帶有 #Summer 的 Debut成員 打到 舞台。然後洗牌。如果你的生命值為1，則從你的牌組中展示1張帶有#Summer的成員並將其加入你的手牌。然後洗牌。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-026": {
     "card_id": "hEB01-026",
@@ -21497,11 +21497,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<寶鐘瑪琳>，否則這張卡不能使用。\n從你的牌庫中抽 2 張牌。之後，你可以從手牌展示1張<寶鐘瑪琳>卡，並將其送回卡組最下面。如果你將其退回，則從你的牌庫抽 2 張牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-027": {
     "card_id": "hEB01-027",
@@ -21510,11 +21510,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "在本回合中，對於所有擁有自己的 舞台 的 #summer 的 成員，藝能技+30。之後，將 1 台 應援 從您的 棄牌區 傳送到您的 成員。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-028": {
     "card_id": "hEB01-028",
@@ -21523,11 +21523,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "選擇 舞台 的第二個 成員。這個回合中，選擇的成員獲得藝能技+30，當該成員與藝能技傷害組成擊倒時，從你的牌組抽2張卡。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-029": {
     "card_id": "hEB01-029",
@@ -21536,11 +21536,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非您的 中央成員 和 聯動成員 是帶有 #summer 的 成員，否則無法使用此卡。\n將特殊的傷害30給予對手的中央成員或聯動成員。\n你的<飛濺射擊>每回合只能使用一次。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-030": {
     "card_id": "hEB01-030",
@@ -21549,11 +21549,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "從你的牌庫中抽 2 張牌。之後，如果你的 舞台 有 3 張或更多帶有 #Summer 的 成員，則查看你牌組頂部的 2 張牌。將其中一張加到你的手上。然後棄牌區剩下的牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-031": {
     "card_id": "hEB01-031",
@@ -21562,11 +21562,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "將您的 棄牌區 中的 1 個 應援 發送給擁有您的 #summer 的 成員。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-032": {
     "card_id": "hEB01-032",
@@ -21575,11 +21575,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "如果你的主推成員是<時乃空>，這張卡即使在你的第一回合也可以使用。\n從你的牌組中抽 3 張卡，並將 1 張手牌放回你的牌組底部。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-033": {
     "card_id": "hEB01-033",
@@ -21588,11 +21588,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "藝能技+10 成員 與 #summer 使用此工具。\n當帶有該工具的成員使用藝能技時，可以將該工具替換為具有自己的#summer的[中央成員或聯動成員]。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hEB01-034": {
     "card_id": "hEB01-034",
@@ -21601,13 +21601,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "藝能技+10的成員用這個工具。\n◆附屬第2〈博衣小夜璃〉時的追加能力\n[僅限中央位置/聯動位置]當你的表演步驟完成時，成員會附帶「一切爆炸！」〉一張卡可以是棄牌區：將特殊的傷害30給予對手的中央成員。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#こよラボ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY01-014": {
     "card_id": "hY01-014",
@@ -21692,96 +21692,96 @@
     "name_zh": "IRyS",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "[Holo Power:-2] 尼非利人的祝福 [每回合1次] 從你的 舞台 中選擇一個 成員。本回合中，所選的成員的藝能技+20。如果選取的成員有紫色應援，則用該成員的藝能技+50代替。",
     "oshi_sp_skill_zh": "[Holo Power:-2]希望與絕望[每場遊戲1次] 你的所有<IRyS>中每有一個應援，就從你的牌庫抽一張卡。之後，你的所有<IRyS>中每有一張紫色應援，將你的卡組最上面的卡改為Holo Power。",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-002": {
     "card_id": "hBP08-002",
     "name_zh": "塞西莉亞·伊默格林",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 古代正義自動機 在重置步驟中，您的所有 <塞西莉亞·伊默格林> 都不會啟動。\n[Holo Power:-2]旋轉即可獲勝！ [每回合1次] 將 應援牌組 的頂兩張牌分配並發送給缺席者 <塞西莉亞·伊默格林>。之後，啟動所有成員發送的應援具有此能力。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-003": {
     "card_id": "hBP08-003",
     "name_zh": "FUWAMOCO",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 你準備好了！所有附加到 [<軟軟·阿比斯加德> 和 <茸茸·阿比斯加德>] 的紅色 應援 也被視為藍色 應援。\n[Holo Power:-2] Mococo會守護大家的笑容！ [每回合1次] 如果你的 舞台 有一張紅色的 應援，則將 1 張帶有 #Advent 的 成員 從你的 棄牌區 放回你的手上。如果您有藍色 應援，請將 棄牌區 中的一台 應援 寄給擁有您#Advent 的 成員。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T14:26:29+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-004": {
     "card_id": "hBP08-004",
     "name_zh": "水宮樞",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "[Holo Power:-1] 我希望我能只看Suu。選擇[每回合1次]的對手中央成員。直到下一個對手回合結束時，所選成員的接力所需的無色+3。",
     "oshi_sp_skill_zh": "[Holo Power：-2] 繼續！給一名 [每場遊戲1次] 對手 後台成員 一張特殊的 傷害，其價值與對手 中央成員 收到的 傷害 相同。",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-005": {
     "card_id": "hBP08-005",
     "name_zh": "鷹嶺琉依",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 已经周五了 睿姐 当你的回合结束时，如果你的 中央成員 是 <鷹嶺琉依> 并且你有 聯動成員，则抽你的牌组，直到你的手牌有 4 张为止。\n[Holo Power:-2] Hoisa Hoisa [每回合1次] 棄牌區 你手上的兩張牌。如果你用這個能力得到2個棄牌區，則將特殊的傷害50給予對手除Debut以外的[中央成員和聯動成員]。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-006": {
     "card_id": "hBP08-006",
     "name_zh": "一伊那爾栖",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能世界统治如果對手的舞台的所有成員的颜色与對手的主推成員的颜色不同，则您所有的<一伊那爾栖>的藝能技都可以使用，而不需要應援。\n[Holo Power:-X] 伊娜尼斯的颜色 [每回合1次] 对于具有此能力的每一个 Holo Power，你的 棄牌區，选择對手的 舞台 中的一个 成員。在本回合中，所選的 成員 被視為具有所有顏色的 成員。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-007": {
     "card_id": "hBP08-007",
     "name_zh": "音乃瀨奏",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "[Holo Power:-2] 演奏旋律[每回合1次] 当你的回合结束时，如果你的<音乃瀨奏>是中央位置并且本回合使用了藝能技，你可以使用它：将你的中央成員与你的#ReGLOSS 後台成員交换。",
     "oshi_sp_skill_zh": "[Holo Power：-1]謝謝！ [每場遊戲1次] 將你的應援牌組的頂三張牌送到你的中央成員的<音乃瀨奏>。當這個回合結束時，棄牌區是你的舞台的3個應援。",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-008": {
     "card_id": "hBP08-008",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "【聯動特效】春天的約定\n如果您是第二個玩家並且這是您的第一回合，請選擇 成員 並帶有您的 舞台 的 #Promise。在這個回合中，選擇的成員獲得藝能技+30。另外，你的舞台有紫色應援的場合，從你的牌組抽1張牌。",
     "arts_zh": "[◇]春暖花開30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21793,12 +21793,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-009": {
     "card_id": "hBP08-009",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "【聯動效應】也許有一天我們能夠互相理解\n查看您的 Holo Power。公開其中一張支援卡卡並將其加入你的手牌。然後洗牌 Holo Power。將其加入手牌的話，將牌組頂的1張卡變更為Holo Power。",
     "arts_zh": "[◇]我正在尋找更深入的20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21810,12 +21810,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-010": {
     "card_id": "hBP08-010",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 跟我賽跑！ ！\n從你的牌組中展示1張[<Bloom & Gloom>或<GuyRyS>]並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]我是閃電般的速度：40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21827,12 +21827,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-011": {
     "card_id": "hBP08-011",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 粉紅色款\n此 成員 附有白色 應援 的場合，從自己的牌組抽 1 張。",
     "arts_zh": "[◇]熱門結局：30\n此 成員 附有紫色 應援 的場合，從牌組抽 1 張卡片。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21844,12 +21844,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-012": {
     "card_id": "hBP08-012",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]希望照亮的車轍\n您可以將您的 舞台 中的 1 個 應援 返回到下面的 應援牌組：將您的 應援牌組 的頂部 1 個發送到您的 <IRyS>。",
     "arts_zh": "【白】【◇】一側天使，一邊惡魔50\n如果此成員附有紫色應援，則將特殊的傷害20給予對手的中央成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21861,12 +21861,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-013": {
     "card_id": "hBP08-013",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "[禮物]勝利下午茶時間\n這張成員讓對手的成員變成擊倒時，將你牌組最上面的卡片變更為Holo Power。",
     "arts_zh": "[白][◇]萌，你興奮了嗎？ 70+[紫+50]\n如果這成員有紫色的應援，這藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21878,12 +21878,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-014": {
     "card_id": "hBP08-014",
     "name_zh": "IRyS",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 絕望中留下的光\n將特殊的傷害30給予對手的中央成員。此外，若此成員有紫色應援，則將特殊的傷害30給予對手的聯動成員。",
     "arts_zh": "[白][◇][◇]棱彩讚歌130+[紅+50]\n在這個回合中，此成員每有一個紫色應援，你的舞台中的所有成員就獲得藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21895,12 +21895,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-015": {
     "card_id": "hBP08-015",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "【禮物】你能打敗我嗎？\n此成員從對手的成員接收藝能技傷害-10。",
     "arts_zh": "[◇]九鏢20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21912,7 +21912,7 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-016": {
     "card_id": "hBP08-016",
@@ -21934,7 +21934,7 @@
   "hBP08-017": {
     "card_id": "hBP08-017",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]“Va！”\n從你的牌組中展示1張〈動物肝臟〉並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[白][◇]大家一起前進40+\n如果您的 舞台 有第二代 成員（#0 代），則為 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21946,12 +21946,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-018": {
     "card_id": "hBP08-018",
     "name_zh": "時乃空",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】我想成為偶像\n[僅限中央位置/聯動位置]從你的牌組抽2張牌。",
     "arts_zh": "[白][◇][◇][◇]如果你玩得開心我會很高興！　150[紅+50]\n如果您的 主推成員 是 <時乃空>，請選擇您的 舞台 中的另一個 <時乃空>。這個回合中，選擇的成員的藝能技也可以選擇對手的第2個後台成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21963,12 +21963,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-019": {
     "card_id": "hBP08-019",
     "name_zh": "拉歐拉·潘特拉",
-    "effect_zh": "",
+    "effect_zh": "[禮物] Bon Appétito - 有趣的餐 -\n■如果該成員沒有<Chattino>，則該成員的藝能技需要White-1。\n■若成員安裝有<Chattino>，則該成員的HP+30。",
     "arts_zh": "[白]讓我們一起分享這份幸福10\n這張成員沒有附加〈Chattino〉的場合，從你的牌組將1張〈Chattino〉附加到這張成員上。然後洗牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21981,12 +21981,12 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-020": {
     "card_id": "hBP08-020",
     "name_zh": "響咲莉歐娜",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 性感舞女王\n你可以棄牌區你牌堆頂的1張或2張牌：每張棄牌區牌，從牌堆中抽一張牌。",
     "arts_zh": "[白][◇]挑戰的凝視110+[紅+50]\n這個回合中，你的牌組中有3張以上的卡的話，這張卡為藝能技+40。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -21997,12 +21997,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-021": {
     "card_id": "hBP08-021",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]自動機，推出！\n如果你是第二個玩家且這是你的第一回合，則從你的牌組中展示 2 張<大友>並將它們加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]讓節日響起30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22014,12 +22014,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-022": {
     "card_id": "hBP08-022",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "[贈品]擒縱機構\n當這個成員變成接力並且移動到後台位置時，讓這個成員休息。",
     "arts_zh": "[◇] 優雅地走20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22031,12 +22031,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-023": {
     "card_id": "hBP08-023",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 在一起的時間\n您可以將這個 成員 擱置起來。之後，如果有兩個或兩個以上帶有#Justice的成員缺席，則恢復你其中一個成員的50 HP。",
     "arts_zh": "[綠色]非常非常特別！　40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22048,12 +22048,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-024": {
     "card_id": "hBP08-024",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "【禮物】Guthe Reise - 旅程愉快 -\n[中央位置/聯動位置限制]在對手的主要步驟中，你所有休息的<塞西莉亞·伊默格林>的生命值不會因為對手的能力而減少或波動。",
     "arts_zh": "[綠色]隨風而去 60\n我會讓這成員安息。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22065,12 +22065,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-025": {
     "card_id": "hBP08-025",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 咖啡館時間\n如果有兩個或以上有#Justice的成員缺席，則本回合中你的舞台的藝能技中的所有成員+20。",
     "arts_zh": "[◇] 休息也很重要吧？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22082,12 +22082,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-026": {
     "card_id": "hBP08-026",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]機械施展\n如果有兩個或兩個以上有#Justice的成員缺席，則該成員在本回合的藝能技+50。",
     "arts_zh": "[綠色][◇]音樂管樂90[藍色+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22099,12 +22099,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-027": {
     "card_id": "hBP08-027",
     "name_zh": "塞西莉亞·伊默格林",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】曲折狂想曲\n對於每個缺席#Justice的成員，將你的棄牌區中的一個應援發送到這個成員。",
     "arts_zh": "[綠色][◇][◇][◇]翠然風暴200[黃色+50]\n對於每個缺席的#Justice 成員，從你的牌庫中抽一張牌。之後我就將這個成員擱置了。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22116,12 +22116,12 @@
       "#語学"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-028": {
     "card_id": "hBP08-028",
     "name_zh": "亞綺·羅森塔爾",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 鏤空堅果大號凍糕\n選擇一個帶有您自己的工具的<亞綺·羅森塔爾>。在這個回合中，選擇的成員獲得藝能技+20。若選取的成員是Buzz成員或2nd成員，則改為成員的藝能技+50。",
     "arts_zh": "[綠色] [◇] 你想吃一口嗎？　50\n使用自己的工具為 1 人 成員 恢復 30 HP。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22135,12 +22135,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-029": {
     "card_id": "hBP08-029",
     "name_zh": "風真伊呂波",
-    "effect_zh": "",
+    "effect_zh": "[禮物]暗戀-伊呂波-\n[聯動位置限定]在[每回合1次]对手回合中，当中央成員与你自己的#秘密社团holoX收到藝能技傷害时，将你的牌組顶牌更改为Holo Power。",
     "arts_zh": "[綠色]我們正在執行一項絕密任務 20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22151,12 +22151,12 @@
       "#秘密結社holoX"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-030": {
     "card_id": "hBP08-030",
     "name_zh": "帕沃莉亞·蕾內",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】一步一步\n您可以使用手中的 #ID2 平地機 棄牌區 一台 成員：將您的 應援牌組 中最上面的一台傳送到您的 後台成員。",
     "arts_zh": "[◇] 從現在開始，讓我們互相認識…10",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22169,12 +22169,12 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-031": {
     "card_id": "hBP08-031",
     "name_zh": "帕沃莉亞·蕾內",
-    "effect_zh": "",
+    "effect_zh": "【贈品】SPY-C1000\n[中央位置/聯動位置限定] [每回合1次] 在你的回合中，當你的應援放置到棄牌區上時，從你的牌組抽1張卡。",
     "arts_zh": "[綠色][◇]GWS+ 60\n棄牌區 你的 應援牌組 的頂牌。之後，你的舞台的應援的每一種顏色，都會為你的成員恢復10點生命值。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22187,12 +22187,12 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-032": {
     "card_id": "hBP08-032",
     "name_zh": "帕沃莉亞·蕾內",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】踏上新旅程\n選擇 舞台 的第二個 成員 中的一個 [<克蕾西·奧莉> 或 <阿妮婭·梅爾菲莎>]。本回合中，所選的成員的藝能技+70。",
     "arts_zh": "[◇][◇]結構顏色80+[藍色+50]\n如果您自己的 <帕沃莉亞·蕾內> 以外的 #ID2 分級機的 成員 有紫色 應援 或黃色 應援，則此 藝能技+70。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22205,12 +22205,12 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-033": {
     "card_id": "hBP08-033",
     "name_zh": "帕沃莉亞·蕾內",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 觀察者的凝視\n使用您的 #ID 將 1 應援 從您的 應援牌組 傳送到 成員。然後洗牌 應援牌組。",
     "arts_zh": "[綠色][◇][◇]淘汰賽扭轉140[藍色+50]\n將你的棄牌區中的1~2個應援送到你的其中一個<帕沃莉亞·蕾內>。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22223,12 +22223,12 @@
       "#繪畫"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-034": {
     "card_id": "hBP08-034",
     "name_zh": "茸茸·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】相信FUWAMOCO！\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中將 Debut成員 至 舞台 各發送一個 [<軟軟·阿比斯加德> 和 <茸茸·阿比斯加德>]。然後洗牌。",
     "arts_zh": "[◇]你的蓬鬆蓬鬆30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22240,7 +22240,7 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-035": {
     "card_id": "hBP08-035",
@@ -22262,7 +22262,7 @@
   "hBP08-036": {
     "card_id": "hBP08-036",
     "name_zh": "茸茸·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "[Bloom 效果] Doki Doggy -Mococo-\n從你的牌組中展示1張[<佩羅>、<流氓>或<惡作劇的流氓>>)並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]我們兩個是「BAU」DOL☆★ 40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22274,12 +22274,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-037": {
     "card_id": "hBP08-037",
     "name_zh": "茸茸·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 閃亮偶像\n如果你的舞台有<軟軟·阿比斯加德>，則將特殊的傷害20給予對手的中央成員或聯動成員。",
     "arts_zh": "[紅][紅]巨蟹BAU符文！　30\n如果此成員有兩個或多個藍色應援，請將您的應援牌組中最上面的一個發送到您的<軟軟·阿比斯加德>。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22291,12 +22291,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-038": {
     "card_id": "hBP08-038",
     "name_zh": "茸茸·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】簡直就是法寶！\n如果你的主推成員是藍色的<FUWAMOCO>，則將一張帶有#Advent of your 棄牌區的成員送回你的手上。",
     "arts_zh": "[◇][◇] Mokoko才是勝利者！　100[綠色+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22308,12 +22308,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-039": {
     "card_id": "hBP08-039",
     "name_zh": "茸茸·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]來自深淵的信任\n如果您的 舞台 中有 6 個或更多藍色 應援，請啟動您的休眠 <軟軟·阿比斯加德> 之一。",
     "arts_zh": "【紅】【紅】【紅】蓬鬆賞金獵人90+【紫+50】這個藝能技+20對應這個成員的每個藍色應援。之後，選擇此成員中任意數量的藍色應援，並將其替換為您的<軟軟·阿比斯加德>之一。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22325,12 +22325,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-040": {
     "card_id": "hBP08-040",
     "name_zh": "百鬼綾目",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]被櫻花的跡象所吸引\n此 成員 附有<魔劍「阿修羅」>，而對手的 聯動成員 不存在時，對手將自己的一張 後台成員 移到 聯動位置（移動不視為 聯動）。",
     "arts_zh": "[紅][◇]賞花日期30+\n這個 藝能技+10 代表你的 棄牌區 的每個紅色 應援。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22342,12 +22342,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-041": {
     "card_id": "hBP08-041",
     "name_zh": "小鳥遊琪亞拉",
-    "effect_zh": "",
+    "effect_zh": "【贈送】鳳凰式健身操\n對手回合中，這張成員變成擊倒時，你可以將這張成員取代棄牌區回歸手牌。",
     "arts_zh": "[◇]「瘋狂之夜」是真的！ ！ ！ 20\n棄牌區 你牌組頂牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22359,12 +22359,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-042": {
     "card_id": "hBP08-042",
     "name_zh": "小鳥遊琪亞拉",
-    "effect_zh": "",
+    "effect_zh": "[Bloom 效果] Guten Morgen -Calm Morning-\n你可以從手牌中選擇棄牌區 1至3張卡：選擇你的舞台中的一張成員。對於每張具有此能力的卡片棄牌區，本回合中所選的成員的藝能技+10。",
     "arts_zh": "[紅色] Kiwawa 與 Chonkers & Smoothie 40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22376,12 +22376,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-043": {
     "card_id": "hBP08-043",
     "name_zh": "小鳥遊琪亞拉",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 火鳥劍舞\n如果你的棄牌區中有10個或更多的成員，則本回合中該成員中的藝能技需要紅色-2。",
     "arts_zh": "[紅][紅]求生決心50\n如果你的舞台中的所有成員都是帶有#Myth的成員，則將你的牌組頂牌改為Holo Power。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22393,12 +22393,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-044": {
     "card_id": "hBP08-044",
     "name_zh": "小鳥遊琪亞拉",
-    "effect_zh": "",
+    "effect_zh": "【禮物】光，再次閃耀\n在你的主要步驟中，如果你的棄牌區中有10個或更多的成員，你可以使用棄牌區中的這個成員來綻放你自己的成員（此能力只能在棄牌區中使用）。",
     "arts_zh": "【紅】【紅】無畏之火沃格爾100【紫+50】棄牌區 你牌組頂的 1 至 3 張牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22410,12 +22410,12 @@
       "#トリ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-045": {
     "card_id": "hBP08-045",
     "name_zh": "哈珂斯·貝爾絲",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】看來今年會有好收成啊！\n在這個回合中，當使用主推成員的<哈珂斯·貝爾絲>和舞台的<哈珂斯·貝爾絲>的能力擲骰子時，骰子上的所有數字都被視為雙倍數字。",
     "arts_zh": "[紅色]我想活得像我自己。　50+[綠色+50]\n從你的 舞台 中選擇一個 成員 並擲骰子一次。每擲出一個數字 1，所選的 成員 在本回合中獲得 藝能技+10。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22427,12 +22427,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-046": {
     "card_id": "hBP08-046",
     "name_zh": "伊麗莎白·露絲·布拉德弗雷姆",
-    "effect_zh": "",
+    "effect_zh": "[禮物] 莊嚴奉獻【聯動位置限定】對手回合中，除了這個成員以外的你的#Justice的成員進行擊倒時，從你的牌組中展示1張第2成員並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[紅色]愛吃甜食30個",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22444,12 +22444,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-047": {
     "card_id": "hBP08-047",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 是的，天才！\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中抽一張牌，並且對於對手的中央成員的接力所需的每張無色牌，從你的牌組中抽一張牌。",
     "arts_zh": "[藍色] Su正在充電嗎？　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22460,12 +22460,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-048": {
     "card_id": "hBP08-048",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】慶有183cm\n你可以從你的舞台中棄牌區 1 應援：從你的牌組中展示1張<Kehai>並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]強。巨大的。大的。　30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22476,12 +22476,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-049": {
     "card_id": "hBP08-049",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "【禮物】與你的一通電話\n[聯動位置限制]如果你自己的中央成員帶有#FLOW GLOW，對手的成員的藝能技只能瞄準你自己的聯動成員。但特殊的傷害除外。",
     "arts_zh": "[藍色][◇]如果你不介意的話我再告訴你50個",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22492,12 +22492,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-050": {
     "card_id": "hBP08-050",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "【禮物】要留給你嗎？\n對手回合中，這張成員變成擊倒時，將你的應援牌組最上面的卡送至你的後台成員。",
     "arts_zh": "【藍色】雪人黑20個\n將 1 台 應援 從您的 棄牌區 傳送到您的 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22508,12 +22508,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-051": {
     "card_id": "hBP08-051",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "[禮物]愛伊戈薩\n[中央位置限定]當你的<水宮樞>做出聯動時，選擇對手的中央成員。直到下一個對手回合結束時，所選成員的接力所需的無色+1。",
     "arts_zh": "[藍色][◇]8小時35分鐘40\n將你的應援牌組最上面的牌送到你的<水宮樞>。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22524,7 +22524,7 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-052": {
     "card_id": "hBP08-052",
@@ -22545,7 +22545,7 @@
   "hBP08-053": {
     "card_id": "hBP08-053",
     "name_zh": "水宮樞",
-    "effect_zh": "",
+    "effect_zh": "[禮物]舒皮舒瓦！ ！ ！ ！\n[中央位置限制]如果對手的中央成員的接力需要5個或更多無色，則對手的中央成員的藝能技需要+2個無色。",
     "arts_zh": "[藍色][藍色][◇]傳遞這份愛50[白色+50]\n如果對手的 中央成員 的 接力 需要 5 個或更多無色，則將特殊的 傷害100 給予對手除 Debut 以外的一個 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22556,12 +22556,12 @@
       "#FLOW GLOW"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-054": {
     "card_id": "hBP08-054",
     "name_zh": "暮娜·惑星諾瓦",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】這個連結就是我們！\n如果您的 主推成員 的顏色是綠色、藍色或黃色，請將您的 棄牌區 中的 1 個藍色 應援 發送給 1 至 3 個擁有您#ID1 同學的 成員。",
     "arts_zh": "[◇][◇][◇]我們並不孤單，現在我們在一起130[紅+50]\n你可以棄牌區附加到這個成員的3張應援：從你的牌組抽3張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22573,12 +22573,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-055": {
     "card_id": "hBP08-055",
     "name_zh": "軟軟·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】FUWAMOCO還可以\n將您的 棄牌區 中的 1 個 應援 發送到 成員 並附上您的 #Advent。",
     "arts_zh": "【藍色】你的蓬鬆蓬鬆20\n這張成員附有紅色應援的場合，從自己的牌組抽1張卡。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22590,12 +22590,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-056": {
     "card_id": "hBP08-056",
     "name_zh": "軟軟·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "[聯動 效果] Doki Doggy -Fuwawa-\n從你的牌組中展示 1 張 1st成員 並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]我會盡力的！　40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22607,12 +22607,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-057": {
     "card_id": "hBP08-057",
     "name_zh": "軟軟·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 在透過樹林的陽光中搖擺\n您可以從 舞台 中選擇任意數量的 應援，並將其替換為您的 茸茸·阿比斯加德 之一。之後，如果你的舞台有8張或更多的應援，則這個回合中這張成員的藝能技+40。",
     "arts_zh": "【藍色】兩人依偎30+\n如果這成員有紅色的應援，這藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22624,7 +22624,7 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-058": {
     "card_id": "hBP08-058",
@@ -22646,7 +22646,7 @@
   "hBP08-059": {
     "card_id": "hBP08-059",
     "name_zh": "軟軟·阿比斯加德",
-    "effect_zh": "",
+    "effect_zh": "【禮物】來自深淵的愛\n如果你的舞台中有6張或更多紅色應援，則該成員的藝能技也可以瞄準對手除首秀以外的後台成員。",
     "arts_zh": "【藍色】【藍色】【藍色】蓬鬆邊界扳手80+【白色+50】如果你的<茸茸·阿比斯加德>本回合使用了藝能技，則此藝能技+50。之後，選擇此成員中任意數量的紅色應援，並將其替換為您的<茸茸·阿比斯加德>之一。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22658,12 +22658,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-060": {
     "card_id": "hBP08-060",
     "name_zh": "FUWAMOCO",
-    "effect_zh": "",
+    "effect_zh": "[禮物]“BAU”DOL♡\n[聯動位置限定]改變你的主推技能「Moko-chan！」的[Holo Power：-3]到 [Holo Power:-2]。",
     "arts_zh": "[◇][◇]一翔一翔♡ 50\n你的主推成員是藍色的<FUWAMOCO>的話，將你牌組頂的1張卡變更為Holo Power。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22675,12 +22675,12 @@
       "#獸耳"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-061": {
     "card_id": "hBP08-061",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 秘密社團的款待\n如果你是第二個玩家並且你的第一回合，如果你的主推成員是<鷹嶺琉依>，你的對手將他們的Holo Power頂牌加到他們的手牌中。",
     "arts_zh": "[◇]喝點 HoloX 咖啡 30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22693,12 +22693,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-062": {
     "card_id": "hBP08-062",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】準備製作擊倒\n你可以從你的手牌中一張棄牌區：將一張帶有額外「這張成員卡在牌組中可以放入任意張數」的Debut成員從你的牌組放置到舞台。然後洗牌。",
     "arts_zh": "[◇]擊倒將20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22711,12 +22711,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-063": {
     "card_id": "hBP08-063",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "[聯動 效果] Horrocks 交易\n看看你牌組頂部的三張牌。從其中，展示 1 張帶有#秘密社團 HoloX 的 成員 並將其添加到您的手牌中。然後將剩餘的牌依任何順序放回牌堆底部。",
     "arts_zh": "[紫色]你覺得怎麼樣？ ？ ？　40",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22729,12 +22729,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-064": {
     "card_id": "hBP08-064",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 阿拉戈托·喬杜\n可以從手牌中選擇一張棄牌區：將一張特殊的傷害30給予對手的中央成員或聯動成員。",
     "arts_zh": "[◇]不夜城工作坊20\n從你的牌組將1張<Rui Friend>附加到你的成員。然後洗牌。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22747,12 +22747,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-065": {
     "card_id": "hBP08-065",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】好大一個洞！\n[中央位置限定]你可以從你的手牌中棄牌區一張卡：擲骰子一次。如果是 1，則從你的牌庫抽 3 張牌。如果不是 1，則從你的牌組抽 1 張卡。",
     "arts_zh": "[紫][紫]我放進去！　50+\n如果你的手牌在2張以下，則這張牌為藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22765,12 +22765,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-066": {
     "card_id": "hBP08-066",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】你的臉有那麼紅嗎？\n您可以將 棄牌區 中的一張 支援卡 卡放回牌堆頂。",
     "arts_zh": "【◇】你喝醉了，該起床了嗎？　60+[黃+50]\n您可以使用 棄牌區 一張或兩張手牌：每張 棄牌區 卡，您獲得 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22783,12 +22783,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-067": {
     "card_id": "hBP08-067",
     "name_zh": "鷹嶺琉依",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]紫羅蘭統治\n[中央位置限定]你可以將2張手牌變成棄牌區：將對手的舞台中的1張應援替換為對手的成員。",
     "arts_zh": "[紫][紫][紫]逆轉移動130+[綠+50]\n如果你的手牌在2張以下，則這張牌為藝能技+50。如果你的手牌是0張，則改為藝能技+70。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22801,12 +22801,12 @@
       "#お酒"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-068": {
     "card_id": "hBP08-068",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】加油！\n如果你是第二個玩家，而這是你的第一回合，則在本回合中，對手的舞台中的所有成員都被視為所有顏色的成員。",
     "arts_zh": "【紫色】宅女夢想出門10\n將特殊的傷害20給予對手的中央成員和聯動成員，其顏色與對手的主推成員不同。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22819,12 +22819,12 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-069": {
     "card_id": "hBP08-069",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】夏天的到來\n如果你的舞台有3張或更多帶有#picture的成員，從你的牌庫抽1張卡。",
     "arts_zh": "[◇] 很順利，你可以做得更好 30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22837,12 +22837,12 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-070": {
     "card_id": "hBP08-070",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]伊娜想像力\n從你的牌組中展示1張<章太刀>並將其加入你的手牌。然後洗牌。",
     "arts_zh": "[紫色]我一生的朋友30\n對手的舞台中每有一個與對手的主推成員顏色不同的成員，就恢復自己#Myth的成員的10點生命值。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22855,12 +22855,12 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-071": {
     "card_id": "hBP08-071",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]明天！ ？\n給予一名與對手的 主推成員 顏色不同的 成員 一個特殊的 傷害20。",
     "arts_zh": "[◇][◇]邦克！ 50",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22873,12 +22873,12 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-072": {
     "card_id": "hBP08-072",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 夏伊奈！ ！\n如果你的棄牌區有8張或更多帶有#Myth的成員，則將1張帶有#Myth的成員從你的棄牌區返回你的手牌。你的Bloom效果「夏伊奈！！」每回合只能使用一次。",
     "arts_zh": "【紫色】多色素描30+\n對於與對手的 主推成員 顏色不同的對手的 舞台 中的每個 成員，該 藝能技+10。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22892,12 +22892,12 @@
       "#サマー"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-073": {
     "card_id": "hBP08-073",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 乖一點好嗎？\n選擇對手舞台的成員2。在本回合中，所選的 成員 被視為具有所有顏色的 成員。",
     "arts_zh": "[◇][◇] 沒有餅乾當點心！　90[藍色+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22910,12 +22910,12 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-074": {
     "card_id": "hBP08-074",
     "name_zh": "一伊那爾栖",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】醒醒吧，紅眼黑龍\n[中央位置限定]對手的舞台中每有一張顏色與對手的主推成員不同的成員，從你的牌組抽一張卡。",
     "arts_zh": "[◇][◇][◇]死靈消滅!! 110[黃+50]\n你可以從你的手牌中選擇一張棄牌區 1至3張卡：每張具有此能力的卡棄牌區，選擇一名對手成員。在本回合中，所選的 成員 被視為具有所有顏色的 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22928,12 +22928,12 @@
       "#海洋"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-075": {
     "card_id": "hBP08-075",
     "name_zh": "蘿蔔子",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]蘿蔔子↔Robosa\n從你的牌組中展示1張〈機械霸王”並加入你的手牌。然後洗牌。",
     "arts_zh": "[紫色][紫色]我們一起出去吧110+[黃色+50]\n對於連接到此 成員 的每個 Roboser，此 藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22945,12 +22945,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-076": {
     "card_id": "hBP08-076",
     "name_zh": "癒月巧可",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】美食夢想\n看看你牌組頂部的三張牌。從其中，各展示一張[成員 with #cooking and #event with food]並將它們加到你的手牌中。然後將剩餘的牌依任何順序放回牌堆底部。",
     "arts_zh": "[紫色][◇][◇]吃了很多米飯後... 120[藍色+50]\n如果您的 棄牌區 有 3 個或更多帶有 #food 的事件，則此 成員 將恢復 100 HP。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22962,12 +22962,12 @@
       "#料理"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-077": {
     "card_id": "hBP08-077",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]我嘗試唱歌，請聽\n如果你是第二個玩家並且這是你的第一回合，則從你的牌組中展示[1st成員的<音乃瀨奏>和<Recorder>]各1個並將它們加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]奏待機20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22979,12 +22979,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-078": {
     "card_id": "hBP08-078",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果]週一快樂！ ！ ！ ！ ！ ！ ！ ！\n選擇第二個 成員 人及其自己的 舞台 #song。在這個回合中，選擇的成員獲得藝能技+20。",
     "arts_zh": "[◇]雷雷羅20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -22996,12 +22996,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-079": {
     "card_id": "hBP08-079",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "[禮物]黎明歌姬\n如果您的 舞台 有第二個帶有 #ReGLOSS 的 成員，則該 成員 的 HP +50。",
     "arts_zh": "[◇]純真的歌聲10\n您可以使用 #ReGLOSS 將 棄牌區 中的 1 個 應援 傳送到您的 中央成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23013,12 +23013,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-080": {
     "card_id": "hBP08-080",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 戰鬥應援\n如果你的舞台比對手的應援多，你可以從你的牌組將1張帶有#ReGLOSS的Debut成員送到舞台。然後洗牌。",
     "arts_zh": "[◇]奏建設20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23030,12 +23030,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-081": {
     "card_id": "hBP08-081",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "【Bloom效果】聲音的盛宴\n將你的棄牌區中的1個應援送到你的中央成員中的<音乃瀨奏>。",
     "arts_zh": "[黃][◇]今年成長再次蓬勃發展 40+\n[中央位置限定]如果你的舞台比對手多1個應援，則這個藝能技+20。如果有兩個或多個應援，就用這款藝能技+40代替。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23047,12 +23047,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-082": {
     "card_id": "hBP08-082",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 儘管這是一個吉祥的日子...\n如果我方的舞台比對手的應援多，則該回合中該成員獲得藝能技+40。",
     "arts_zh": "[黃][◇]哭得停不下來~100[白+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23064,12 +23064,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-083": {
     "card_id": "hBP08-083",
     "name_zh": "音乃瀨奏",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 張力超起來！\n如果你的舞台中的應援的數量少於對手的，則將你的棄牌區中的1~2個應援送到這個成員中。",
     "arts_zh": "[黃色] [黃色] [◇] Kanade-on 舞台 120+[藍色+50]\n如果你的舞台中的應援的數量比你的對手的多，則每多一個藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23081,12 +23081,12 @@
       "#歌唱"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-084": {
     "card_id": "hBP08-084",
     "name_zh": "夏色祭",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】優雅的下午茶時間！\n如果你的生命值為3或更少，則在本回合中，所有擁有你的舞台的#1代的成員獲得藝能技+20。",
     "arts_zh": "[◇] Machudate是一位公主♡ 30+\n如果您的 舞台 有第 2 個 成員，其具有 #1 代，則這是 藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23098,12 +23098,12 @@
       "#射擊"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-085": {
     "card_id": "hBP08-085",
     "name_zh": "不知火芙蕾雅",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】我們抱在一起你的手很溫暖\n可以從手牌中的一張棄牌區：將自己的棄牌區中的1張[登場成員、第1成員、現貨成員]返回手牌。",
     "arts_zh": "[◇] 我不擅長隱藏手機。 10",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23115,12 +23115,12 @@
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-086": {
     "card_id": "hBP08-086",
     "name_zh": "不知火芙蕾雅",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]我的內心！\n你可以將應援牌組頂部的一張卡發送到你的[<不知火芙蕾雅>或帶有#EN的成員]。",
     "arts_zh": "[◇] 最好的朋友20+\n如果你的中央成員是2nd成員，這藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23132,12 +23132,12 @@
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-087": {
     "card_id": "hBP08-087",
     "name_zh": "不知火芙蕾雅",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】做夢應援\n您可以將 棄牌區 中的 1 或 2 個 應援 傳送到 中央成員 [<不知火芙蕾雅> 或帶有 #EN 的 成員]。",
     "arts_zh": "[◇][◇]當你從夢中醒來90[藍色+50]",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23149,12 +23149,12 @@
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-088": {
     "card_id": "hBP08-088",
     "name_zh": "不知火芙蕾雅",
-    "effect_zh": "",
+    "effect_zh": "【禮物】醇香花香\n[每回合1次] 在你的回合中，當這張成員移到聯動位置時，將特殊的傷害20給予對手的中央成員和聯動成員。",
     "arts_zh": "[黃][黃][◇]關係幻想140+[白+50]\n[聯動位置 限量] 如果您的 中央成員 是#3 代的 成員，則為 藝能技+30。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23166,12 +23166,12 @@
       "#半精靈"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-089": {
     "card_id": "hBP08-089",
     "name_zh": "琪琪·沐林",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果] 快速射擊機智\n你可以將棄牌區與1個成員重疊在這個成員上：將你的牌組中的1個<Popo>附加到你的成員上。然後洗牌。",
     "arts_zh": "[黃色]我是遊戲玩家30\n使用 #Justice 將您的 棄牌區 中的 1 個 應援 傳送到您的 成員。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23182,7 +23182,7 @@
       "#Justice"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-090": {
     "card_id": "hBP08-090",
@@ -23191,11 +23191,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "將總共 1 到 3 個 棄牌區 [吉祥物和粉絲] 返回牌堆並洗牌。然後，從你的牌庫抽 2 張牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-091": {
     "card_id": "hBP08-091",
@@ -23204,11 +23204,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "從你的牌組中，將 1 張 Debut成員 連同額外的「這張成員卡在牌組中可以放入任意張數」發送到 舞台。然後洗牌。之後，將您的 棄牌區 的一張 Debut成員 傳送到 舞台。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-092": {
     "card_id": "hBP08-092",
@@ -23217,11 +23217,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "從你的牌組中展示[<軟軟·阿比斯加德>和<茸茸·阿比斯加德>]各一張並將它們加入你的手牌。然後洗牌。之後，如果您的 生命值 小於對手的 傷害20，則將特殊的 傷害20 給予 1 名對手的 成員。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-093": {
     "card_id": "hBP08-093",
@@ -23230,13 +23230,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "自己的舞台中的成員全部為<癒月巧可>且自己的生命值為3以下時，這張卡不能使用。\n這個回合中，你所有的舞台的[首發成員和1st成員]獲得藝能技+20。之後，我的 舞台 的所有第二個 成員 都是 藝能技+60。\n〈Choco Nasu Yukke〉一回合只能使用一次。",
     "extra_zh": "",
     "tags_zh": [
       "#食べ物"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-094": {
     "card_id": "hBP08-094",
@@ -23245,11 +23245,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "這張卡只有在您的聯動成員在場時才能使用。\n選擇您的 中央成員。在下一個對手回合中，選定的 成員 首先收到 中央位置，藝能技傷害-300。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-095": {
     "card_id": "hBP08-095",
@@ -23258,11 +23258,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的舞台中所有的成員都具有#EN并且你的生命值在3或更少，否则这张卡不能使用。\n將特殊的傷害50送給對方的中央成員和聯動成員。但是，即使使用具有此能力的擊倒，生命值也不會減少。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-096": {
     "card_id": "hBP08-096",
@@ -23271,11 +23271,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的主推成員是<一條莉莉華>，否則這張卡不能使用。\n從你的牌組中展示1張[〈一條莉莉華〉]和1張〈〈限制餐〉]]，並將它們加入你的手牌。然後洗牌。之后，你的棄牌區的〈限制膳食〉有3张以上的话，这个回合中，你的舞台的全部〈一條莉莉華〉获得藝能技+50。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-097": {
     "card_id": "hBP08-097",
@@ -23284,13 +23284,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "選擇您的 舞台 中的一個 成員。恢復所選 成員 20 HP。之後，如果您的 棄牌區 有 2 個或更多帶有 #food 的活動，請將您的 棄牌區 中的 1 個 應援 發送到該 成員。\n〈Richishokora的漢堡〉一回合只能使用一次。",
     "extra_zh": "",
     "tags_zh": [
       "#食べ物"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-098": {
     "card_id": "hBP08-098",
@@ -23299,11 +23299,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "除非你的舞台中的所有成員都有#Myth，否則這張卡無法使用。\n展示你牌組頂部的四張牌。將其中2張加入你的手牌。然後棄牌區剩下的牌。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-099": {
     "card_id": "hBP08-099",
@@ -23312,11 +23312,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "選擇並使用以下能力之一。\n■棄牌區 成員 中的一個 應援 與您自己的#bird。如果你做了棄牌區，從你的牌組抽2張卡，然後從你的手牌將1張卡送回你的牌組底部。\n■將您的棄牌區中的1個應援與您自己的#bird一起傳送到成員。\n你的<HOLOTORI>每回合只能使用一次。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-100": {
     "card_id": "hBP08-100",
@@ -23325,11 +23325,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "這張卡不包括在內，手牌只有6張以下才能使用。\n看看你牌組頂部的四張牌。從其中，展示任意數量帶有#Myth的成員，並將展示的成員加入你的手牌。然後將剩餘的牌依任何順序放回牌堆底部。\n有限：每回合只能使用一張卡片。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-102": {
     "card_id": "hBP08-102",
@@ -23338,13 +23338,13 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "藝能技+10的成員用這個工具。\n◆附加Buzz成員的能力\n[每回合1次]這張成員讓對手的成員 擊倒時，從你的牌組抽2張卡。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [
       "#Buzzグッズ"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-103": {
     "card_id": "hBP08-103",
@@ -23353,11 +23353,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■使用此工具，成員 HP+50。\n■當成員用這個工具變成擊倒時，我的生命值-1。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-104": {
     "card_id": "hBP08-104",
@@ -23366,11 +23366,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "◆附屬於<水宮樞>時的追加能力\n■[中央位置/聯動位置限定]對手的中央成員的接力需要無色+1。\n■這張成員的綻放等級上升時，從牌組抽1張卡。\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-105": {
     "card_id": "hBP08-105",
@@ -23379,11 +23379,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "有了這個吉祥物，成員 的 HP+20。\n◆附屬於<IRyS>時的追加能力\n如果這成員有白色的應援和紫色的應援，則這個成員的藝能技+20。\n每位我方成員最多只能附加1張吉祥物卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-106": {
     "card_id": "hBP08-106",
@@ -23392,11 +23392,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "在對手回合中，當 成員 用此風扇進行 擊倒 時，將 成員 中的 1 個 應援 替換為你另一台 成員 上的此風扇。\n此扇子只能附在自己的<IRyS>上，每個人可以附上任意數量的扇子。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-107": {
     "card_id": "hBP08-107",
@@ -23405,11 +23405,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "成員 的 藝能技+10 配有此風扇。\n當您將此風扇從手中連接到 成員 或 棄牌區 時，啟動或停止。\n這把扇子只能貼在自己的<塞西莉亞·伊默格林>上，每個人可以貼任意數量的扇子。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-108": {
     "card_id": "hBP08-108",
@@ -23418,11 +23418,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "使用此風扇的 成員 HP+10。\n在對手回合中，當使用該扇子的 成員 進行 擊倒 時，如果使用該扇子的 成員 持有紅色 應援，則從你的牌組抽 1 張卡片。\n此風扇只能安裝在您的軟軟·阿比斯加德或茸茸·阿比斯加德上，每個人可以安裝任意數量的風扇。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-109": {
     "card_id": "hBP08-109",
@@ -23431,11 +23431,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "成員 的 藝能技+10 配有此風扇。\n對手回合中，使用該風扇的成員進行擊倒時，將成員中的1個[紅色應援或紫色應援]替換為安裝在你的其他成員上的該風扇。\n此扇子只能附在自己的<鷹嶺琉依>上，每個人可以附上任意數量的扇子。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hBP08-110": {
     "card_id": "hBP08-110",
@@ -23444,11 +23444,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "成員 藝能技+10用這台風扇。\n[中央位置限定] 對手中央成員和聯動成員所有顏色均視為成員。\n此扇子只能附在自己的<一伊那爾栖>上，每個人可以附上任意數量的扇子。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY01-013": {
     "card_id": "hY01-013",
@@ -23457,11 +23457,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■當成員離開舞台時，棄牌區為該成員的所有應援。\n■當成員為接力時，對於指定張數，成員的應援為棄牌區。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY02-011": {
     "card_id": "hY02-011",
@@ -23470,11 +23470,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■當成員離開舞台時，棄牌區為該成員的所有應援。\n■當成員為接力時，對於指定張數，成員的應援為棄牌區。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY03-015": {
     "card_id": "hY03-015",
@@ -23483,11 +23483,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■當成員離開舞台時，棄牌區為該成員的所有應援。\n■當成員為接力時，對於指定張數，成員的應援為棄牌區。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY04-012": {
     "card_id": "hY04-012",
@@ -23496,11 +23496,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■當成員離開舞台時，棄牌區為該成員的所有應援。\n■當成員為接力時，對於指定張數，成員的應援為棄牌區。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY05-010": {
     "card_id": "hY05-010",
@@ -23509,11 +23509,11 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■當成員離開舞台時，棄牌區為該成員的所有應援。\n■當成員為接力時，對於指定張數，成員的應援為棄牌區。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hY06-010": {
     "card_id": "hY06-010",
@@ -23522,24 +23522,24 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "■當成員離開舞台時，棄牌區為該成員的所有應援。\n■當成員為接力時，對於指定張數，成員的應援為棄牌區。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T13:49:19+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-001": {
     "card_id": "hSD20-001",
     "name_zh": "百燈京子",
     "effect_zh": "",
     "arts_zh": "",
-    "oshi_skill_zh": "",
+    "oshi_skill_zh": "主推舞台技能 擴大激情 當你的成員變成聯動時，如果你的中心是<百燈京子>，將你的應援牌組的頂牌發送到你的聯動成員。\n[Holo Power:-3] 英雄警察奔跑！ [每回合1次] 對於你的舞台中的每個應援，將特殊的傷害10給予對手的除首演以外的[中央成員和聯動成員]。",
     "oshi_sp_skill_zh": "",
     "text_zh": "",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-002": {
     "card_id": "hSD20-002",
@@ -23559,7 +23559,7 @@
   "hSD20-003": {
     "card_id": "hSD20-003",
     "name_zh": "百燈京子",
-    "effect_zh": "",
+    "effect_zh": "【聯動效果】立即集合！\n如果你是第二個玩家並且這是你的第一回合，請從你的牌組中選擇[#Asobi★Mawaritai!]。公開1張Debut成員和1st〈百燈京子〉]並將它們加入你的手牌。然後洗牌。",
     "arts_zh": "[◇]Donchan的喧囂開始20",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23569,7 +23569,7 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-004": {
     "card_id": "hSD20-004",
@@ -23589,7 +23589,7 @@
   "hSD20-005": {
     "card_id": "hSD20-005",
     "name_zh": "百燈京子",
-    "effect_zh": "",
+    "effect_zh": "[Bloom效果]伸出的手\n我自己的舞台#Asobi★Mawaritai！選擇一個具有 成員 的人。在這個回合中，選擇的成員獲得藝能技+20。",
     "arts_zh": "[◇] 先行動後再思考 30",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23599,12 +23599,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-006": {
     "card_id": "hSD20-006",
     "name_zh": "百燈京子",
-    "effect_zh": "",
+    "effect_zh": "[聯動效果] 向任何人伸出援手！\n您可以 棄牌區 您的 舞台 的 應援 一件：#Asobi★您的 棄牌區 的 Mawaritai！將 1 張 成員 連同該卡送回你的手牌。",
     "arts_zh": "[紅][◇]旋渦高張力50+\n如果你的舞台中有6個或更多應援，則這是藝能技+20。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23614,12 +23614,12 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-007": {
     "card_id": "hSD20-007",
     "name_zh": "百燈京子",
-    "effect_zh": "",
+    "effect_zh": "【禮物】熱血英雄警察\n[中央位置 有限] 藝能技+20 為您的 聯動成員。",
     "arts_zh": "[紅][紅][◇]「最強」者150+[綠+50]\n如果你的舞台中有6個或更多應援，則這是藝能技+50。",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
@@ -23629,7 +23629,7 @@
       "#アソビ★まわり隊！"
     ],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   },
   "hSD20-014": {
     "card_id": "hSD20-014",
@@ -23638,10 +23638,10 @@
     "arts_zh": "",
     "oshi_skill_zh": "",
     "oshi_sp_skill_zh": "",
-    "text_zh": "",
+    "text_zh": "<百燈京子> 的 藝能技+20 隨附此工具。\n◆安裝1級以上<百燈京子>時追加能力\n當這支成員與對手的成員 擊倒相剋時，從你的棄牌區中拿一張應援到你的#Asobi★Mawaritai！可寄至 後台成員\n每位我方成員最多只能裝備1張裝備卡。",
     "extra_zh": "",
     "tags_zh": [],
     "source": "auto",
-    "updated_at": "2026-12-27T14:34:39+08:00"
+    "updated_at": "2026-12-27T23:37:24+08:00"
   }
 }
