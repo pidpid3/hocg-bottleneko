@@ -176,6 +176,7 @@ export const AiArenaPage: React.FC = () => {
   const [pendingBloomHandIdx, setPendingBloomHandIdx] = useState<number | null>(null);
   const [pendingEquipHandIdx, setPendingEquipHandIdx] = useState<number | null>(null);
   const [pendingBatonMode, setPendingBatonMode] = useState(false);
+  const [pendingCollabMode, setPendingCollabMode] = useState(false);
   const [attackTargetSlot, setAttackTargetSlot] = useState<'center' | 'collab'>('center');
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
@@ -316,6 +317,7 @@ export const AiArenaPage: React.FC = () => {
       setPendingBloomHandIdx(null);
       setPendingEquipHandIdx(null);
       setPendingBatonMode(false);
+      setPendingCollabMode(false);
       setMobileLogOpen(false);
       setSandboxOpen(false);
     } catch (e) {
@@ -334,6 +336,7 @@ export const AiArenaPage: React.FC = () => {
     setPendingBloomHandIdx(null);
     setPendingEquipHandIdx(null);
     setPendingBatonMode(false);
+    setPendingCollabMode(false);
     setMobileLogOpen(false);
     setSandboxOpen(false);
   };
@@ -347,6 +350,7 @@ export const AiArenaPage: React.FC = () => {
     setPendingBloomHandIdx(null);
     setPendingEquipHandIdx(null);
     setPendingBatonMode(false);
+    setPendingCollabMode(false);
     setMobileLogOpen(false);
     setSandboxOpen(false);
   };
@@ -359,6 +363,7 @@ export const AiArenaPage: React.FC = () => {
       (pendingBloomHandIdx !== null ||
         pendingEquipHandIdx !== null ||
         pendingBatonMode ||
+        pendingCollabMode ||
         (duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard) ||
         duel.pendingLifeAttachSide === 'player' ||
         duel.pendingCenterPromoteSide === 'player')
@@ -406,6 +411,7 @@ export const AiArenaPage: React.FC = () => {
     setPendingBloomHandIdx(null);
     setPendingEquipHandIdx(null);
     setPendingBatonMode(false);
+    setPendingCollabMode(false);
   };
 
   const handleUnitClick = (side: Side, unit: StageHolomen) => {
@@ -446,6 +452,15 @@ export const AiArenaPage: React.FC = () => {
         setPendingEquipHandIdx(null);
         setSelection(null);
         return;
+      }
+      if (pendingCollabMode && isPlayerTurn && duel.phase === 'main') {
+        const isBack = duel.players.player.back.some((u) => u.instanceId === unit.instanceId);
+        if (isBack && !duel.players.player.collab && !duel.players.player.collabUsedThisTurn) {
+          setDuel(collabUnit(duel, unit.instanceId));
+          setPendingCollabMode(false);
+          setSelection(null);
+          return;
+        }
       }
       if (pendingBatonMode && isPlayerTurn && duel.phase === 'main') {
         const isBack = duel.players.player.back.some((u) => u.instanceId === unit.instanceId);
@@ -898,14 +913,63 @@ export const AiArenaPage: React.FC = () => {
 
   const hasSetupDebut = pBoard.hand.some((c) => c.bloom_stage === 'Debut');
 
-  // Center prompt message
+  const activeYellCard: CardRecord | null =
+    duel.pendingLifeAttachSide === 'player' && duel.pendingLifeCard
+      ? duel.pendingLifeCard
+      : duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard
+        ? duel.pendingCheerCard
+        : null;
+
+  const canQuickCollab = Boolean(
+    isPlayerTurn &&
+      duel.phase === 'main' &&
+      !pBoard.collab &&
+      !pBoard.collabUsedThisTurn &&
+      pBoard.back.length > 0
+  );
+
+  // Build candidate units list for any targeting mode (cheer, life attach, collab, bloom, equip, baton, promote)
+  const playerSlotEntries: { unit: StageHolomen; slotLabel: string }[] = [];
+  if (pBoard.center) playerSlotEntries.push({ unit: pBoard.center, slotLabel: '中央' });
+  if (pBoard.collab) playerSlotEntries.push({ unit: pBoard.collab, slotLabel: '連動' });
+  pBoard.back.forEach((u, i) => playerSlotEntries.push({ unit: u, slotLabel: `後${i + 1}` }));
+
+  const targetCandidates: { unit: StageHolomen; slotLabel: string }[] = (() => {
+    if (!isTargetingMode) return [];
+    if (
+      duel.pendingLifeAttachSide === 'player' ||
+      (duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard) ||
+      pendingEquipHandIdx !== null
+    ) {
+      return playerSlotEntries;
+    }
+    if (
+      duel.pendingCenterPromoteSide === 'player' ||
+      pendingBatonMode ||
+      pendingCollabMode
+    ) {
+      return playerSlotEntries.filter((e) => e.slotLabel.startsWith('後'));
+    }
+    if (pendingBloomHandIdx !== null) {
+      const handCard = pBoard.hand[pendingBloomHandIdx];
+      if (!handCard) return [];
+      return playerSlotEntries.filter(
+        (e) =>
+          !e.unit.placedThisTurn &&
+          !e.unit.bloomedThisTurn &&
+          canBloom(e.unit.card, handCard)
+      );
+    }
+    return [];
+  })();
+
   const statusBanner = (() => {
     if (duel.phase === 'gameover') return `對戰結束：${duel.winReason}`;
     if (duel.pendingLifeAttachSide === 'player') {
-      return '受到擊倒！請點場上 1 位成員附加生命應援';
+      return '生命應援：選擇要幫哪一隻角色充能';
     }
     if (duel.pendingCenterPromoteSide === 'player') {
-      return '中央空出！請點後台 1 位成員遞補中央';
+      return '中央空出：選擇要遞補上中央的後台角色';
     }
     if (duel.phase === 'setup') {
       return pBoard.center
@@ -914,19 +978,113 @@ export const AiArenaPage: React.FC = () => {
     }
     if (!isPlayerTurn) return 'AI 對手思考行動中…';
     if (duel.phase === 'cheer') {
-      return `應援：「${duel.pendingCheerCard ? displayCardName(duel.pendingCheerCard, showTranslation) : ''}」→ 請點場上成員`;
+      return `應援充能：選擇要幫哪一隻角色充能`;
     }
-    if (pendingBloomHandIdx !== null) return '綻放：請點場上發光的目標成員';
-    if (pendingEquipHandIdx !== null) return '裝備：請點要裝備的場上成員';
-    if (pendingBatonMode) return '交棒：請點要換上中央的後台成員';
+    if (pendingCollabMode) return '連動存能 (+1⚡)：選擇要移至連動區的後台角色';
+    if (pendingBloomHandIdx !== null) return '綻放升級：選擇要進化的目標角色';
+    if (pendingEquipHandIdx !== null) return '裝備支援：選擇要裝備的角色';
+    if (pendingBatonMode) return '交棒退場：選擇要換上中央的後台角色';
     if (duel.phase === 'main') return '主要階段：點手牌或場上成員操作';
     return '藝能技階段：點中央／連動成員發動攻擊';
   })();
 
+  const renderTargetQuickPicker = (compact: boolean) => {
+    if (!isTargetingMode || targetCandidates.length === 0) return null;
+    const activeYellColor = activeYellCard ? resolveCardColor(activeYellCard) : '';
+    const yellCm = activeYellColor ? COLOR_META[activeYellColor] : undefined;
+    return (
+      <div className="space-y-1.5">
+        {activeYellCard && (
+          <div className="flex items-center gap-2 px-1">
+            {activeYellCard.primary_image_url ? (
+              <img
+                src={activeYellCard.primary_image_url}
+                className="w-8 h-11 rounded-md object-cover border border-bn-mint/70 shrink-0 shadow"
+              />
+            ) : (
+              <div className="w-8 h-11 rounded-md bg-bn-surface border border-bn-mint/70 shrink-0" />
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-bn-mint">
+                {yellCm && (
+                  <span className={`w-2.5 h-2.5 rounded-full border border-white/60 ${yellCm.dot}`} />
+                )}
+                <span className="truncate">
+                  {duel.pendingLifeAttachSide === 'player' ? '❤️ 生命應援：' : '⚡ 翻出應援：'}
+                  {displayCardName(activeYellCard, showTranslation)}
+                </span>
+              </div>
+              <div className="text-[10px] text-slate-300">
+                點擊下方任一角色按鈕（或場上發光卡）立即充能
+              </div>
+            </div>
+          </div>
+        )}
+        <div
+          className={`flex gap-2 overflow-x-auto pb-0.5 ${
+            compact ? 'snap-x snap-mandatory' : 'flex-wrap'
+          }`}
+        >
+          {targetCandidates.map(({ unit, slotLabel }) => {
+            const cname = displayCardName(unit.card, showTranslation);
+            return (
+              <button
+                key={unit.instanceId}
+                onClick={() => handleUnitClick('player', unit)}
+                className={`${
+                  compact ? 'snap-start shrink-0 min-w-[122px]' : ''
+                } flex items-center gap-2 px-2.5 py-2 rounded-xl bg-bn-rail border-2 border-bn-mint/70 hover:bg-emerald-950/60 active:scale-95 transition text-left`}
+              >
+                {unit.card.primary_image_url && (
+                  <img
+                    src={unit.card.primary_image_url}
+                    className="w-7 h-10 rounded object-cover border border-slate-500 shrink-0"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1">
+                    <span className="px-1 rounded bg-sky-500/25 text-sky-200 text-[9px] font-bold">
+                      {slotLabel}
+                    </span>
+                    <span className="text-[11px] font-bold text-white truncate max-w-[76px]">
+                      {cname}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-0.5 mt-1">
+                    {unit.attachedYells.length === 0 ? (
+                      <span className="text-[9.5px] text-slate-400">無應援</span>
+                    ) : (
+                      unit.attachedYells.map((y, idx) => (
+                        <span
+                          key={`${y.card_id}-${idx}`}
+                          className={`w-2.5 h-2.5 rounded-full border border-black/70 ${
+                            COLOR_META[resolveCardColor(y)]?.dot || 'bg-slate-300'
+                          }`}
+                        />
+                      ))
+                    )}
+                    <span className="text-[9px] text-bn-mint font-mono ml-1">
+                      ({unit.attachedYells.length})
+                    </span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
   const renderPrimaryStageAction = (mobileCompact: boolean) => {
-    const btnSize = mobileCompact ? 'min-h-[40px] px-3.5 text-xs' : 'px-4 py-1.5 text-xs';
+    const btnSize = mobileCompact ? 'min-h-[40px] px-3 text-xs' : 'px-3.5 py-1.5 text-xs';
     if (isTargetingMode) {
-      if (pendingBloomHandIdx !== null || pendingEquipHandIdx !== null || pendingBatonMode) {
+      if (
+        pendingBloomHandIdx !== null ||
+        pendingEquipHandIdx !== null ||
+        pendingBatonMode ||
+        pendingCollabMode
+      ) {
         return (
           <button
             onClick={clearPendingModes}
@@ -982,17 +1140,32 @@ export const AiArenaPage: React.FC = () => {
 
     if (isPlayerTurn && duel.phase === 'main') {
       return (
-        <button
-          onClick={() => {
-            clearPendingModes();
-            setSelection(null);
-            setDuel(enterPerformancePhase(duel));
-          }}
-          className={`${btnSize} flex items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-bn-rail font-extrabold shadow shrink-0`}
-        >
-          {isTurn1First ? '結束回合' : '藝能技'}
-          {!isTurn1First && <ChevronRight className="w-3.5 h-3.5" />}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {canQuickCollab && (
+            <button
+              onClick={() => {
+                clearPendingModes();
+                setSelection(null);
+                setPendingCollabMode(true);
+              }}
+              className={`${btnSize} flex items-center gap-1 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/60 text-sky-100 font-bold`}
+            >
+              <Zap className="w-3.5 h-3.5 text-amber-300" />
+              連動存能
+            </button>
+          )}
+          <button
+            onClick={() => {
+              clearPendingModes();
+              setSelection(null);
+              setDuel(enterPerformancePhase(duel));
+            }}
+            className={`${btnSize} flex items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-bn-rail font-extrabold shadow shrink-0`}
+          >
+            {isTurn1First ? '結束回合' : '藝能技'}
+            {!isTurn1First && <ChevronRight className="w-3.5 h-3.5" />}
+          </button>
+        </div>
       );
     }
 
@@ -1578,22 +1751,27 @@ export const AiArenaPage: React.FC = () => {
             </button>
           )}
 
-          {/* Center Phase Guidance Bar (Full controls on desktop; targeting alert on mobile) */}
+          {/* Center Phase Guidance Bar (Full controls & desktop target picker) */}
           <div
-            className={`rounded-xl px-3 sm:px-4 py-2 flex items-center justify-between gap-2 border ${
+            className={`rounded-xl px-3 sm:px-4 py-2 space-y-2 border ${
               isTargetingMode
-                ? 'bg-emerald-950/60 border-bn-mint/60'
+                ? 'bg-emerald-950/60 border-bn-mint/70 shadow-[0_0_16px_rgba(62,207,142,0.18)]'
                 : 'bg-bn-surface/95 border-sky-400/35'
             }`}
           >
-            <div className="text-[11px] sm:text-xs font-semibold text-sky-100 flex-1 min-w-0 leading-snug">
-              {statusBanner}
-            </div>
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
-              {renderPrimaryStageAction(false)}
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[11px] sm:text-xs font-semibold text-sky-100 flex-1 min-w-0 leading-snug">
+                {statusBanner}
+              </div>
+              <div className="hidden lg:flex items-center gap-2 shrink-0">
+                {renderPrimaryStageAction(false)}
+              </div>
+              {isTargetingMode && (
+                <div className="lg:hidden shrink-0">{renderPrimaryStageAction(true)}</div>
+              )}
             </div>
             {isTargetingMode && (
-              <div className="lg:hidden shrink-0">{renderPrimaryStageAction(true)}</div>
+              <div className="hidden lg:block">{renderTargetQuickPicker(false)}</div>
             )}
           </div>
 
@@ -1645,6 +1823,7 @@ export const AiArenaPage: React.FC = () => {
                       duel.pendingLifeAttachSide === 'player' ||
                       duel.pendingCenterPromoteSide === 'player' ||
                       pendingBatonMode ||
+                      pendingCollabMode ||
                       pendingEquipHandIdx !== null ||
                       (pendingBloomHandIdx !== null &&
                         !u.placedThisTurn &&
@@ -1807,58 +1986,76 @@ export const AiArenaPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Fixed Thumb Hand Dock + Primary Action Bar */}
+      {/* Mobile Fixed Thumb Hand Dock OR Target/Cheer Quick Picker */}
       <div
-        className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-bn-rail/95 backdrop-blur-xl border-t border-slate-700/70 px-2 pt-2 space-y-1.5 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
+        className={`lg:hidden fixed inset-x-0 bottom-0 z-30 backdrop-blur-xl border-t px-2 pt-2 space-y-1.5 shadow-[0_-8px_24px_rgba(0,0,0,0.5)] ${
+          isTargetingMode
+            ? 'bg-emerald-950/95 border-bn-mint/70'
+            : 'bg-bn-rail/95 border-slate-700/70'
+        }`}
         style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
       >
-        <div className="flex items-center justify-between gap-2 px-1">
-          <div className="text-[10.5px] text-bn-muted truncate">
-            手牌 {pBoard.hand.length} 張 · 綠框可直接出／綻放
+        {isTargetingMode && targetCandidates.length > 0 ? (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="text-xs font-extrabold text-bn-mint truncate">
+                {statusBanner}
+              </div>
+              {renderPrimaryStageAction(true)}
+            </div>
+            {renderTargetQuickPicker(true)}
           </div>
-          {!isTargetingMode && renderPrimaryStageAction(true)}
-        </div>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="text-[10.5px] text-bn-muted truncate">
+                手牌 {pBoard.hand.length} · 綠框可出
+              </div>
+              {!isTargetingMode && renderPrimaryStageAction(true)}
+            </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory">
-          {pBoard.hand.map((card, idx) => {
-            const usable = canPlayHandCard(idx);
-            const isSel = selection?.kind === 'hand' && selection.index === idx;
-            const cname = displayCardName(card, showTranslation);
-            return (
-              <button
-                key={`${card.card_id}-${idx}`}
-                onClick={() => {
-                  clearPendingModes();
-                  setSelection({ kind: 'hand', index: idx });
-                }}
-                className={`snap-start relative w-[68px] h-[94px] rounded-xl overflow-hidden border-2 shrink-0 transition-transform active:scale-95 ${
-                  isSel
-                    ? 'border-sky-300 ring-2 ring-sky-400/60 -translate-y-1'
-                    : usable
-                      ? 'border-bn-mint shadow-[0_0_10px_rgba(62,207,142,0.35)]'
-                      : 'border-slate-600/70 opacity-85'
-                }`}
-              >
-                {card.primary_image_url ? (
-                  <img src={card.primary_image_url} alt={cname} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full bg-bn-surface flex items-center justify-center text-[9px] p-1 text-center text-white">
-                    {cname}
-                  </div>
-                )}
-                <span className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-bold text-white leading-tight">
-                  {card.bloom_stage || (card.card_type === 'サポート' ? '支援' : card.card_type)}
-                </span>
-                {usable && (
-                  <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-bn-mint ring-1 ring-black" />
-                )}
-                <div className="absolute inset-x-0 bottom-0 bg-black/85 px-1 py-0.5 text-[8px] text-white truncate">
-                  {cname}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+            <div className="flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory">
+              {pBoard.hand.map((card, idx) => {
+                const usable = canPlayHandCard(idx);
+                const isSel = selection?.kind === 'hand' && selection.index === idx;
+                const cname = displayCardName(card, showTranslation);
+                return (
+                  <button
+                    key={`${card.card_id}-${idx}`}
+                    onClick={() => {
+                      clearPendingModes();
+                      setSelection({ kind: 'hand', index: idx });
+                    }}
+                    className={`snap-start relative w-[68px] h-[94px] rounded-xl overflow-hidden border-2 shrink-0 transition-transform active:scale-95 ${
+                      isSel
+                        ? 'border-sky-300 ring-2 ring-sky-400/60 -translate-y-1'
+                        : usable
+                          ? 'border-bn-mint shadow-[0_0_10px_rgba(62,207,142,0.35)]'
+                          : 'border-slate-600/70 opacity-85'
+                    }`}
+                  >
+                    {card.primary_image_url ? (
+                      <img src={card.primary_image_url} alt={cname} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full bg-bn-surface flex items-center justify-center text-[9px] p-1 text-center text-white">
+                        {cname}
+                      </div>
+                    )}
+                    <span className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-bold text-white leading-tight">
+                      {card.bloom_stage || (card.card_type === 'サポート' ? '支援' : card.card_type)}
+                    </span>
+                    {usable && (
+                      <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-bn-mint ring-1 ring-black" />
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 bg-black/85 px-1 py-0.5 text-[8px] text-white truncate">
+                      {cname}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
 
       {/* Mobile Action Bottom Sheet (actions pinned at top for easy thumb tap!) */}
