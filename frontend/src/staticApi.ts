@@ -6,6 +6,8 @@ import type {
   CardVariant,
   Deck,
   DeckEntry,
+  DeckSearchParams,
+  DeckSearchResponse,
   DeckValidation,
   DriveStatus,
   HealthInfo,
@@ -13,6 +15,8 @@ import type {
   MetaEvent,
   MetaSummary,
   ResolvedMetaDeck,
+  SearchableDeckItem,
+  SearchableDeckTopCard,
   SetSummary,
   SyncTaskStatus,
 } from './types';
@@ -66,7 +70,219 @@ let metaSummaryPromise: Promise<MetaSummary> | null = null;
 let metaEventsPromise: Promise<MetaEvent[]> | null = null;
 let metaDecksPromise: Promise<Record<string, MetaDeckRaw>> | null = null;
 let variantsByCardCache: Record<string, CardVariant[]> | null = null;
+let searchableDecksCache:
+  | {
+      items: (SearchableDeckItem & { _hay: string })[];
+      facets: DeckSearchResponse['facets'];
+    }
+  | null = null;
 const setCache = new Map<string, Promise<SetDataRaw | null>>();
+
+const COLOR_ORDER = ['白', '緑', '赤', '青', '紫', '黄'];
+
+function inferYellColor(cardId: string, nameJp = ''): string {
+  if (cardId.startsWith('hY01') || nameJp.startsWith('白')) return '白';
+  if (cardId.startsWith('hY02') || nameJp.startsWith('緑')) return '緑';
+  if (cardId.startsWith('hY03') || nameJp.startsWith('赤')) return '赤';
+  if (cardId.startsWith('hY04') || nameJp.startsWith('青')) return '青';
+  if (cardId.startsWith('hY05') || nameJp.startsWith('紫')) return '紫';
+  if (cardId.startsWith('hY06') || nameJp.startsWith('黄')) return '黄';
+  return '';
+}
+
+async function buildSearchableDecksIndex() {
+  if (searchableDecksCache) return searchableDecksCache;
+  const [decks, events, allV, specs, baseTr] = await Promise.all([
+    loadMetaDecks(),
+    loadMetaEvents(),
+    getAllVariantsByCard(),
+    loadCardSpecs(),
+    loadTranslations(),
+  ]);
+
+  const evByCode: Record<
+    string,
+    {
+      event_date: string;
+      event_title: string;
+      source: string;
+      joined_player_count: number;
+      rank: number | null;
+      player_name: string;
+      oshi_jp: string;
+      oshi_zh: string;
+    }
+  > = {};
+
+  for (const ev of events) {
+    const evDate = ev.event_date || '';
+    const evTitle = ev.event_title || ev.series_title || '';
+    const evSource = ev.source || '';
+    const evPlayers = ev.joined_player_count || 0;
+    for (const r of ev.rankings || []) {
+      const dc = (r.deck_code || '').trim();
+      if (!dc) continue;
+      const rk = r.rank || 999;
+      const prev = evByCode[dc];
+      if (
+        !prev ||
+        evDate > prev.event_date ||
+        (evDate === prev.event_date && rk < (prev.rank ?? 999))
+      ) {
+        evByCode[dc] = {
+          event_date: evDate,
+          event_title: evTitle,
+          source: evSource,
+          joined_player_count: evPlayers,
+          rank: rk < 999 ? rk : null,
+          player_name: r.player_name || '',
+          oshi_jp: r.oshi || '',
+          oshi_zh: r.oshi_zh || '',
+        };
+      }
+    }
+  }
+
+  const minPrice = (cid: string): number => {
+    const vlist = allV[cid] || [];
+    let best = 0;
+    for (const v of vlist) {
+      if (v.price_jpy > 0 && (best === 0 || v.price_jpy < best)) best = v.price_jpy;
+    }
+    return best;
+  };
+  const primaryImg = (cid: string): string => {
+    const vlist = allV[cid] || [];
+    const p1 = vlist.find((v) => !v.variant_label && !v.image_url.includes('noimage'));
+    if (p1) return p1.image_url;
+    const p2 = vlist.find((v) => !v.image_url.includes('noimage'));
+    return p2?.image_url || vlist[0]?.image_url || '';
+  };
+
+  const items: (SearchableDeckItem & { _hay: string })[] = [];
+  const oshiCountMap = new Map<string, { oshi_zh: string; oshi_jp: string; count: number }>();
+  const allColors = new Set<string>();
+
+  for (const [code, dk] of Object.entries(decks)) {
+    const ev = evByCode[code];
+    const oshiCid = dk.oshi_card_id || null;
+    const oshiSp = oshiCid ? specs[oshiCid] : undefined;
+    const oshiTr = oshiCid ? baseTr[oshiCid] : undefined;
+    const oshiJp = oshiSp?.name_jp || ev?.oshi_jp || '';
+    const oshiZh = oshiTr?.name_zh || ev?.oshi_zh || oshiJp;
+    const oshiImg = oshiCid ? primaryImg(oshiCid) : '';
+
+    if (oshiJp || oshiZh) {
+      const k = `${oshiZh}||${oshiJp}`;
+      const cur = oshiCountMap.get(k);
+      if (cur) cur.count += 1;
+      else oshiCountMap.set(k, { oshi_zh: oshiZh || oshiJp, oshi_jp: oshiJp, count: 1 });
+    }
+
+    let totalPrice = oshiCid ? minPrice(oshiCid) : 0;
+    const colorsSet = new Set<string>();
+    const cardIds: string[] = [];
+    const searchParts: string[] = [
+      code,
+      dk.title || '',
+      oshiJp,
+      oshiZh,
+      ev?.event_title || '',
+      ev?.player_name || '',
+    ];
+    if (oshiCid) {
+      cardIds.push(oshiCid);
+      searchParts.push(oshiCid);
+    }
+
+    const topCandidates: SearchableDeckTopCard[] = [];
+    let mainCount = 0;
+    for (const [cid, qty] of Object.entries(dk.main_cards || {})) {
+      if (qty <= 0) continue;
+      mainCount += qty;
+      totalPrice += minPrice(cid) * qty;
+      cardIds.push(cid);
+      const sp = specs[cid];
+      const tr = baseTr[cid];
+      const nJp = sp?.name_jp || cid;
+      const nZh = tr?.name_zh || nJp;
+      if (sp?.color) colorsSet.add(sp.color);
+      searchParts.push(cid, nJp, nZh);
+      topCandidates.push({
+        card_id: cid,
+        qty,
+        name_jp: nJp,
+        name_zh: nZh,
+        image_url: primaryImg(cid),
+        card_type: sp?.card_type || '',
+      });
+    }
+
+    let yellCount = 0;
+    for (const [cid, qty] of Object.entries(dk.yell_cards || {})) {
+      if (qty <= 0) continue;
+      yellCount += qty;
+      totalPrice += minPrice(cid) * qty;
+      cardIds.push(cid);
+      const sp = specs[cid];
+      const tr = baseTr[cid];
+      const v0 = allV[cid]?.[0];
+      const nJp = sp?.name_jp || v0?.name_jp || cid;
+      const nZh = tr?.name_zh || nJp;
+      const col = sp?.color || inferYellColor(cid, nJp);
+      if (col) colorsSet.add(col);
+      searchParts.push(cid, nJp, nZh);
+    }
+
+    const colorsSorted = Array.from(colorsSet).sort((a, b) => {
+      const ia = COLOR_ORDER.indexOf(a);
+      const ib = COLOR_ORDER.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    colorsSorted.forEach((c) => allColors.add(c));
+
+    const holomenTops = topCandidates.filter((x) => x.card_type !== 'サポート');
+    const pool = holomenTops.length >= 5 ? holomenTops : topCandidates;
+    pool.sort((a, b) => b.qty - a.qty || a.card_id.localeCompare(b.card_id));
+
+    items.push({
+      deck_code: code,
+      title: dk.title || oshiZh || code,
+      oshi_card_id: oshiCid,
+      oshi_jp: oshiJp,
+      oshi_zh: oshiZh,
+      oshi_image: oshiImg,
+      colors: colorsSorted,
+      event_title: ev?.event_title || '',
+      event_date: ev?.event_date || '',
+      rank: ev?.rank ?? null,
+      player_name: ev?.player_name || '',
+      source: ev?.source || '',
+      joined_player_count: ev?.joined_player_count || 0,
+      total_price_jpy: totalPrice,
+      main_count: mainCount,
+      yell_count: yellCount,
+      card_ids: cardIds,
+      top_cards: pool.slice(0, 5),
+      deck_url: dk.deck_url || '',
+      _hay: searchParts.join(' ').toLowerCase(),
+    });
+  }
+
+  const facets: DeckSearchResponse['facets'] = {
+    oshis: Array.from(oshiCountMap.values()).sort(
+      (a, b) => b.count - a.count || a.oshi_zh.localeCompare(b.oshi_zh)
+    ),
+    colors: Array.from(allColors).sort((a, b) => {
+      const ia = COLOR_ORDER.indexOf(a);
+      const ib = COLOR_ORDER.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    }),
+  };
+
+  searchableDecksCache = { items, facets };
+  return searchableDecksCache;
+}
 
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -646,6 +862,31 @@ export const staticApi = {
     return { card, price_history: priceHistory };
   },
 
+  async getCardsByIds(cardIds: string[]): Promise<Record<string, CardRecord>> {
+    if (!cardIds.length) return {};
+    const [allV, specs, baseTr] = await Promise.all([
+      getAllVariantsByCard(),
+      loadCardSpecs(),
+      loadTranslations(),
+    ]);
+    const manuals = readLocalManualTr();
+    const out: Record<string, CardRecord> = {};
+    for (const cid of Array.from(new Set(cardIds))) {
+      const vlist = allV[cid] || [];
+      const sp = specs[cid];
+      if (!vlist.length && !sp) continue;
+      out[cid] = assembleCardRecord(
+        cid,
+        vlist[0]?.set_slug || '',
+        vlist,
+        vlist,
+        sp,
+        manuals[cid] || baseTr[cid]
+      );
+    }
+    return out;
+  },
+
   async updateTranslation(cardId: string, body: Partial<CardTranslation>) {
     const tr: CardTranslation = {
       card_id: cardId,
@@ -878,6 +1119,57 @@ export const staticApi = {
       main_cards: mainList,
       yell_cards: yellList,
       total_price_jpy: totalPrice,
+    };
+  },
+
+  async searchDecks(params: DeckSearchParams = {}): Promise<DeckSearchResponse> {
+    const idx = await buildSearchableDecksIndex();
+    const tokens = (params.q || '')
+      .split(/\s+/)
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean);
+    const oshiQ = (params.oshi || '').trim().toLowerCase();
+    const colorQ = (params.color || '').trim();
+    const placement = params.placement || 'all';
+    const maxPrice = params.max_price || 0;
+    const sort = params.sort || 'newest';
+    const limit = params.limit || 60;
+    const offset = params.offset || 0;
+
+    const filtered = idx.items.filter((it) => {
+      if (oshiQ && !it.oshi_jp.toLowerCase().includes(oshiQ) && !it.oshi_zh.toLowerCase().includes(oshiQ)) {
+        return false;
+      }
+      if (colorQ && !it.colors.includes(colorQ)) return false;
+      if (placement === 'winner' && it.rank !== 1) return false;
+      if (placement === 'top4' && (it.rank === null || it.rank > 4)) return false;
+      if (placement === 'wgp' && it.source !== 'wgp_championship') return false;
+      if (maxPrice > 0 && it.total_price_jpy > maxPrice) return false;
+      if (tokens.length && !tokens.every((tok) => it._hay.includes(tok))) return false;
+      return true;
+    });
+
+    if (sort === 'price_asc') {
+      filtered.sort((a, b) => {
+        const az = a.total_price_jpy === 0 ? 1 : 0;
+        const bz = b.total_price_jpy === 0 ? 1 : 0;
+        return az !== bz
+          ? az - bz
+          : a.total_price_jpy - b.total_price_jpy || a.deck_code.localeCompare(b.deck_code);
+      });
+    } else if (sort === 'price_desc') {
+      filtered.sort((a, b) => b.total_price_jpy - a.total_price_jpy || a.deck_code.localeCompare(b.deck_code));
+    } else if (sort === 'rank') {
+      filtered.sort((a, b) => (a.rank || 999) - (b.rank || 999) || b.event_date.localeCompare(a.event_date));
+    } else {
+      filtered.sort((a, b) => b.event_date.localeCompare(a.event_date) || (a.rank || 999) - (b.rank || 999));
+    }
+
+    const page = filtered.slice(offset, offset + limit).map(({ _hay: _unused, ...rest }) => rest);
+    return {
+      total: filtered.length,
+      decks: page,
+      facets: idx.facets,
     };
   },
 

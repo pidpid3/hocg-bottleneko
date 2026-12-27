@@ -4,7 +4,9 @@ import { DeckDrawer } from './components/DeckDrawer';
 import { SettingsModal } from './components/SettingsModal';
 import { Sidebar, type RouteKey } from './components/Sidebar';
 import { AppProvider, useApp } from './context/AppContext';
+import { AiArenaPage } from './pages/AiArenaPage';
 import { DecksPage } from './pages/DecksPage';
+import { DeckSearchPage } from './pages/DeckSearchPage';
 import { GlobalSearchPage } from './pages/GlobalSearchPage';
 import { MetaArenaPage } from './pages/MetaArenaPage';
 import { RulesBanlistPage } from './pages/RulesBanlistPage';
@@ -20,6 +22,8 @@ function parsePath(): { route: RouteKey; slug: string | null } {
     return { route: 'series', slug: decodeURIComponent(raw.replace('/series/', '').split('/')[0]) };
   }
   if (raw.startsWith('/search')) return { route: 'search', slug: null };
+  if (raw.startsWith('/deck-search')) return { route: 'deck-search', slug: null };
+  if (raw.startsWith('/arena')) return { route: 'arena', slug: null };
   if (raw.startsWith('/meta')) return { route: 'meta', slug: null };
   if (raw.startsWith('/rules')) return { route: 'rules', slug: null };
   if (raw.startsWith('/decks')) return { route: 'decks', slug: null };
@@ -65,12 +69,16 @@ const Shell: React.FC = () => {
           <SeriesListPage onOpenSet={handleOpenSet} />
         ) : route === 'search' ? (
           <GlobalSearchPage />
+        ) : route === 'deck-search' ? (
+          <DeckSearchPage onLaunchArena={() => navigate('/arena')} />
+        ) : route === 'arena' ? (
+          <AiArenaPage />
         ) : route === 'meta' ? (
-          <MetaArenaPage />
+          <MetaArenaPage onLaunchArena={() => navigate('/arena')} />
         ) : route === 'rules' ? (
           <RulesBanlistPage />
         ) : route === 'decks' ? (
-          <DecksPage />
+          <DecksPage onLaunchArena={() => navigate('/arena')} />
         ) : (
           <SyncCloudPage />
         )}

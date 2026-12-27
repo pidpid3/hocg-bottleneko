@@ -59,6 +59,10 @@ class DeckCreateOrUpdate(BaseModel):
     notes: str = ""
 
 
+class CardBatchRequest(BaseModel):
+    card_ids: list[str] = Field(default_factory=list)
+
+
 class SettingsUpdate(BaseModel):
     translation_provider: Optional[Literal["free", "gemini", "openai"]] = None
     gemini_api_key: Optional[str] = None
@@ -606,6 +610,258 @@ def create_app(store: Optional[Storage] = None) -> FastAPI:
             if len(out) >= limit:
                 break
         return {"total": len(out), "events": out}
+
+    def _infer_yell_color(cid: str, name_jp: str = "") -> str:
+        if cid.startswith("hY01") or name_jp.startswith("白"):
+            return "白"
+        if cid.startswith("hY02") or name_jp.startswith("緑"):
+            return "緑"
+        if cid.startswith("hY03") or name_jp.startswith("赤"):
+            return "赤"
+        if cid.startswith("hY04") or name_jp.startswith("青"):
+            return "青"
+        if cid.startswith("hY05") or name_jp.startswith("紫"):
+            return "紫"
+        if cid.startswith("hY06") or name_jp.startswith("黄"):
+            return "黄"
+        return ""
+
+    @app.post("/api/cards/batch")
+    def get_cards_batch(payload: CardBatchRequest) -> dict[str, Any]:
+        all_variants_by_card, specs, translations = _build_card_records_index(st)
+        out: dict[str, Any] = {}
+        for cid in dict.fromkeys(payload.card_ids):
+            vlist = all_variants_by_card.get(cid, [])
+            sp = specs.get(cid)
+            if not vlist and not sp:
+                continue
+            out[cid] = _assemble_card_record(
+                cid, vlist[0].set_slug if vlist else "", vlist, vlist, sp, translations.get(cid)
+            ).model_dump()
+        return {"cards": out}
+
+    @app.get("/api/meta/decks/search")
+    def search_meta_decks(
+        q: str = "",
+        oshi: str = "",
+        color: str = "",
+        placement: str = "all",
+        max_price: int = 0,
+        sort: str = "newest",
+        limit: int = Query(60, ge=1, le=500),
+        offset: int = Query(0, ge=0),
+    ) -> dict[str, Any]:
+        decks_path = st.data_dir / "meta_decks.json"
+        events_path = st.data_dir / "meta_events.json"
+        decks_map: dict[str, Any] = (
+            json.loads(decks_path.read_text(encoding="utf-8")) if decks_path.exists() else {}
+        )
+        events_list: list[dict[str, Any]] = (
+            json.loads(events_path.read_text(encoding="utf-8")) if events_path.exists() else []
+        )
+        all_variants_by_card, specs, translations = _build_card_records_index(st)
+
+        # Map each deck_code to its newest / best-ranked event appearance
+        ev_by_code: dict[str, dict[str, Any]] = {}
+        for ev in events_list:
+            ev_date = str(ev.get("event_date") or "")
+            ev_title = str(ev.get("event_title") or ev.get("series_title") or "")
+            ev_source = str(ev.get("source") or "")
+            ev_players = int(ev.get("joined_player_count") or 0)
+            for r in ev.get("rankings") or []:
+                dc = str(r.get("deck_code") or "").strip()
+                if not dc:
+                    continue
+                rk = int(r.get("rank") or 999)
+                prev = ev_by_code.get(dc)
+                if not prev or (ev_date, -rk) > (prev["event_date"], -(prev["rank"] or 999)):
+                    ev_by_code[dc] = {
+                        "event_date": ev_date,
+                        "event_title": ev_title,
+                        "source": ev_source,
+                        "joined_player_count": ev_players,
+                        "rank": rk if rk < 999 else None,
+                        "player_name": str(r.get("player_name") or ""),
+                        "oshi_jp": str(r.get("oshi") or ""),
+                        "oshi_zh": str(r.get("oshi_zh") or ""),
+                    }
+
+        def _min_price(cid: str) -> int:
+            vlist = all_variants_by_card.get(cid, [])
+            priced = [v.price_jpy for v in vlist if v.price_jpy > 0]
+            return min(priced) if priced else 0
+
+        def _primary_img(cid: str) -> str:
+            vlist = all_variants_by_card.get(cid, [])
+            for v in vlist:
+                if not v.variant_label and "noimage" not in v.image_url:
+                    return v.image_url
+            for v in vlist:
+                if "noimage" not in v.image_url:
+                    return v.image_url
+            return vlist[0].image_url if vlist else ""
+
+        items: list[dict[str, Any]] = []
+        oshi_counts: dict[tuple[str, str], int] = {}
+        all_colors: set[str] = set()
+        color_order = ["白", "緑", "赤", "青", "紫", "黄"]
+
+        for code, dk in decks_map.items():
+            ev_info = ev_by_code.get(code, {})
+            oshi_cid = dk.get("oshi_card_id") or None
+            oshi_sp = specs.get(oshi_cid) if oshi_cid else None
+            oshi_tr = translations.get(oshi_cid) if oshi_cid else None
+            oshi_jp = (oshi_sp.name_jp if oshi_sp else "") or ev_info.get("oshi_jp") or ""
+            oshi_zh = (oshi_tr.name_zh if oshi_tr else "") or ev_info.get("oshi_zh") or oshi_jp
+            oshi_img = _primary_img(oshi_cid) if oshi_cid else ""
+
+            if oshi_jp or oshi_zh:
+                key = (oshi_zh or oshi_jp, oshi_jp)
+                oshi_counts[key] = oshi_counts.get(key, 0) + 1
+
+            total_price = _min_price(oshi_cid) if oshi_cid else 0
+            main_cards: dict[str, int] = dk.get("main_cards") or {}
+            yell_cards: dict[str, int] = dk.get("yell_cards") or {}
+            colors_set: set[str] = set()
+            card_ids: list[str] = []
+            search_parts: list[str] = [
+                code,
+                str(dk.get("title") or ""),
+                oshi_jp,
+                oshi_zh,
+                ev_info.get("event_title", ""),
+                ev_info.get("player_name", ""),
+            ]
+            if oshi_cid:
+                card_ids.append(oshi_cid)
+                search_parts.append(oshi_cid)
+
+            top_candidates: list[tuple[int, str, dict[str, Any]]] = []
+            for cid, qty in main_cards.items():
+                if qty <= 0:
+                    continue
+                total_price += _min_price(cid) * qty
+                card_ids.append(cid)
+                sp = specs.get(cid)
+                tr = translations.get(cid)
+                n_jp = sp.name_jp if sp else cid
+                n_zh = tr.name_zh if tr and tr.name_zh else n_jp
+                if sp and sp.color:
+                    colors_set.add(sp.color)
+                search_parts.extend([cid, n_jp, n_zh])
+                top_candidates.append(
+                    (
+                        qty,
+                        cid,
+                        {
+                            "card_id": cid,
+                            "qty": qty,
+                            "name_jp": n_jp,
+                            "name_zh": n_zh,
+                            "image_url": _primary_img(cid),
+                            "card_type": sp.card_type if sp else "",
+                        },
+                    )
+                )
+
+            for cid, qty in yell_cards.items():
+                if qty <= 0:
+                    continue
+                total_price += _min_price(cid) * qty
+                card_ids.append(cid)
+                sp = specs.get(cid)
+                tr = translations.get(cid)
+                vlist = all_variants_by_card.get(cid, [])
+                n_jp = sp.name_jp if sp else (vlist[0].name_jp if vlist else cid)
+                n_zh = tr.name_zh if tr and tr.name_zh else n_jp
+                col = (sp.color if sp and sp.color else "") or _infer_yell_color(cid, n_jp)
+                if col:
+                    colors_set.add(col)
+                search_parts.extend([cid, n_jp, n_zh])
+
+            colors_sorted = sorted(
+                colors_set, key=lambda c: color_order.index(c) if c in color_order else 99
+            )
+            all_colors.update(colors_sorted)
+
+            # Top 5 non-support cards first, fallback to any main card
+            holomen_tops = [x for x in top_candidates if x[2]["card_type"] != "サポート"]
+            chosen_pool = holomen_tops if len(holomen_tops) >= 5 else top_candidates
+            chosen_pool.sort(key=lambda x: (-x[0], x[1]))
+            top_cards = [x[2] for x in chosen_pool[:5]]
+
+            item = {
+                "deck_code": code,
+                "title": str(dk.get("title") or oshi_zh or code),
+                "oshi_card_id": oshi_cid,
+                "oshi_jp": oshi_jp,
+                "oshi_zh": oshi_zh,
+                "oshi_image": oshi_img,
+                "colors": colors_sorted,
+                "event_title": ev_info.get("event_title", ""),
+                "event_date": ev_info.get("event_date", ""),
+                "rank": ev_info.get("rank"),
+                "player_name": ev_info.get("player_name", ""),
+                "source": ev_info.get("source", ""),
+                "joined_player_count": ev_info.get("joined_player_count", 0),
+                "total_price_jpy": total_price,
+                "main_count": sum(v for v in main_cards.values() if v > 0),
+                "yell_count": sum(v for v in yell_cards.values() if v > 0),
+                "card_ids": card_ids,
+                "top_cards": top_cards,
+                "deck_url": str(dk.get("deck_url") or ""),
+                "_hay": " ".join(search_parts).lower(),
+            }
+            items.append(item)
+
+        tokens = [t.strip().lower() for t in q.split() if t.strip()]
+        oshi_q = oshi.strip().lower()
+        color_q = color.strip()
+        filtered: list[dict[str, Any]] = []
+        for it in items:
+            if oshi_q and oshi_q not in it["oshi_jp"].lower() and oshi_q not in it["oshi_zh"].lower():
+                continue
+            if color_q and color_q not in it["colors"]:
+                continue
+            if placement == "winner" and it["rank"] != 1:
+                continue
+            if placement == "top4" and (it["rank"] is None or it["rank"] > 4):
+                continue
+            if placement == "wgp" and it["source"] != "wgp_championship":
+                continue
+            if max_price > 0 and it["total_price_jpy"] > max_price:
+                continue
+            if tokens and not all(tok in it["_hay"] for tok in tokens):
+                continue
+            filtered.append(it)
+
+        if sort == "price_asc":
+            filtered.sort(key=lambda x: (x["total_price_jpy"] == 0, x["total_price_jpy"], x["deck_code"]))
+        elif sort == "price_desc":
+            filtered.sort(key=lambda x: (-x["total_price_jpy"], x["deck_code"]))
+        elif sort == "rank":
+            filtered.sort(key=lambda x: (x["rank"] or 999, x["event_date"] == "", x["deck_code"]))
+        else:
+            filtered.sort(key=lambda x: (x["event_date"], -(x["rank"] or 999)), reverse=True)
+
+        total = len(filtered)
+        page = []
+        for it in filtered[offset : offset + limit]:
+            cp = {k: v for k, v in it.items() if k != "_hay"}
+            page.append(cp)
+
+        facets_oshis = [
+            {"oshi_zh": k[0], "oshi_jp": k[1], "count": cnt}
+            for k, cnt in sorted(oshi_counts.items(), key=lambda x: (-x[1], x[0][0]))
+        ]
+        facets_colors = sorted(
+            all_colors, key=lambda c: color_order.index(c) if c in color_order else 99
+        )
+        return {
+            "total": total,
+            "decks": page,
+            "facets": {"oshis": facets_oshis, "colors": facets_colors},
+        }
 
     @app.get("/api/meta/decks/{code}")
     def get_meta_deck(code: str) -> dict[str, Any]:

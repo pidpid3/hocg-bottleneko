@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Edit3, Plus, Trash2, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, Edit3, Plus, Swords, Trash2, AlertTriangle } from 'lucide-react';
 import { api } from '../api';
 import { useApp } from '../context/AppContext';
 import { COLOR_META, formatConverted, formatJpy } from '../utils/format';
 
-export const DecksPage: React.FC = () => {
+export const DecksPage: React.FC<{ onLaunchArena?: () => void }> = ({ onLaunchArena }) => {
   const {
     decks,
     reloadDecks,
     activeDeckId,
     setActiveDeckId,
     setDeckDrawerOpen,
+    setArenaPreset,
     createQuickDeck,
     settings,
     notify,
@@ -161,6 +162,18 @@ export const DecksPage: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5">
+                    {onLaunchArena && (
+                      <button
+                        onClick={() => {
+                          setArenaPreset({ type: 'user', deckId: deck.id });
+                          onLaunchArena();
+                        }}
+                        className="p-1.5 rounded-lg bg-gradient-to-r from-sky-400/25 to-bn-mint/25 hover:brightness-125 border border-sky-400/40 text-sky-200"
+                        title="拿這副跟 AI 對練"
+                      >
+                        <Swords className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                     <button
                       onClick={() => {
                         setActiveDeckId(deck.id);

@@ -6,6 +6,8 @@ import type {
   CardTranslation,
   Deck,
   DeckEntry,
+  DeckSearchParams,
+  DeckSearchResponse,
   DriveStatus,
   HealthInfo,
   MetaEvent,
@@ -62,6 +64,14 @@ const localApi = {
     req<{ card: CardRecord; price_history: Record<string, { date: string; price: number }[]> }>(
       `/api/cards/${encodeURIComponent(cardId)}`
     ),
+  getCardsByIds: async (cardIds: string[]): Promise<Record<string, CardRecord>> => {
+    if (!cardIds.length) return {};
+    const res = await req<{ cards: Record<string, CardRecord> }>('/api/cards/batch', {
+      method: 'POST',
+      body: JSON.stringify({ card_ids: cardIds }),
+    });
+    return res.cards || {};
+  },
   updateTranslation: (cardId: string, body: Partial<CardTranslation>) =>
     req<{ translation: CardTranslation }>(`/api/translations/${encodeURIComponent(cardId)}`, {
       method: 'PUT',
@@ -110,6 +120,19 @@ const localApi = {
   },
   getMetaDeck: (code: string) =>
     req<ResolvedMetaDeck>(`/api/meta/decks/${encodeURIComponent(code)}`),
+  searchDecks: (params: DeckSearchParams = {}) => {
+    const p = new URLSearchParams();
+    if (params.q) p.set('q', params.q);
+    if (params.oshi) p.set('oshi', params.oshi);
+    if (params.color) p.set('color', params.color);
+    if (params.placement && params.placement !== 'all') p.set('placement', params.placement);
+    if (params.max_price && params.max_price > 0) p.set('max_price', String(params.max_price));
+    if (params.sort) p.set('sort', params.sort);
+    if (params.limit) p.set('limit', String(params.limit));
+    if (params.offset) p.set('offset', String(params.offset));
+    const qs = p.toString();
+    return req<DeckSearchResponse>(`/api/meta/decks/search${qs ? `?${qs}` : ''}`);
+  },
   syncMeta: () => req<{ task_id: string }>('/api/sync/meta', { method: 'POST' }),
   getSettings: () => req<AppSettingsView>('/api/settings'),
   updateSettings: (body: {

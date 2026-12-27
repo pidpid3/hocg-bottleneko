@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Copy, ExternalLink, X } from 'lucide-react';
+import { Copy, ExternalLink, Swords, X } from 'lucide-react';
 import { api } from '../api';
 import { useApp } from '../context/AppContext';
 import type { CardRecord, ResolvedMetaDeck } from '../types';
@@ -10,6 +10,7 @@ interface TournamentDeckModalProps {
   contextTitle?: string;
   onClose: () => void;
   onOpenCard: (card: CardRecord) => void;
+  onLaunchArena?: (deckCode: string, title?: string) => void;
 }
 
 export const TournamentDeckModal: React.FC<TournamentDeckModalProps> = ({
@@ -17,6 +18,7 @@ export const TournamentDeckModal: React.FC<TournamentDeckModalProps> = ({
   contextTitle,
   onClose,
   onOpenCard,
+  onLaunchArena,
 }) => {
   const { showTranslation, settings, createQuickDeck, reloadDecks, setActiveDeckId, notify } =
     useApp();
@@ -162,11 +164,22 @@ export const TournamentDeckModal: React.FC<TournamentDeckModalProps> = ({
               </div>
               <button
                 onClick={handleCopyToMyDecks}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail font-extrabold text-xs shadow-prism hover:brightness-110 transition"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bn-surface border border-bn-mint/50 text-bn-mint font-bold text-xs hover:bg-bn-mint/15 transition"
               >
                 <Copy className="w-3.5 h-3.5" />
                 複製到我的牌組
               </button>
+              {onLaunchArena && deckCode && (
+                <button
+                  onClick={() =>
+                    onLaunchArena(deckCode, contextTitle || data.deck.title || deckCode)
+                  }
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail font-extrabold text-xs shadow-prism hover:brightness-110 transition"
+                >
+                  <Swords className="w-3.5 h-3.5" />
+                  跟 AI 對練
+                </button>
+              )}
             </div>
           )}
 

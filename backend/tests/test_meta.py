@@ -82,3 +82,90 @@ def test_validate_deck_enforces_banlist(tmp_path):
     assert val.valid is False
     assert any("禁止卡" in e for e in val.errors)
     assert any("限制卡" in e for e in val.errors)
+
+
+def test_search_meta_decks_and_batch_cards(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from backend.main import create_app
+    from backend.models import CardSpec, CardTranslation
+
+    st = Storage(tmp_path)
+    st.save_card_specs(
+        {
+            "hBP01-001": CardSpec(
+                card_id="hBP01-001", name_jp="大空スバル", card_type="推しホロメン", color="黄", life=5
+            ),
+            "hBP01-104": CardSpec(
+                card_id="hBP01-104", name_jp="春先のどか", card_type="サポート", support_type="スタッフ"
+            ),
+            "hY06-001": CardSpec(
+                card_id="hY06-001", name_jp="黄エール", card_type="エール", color="黄"
+            ),
+        }
+    )
+    st.save_translations(
+        {
+            "hBP01-001": CardTranslation(card_id="hBP01-001", name_zh="大空昴"),
+            "hBP01-104": CardTranslation(card_id="hBP01-104", name_zh="春先和香"),
+        }
+    )
+    (st.data_dir / "meta_decks.json").write_text(
+        json.dumps(
+            {
+                "DK1": {
+                    "deck_code": "DK1",
+                    "title": "大空昴優勝",
+                    "deck_url": "https://decklog.bushiroad.com/view/DK1",
+                    "oshi_card_id": "hBP01-001",
+                    "main_cards": {"hBP01-104": 4},
+                    "yell_cards": {"hY06-001": 20},
+                }
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (st.data_dir / "meta_events.json").write_text(
+        json.dumps(
+            [
+                {
+                    "event_id": 1,
+                    "event_title": "測試盃",
+                    "event_date": "2026-12-20",
+                    "source": "wgp_championship",
+                    "joined_player_count": 64,
+                    "rankings": [
+                        {
+                            "rank": 1,
+                            "player_name": "Tester",
+                            "oshi": "大空スバル",
+                            "oshi_zh": "大空昴",
+                            "deck_code": "DK1",
+                        }
+                    ],
+                }
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    client = TestClient(create_app(st))
+    r = client.get("/api/meta/decks/search", params={"q": "春先和香", "color": "黄", "placement": "wgp"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["total"] == 1
+    assert body["decks"][0]["deck_code"] == "DK1"
+    assert body["decks"][0]["oshi_zh"] == "大空昴"
+    assert body["decks"][0]["colors"] == ["黄"]
+
+    r2 = client.get("/api/meta/decks/search", params={"q": "不存在卡片"})
+    assert r2.status_code == 200
+    assert r2.json()["total"] == 0
+
+    rb = client.post("/api/cards/batch", json={"card_ids": ["hBP01-001", "hBP01-104"]})
+    assert rb.status_code == 200
+    cards = rb.json()["cards"]
+    assert set(cards.keys()) == {"hBP01-001", "hBP01-104"}
+    assert cards["hBP01-104"]["translation"]["name_zh"] == "春先和香"

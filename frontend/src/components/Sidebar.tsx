@@ -1,19 +1,29 @@
 import React from 'react';
 import {
   Cloud,
+  Compass,
   Languages,
   Layers,
   Library,
   Scale,
   Search,
   Settings,
+  Swords,
   Tag,
   Trophy,
 } from 'lucide-react';
 import { IS_STATIC_MODE } from '../api';
 import { useApp } from '../context/AppContext';
 
-export type RouteKey = 'series' | 'search' | 'meta' | 'rules' | 'decks' | 'sync';
+export type RouteKey =
+  | 'series'
+  | 'search'
+  | 'meta'
+  | 'deck-search'
+  | 'arena'
+  | 'rules'
+  | 'decks'
+  | 'sync';
 
 interface SidebarProps {
   route: RouteKey;
@@ -51,13 +61,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ route, onNavigate }) => {
   const navItems: { key: RouteKey; label: string; icon: React.FC<{ className?: string }> }[] = [
     { key: 'series', label: '系列卡表', icon: Library },
     { key: 'search', label: '全卡搜尋', icon: Search },
+    { key: 'deck-search', label: '牌組檢索', icon: Compass },
+    { key: 'arena', label: 'AI 對練場', icon: Swords },
     { key: 'meta', label: '環境與大賽', icon: Trophy },
     { key: 'rules', label: '規則與限卡', icon: Scale },
     { key: 'decks', label: '我的牌組', icon: Layers },
     { key: 'sync', label: IS_STATIC_MODE ? '資料狀態' : '同步與雲端', icon: Cloud },
   ];
 
-  const mobileItems = navItems.slice(0, 5);
+  const mobileItems = navItems;
 
   return (
     <>
@@ -93,7 +105,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ route, onNavigate }) => {
               >
                 <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-bn-mint' : ''}`} />
                 <span className="flex-1 text-left">{label}</span>
-                {key === 'meta' && !active && (
+                {key === 'arena' && !active && (
                   <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-300 border border-sky-400/30 font-bold">
                     NEW
                   </span>
@@ -157,31 +169,32 @@ export const Sidebar: React.FC<SidebarProps> = ({ route, onNavigate }) => {
       </aside>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-bn-rail/95 backdrop-blur-xl border-t border-slate-700/50 flex items-center justify-around py-1.5">
+      <nav className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-bn-rail/95 backdrop-blur-xl border-t border-slate-700/50 flex items-center gap-1 overflow-x-auto px-2 py-1.5">
         {mobileItems.map(({ key, label, icon: Icon }) => {
           const active = route === key;
+          const shortLabel = label
+            .replace('與大賽', '')
+            .replace('與限卡', '')
+            .replace('系列卡表', '系列')
+            .replace('全卡搜尋', '搜卡')
+            .replace('牌組檢索', '檢索')
+            .replace('AI 對練場', '對練')
+            .replace('我的牌組', '牌組')
+            .replace('資料狀態', '狀態')
+            .replace('同步與雲端', '同步');
           return (
             <button
               key={key}
               onClick={() => onNavigate(key)}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium ${
+              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-medium shrink-0 ${
                 active ? 'text-bn-mint' : 'text-bn-muted'
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span>{label.replace('與大賽', '').replace('與限卡', '').replace('系列卡表', '系列').replace('全卡搜尋', '搜尋').replace('我的牌組', '牌組')}</span>
+              <span>{shortLabel}</span>
             </button>
           );
         })}
-        <button
-          onClick={() => onNavigate('sync')}
-          className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium ${
-            route === 'sync' ? 'text-bn-mint' : 'text-bn-muted'
-          }`}
-        >
-          <Cloud className="w-4 h-4" />
-          <span>狀態</span>
-        </button>
       </nav>
     </>
   );

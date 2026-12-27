@@ -63,8 +63,8 @@ function arcPath(cx: number, cy: number, rOuter: number, rInner: number, startRa
   ].join(' ');
 }
 
-export const MetaArenaPage: React.FC = () => {
-  const { showTranslation, notify } = useApp();
+export const MetaArenaPage: React.FC<{ onLaunchArena?: () => void }> = ({ onLaunchArena }) => {
+  const { showTranslation, setArenaPreset, notify } = useApp();
   const [tab, setTab] = useState<'meta' | 'events'>('meta');
   const [windowKey, setWindowKey] = useState<'14d' | '30d' | '90d' | '180d' | 'all'>('all');
   const [scope, setScope] = useState<'all' | 'major' | 'championship'>('all');
@@ -573,6 +573,15 @@ export const MetaArenaPage: React.FC = () => {
         contextTitle={deckModal?.title}
         onClose={() => setDeckModal(null)}
         onOpenCard={(c) => setCardModal(c)}
+        onLaunchArena={
+          onLaunchArena
+            ? (deckCode, title) => {
+                setDeckModal(null);
+                setArenaPreset({ type: 'meta', deckCode, label: title });
+                onLaunchArena();
+              }
+            : undefined
+        }
       />
 
       <CardDetailModal card={cardModal} onClose={() => setCardModal(null)} />

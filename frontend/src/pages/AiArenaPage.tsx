@@ -1,0 +1,1587 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Bot,
+  Heart,
+  Play,
+  RefreshCw,
+  RotateCcw,
+  ScrollText,
+  Shuffle,
+  Sparkles,
+  Swords,
+  Trophy,
+  User,
+  Wrench,
+  Zap,
+} from 'lucide-react';
+import { api } from '../api';
+import { useApp } from '../context/AppContext';
+import { decideAndRunNextAiStep } from '../engine/hocgAi';
+import {
+  type AiDifficulty,
+  type DeckBuildInput,
+  type DuelState,
+  type Side,
+  type StageHolomen,
+  activateOshiSkill,
+  allStageUnits,
+  attachCheer,
+  attachPendingLifeCard,
+  batonPass,
+  bloomUnit,
+  collabUnit,
+  confirmSetupAndStart,
+  createInitialDuelState,
+  endTurn,
+  enterPerformancePhase,
+  getEffectiveMaxHp,
+  getEquipDamageBonus,
+  performAttack,
+  performPlayerMulligan,
+  placeSetupDebut,
+  playDebutOrSpotToBack,
+  playSupportCard,
+  promoteToCenter,
+  sandboxAddCheer,
+  sandboxAddHoloPower,
+  sandboxAdjustDamage,
+  sandboxDraw,
+} from '../engine/hocgEngine';
+import {
+  calculateArtDamage,
+  canBloom,
+  canPayYellCost,
+  parseArts,
+  parseBatonPassCost,
+  parseOshiSkills,
+  parseSupportEffect,
+  resolveCardColor,
+} from '../engine/hocgParser';
+import type { CardRecord, SearchableDeckItem } from '../types';
+import { COLOR_META, displayCardName } from '../utils/format';
+
+type Selection =
+  | { kind: 'hand'; index: number }
+  | { kind: 'unit'; side: Side; instanceId: string }
+  | { kind: 'oshi'; side: Side }
+  | null;
+
+const PHASE_LABELS: { key: DuelState['phase']; label: string }[] = [
+  { key: 'setup', label: '開場' },
+  { key: 'cheer', label: '應援' },
+  { key: 'main', label: '主要' },
+  { key: 'performance', label: '藝能技' },
+];
+
+async function buildInputFromMetaDeck(code: string, fallbackLabel?: string): Promise<DeckBuildInput> {
+  const res = await api.getMetaDeck(code);
+  const mainDeck: CardRecord[] = [];
+  res.main_cards.forEach(({ card, qty }) => {
+    if (!card) return;
+    for (let i = 0; i < qty; i++) mainDeck.push(card);
+  });
+  const yellDeck: CardRecord[] = [];
+  res.yell_cards.forEach(({ card, qty }) => {
+    if (!card) return;
+    for (let i = 0; i < qty; i++) yellDeck.push(card);
+  });
+  return {
+    label: fallbackLabel || res.deck.title || code,
+    oshi: res.oshi_card,
+    mainDeck,
+    yellDeck,
+  };
+}
+
+async function buildInputFromUserDeck(
+  deckName: string,
+  oshiId: string | null,
+  mainCards: Record<string, number>,
+  yellCards: Record<string, number>
+): Promise<DeckBuildInput> {
+  const ids = [
+    ...(oshiId ? [oshiId] : []),
+    ...Object.keys(mainCards),
+    ...Object.keys(yellCards),
+  ];
+  const map = await api.getCardsByIds(ids);
+  const mainDeck: CardRecord[] = [];
+  Object.entries(mainCards).forEach(([cid, qty]) => {
+    const c = map[cid];
+    if (!c) return;
+    for (let i = 0; i < qty; i++) mainDeck.push(c);
+  });
+  const yellDeck: CardRecord[] = [];
+  Object.entries(yellCards).forEach(([cid, qty]) => {
+    const c = map[cid];
+    if (!c) return;
+    for (let i = 0; i < qty; i++) yellDeck.push(c);
+  });
+  return {
+    label: deckName,
+    oshi: oshiId ? map[oshiId] || null : null,
+    mainDeck,
+    yellDeck,
+  };
+}
+
+export const AiArenaPage: React.FC = () => {
+  const { showTranslation, decks: userDecks, arenaPreset, setArenaPreset, notify } = useApp();
+
+  // Lobby state
+  const [metaDecks, setMetaDecks] = useState<SearchableDeckItem[]>([]);
+  const [lobbyLoading, setLobbyLoading] = useState(true);
+  const [playerDeckTab, setPlayerDeckTab] = useState<'meta' | 'user'>('meta');
+  const [playerMetaQuery, setPlayerMetaQuery] = useState('');
+  const [playerChoice, setPlayerChoice] = useState<{ type: 'meta' | 'user'; id: string; label: string } | null>(null);
+  const [aiChoice, setAiChoice] = useState<{ mode: 'random' | 'meta'; code?: string; label?: string }>({
+    mode: 'random',
+  });
+  const [difficulty, setDifficulty] = useState<AiDifficulty>('smart');
+  const [turnOrder, setTurnOrder] = useState<'random' | 'player' | 'ai'>('random');
+  const [starting, setStarting] = useState(false);
+
+  // Live duel state
+  const [duel, setDuel] = useState<DuelState | null>(null);
+  const [deckInputs, setDeckInputs] = useState<{ player: DeckBuildInput; ai: DeckBuildInput } | null>(null);
+  const [selection, setSelection] = useState<Selection>(null);
+  const [pendingBloomHandIdx, setPendingBloomHandIdx] = useState<number | null>(null);
+  const [pendingEquipHandIdx, setPendingEquipHandIdx] = useState<number | null>(null);
+  const [pendingBatonMode, setPendingBatonMode] = useState(false);
+  const [attackTargetSlot, setAttackTargetSlot] = useState<'center' | 'collab'>('center');
+  const [sandboxOpen, setSandboxOpen] = useState(false);
+  const logEndRef = useRef<HTMLDivElement | null>(null);
+
+  // Load tournament decks list for lobby
+  useEffect(() => {
+    setLobbyLoading(true);
+    api
+      .searchDecks({ sort: 'newest', limit: 300 })
+      .then((res) => {
+        setMetaDecks(res.decks);
+        if (!arenaPreset && res.decks.length > 0) {
+          setPlayerChoice((cur) =>
+            cur || {
+              type: 'meta',
+              id: res.decks[0].deck_code,
+              label: `${res.decks[0].oshi_zh || res.decks[0].title} (${res.decks[0].deck_code})`,
+            }
+          );
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLobbyLoading(false));
+  }, [arenaPreset]);
+
+  // Apply arenaPreset sent from Deck Search / TournamentDeckModal / DecksPage
+  useEffect(() => {
+    if (!arenaPreset) return;
+    if (arenaPreset.type === 'meta') {
+      setPlayerDeckTab('meta');
+      setPlayerChoice({
+        type: 'meta',
+        id: arenaPreset.deckCode,
+        label: arenaPreset.label || arenaPreset.deckCode,
+      });
+    } else {
+      const ud = userDecks.find((d) => d.deck.id === arenaPreset.deckId);
+      setPlayerDeckTab('user');
+      setPlayerChoice({
+        type: 'user',
+        id: arenaPreset.deckId,
+        label: ud?.deck.name || '我的牌組',
+      });
+    }
+    setDuel(null);
+    setArenaPreset(null);
+  }, [arenaPreset, userDecks, setArenaPreset]);
+
+  // Auto-scroll battle log
+  useEffect(() => {
+    logEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [duel?.logs.length]);
+
+  // Automated AI step loop
+  useEffect(() => {
+    if (!duel || duel.phase === 'setup' || duel.phase === 'gameover') return;
+    if (duel.activeSide !== 'ai') return;
+    if (duel.pendingLifeAttachSide === 'player' || duel.pendingCenterPromoteSide === 'player') return;
+
+    const timer = window.setTimeout(() => {
+      setDuel((prev) => {
+        if (!prev || prev.activeSide !== 'ai' || prev.phase === 'gameover') return prev;
+        return decideAndRunNextAiStep(prev);
+      });
+    }, 550);
+    return () => window.clearTimeout(timer);
+  }, [duel]);
+
+  const filteredMetaDecks = useMemo(() => {
+    const q = playerMetaQuery.trim().toLowerCase();
+    if (!q) return metaDecks.slice(0, 30);
+    return metaDecks
+      .filter(
+        (d) =>
+          d.deck_code.toLowerCase().includes(q) ||
+          d.oshi_zh.toLowerCase().includes(q) ||
+          d.oshi_jp.toLowerCase().includes(q) ||
+          d.title.toLowerCase().includes(q) ||
+          d.event_title.toLowerCase().includes(q)
+      )
+      .slice(0, 40);
+  }, [metaDecks, playerMetaQuery]);
+
+  const startMatch = async () => {
+    if (!playerChoice) {
+      notify('請先選擇一副你的牌組！');
+      return;
+    }
+    if (!metaDecks.length && aiChoice.mode === 'random') {
+      notify('尚未載入大賽牌組資料，請稍候重試');
+      return;
+    }
+    setStarting(true);
+    try {
+      let pInput: DeckBuildInput;
+      if (playerChoice.type === 'meta') {
+        pInput = await buildInputFromMetaDeck(playerChoice.id, playerChoice.label);
+      } else {
+        const ud = userDecks.find((d) => d.deck.id === playerChoice.id);
+        if (!ud) throw new Error('找不到該副「我的牌組」');
+        pInput = await buildInputFromUserDeck(
+          ud.deck.name,
+          ud.deck.oshi_card_id,
+          ud.deck.main_cards,
+          ud.deck.yell_cards
+        );
+      }
+      if (!pInput.mainDeck.length) throw new Error('玩家主牌組是空的，無法對戰！');
+
+      let aiCode = aiChoice.code;
+      let aiLabel = aiChoice.label;
+      if (aiChoice.mode === 'random' || !aiCode) {
+        const pool = metaDecks.filter((d) => d.main_count >= 40 && d.yell_count >= 10);
+        const pick = pool[Math.floor(Math.random() * pool.length)] || metaDecks[0];
+        aiCode = pick.deck_code;
+        aiLabel = `${pick.oshi_zh || pick.title} (AI)`;
+      }
+      const aInput = await buildInputFromMetaDeck(aiCode, aiLabel);
+      const first: Side =
+        turnOrder === 'random' ? (Math.random() < 0.5 ? 'player' : 'ai') : turnOrder;
+
+      setDeckInputs({ player: pInput, ai: aInput });
+      setDuel(createInitialDuelState(pInput, aInput, first, difficulty));
+      setSelection(null);
+      setPendingBloomHandIdx(null);
+      setPendingEquipHandIdx(null);
+      setPendingBatonMode(false);
+    } catch (e) {
+      notify(`啟動對戰失敗：${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setStarting(false);
+    }
+  };
+
+  const handleRematch = () => {
+    if (!deckInputs) return;
+    const first: Side =
+      turnOrder === 'random' ? (Math.random() < 0.5 ? 'player' : 'ai') : turnOrder;
+    setDuel(createInitialDuelState(deckInputs.player, deckInputs.ai, first, difficulty));
+    setSelection(null);
+    setPendingBloomHandIdx(null);
+    setPendingEquipHandIdx(null);
+    setPendingBatonMode(false);
+  };
+
+  // --- Computed helpers for live board ---
+  const isPlayerTurn = duel?.activeSide === 'player';
+  const isTurn1First = Boolean(duel && duel.turn === 1 && duel.activeSide === duel.firstPlayer);
+
+  const canPlayHandCard = (index: number): boolean => {
+    if (!duel) return false;
+    const p = duel.players.player;
+    const c = p.hand[index];
+    if (!c) return false;
+    if (duel.phase === 'setup') {
+      return c.bloom_stage === 'Debut' || c.bloom_stage === 'Spot';
+    }
+    if (!isPlayerTurn || duel.phase !== 'main') return false;
+    if (c.card_type === 'ホロメン') {
+      if ((c.bloom_stage === 'Debut' || c.bloom_stage === 'Spot') && p.back.length < 5) return true;
+      if (!isTurn1First && (c.bloom_stage === '1st' || c.bloom_stage === '2nd')) {
+        return allStageUnits(p).some(
+          (u) => !u.placedThisTurn && !u.bloomedThisTurn && canBloom(u.card, c)
+        );
+      }
+      return false;
+    }
+    if (c.card_type === 'サポート') {
+      const eff = parseSupportEffect(c);
+      if (eff.isLimited && p.limitedUsedThisTurn) return false;
+      return true;
+    }
+    return false;
+  };
+
+  const handleUnitClick = (side: Side, unit: StageHolomen) => {
+    if (!duel) return;
+
+    // Special mandatory interactions for player units
+    if (side === 'player') {
+      if (duel.pendingLifeAttachSide === 'player') {
+        setDuel(attachPendingLifeCard(duel, unit.instanceId));
+        return;
+      }
+      if (duel.pendingCenterPromoteSide === 'player') {
+        const isBack = duel.players.player.back.some((u) => u.instanceId === unit.instanceId);
+        if (isBack) {
+          setDuel(promoteToCenter(duel, unit.instanceId));
+          return;
+        }
+      }
+      if (duel.phase === 'cheer' && isPlayerTurn && duel.pendingCheerCard) {
+        setDuel(attachCheer(duel, unit.instanceId));
+        return;
+      }
+      if (pendingBloomHandIdx !== null && isPlayerTurn && duel.phase === 'main') {
+        const handCard = duel.players.player.hand[pendingBloomHandIdx];
+        if (handCard && !unit.placedThisTurn && !unit.bloomedThisTurn && canBloom(unit.card, handCard)) {
+          setDuel(bloomUnit(duel, pendingBloomHandIdx, unit.instanceId));
+          setPendingBloomHandIdx(null);
+          setSelection(null);
+          return;
+        }
+      }
+      if (pendingEquipHandIdx !== null && isPlayerTurn && duel.phase === 'main') {
+        setDuel(playSupportCard(duel, pendingEquipHandIdx, unit.instanceId));
+        setPendingEquipHandIdx(null);
+        setSelection(null);
+        return;
+      }
+      if (pendingBatonMode && isPlayerTurn && duel.phase === 'main') {
+        const isBack = duel.players.player.back.some((u) => u.instanceId === unit.instanceId);
+        if (isBack) {
+          setDuel(batonPass(duel, unit.instanceId));
+          setPendingBatonMode(false);
+          setSelection(null);
+          return;
+        }
+      }
+    } else if (duel.phase === 'performance' && isPlayerTurn) {
+      if (duel.players.ai.center?.instanceId === unit.instanceId) setAttackTargetSlot('center');
+      if (duel.players.ai.collab?.instanceId === unit.instanceId) setAttackTargetSlot('collab');
+    }
+
+    setSelection({ kind: 'unit', side, instanceId: unit.instanceId });
+  };
+
+  const renderStageCard = (
+    unit: StageHolomen | null,
+    side: Side,
+    slotLabel: string,
+    isTargetHighlight = false
+  ) => {
+    if (!unit) {
+      return (
+        <div className="w-[82px] sm:w-[94px] h-[114px] sm:h-[130px] rounded-xl border border-dashed border-slate-600/60 bg-bn-rail/30 flex items-center justify-center text-[10px] text-slate-500 font-semibold shrink-0">
+          {slotLabel}
+        </div>
+      );
+    }
+    const maxHp = getEffectiveMaxHp(unit);
+    const remHp = Math.max(0, maxHp - unit.damage);
+    const pct = Math.max(0, Math.min(100, (remHp / maxHp) * 100));
+    const col = resolveCardColor(unit.card);
+    const cm = COLOR_META[col];
+    const selected =
+      selection?.kind === 'unit' &&
+      selection.side === side &&
+      selection.instanceId === unit.instanceId;
+    const isAiTargeted =
+      side === 'ai' &&
+      duel?.phase === 'performance' &&
+      isPlayerTurn &&
+      ((slotLabel === '中央' && attackTargetSlot === 'center') ||
+        (slotLabel === '連動' && attackTargetSlot === 'collab'));
+
+    return (
+      <button
+        onClick={() => handleUnitClick(side, unit)}
+        className={`relative w-[82px] sm:w-[94px] h-[114px] sm:h-[130px] rounded-xl overflow-hidden border-2 transition-all shrink-0 text-left group ${
+          unit.rested ? 'rotate-[4deg] opacity-80' : ''
+        } ${
+          isTargetHighlight
+            ? 'border-bn-mint ring-2 ring-bn-mint/60 animate-pulse'
+            : isAiTargeted
+              ? 'border-rose-400 ring-2 ring-rose-400/60'
+              : selected
+                ? 'border-sky-300 ring-2 ring-sky-400/50 scale-[1.03]'
+                : 'border-slate-600/70 hover:border-sky-400/70'
+        }`}
+      >
+        {unit.card.primary_image_url ? (
+          <img
+            src={unit.card.primary_image_url}
+            alt={displayCardName(unit.card, showTranslation)}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-bn-surface flex items-center justify-center text-[10px] p-1 text-center text-white">
+            {displayCardName(unit.card, showTranslation)}
+          </div>
+        )}
+
+        {/* Top badges: slot + stage */}
+        <div className="absolute top-1 left-1 right-1 flex items-center justify-between gap-1 pointer-events-none">
+          <span className="px-1 py-0.2 rounded bg-black/75 text-[8.5px] font-bold text-sky-200 border border-white/15">
+            {unit.card.bloom_stage || slotLabel}
+          </span>
+          {cm && <span className={`w-2.5 h-2.5 rounded-full border border-white/70 ${cm.dot}`} />}
+        </div>
+
+        {/* Attached Yell dots */}
+        {unit.attachedYells.length > 0 && (
+          <div className="absolute left-1 bottom-7 flex flex-wrap gap-0.5 max-w-[90%] pointer-events-none">
+            {unit.attachedYells.map((y, idx) => {
+              const ym = COLOR_META[resolveCardColor(y)];
+              return (
+                <span
+                  key={`${y.card_id}-${idx}`}
+                  className={`w-3 h-3 rounded-full border border-black/80 shadow ${ym?.dot || 'bg-slate-300'}`}
+                />
+              );
+            })}
+          </div>
+        )}
+
+        {/* Tool count */}
+        {unit.attachedTools.length > 0 && (
+          <span className="absolute right-1 bottom-7 px-1 rounded bg-violet-600/90 text-[8px] font-bold text-white">
+            裝×{unit.attachedTools.length}
+          </span>
+        )}
+
+        {/* HP bar */}
+        <div className="absolute inset-x-0 bottom-0 bg-black/80 px-1.5 py-1 pointer-events-none">
+          <div className="flex items-center justify-between text-[8.5px] font-mono font-bold text-white leading-none mb-0.5">
+            <span>HP</span>
+            <span className={remHp <= 50 ? 'text-rose-300' : 'text-bn-mint'}>
+              {remHp}/{maxHp}
+            </span>
+          </div>
+          <div className="w-full h-1 rounded-full bg-slate-700 overflow-hidden">
+            <div
+              className={`h-full transition-all ${
+                pct > 50 ? 'bg-bn-mint' : pct > 25 ? 'bg-amber-400' : 'bg-rose-500'
+              }`}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+      </button>
+    );
+  };
+
+  // --- Lobby view ---
+  if (!duel) {
+    return (
+      <div className="p-4 md:p-7 space-y-6">
+        <div className="prism-card border prism-border rounded-3xl p-5 md:p-7 space-y-2">
+          <div className="flex items-center gap-2.5">
+            <Swords className="w-6 h-6 text-bn-mint" />
+            <h1 className="text-xl md:text-2xl font-extrabold prism-text">AI 對練場（實戰模擬）</h1>
+            <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35 text-[10px] font-bold">
+              BETA
+            </span>
+          </div>
+          <p className="text-xs text-bn-muted leading-relaxed">
+            模擬真實 HOCG 對戰盤面與 5 步驟回合流程（抽牌 → 應援 → 綻放／連動／支援／主推技能 → 藝能技與特攻 +50 弱點結算 → 生命／擊倒遞補）。
+            支援任選 261 副大賽上位構築或你自組的「我的牌組」，並內建「沙盒輔助」可手動處理特殊新彈卡效果。
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Player Deck Selector */}
+          <div className="prism-card border border-slate-700/50 rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-extrabold text-white">
+                <User className="w-4 h-4 text-sky-300" />
+                選擇你的牌組
+              </div>
+              <div className="flex bg-bn-rail p-1 rounded-xl border border-bn-border text-xs">
+                <button
+                  onClick={() => setPlayerDeckTab('meta')}
+                  className={`px-3 py-1 rounded-lg font-semibold ${
+                    playerDeckTab === 'meta' ? 'bg-sky-500/25 text-sky-200' : 'text-bn-muted'
+                  }`}
+                >
+                  大賽構築 ({metaDecks.length})
+                </button>
+                <button
+                  onClick={() => setPlayerDeckTab('user')}
+                  className={`px-3 py-1 rounded-lg font-semibold ${
+                    playerDeckTab === 'user' ? 'bg-bn-mint/25 text-bn-mint' : 'text-bn-muted'
+                  }`}
+                >
+                  我的牌組 ({userDecks.length})
+                </button>
+              </div>
+            </div>
+
+            {playerChoice && (
+              <div className="px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-xs flex items-center justify-between">
+                <span className="text-sky-200 font-semibold truncate">
+                  已選：{playerChoice.label}
+                </span>
+                <span className="font-mono text-[10px] text-sky-300 shrink-0 ml-2">
+                  {playerChoice.type === 'meta' ? playerChoice.id : '自組'}
+                </span>
+              </div>
+            )}
+
+            {playerDeckTab === 'meta' ? (
+              <div className="space-y-2.5">
+                <input
+                  value={playerMetaQuery}
+                  onChange={(e) => setPlayerMetaQuery(e.target.value)}
+                  placeholder="搜尋大賽卡組（主推名 / 代碼 / 賽事）…"
+                  className="w-full px-3.5 py-2 rounded-xl bg-bn-rail border border-bn-border text-xs text-white focus:outline-none focus:border-sky-400"
+                />
+                <div className="max-h-72 overflow-y-auto space-y-1.5 pr-1">
+                  {lobbyLoading ? (
+                    <div className="py-8 text-center text-xs text-bn-muted">載入大賽卡組中…</div>
+                  ) : (
+                    filteredMetaDecks.map((d) => {
+                      const active = playerChoice?.type === 'meta' && playerChoice.id === d.deck_code;
+                      const label = `${d.oshi_zh || d.title} (${d.deck_code})`;
+                      return (
+                        <button
+                          key={d.deck_code}
+                          onClick={() => setPlayerChoice({ type: 'meta', id: d.deck_code, label })}
+                          className={`w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition ${
+                            active
+                              ? 'bg-sky-500/20 border-sky-400/70'
+                              : 'bg-bn-rail/60 border-bn-border hover:border-slate-500'
+                          }`}
+                        >
+                          {d.oshi_image && (
+                            <img
+                              src={d.oshi_image}
+                              className="w-9 h-12 rounded-lg object-cover border border-bn-border shrink-0"
+                            />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <div className="text-xs font-bold text-white truncate">
+                              {d.oshi_zh || d.title}
+                              {d.rank === 1 && <span className="ml-1.5 text-amber-300">🥇</span>}
+                            </div>
+                            <div className="text-[10.5px] text-bn-muted truncate">
+                              {d.event_date} · {d.deck_code} · {d.main_count}/{d.yell_count}
+                            </div>
+                          </div>
+                          <div className="flex gap-1">
+                            {d.colors.map((c) => (
+                              <span
+                                key={c}
+                                className={`w-2 h-2 rounded-full ${COLOR_META[c]?.dot || 'bg-slate-400'}`}
+                              />
+                            ))}
+                          </div>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="max-h-80 overflow-y-auto space-y-2 pr-1">
+                {userDecks.length === 0 ? (
+                  <div className="py-10 text-center text-xs text-bn-muted border border-dashed border-bn-border rounded-xl">
+                    尚未建立個人牌組，可先至「牌組檢索」複製一副上位牌組！
+                  </div>
+                ) : (
+                  userDecks.map(({ deck, validation }) => {
+                    const active = playerChoice?.type === 'user' && playerChoice.id === deck.id;
+                    return (
+                      <button
+                        key={deck.id}
+                        onClick={() =>
+                          setPlayerChoice({ type: 'user', id: deck.id, label: deck.name })
+                        }
+                        className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition ${
+                          active
+                            ? 'bg-bn-mint/20 border-bn-mint/70'
+                            : 'bg-bn-rail/60 border-bn-border hover:border-slate-500'
+                        }`}
+                      >
+                        <div>
+                          <div className="text-sm font-bold text-white">{deck.name}</div>
+                          <div className="text-[11px] font-mono text-bn-muted mt-0.5">
+                            主推 {validation.oshi_count}/1 · 主牌 {validation.main_count}/50 · 應援 {validation.yell_count}/20
+                          </div>
+                        </div>
+                        <span
+                          className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                            validation.valid
+                              ? 'bg-bn-mint/20 text-bn-mint'
+                              : 'bg-amber-500/20 text-amber-300'
+                          }`}
+                        >
+                          {validation.valid ? '合規' : '待補'}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* AI Opponent & Options */}
+          <div className="prism-card border border-slate-700/50 rounded-2xl p-5 flex flex-col justify-between gap-5">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 font-extrabold text-white">
+                <Bot className="w-4 h-4 text-violet-300" />
+                AI 對手與規則設定
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs text-bn-muted font-semibold">對手牌組</label>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setAiChoice({ mode: 'random' })}
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-bold transition ${
+                      aiChoice.mode === 'random'
+                        ? 'bg-violet-500/25 border-violet-400/60 text-violet-100'
+                        : 'bg-bn-rail border-bn-border text-bn-muted'
+                    }`}
+                  >
+                    <Shuffle className="w-3.5 h-3.5" />
+                    隨機上位對手
+                  </button>
+                  <select
+                    value={aiChoice.mode === 'meta' ? aiChoice.code || '' : ''}
+                    onChange={(e) => {
+                      const code = e.target.value;
+                      if (!code) {
+                        setAiChoice({ mode: 'random' });
+                      } else {
+                        const found = metaDecks.find((d) => d.deck_code === code);
+                        setAiChoice({
+                          mode: 'meta',
+                          code,
+                          label: found ? `${found.oshi_zh || found.title} (AI)` : `${code} (AI)`,
+                        });
+                      }
+                    }}
+                    className="flex-1 px-3 py-2 rounded-xl bg-bn-rail border border-bn-border text-xs text-white focus:outline-none focus:border-violet-400"
+                  >
+                    <option value="">指定大賽對手…</option>
+                    {metaDecks.slice(0, 80).map((d) => (
+                      <option key={d.deck_code} value={d.deck_code}>
+                        {d.oshi_zh || d.title} ({d.deck_code})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs text-bn-muted font-semibold">AI 思考難度</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setDifficulty('normal')}
+                    className={`p-3 rounded-xl border text-left transition ${
+                      difficulty === 'normal'
+                        ? 'bg-emerald-500/20 border-emerald-400/60 text-white'
+                        : 'bg-bn-rail border-bn-border text-bn-muted'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">休閒練牌 AI</div>
+                    <div className="text-[10.5px] opacity-80 mt-0.5">穩定出牌與攻擊，適合熟悉連段</div>
+                  </button>
+                  <button
+                    onClick={() => setDifficulty('smart')}
+                    className={`p-3 rounded-xl border text-left transition ${
+                      difficulty === 'smart'
+                        ? 'bg-rose-500/20 border-rose-400/60 text-white'
+                        : 'bg-bn-rail border-bn-border text-bn-muted'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">競技上位 AI</div>
+                    <div className="text-[10.5px] opacity-80 mt-0.5">主動連動、交棒、算特攻斬殺</div>
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs text-bn-muted font-semibold">先後攻決定</label>
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                  {(
+                    [
+                      ['random', '隨機決定'],
+                      ['player', '玩家先攻'],
+                      ['ai', 'AI 先攻'],
+                    ] as const
+                  ).map(([k, label]) => (
+                    <button
+                      key={k}
+                      onClick={() => setTurnOrder(k)}
+                      className={`py-2 rounded-xl border font-semibold transition ${
+                        turnOrder === k
+                          ? 'bg-sky-500/25 border-sky-400/60 text-sky-100'
+                          : 'bg-bn-rail border-bn-border text-bn-muted'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={startMatch}
+              disabled={starting || !playerChoice}
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-bn-mint to-violet-400 text-bn-rail font-extrabold text-base shadow-prism hover:brightness-110 transition disabled:opacity-50"
+            >
+              <Play className="w-5 h-5 fill-current" />
+              {starting ? '正在準備牌組與場地…' : '開始對練！'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // --- Inspector content ---
+  const pBoard = duel.players.player;
+  const aiBoard = duel.players.ai;
+
+  const selectedHandCard =
+    selection?.kind === 'hand' ? pBoard.hand[selection.index] || null : null;
+  const selectedUnitInfo = (() => {
+    if (selection?.kind !== 'unit') return null;
+    const b = duel.players[selection.side];
+    if (b.center?.instanceId === selection.instanceId) {
+      return { side: selection.side, slot: 'center' as const, unit: b.center };
+    }
+    if (b.collab?.instanceId === selection.instanceId) {
+      return { side: selection.side, slot: 'collab' as const, unit: b.collab };
+    }
+    const back = b.back.find((u) => u.instanceId === selection.instanceId);
+    if (back) return { side: selection.side, slot: 'back' as const, unit: back };
+    return null;
+  })();
+  const selectedOshi = selection?.kind === 'oshi' ? duel.players[selection.side].oshi : null;
+
+  const inspectorCard: CardRecord | null =
+    selectedHandCard || selectedUnitInfo?.unit.card || selectedOshi || pBoard.oshi;
+
+  // Center prompt message
+  const statusBanner = (() => {
+    if (duel.phase === 'gameover') return `對戰結束：${duel.winReason}`;
+    if (duel.pendingLifeAttachSide === 'player') {
+      return '受到擊倒！請點擊你場上 1 位成員附加翻開的生命應援卡。';
+    }
+    if (duel.pendingCenterPromoteSide === 'player') {
+      return '中央舞台空出！請點擊後台 1 位成員遞補至中央。';
+    }
+    if (duel.phase === 'setup') {
+      return pBoard.center
+        ? '可繼續放 Debut 到後台，或點擊「完成準備開始對戰」。'
+        : '開場配置：請點擊手牌中的 1 張 Debut 放上中央舞台！';
+    }
+    if (!isPlayerTurn) return 'AI 對手思考行動中…';
+    if (duel.phase === 'cheer') {
+      return `應援階段：翻出「${duel.pendingCheerCard ? displayCardName(duel.pendingCheerCard, showTranslation) : ''}」，請點擊場上任一成員附加。`;
+    }
+    if (pendingBloomHandIdx !== null) return '綻放模式：請點擊場上符合條件的目標成員（或點下方取消）。';
+    if (pendingEquipHandIdx !== null) return '裝備模式：請點擊要裝備的場上成員（或點下方取消）。';
+    if (pendingBatonMode) return '交棒模式：請點擊要換上中央的後台成員（或點下方取消）。';
+    if (duel.phase === 'main') return '主要階段：出 Debut、綻放、連動、打支援或發動主推技能。';
+    return '藝能技階段：點擊中央或連動區成員發動藝能技攻擊，或點擊結束回合。';
+  })();
+
+  const clearPendingModes = () => {
+    setPendingBloomHandIdx(null);
+    setPendingEquipHandIdx(null);
+    setPendingBatonMode(false);
+  };
+
+  return (
+    <div className="p-2.5 md:p-4 space-y-3 min-h-screen flex flex-col">
+      {/* Top bar */}
+      <div className="prism-card border prism-border rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 font-extrabold text-white text-sm">
+            <Swords className="w-4 h-4 text-bn-mint" />
+            <span>第 {duel.turn} 回合</span>
+          </div>
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+              isPlayerTurn
+                ? 'bg-sky-500/20 text-sky-200 border-sky-400/40'
+                : 'bg-violet-500/20 text-violet-200 border-violet-400/40'
+            }`}
+          >
+            {isPlayerTurn ? '你的回合' : 'AI 回合'}
+          </span>
+          <div className="hidden sm:flex items-center gap-1">
+            {PHASE_LABELS.map((ph) => (
+              <span
+                key={ph.key}
+                className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                  duel.phase === ph.key
+                    ? 'bg-bn-mint text-bn-rail'
+                    : 'bg-bn-rail/60 text-bn-muted'
+                }`}
+              >
+                {ph.label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="relative">
+            <button
+              onClick={() => setSandboxOpen((v) => !v)}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bn-rail border border-bn-border text-[11px] font-semibold text-amber-200 hover:border-amber-400/60"
+            >
+              <Wrench className="w-3.5 h-3.5" />
+              沙盒輔助
+            </button>
+            {sandboxOpen && (
+              <div className="absolute right-0 mt-1.5 z-40 w-52 p-2.5 rounded-xl bg-bn-rail border border-amber-400/40 shadow-2xl space-y-1.5 text-[11px]">
+                <div className="text-[10px] text-amber-300 font-bold mb-1">
+                  特殊新彈卡手動補強
+                </div>
+                <button
+                  onClick={() => setDuel(sandboxDraw(duel, 'player'))}
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg bg-bn-surface hover:bg-bn-surface2 text-white"
+                >
+                  ＋ 額外抽 1 張牌
+                </button>
+                <button
+                  onClick={() => setDuel(sandboxAddHoloPower(duel))}
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg bg-bn-surface hover:bg-bn-surface2 text-white"
+                >
+                  ＋ 1 張 Holo Power
+                </button>
+                {pBoard.center && (
+                  <>
+                    <button
+                      onClick={() => setDuel(sandboxAddCheer(duel, pBoard.center!.instanceId))}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg bg-bn-surface hover:bg-bn-surface2 text-white"
+                    >
+                      ＋ 補 1 應援給中央
+                    </button>
+                    <button
+                      onClick={() => setDuel(sandboxAdjustDamage(duel, 'player', pBoard.center!.instanceId, -20))}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg bg-bn-surface hover:bg-bn-surface2 text-white"
+                    >
+                      中央傷害 -20
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+          <button
+            onClick={handleRematch}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-bn-rail border border-bn-border text-[11px] font-semibold text-white hover:border-sky-400/60"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            重開
+          </button>
+          <button
+            onClick={() => setDuel(null)}
+            className="px-2.5 py-1.5 rounded-lg bg-bn-rail border border-bn-border text-[11px] font-semibold text-bn-muted hover:text-white"
+          >
+            換牌組
+          </button>
+        </div>
+      </div>
+
+      {/* Main Arena Split */}
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+        {/* Left: Duel Mat */}
+        <div className="lg:col-span-8 space-y-2.5">
+          {/* AI Half */}
+          <div className="rounded-2xl bg-gradient-to-b from-violet-950/35 to-bn-rail/80 border border-violet-500/25 p-3 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setSelection({ kind: 'oshi', side: 'ai' })}
+                  className="flex items-center gap-2 hover:text-violet-200 transition"
+                >
+                  {aiBoard.oshi?.primary_image_url && (
+                    <img
+                      src={aiBoard.oshi.primary_image_url}
+                      className="w-7 h-10 rounded object-cover border border-violet-400/50"
+                    />
+                  )}
+                  <span className="font-bold text-white">{aiBoard.label}</span>
+                </button>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono font-bold">
+                  <Heart className="w-3 h-3 fill-rose-400 text-rose-400" /> {aiBoard.life.length}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono font-bold">
+                  <Zap className="w-3 h-3" /> {aiBoard.holoPower.length}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 font-mono text-bn-muted text-[10px]">
+                <span>手牌 {aiBoard.hand.length}</span>
+                <span>主牌 {aiBoard.deck.length}</span>
+                <span>應援 {aiBoard.yellDeck.length}</span>
+                <span>棄牌 {aiBoard.archive.length}</span>
+              </div>
+            </div>
+
+            {/* AI Back Stage */}
+            <div className="flex items-center justify-center gap-2 overflow-x-auto pb-1">
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <React.Fragment key={idx}>
+                  {renderStageCard(aiBoard.back[idx] || null, 'ai', `後台 ${idx + 1}`)}
+                </React.Fragment>
+              ))}
+            </div>
+
+            {/* AI Front Stage (Center + Collab) */}
+            <div className="flex items-center justify-center gap-4">
+              {renderStageCard(aiBoard.collab, 'ai', '連動')}
+              {renderStageCard(aiBoard.center, 'ai', '中央')}
+            </div>
+          </div>
+
+          {/* Center Phase Guidance Bar */}
+          <div className="rounded-xl bg-bn-surface/95 border border-sky-400/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-semibold text-sky-100 flex-1 min-w-[200px]">
+              {statusBanner}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {(pendingBloomHandIdx !== null || pendingEquipHandIdx !== null || pendingBatonMode) && (
+                <button
+                  onClick={clearPendingModes}
+                  className="px-3 py-1.5 rounded-lg bg-bn-rail border border-slate-500 text-xs font-bold text-slate-200"
+                >
+                  取消選擇
+                </button>
+              )}
+
+              {duel.phase === 'setup' && (
+                <>
+                  {!pBoard.mulliganUsed && (
+                    <button
+                      onClick={() => setDuel(performPlayerMulligan(duel))}
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-bn-rail border border-amber-400/50 text-amber-200 text-xs font-bold"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      重抽起手 (1次)
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setDuel(confirmSetupAndStart(duel))}
+                    disabled={!pBoard.center}
+                    className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail text-xs font-extrabold shadow disabled:opacity-40"
+                  >
+                    完成準備開始對戰
+                  </button>
+                </>
+              )}
+
+              {isPlayerTurn && duel.phase === 'main' && (
+                <button
+                  onClick={() => {
+                    clearPendingModes();
+                    setDuel(enterPerformancePhase(duel));
+                  }}
+                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-rose-400 text-bn-rail text-xs font-extrabold shadow hover:brightness-110"
+                >
+                  {isTurn1First ? '結束先攻第1回合' : '進入藝能技階段 →'}
+                </button>
+              )}
+
+              {isPlayerTurn && duel.phase === 'performance' && (
+                <button
+                  onClick={() => {
+                    clearPendingModes();
+                    setDuel(endTurn(duel));
+                  }}
+                  disabled={Boolean(duel.pendingLifeAttachSide || duel.pendingCenterPromoteSide)}
+                  className="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-bn-rail text-xs font-extrabold disabled:opacity-40"
+                >
+                  結束回合
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Player Half */}
+          <div className="rounded-2xl bg-gradient-to-t from-sky-950/35 to-bn-rail/80 border border-sky-500/25 p-3 space-y-2.5">
+            {/* Player Front Stage */}
+            <div className="flex items-center justify-center gap-4">
+              {renderStageCard(
+                pBoard.collab,
+                'player',
+                '連動',
+                Boolean(
+                  pBoard.collab &&
+                    ((duel.phase === 'cheer' && isPlayerTurn) ||
+                      duel.pendingLifeAttachSide === 'player' ||
+                      pendingEquipHandIdx !== null ||
+                      (pendingBloomHandIdx !== null &&
+                        !pBoard.collab.placedThisTurn &&
+                        !pBoard.collab.bloomedThisTurn &&
+                        canBloom(pBoard.collab.card, pBoard.hand[pendingBloomHandIdx])))
+                )
+              )}
+              {renderStageCard(
+                pBoard.center,
+                'player',
+                '中央',
+                Boolean(
+                  pBoard.center &&
+                    ((duel.phase === 'cheer' && isPlayerTurn) ||
+                      duel.pendingLifeAttachSide === 'player' ||
+                      pendingEquipHandIdx !== null ||
+                      (pendingBloomHandIdx !== null &&
+                        !pBoard.center.placedThisTurn &&
+                        !pBoard.center.bloomedThisTurn &&
+                        canBloom(pBoard.center.card, pBoard.hand[pendingBloomHandIdx])))
+                )
+              )}
+            </div>
+
+            {/* Player Back Stage */}
+            <div className="flex items-center justify-center gap-2 overflow-x-auto pb-1">
+              {[0, 1, 2, 3, 4].map((idx) => {
+                const u = pBoard.back[idx] || null;
+                const hl = Boolean(
+                  u &&
+                    ((duel.phase === 'cheer' && isPlayerTurn) ||
+                      duel.pendingLifeAttachSide === 'player' ||
+                      duel.pendingCenterPromoteSide === 'player' ||
+                      pendingBatonMode ||
+                      pendingEquipHandIdx !== null ||
+                      (pendingBloomHandIdx !== null &&
+                        !u.placedThisTurn &&
+                        !u.bloomedThisTurn &&
+                        canBloom(u.card, pBoard.hand[pendingBloomHandIdx])))
+                );
+                return <React.Fragment key={idx}>{renderStageCard(u, 'player', `後台 ${idx + 1}`, hl)}</React.Fragment>;
+              })}
+            </div>
+
+            {/* Player stats row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] px-1">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setSelection({ kind: 'oshi', side: 'player' })}
+                  className="flex items-center gap-2 hover:text-sky-200 transition"
+                >
+                  {pBoard.oshi?.primary_image_url && (
+                    <img
+                      src={pBoard.oshi.primary_image_url}
+                      className="w-7 h-10 rounded object-cover border border-bn-mint/60"
+                    />
+                  )}
+                  <span className="font-bold text-white">{pBoard.label}</span>
+                </button>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono font-bold">
+                  <Heart className="w-3 h-3 fill-rose-400 text-rose-400" /> {pBoard.life.length}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono font-bold">
+                  <Zap className="w-3 h-3" /> {pBoard.holoPower.length}
+                </span>
+                {pBoard.turnDamageBonus > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-bn-mint/20 text-bn-mint font-mono font-bold">
+                    +{pBoard.turnDamageBonus} DMG
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2.5 font-mono text-bn-muted text-[10px]">
+                <span>手牌 {pBoard.hand.length}</span>
+                <span>主牌 {pBoard.deck.length}</span>
+                <span>應援 {pBoard.yellDeck.length}</span>
+                <span>棄牌 {pBoard.archive.length}</span>
+              </div>
+            </div>
+
+            {/* Player Hand */}
+            <div className="pt-2 border-t border-slate-700/50">
+              <div className="text-[10.5px] text-bn-muted mb-1.5 px-1">
+                你的手牌（點擊卡片查看效果與操作，綠框代表目前可打出/綻放）
+              </div>
+              <div className="flex gap-2 overflow-x-auto pb-2 px-1">
+                {pBoard.hand.map((card, idx) => {
+                  const usable = canPlayHandCard(idx);
+                  const isSel = selection?.kind === 'hand' && selection.index === idx;
+                  const cname = displayCardName(card, showTranslation);
+                  return (
+                    <button
+                      key={`${card.card_id}-${idx}`}
+                      onClick={() => {
+                        clearPendingModes();
+                        setSelection({ kind: 'hand', index: idx });
+                      }}
+                      className={`relative w-[78px] sm:w-[88px] h-[110px] sm:h-[122px] rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                        isSel
+                          ? 'border-sky-300 ring-2 ring-sky-400/60 -translate-y-2'
+                          : usable
+                            ? 'border-bn-mint/80 hover:-translate-y-1.5'
+                            : 'border-slate-600/70 opacity-85 hover:opacity-100'
+                      }`}
+                    >
+                      {card.primary_image_url ? (
+                        <img
+                          src={card.primary_image_url}
+                          alt={cname}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-bn-surface flex items-center justify-center text-[10px] p-1 text-center text-white">
+                          {cname}
+                        </div>
+                      )}
+                      <span className="absolute top-1 left-1 px-1 rounded bg-black/75 text-[8.5px] font-bold text-white">
+                        {card.bloom_stage || card.support_type || card.card_type}
+                      </span>
+                      <div className="absolute inset-x-0 bottom-0 bg-black/80 px-1 py-0.5 text-[8.5px] text-white truncate">
+                        {cname}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Inspector + Actions + Battle Log */}
+        <div className="lg:col-span-4 space-y-3 lg:sticky lg:top-3">
+          {/* Card Inspector & Context Actions */}
+          <div className="prism-card border prism-border rounded-2xl p-4 space-y-3 max-h-[55vh] overflow-y-auto">
+            {inspectorCard ? (
+              <>
+                <div className="flex gap-3">
+                  {inspectorCard.primary_image_url && (
+                    <img
+                      src={inspectorCard.primary_image_url}
+                      className="w-20 h-28 rounded-xl object-cover border border-bn-border shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="text-[10px] font-mono text-sky-300">
+                      {inspectorCard.card_id} · {inspectorCard.bloom_stage || inspectorCard.support_type || inspectorCard.card_type}
+                    </div>
+                    <h3 className="text-sm font-extrabold text-white leading-snug">
+                      {displayCardName(inspectorCard, showTranslation)}
+                    </h3>
+                    {inspectorCard.hp && (
+                      <div className="text-[11px] font-mono text-bn-mint">
+                        HP {inspectorCard.hp} {inspectorCard.baton_pass && `· 交棒 ${inspectorCard.baton_pass}`}
+                      </div>
+                    )}
+                    {inspectorCard.life && (
+                      <div className="text-[11px] font-mono text-rose-300">LIFE {inspectorCard.life}</div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Contextual Action Buttons */}
+                {selection?.kind === 'hand' && selectedHandCard && (
+                  <div className="space-y-1.5 pt-2 border-t border-slate-700/50">
+                    {duel.phase === 'setup' && (
+                      <div className="flex gap-2">
+                        {selectedHandCard.bloom_stage === 'Debut' && (
+                          <button
+                            onClick={() => {
+                              setDuel(placeSetupDebut(duel, selection.index, 'center'));
+                              setSelection(null);
+                            }}
+                            className="flex-1 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail text-xs font-extrabold"
+                          >
+                            放上中央舞台
+                          </button>
+                        )}
+                        {(selectedHandCard.bloom_stage === 'Debut' ||
+                          selectedHandCard.bloom_stage === 'Spot') &&
+                          pBoard.back.length < 5 && (
+                            <button
+                              onClick={() => {
+                                setDuel(placeSetupDebut(duel, selection.index, 'back'));
+                                setSelection(null);
+                              }}
+                              className="flex-1 py-2 rounded-xl bg-bn-surface border border-bn-mint/50 text-bn-mint text-xs font-bold"
+                            >
+                              放到後台
+                            </button>
+                          )}
+                      </div>
+                    )}
+
+                    {duel.phase === 'main' && isPlayerTurn && selectedHandCard.card_type === 'ホロメン' && (
+                      <div className="flex flex-wrap gap-2">
+                        {(selectedHandCard.bloom_stage === 'Debut' ||
+                          selectedHandCard.bloom_stage === 'Spot') &&
+                          pBoard.back.length < 5 && (
+                            <button
+                              onClick={() => {
+                                setDuel(playDebutOrSpotToBack(duel, selection.index));
+                                setSelection(null);
+                              }}
+                              className="flex-1 py-2 rounded-xl bg-bn-mint text-bn-rail text-xs font-extrabold"
+                            >
+                              出到後台
+                            </button>
+                          )}
+                        {!isTurn1First &&
+                          (selectedHandCard.bloom_stage === '1st' ||
+                            selectedHandCard.bloom_stage === '2nd') && (
+                            <button
+                              onClick={() => setPendingBloomHandIdx(selection.index)}
+                              disabled={
+                                !allStageUnits(pBoard).some(
+                                  (u) =>
+                                    !u.placedThisTurn &&
+                                    !u.bloomedThisTurn &&
+                                    canBloom(u.card, selectedHandCard)
+                                )
+                              }
+                              className="flex-1 py-2 rounded-xl bg-gradient-to-r from-violet-400 to-sky-400 text-bn-rail text-xs font-extrabold disabled:opacity-40"
+                            >
+                              綻放升級 (Bloom)
+                            </button>
+                          )}
+                      </div>
+                    )}
+
+                    {selectedHandCard.card_type === 'サポート' && (() => {
+                      const eff = parseSupportEffect(selectedHandCard);
+                      return (
+                        <div className="space-y-1.5">
+                          <div className="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-lg px-2.5 py-1.5">
+                            {eff.isLimited && <span className="font-bold mr-1">[LIMITED]</span>}
+                            {eff.summaryZh}
+                          </div>
+                          {duel.phase === 'main' && isPlayerTurn && (
+                            <button
+                              onClick={() => {
+                                if (eff.isEquipment) {
+                                  setPendingEquipHandIdx(selection.index);
+                                } else {
+                                  setDuel(playSupportCard(duel, selection.index));
+                                  setSelection(null);
+                                }
+                              }}
+                              disabled={eff.isLimited && pBoard.limitedUsedThisTurn}
+                              className="w-full py-2 rounded-xl bg-amber-400 text-bn-rail text-xs font-extrabold disabled:opacity-40"
+                            >
+                              {eff.isLimited && pBoard.limitedUsedThisTurn
+                                ? '本回合已使用 LIMITED'
+                                : eff.isEquipment
+                                  ? '選擇場上成員裝備'
+                                  : '發動這張支援卡'}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {/* Unit actions (Player units) */}
+                {selectedUnitInfo && selectedUnitInfo.side === 'player' && isPlayerTurn && (
+                  <div className="space-y-2 pt-2 border-t border-slate-700/50">
+                    {duel.phase === 'main' && (
+                      <div className="flex flex-wrap gap-2">
+                        {selectedUnitInfo.slot === 'back' &&
+                          !pBoard.collab &&
+                          !pBoard.collabUsedThisTurn && (
+                            <button
+                              onClick={() => {
+                                setDuel(collabUnit(duel, selectedUnitInfo.unit.instanceId));
+                                setSelection(null);
+                              }}
+                              className="flex-1 py-2 rounded-xl bg-sky-400 text-bn-rail text-xs font-extrabold"
+                            >
+                              連動 (Collab +1 HPwr)
+                            </button>
+                          )}
+                        {selectedUnitInfo.slot === 'center' &&
+                          !pBoard.batonUsedThisTurn &&
+                          pBoard.back.length > 0 && (
+                            <button
+                              onClick={() => setPendingBatonMode(true)}
+                              disabled={
+                                selectedUnitInfo.unit.attachedYells.length <
+                                parseBatonPassCost(selectedUnitInfo.unit.card)
+                              }
+                              className="flex-1 py-2 rounded-xl bg-violet-400 text-bn-rail text-xs font-extrabold disabled:opacity-40"
+                            >
+                              交棒退場 (需 {parseBatonPassCost(selectedUnitInfo.unit.card)} 應援)
+                            </button>
+                          )}
+                      </div>
+                    )}
+
+                    {/* Arts list (clickable during Performance step for Center/Collab) */}
+                    {(selectedUnitInfo.slot === 'center' || selectedUnitInfo.slot === 'collab') &&
+                      duel.phase === 'performance' && (
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between text-[11px] text-bn-muted">
+                            <span>選擇藝能技攻擊目標：</span>
+                            <div className="flex gap-1">
+                              {aiBoard.center && (
+                                <button
+                                  onClick={() => setAttackTargetSlot('center')}
+                                  className={`px-2 py-0.5 rounded font-bold ${
+                                    attackTargetSlot === 'center'
+                                      ? 'bg-rose-500 text-white'
+                                      : 'bg-bn-rail text-bn-muted'
+                                  }`}
+                                >
+                                  中央
+                                </button>
+                              )}
+                              {aiBoard.collab && (
+                                <button
+                                  onClick={() => setAttackTargetSlot('collab')}
+                                  className={`px-2 py-0.5 rounded font-bold ${
+                                    attackTargetSlot === 'collab'
+                                      ? 'bg-rose-500 text-white'
+                                      : 'bg-bn-rail text-bn-muted'
+                                  }`}
+                                >
+                                  連動
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                          {parseArts(selectedUnitInfo.unit.card).map((art, artIdx) => {
+                            const affordable = canPayYellCost(
+                              selectedUnitInfo.unit.attachedYells,
+                              art.cost
+                            );
+                            const tgt = aiBoard[attackTargetSlot] || aiBoard.center || aiBoard.collab;
+                            const dmgCalc = tgt
+                              ? calculateArtDamage(
+                                  art,
+                                  resolveCardColor(selectedUnitInfo.unit.card),
+                                  resolveCardColor(tgt.card),
+                                  pBoard.turnDamageBonus,
+                                  getEquipDamageBonus(selectedUnitInfo.unit)
+                                )
+                              : { total: art.damage, tokkouApplied: false };
+                            return (
+                              <button
+                                key={artIdx}
+                                disabled={
+                                  selectedUnitInfo.unit.rested ||
+                                  !affordable ||
+                                  !tgt ||
+                                  Boolean(duel.pendingLifeAttachSide)
+                                }
+                                onClick={() =>
+                                  setDuel(
+                                    performAttack(
+                                      duel,
+                                      selectedUnitInfo.slot as 'center' | 'collab',
+                                      artIdx,
+                                      attackTargetSlot
+                                    )
+                                  )
+                                }
+                                className="w-full p-2.5 rounded-xl bg-gradient-to-r from-rose-500/20 to-amber-500/20 border border-rose-400/40 hover:border-rose-300 text-left transition disabled:opacity-40"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-xs font-extrabold text-white truncate">
+                                    {art.nameJp}
+                                  </span>
+                                  <span className="font-mono text-xs font-extrabold text-amber-300 shrink-0">
+                                    {dmgCalc.total}
+                                    {dmgCalc.tokkouApplied && (
+                                      <span className="text-rose-300 ml-1">弱點!</span>
+                                    )}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1 mt-1">
+                                  {art.cost.map((c, ci) => (
+                                    <span
+                                      key={ci}
+                                      className={`w-3 h-3 rounded-full border border-white/40 ${COLOR_META[c]?.dot || 'bg-zinc-400'}`}
+                                      title={c}
+                                    />
+                                  ))}
+                                  <span className="text-[10px] text-bn-muted ml-1">
+                                    {selectedUnitInfo.unit.rested
+                                      ? '已行動'
+                                      : affordable
+                                        ? '點擊發動攻擊'
+                                        : '應援不足'}
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                  </div>
+                )}
+
+                {/* Oshi Skill buttons */}
+                {selection?.kind === 'oshi' && selection.side === 'player' && (
+                  <div className="space-y-2 pt-2 border-t border-slate-700/50">
+                    {parseOshiSkills(pBoard.oshi).map((sk, i) => (
+                      <div
+                        key={i}
+                        className="p-2.5 rounded-xl bg-bn-rail border border-slate-700/60 space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between text-xs font-bold">
+                          <span className="text-sky-200 flex items-center gap-1">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            {sk.nameJp}
+                          </span>
+                          {!sk.isPassive && (
+                            <span className="font-mono text-amber-300">HPwr -{sk.cost}</span>
+                          )}
+                        </div>
+                        <div className="text-[10.5px] text-bn-muted whitespace-pre-wrap leading-relaxed">
+                          {sk.effectJp || sk.effectZh}
+                        </div>
+                        {!sk.isPassive && isPlayerTurn && (duel.phase === 'main' || duel.phase === 'performance') && (
+                          <button
+                            onClick={() => setDuel(activateOshiSkill(duel, sk.id))}
+                            disabled={
+                              pBoard.holoPower.length < sk.cost ||
+                              (sk.oncePerGame ? pBoard.oshiSpUsedThisGame : pBoard.oshiSkillUsedThisTurn)
+                            }
+                            className="w-full py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 text-bn-rail text-xs font-extrabold disabled:opacity-40"
+                          >
+                            {sk.oncePerGame && pBoard.oshiSpUsedThisGame
+                              ? '本場已發動'
+                              : !sk.oncePerGame && pBoard.oshiSkillUsedThisTurn
+                                ? '本回合已發動'
+                                : `發動${sk.id === 'sp' ? ' SP ' : ' '}主推技能`}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Card text preview */}
+                <div className="pt-2 border-t border-slate-700/50 text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed space-y-1">
+                  {inspectorCard.arts_jp && (
+                    <div>
+                      <span className="text-sky-300 font-bold">藝能技：</span>
+                      {showTranslation && inspectorCard.translation?.arts_zh
+                        ? inspectorCard.translation.arts_zh
+                        : inspectorCard.arts_jp}
+                    </div>
+                  )}
+                  {(inspectorCard.effect_jp || inspectorCard.text_jp) && (
+                    <div>
+                      <span className="text-bn-mint font-bold">效果：</span>
+                      {showTranslation &&
+                      (inspectorCard.translation?.effect_zh || inspectorCard.translation?.text_zh)
+                        ? inspectorCard.translation.effect_zh || inspectorCard.translation.text_zh
+                        : inspectorCard.effect_jp || inspectorCard.text_jp}
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="py-8 text-center text-xs text-bn-muted">
+                點擊場上或手牌的任意卡片以查看詳情
+              </div>
+            )}
+          </div>
+
+          {/* Battle Log */}
+          <div className="prism-card border border-slate-700/50 rounded-2xl p-3.5 space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-200">
+              <ScrollText className="w-3.5 h-3.5 text-sky-300" />
+              即時戰報紀錄
+            </div>
+            <div className="h-52 overflow-y-auto space-y-1.5 pr-1 text-[11px] leading-relaxed">
+              {duel.logs.map((entry) => (
+                <div
+                  key={entry.id}
+                  className={`px-2 py-1 rounded-lg ${
+                    entry.highlight === 'win'
+                      ? 'bg-amber-500/20 text-amber-200 font-bold border border-amber-400/40'
+                      : entry.highlight === 'down'
+                        ? 'bg-rose-500/20 text-rose-200 font-semibold'
+                        : entry.highlight === 'attack'
+                          ? 'bg-sky-500/15 text-sky-100'
+                          : entry.highlight === 'skill'
+                            ? 'bg-violet-500/15 text-violet-200'
+                            : entry.side === 'player'
+                              ? 'text-bn-mint'
+                              : entry.side === 'ai'
+                                ? 'text-violet-300'
+                                : 'text-bn-muted'
+                  }`}
+                >
+                  <span className="font-mono text-[9.5px] opacity-60 mr-1.5">T{entry.turn}</span>
+                  {entry.text}
+                </div>
+              ))}
+              <div ref={logEndRef} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Victory / Defeat Modal */}
+      {duel.phase === 'gameover' && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="prism-card border prism-border rounded-3xl p-7 max-w-md w-full text-center space-y-5 shadow-2xl">
+            <Trophy
+              className={`w-14 h-14 mx-auto ${
+                duel.winner === 'player' ? 'text-amber-300' : 'text-slate-400'
+              }`}
+            />
+            <div>
+              <h2 className="text-2xl font-extrabold prism-text">
+                {duel.winner === 'player' ? '恭喜勝利！' : '惜敗，再接再厲！'}
+              </h2>
+              <p className="text-sm text-slate-300 mt-1.5">{duel.winReason}</p>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center font-mono">
+              <div className="p-2.5 rounded-xl bg-bn-rail border border-bn-border">
+                <div className="text-[10px] text-bn-muted">回合數</div>
+                <div className="text-lg font-extrabold text-white">{duel.turn}</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-bn-rail border border-bn-border">
+                <div className="text-[10px] text-bn-muted">擊倒數</div>
+                <div className="text-lg font-extrabold text-bn-mint">{pBoard.downsScored}</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-bn-rail border border-bn-border">
+                <div className="text-[10px] text-bn-muted">剩餘生命</div>
+                <div className="text-lg font-extrabold text-rose-300">{pBoard.life.length}</div>
+              </div>
+            </div>
+            <div className="flex gap-2.5">
+              <button
+                onClick={handleRematch}
+                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-bn-mint text-bn-rail font-extrabold text-sm"
+              >
+                再練一場
+              </button>
+              <button
+                onClick={() => setDuel(null)}
+                className="flex-1 py-2.5 rounded-xl bg-bn-rail border border-bn-border text-white font-bold text-sm hover:border-sky-400/60"
+              >
+                切換牌組
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

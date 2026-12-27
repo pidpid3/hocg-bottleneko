@@ -1,6 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api } from '../api';
-import type { AppSettingsView, CardRecord, DeckEntry, HealthInfo, ViewMode } from '../types';
+import type {
+  AppSettingsView,
+  ArenaDeckPreset,
+  CardRecord,
+  DeckEntry,
+  HealthInfo,
+  ViewMode,
+} from '../types';
 
 interface AppContextValue {
   showTranslation: boolean;
@@ -22,6 +29,8 @@ interface AppContextValue {
   setDeckDrawerOpen: (v: boolean) => void;
   settingsOpen: boolean;
   setSettingsOpen: (v: boolean) => void;
+  arenaPreset: ArenaDeckPreset | null;
+  setArenaPreset: (p: ArenaDeckPreset | null) => void;
   addCardToDeck: (card: CardRecord) => Promise<void>;
   removeCardFromDeck: (card: CardRecord) => Promise<void>;
   createQuickDeck: (name: string) => Promise<DeckEntry>;
@@ -52,6 +61,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
   const [deckDrawerOpen, setDeckDrawerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [arenaPreset, setArenaPreset] = useState<ArenaDeckPreset | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const notify = useCallback((msg: string) => {
@@ -214,6 +224,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setDeckDrawerOpen,
         settingsOpen,
         setSettingsOpen,
+        arenaPreset,
+        setArenaPreset,
         addCardToDeck,
         removeCardFromDeck,
         createQuickDeck,

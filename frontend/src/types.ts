@@ -279,3 +279,58 @@ export interface ResolvedMetaDeck {
   yell_cards: { card_id: string; qty: number; card: CardRecord | null }[];
   total_price_jpy: number;
 }
+
+export interface SearchableDeckTopCard {
+  card_id: string;
+  qty: number;
+  name_jp: string;
+  name_zh: string;
+  image_url: string;
+  card_type: string;
+}
+
+export interface SearchableDeckItem {
+  deck_code: string;
+  title: string;
+  oshi_card_id: string | null;
+  oshi_jp: string;
+  oshi_zh: string;
+  oshi_image: string;
+  colors: string[];
+  event_title: string;
+  event_date: string;
+  rank: number | null;
+  player_name: string;
+  source: string;
+  joined_player_count: number;
+  total_price_jpy: number;
+  main_count: number;
+  yell_count: number;
+  card_ids: string[];
+  top_cards: SearchableDeckTopCard[];
+  deck_url: string;
+}
+
+export interface DeckSearchParams {
+  q?: string;
+  oshi?: string;
+  color?: string;
+  placement?: 'all' | 'winner' | 'top4' | 'wgp';
+  max_price?: number;
+  sort?: 'newest' | 'price_asc' | 'price_desc' | 'rank';
+  limit?: number;
+  offset?: number;
+}
+
+export interface DeckSearchResponse {
+  total: number;
+  decks: SearchableDeckItem[];
+  facets: {
+    oshis: { oshi_zh: string; oshi_jp: string; count: number }[];
+    colors: string[];
+  };
+}
+
+export type ArenaDeckPreset =
+  | { type: 'meta'; deckCode: string; label?: string }
+  | { type: 'user'; deckId: string };
