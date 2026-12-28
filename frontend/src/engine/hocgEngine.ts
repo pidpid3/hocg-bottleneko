@@ -41,6 +41,7 @@ export interface StageHolomen {
   bloomedFromDebutTo1stThisTurn: boolean;
   usedArtNamesThisTurn: string[];
   giftUsedThisTurn: boolean;
+  unrestedByOshiSkillThisTurn: boolean;
 }
 
 export interface PlayerBoard {
@@ -60,6 +61,8 @@ export interface PlayerBoard {
   limitedUsedCountThisTurn: number;
   limitedLimitThisTurn: number;
   usedOncePerTurnNames: string[];
+  usedSupportNamesThisTurn: string[];
+  usedOshiSkillNamesThisTurn: string[];
   collabUsedThisTurn: boolean;
   batonUsedThisTurn: boolean;
   oshiSkillUsedThisTurn: boolean;
@@ -82,6 +85,7 @@ export interface PlayerBoard {
   centerFirstArtShield: number;
   allyDownGiftUsedThisTurn: boolean;
   downedLastOppTurn: boolean;
+  downedCountLastOppTurn: number;
   downsScored: number;
 }
 
@@ -256,6 +260,8 @@ function cloneState(s: DuelState): DuelState {
     holoPower: [...b.holoPower],
     archive: [...b.archive],
     usedOncePerTurnNames: [...b.usedOncePerTurnNames],
+    usedSupportNamesThisTurn: [...b.usedSupportNamesThisTurn],
+    usedOshiSkillNamesThisTurn: [...b.usedOshiSkillNamesThisTurn],
     extraBloomUnitIds: [...b.extraBloomUnitIds],
     center: b.center ? cloneUnit(b.center) : null,
     collab: b.collab ? cloneUnit(b.collab) : null,
@@ -302,6 +308,7 @@ function makeUnit(s: DuelState, card: CardRecord, placedThisTurn = true): StageH
     bloomedFromDebutTo1stThisTurn: false,
     usedArtNamesThisTurn: [],
     giftUsedThisTurn: false,
+    unrestedByOshiSkillThisTurn: false,
   };
 }
 
@@ -348,6 +355,8 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     limitedUsedCountThisTurn: 0,
     limitedLimitThisTurn: 1,
     usedOncePerTurnNames: [],
+    usedSupportNamesThisTurn: [],
+    usedOshiSkillNamesThisTurn: [],
     collabUsedThisTurn: false,
     batonUsedThisTurn: false,
     oshiSkillUsedThisTurn: false,
@@ -370,6 +379,7 @@ function setupBoard(input: DeckBuildInput): PlayerBoard {
     centerFirstArtShield: 0,
     allyDownGiftUsedThisTurn: false,
     downedLastOppTurn: false,
+    downedCountLastOppTurn: 0,
     downsScored: 0,
   };
 }
@@ -441,11 +451,31 @@ export function canUnitUseArt(
   side: Side,
   unit: StageHolomen,
   art: ParsedArt
-): { ok: boolean; reason?: string; isExtraTowaArt?: boolean; isExtraCalliArt?: boolean } {
+): {
+  ok: boolean;
+  reason?: string;
+  isExtraTowaArt?: boolean;
+  isExtraCalliArt?: boolean;
+  isExtraRepeatArt?: boolean;
+} {
   const b = state.players[side];
   const oid = getOshiId(b);
 
   if (unit.attackedThisTurn) {
+    // hBP10-013 獅白ぼたん 1st art: after using it, can use a different art name once
+    if (
+      unit.usedArtNamesThisTurn.length === 1 &&
+      !unit.usedArtNamesThisTurn.includes(art.nameJp)
+    ) {
+      const prevArt = parseArts(unit.card).find((a) => a.nameJp === unit.usedArtNamesThisTurn[0]);
+      if (prevArt && /異なるアーツ名のアーツをもう1回使える/.test(prevArt.effectJp || '')) {
+        const opts = getYellCostOptionsForUnit(state, side, unit);
+        if (!canPayYellCost(unit.attachedYells, art.cost, opts)) {
+          return { ok: false, reason: '應援不足' };
+        }
+        return { ok: true, isExtraRepeatArt: true };
+      }
+    }
     // hBP02-007 森美聲 SP: center 森カリオペ can reuse same Art once this turn
     const canCalliRepeat =
       b.centerExtraSameArtThisTurn &&
@@ -484,13 +514,201 @@ export function canUnitUseArt(
   return { ok: true };
 }
 
+export function computeArtConditionalBonus(
+  state: DuelState,
+  atkSide: Side,
+  attacker: StageHolomen,
+  art: ParsedArt
+): number {
+  const txt = (art.effectJp || '').trim();
+  if (!txt || !/アーツ\s*[+＋]\s*\d+/.test(txt)) return 0;
+
+  // Do not grant free bonuses that require paying optional archive costs
+  if (/アーカイブできる[:：]/.test(txt) || /アーカイブした.+?1枚につき/.test(txt)) {
+    return 0;
+  }
+
+  const atkBoard = state.players[atkSide];
+  const oppBoard = state.players[otherSide(atkSide)];
+
+  // Position restrictions
+  if (/\[センターポジション限定\]/.test(txt) && atkBoard.center?.instanceId !== attacker.instanceId) {
+    return 0;
+  }
+  if (/\[コラボポジション限定\]/.test(txt) && atkBoard.collab?.instanceId !== attacker.instanceId) {
+    return 0;
+  }
+
+  let bonus = 0;
+  const ownTotalYells = allStageUnits(atkBoard).reduce((acc, u) => acc + u.attachedYells.length, 0);
+  const oppTotalYells = allStageUnits(oppBoard).reduce((acc, u) => acc + u.attachedYells.length, 0);
+  const artOrder = atkBoard.artsUsedThisTurn + 1;
+
+  // 1. Archive Gift Holomen >= N (hSD21-007 熱千めら 「ご利益」担当 100+ -> +50!)
+  const archGiftM = txt.match(/自分のアーカイブにギフトを持つホロメンが(\d+)枚以上あるなら、?このアーツ[+＋](\d+)/);
+  if (archGiftM) {
+    const need = parseInt(archGiftM[1], 10);
+    const val = parseInt(archGiftM[2], 10);
+    const giftCount = atkBoard.archive.filter(
+      (c) => isHolomenCard(c) && /\[ギフト\]|ギフト/.test(c.effect_jp || '')
+    ).length;
+    if (giftCount >= need) bonus += val;
+  }
+
+  // 2. Archive has any Holomen (hBP02-054 森美聲)
+  const archAnyM = txt.match(/自分のアーカイブにホロメンがある時、?このアーツ[+＋](\d+)/);
+  if (archAnyM && atkBoard.archive.some((c) => isHolomenCard(c))) {
+    bonus += parseInt(archAnyM[1], 10);
+  }
+
+  // 3. Hand count scaling / thresholds (hBP07-045 哈珂斯, hBP08-065 鷹嶺琉依)
+  const handScaleM = txt.match(/自分の手札1枚につき、?このアーツ[+＋](\d+)/);
+  if (handScaleM) bonus += atkBoard.hand.length * parseInt(handScaleM[1], 10);
+  const handLteM = txt.match(/自分の手札が(\d+)枚以下なら、?このアーツ[+＋](\d+)/);
+  if (handLteM && atkBoard.hand.length <= parseInt(handLteM[1], 10)) {
+    bonus += parseInt(handLteM[2], 10);
+  }
+  const handGteM = txt.match(/自分の手札が(\d+)枚以上なら、?このアーツ[+＋](\d+)/);
+  if (handGteM && atkBoard.hand.length >= parseInt(handGteM[1], 10)) {
+    bonus += parseInt(handGteM[2], 10);
+  }
+
+  // 4. Holo Power >= N (hBP09-022 角卷綿芽)
+  const hpwrM = txt.match(/自分のホロパワーが(\d+)枚以上あるなら、?このアーツ[+＋](\d+)/);
+  if (hpwrM && atkBoard.holoPower.length >= parseInt(hpwrM[1], 10)) {
+    bonus += parseInt(hpwrM[2], 10);
+  }
+
+  // 5. Own stage yells >= N / less than opp / attached yells on self >= N
+  const ownYellGteM = txt.match(/自分のステージにエールが(\d+)枚以上あるなら、?このアーツ[+＋](\d+)/);
+  if (ownYellGteM && ownTotalYells >= parseInt(ownYellGteM[1], 10)) {
+    bonus += parseInt(ownYellGteM[2], 10);
+  }
+  const ownYellLessM = txt.match(/自分のステージのエールの枚数が相手より少ないなら、?このアーツ[+＋](\d+)/);
+  if (ownYellLessM && ownTotalYells < oppTotalYells) {
+    bonus += parseInt(ownYellLessM[1], 10);
+  }
+  const selfYellM = txt.match(/このホロメンにエールが(\d+)枚以上付いているなら、?このアーツ[+＋](\d+)/);
+  if (selfYellM && attacker.attachedYells.length >= parseInt(selfYellM[1], 10)) {
+    bonus += parseInt(selfYellM[2], 10);
+  }
+
+  // 6. Opponent stage yells >= N (tiered かわりに supported, e.g. hBP10-078 / hBP10-075 鈴鳴綴)
+  const oppYellTierM = txt.match(/相手のステージのエールが(\d+)枚以上あるなら、かわりに、このアーツ[+＋](\d+)/);
+  const oppYellBaseM = txt.match(/相手のステージにエールが(\d+)枚以上あるなら、?このアーツ[+＋](\d+)/);
+  if (oppYellTierM && oppTotalYells >= parseInt(oppYellTierM[1], 10)) {
+    bonus += parseInt(oppYellTierM[2], 10);
+  } else if (oppYellBaseM && oppTotalYells >= parseInt(oppYellBaseM[1], 10)) {
+    bonus += parseInt(oppYellBaseM[2], 10);
+  }
+
+  // 7. Nth art used this turn (hBP10-013 / hBP10-009 獅白牡丹)
+  const nthTierM = txt.match(/(\d+)回目のアーツなら、かわりに、このアーツ[+＋](\d+)/);
+  const nthBaseM = txt.match(/(\d+)回目のアーツなら、?このアーツ[+＋](\d+)/);
+  if (nthTierM && artOrder === parseInt(nthTierM[1], 10)) {
+    bonus += parseInt(nthTierM[2], 10);
+  } else if (nthBaseM && artOrder === parseInt(nthBaseM[1], 10)) {
+    bonus += parseInt(nthBaseM[2], 10);
+  }
+
+  // 8. Remaining HP >= N (with optional Oshi check, e.g. hBP09-031 白銀諾艾爾 +200)
+  const remHpM = txt.match(/このホロメンの残りHPが(\d+)以上なら、?このアーツ[+＋](\d+)/);
+  if (remHpM) {
+    const oshiReq = txt.match(/自分の推しホロメンが〈([^〉]+)〉/);
+    const oshiOk = !oshiReq || Boolean(atkBoard.oshi && isMemberNamed(atkBoard.oshi, oshiReq[1]));
+    const remHp = getEffectiveMaxHp(attacker) - attacker.damage;
+    if (oshiOk && remHp >= parseInt(remHpM[1], 10)) {
+      bonus += parseInt(remHpM[2], 10);
+    }
+  }
+
+  // 9. Oshi name (+ optional collab, e.g. hBP06-027 風真伊呂波, hBP07-056 奧羅·克洛尼)
+  const oshiCollabM = txt.match(
+    /自分の推しホロメンが〈([^〉]+)〉で、自分のコラボホロメンがいるなら、?このアーツ[+＋](\d+)/
+  );
+  const oshiOnlyM = txt.match(/自分の推しホロメンが〈([^〉]+)〉なら、?このアーツ[+＋](\d+)/);
+  if (oshiCollabM) {
+    if (atkBoard.oshi && isMemberNamed(atkBoard.oshi, oshiCollabM[1]) && atkBoard.collab) {
+      bonus += parseInt(oshiCollabM[2], 10);
+    }
+  } else if (oshiOnlyM) {
+    if (atkBoard.oshi && isMemberNamed(atkBoard.oshi, oshiOnlyM[1])) {
+      bonus += parseInt(oshiOnlyM[2], 10);
+    }
+  }
+
+  // 10. Downed last opponent turn count / bool (hBP09-014 / hBP09-012 大空昴)
+  const downScaleM = txt.match(/前の相手のターンに、?ダウンしていた自分のホロメン1人につき、?このアーツ[+＋](\d+)/);
+  const downBoolM = txt.match(/前の相手のターンに自分のホロメンがダウンしていたなら、?このアーツ[+＋](\d+)/);
+  if (downScaleM) {
+    bonus += atkBoard.downedCountLastOppTurn * parseInt(downScaleM[1], 10);
+  } else if (downBoolM && atkBoard.downedLastOppTurn) {
+    bonus += parseInt(downBoolM[1], 10);
+  }
+
+  // 11. Stacked Holomen count (hBP02-033 寶鐘瑪琳)
+  const stackM = txt.match(/このホロメンに重なっているホロメン1枚につき、?このアーツ[+＋](\d+)/);
+  if (stackM) bonus += attacker.stack.length * parseInt(stackM[1], 10);
+
+  // 12. Stage member name scaling / presence (hBP09-050 / hBP09-047 哈珂斯)
+  const memScaleM = txt.match(/自分のステージの〈([^〉]+)〉1人につき、?このアーツ[+＋](\d+)/);
+  if (memScaleM) {
+    const cnt = allStageUnits(atkBoard).filter((u) => isMemberNamed(u.card, memScaleM[1])).length;
+    bonus += cnt * parseInt(memScaleM[2], 10);
+  }
+  const memHasM = txt.match(/自分のステージに〈([^〉]+)〉がいるなら、?このアーツ[+＋](\d+)/);
+  if (memHasM && allStageUnits(atkBoard).some((u) => isMemberNamed(u.card, memHasM[1]))) {
+    bonus += parseInt(memHasM[2], 10);
+  }
+
+  // 13. Used specific Support / Oshi skill / unrested this turn
+  const usedSupM = txt.match(/このターンに自分が〈([^〉]+)〉を使っていたなら、?このアーツ[+＋](\d+)/);
+  if (usedSupM && atkBoard.usedSupportNamesThisTurn.some((n) => n.includes(usedSupM[1]))) {
+    bonus += parseInt(usedSupM[2], 10);
+  }
+  const usedOshiM = txt.match(/このターンに自分の推しスキル「([^」]+)」を使っていたなら、?このアーツ[+＋](\d+)/);
+  if (usedOshiM && atkBoard.usedOshiSkillNamesThisTurn.some((n) => n.includes(usedOshiM[1]))) {
+    bonus += parseInt(usedOshiM[2], 10);
+  }
+  const unrestOshiM = txt.match(/このターンにこのホロメンが自分の推しスキル「[^」]+」でアクティブになっていたなら、?このアーツ[+＋](\d+)/);
+  if (unrestOshiM && attacker.unrestedByOshiSkillThisTurn) {
+    bonus += parseInt(unrestOshiM[1], 10);
+  }
+
+  // 14. Attached support/tool with #Tag (hEB01-018 #こよラボ, hBP09-044 #カエラ'sアームズ)
+  const attachTagM = txt.match(/このホロメンに#([^\sを持つ]+)を持つ(?:サポートカード|ツール|マスコット|ファン)が付いているなら、?このアーツ[+＋](\d+)/);
+  if (attachTagM && attacker.attachedTools.some((t) => t.tags.some((tg) => tg.includes(attachTagM[1])))) {
+    bonus += parseInt(attachTagM[2], 10);
+  }
+
+  // 15. Bloomed this turn (hBP10-066 鷹嶺琉依)
+  const bloomM = txt.match(/このターンにこのホロメンがBloomしていたなら、?このアーツ[+＋](\d+)/);
+  if (bloomM && attacker.bloomedThisTurn) {
+    bonus += parseInt(bloomM[1], 10);
+  }
+
+  // 16. Plain position-only bonus (hBP07-009 角卷綿芽)
+  const posOnlyM = txt.match(/^\[(?:センター|コラボ)ポジション限定\]\s*このアーツ[+＋](\d+)/);
+  if (posOnlyM) {
+    bonus += parseInt(posOnlyM[1], 10);
+  }
+
+  return bonus;
+}
+
 export function computeUnitArtDamage(
   state: DuelState,
   atkSide: Side,
   attacker: StageHolomen,
   art: ParsedArt,
   target: StageHolomen | null
-): { total: number; tokkouApplied: boolean; stageSkillBonus: number; giftReduction: number } {
+): {
+  total: number;
+  tokkouApplied: boolean;
+  stageSkillBonus: number;
+  artCondBonus: number;
+  giftReduction: number;
+} {
   const atkBoard = state.players[atkSide];
   const oid = getOshiId(atkBoard);
   let stageSkillBonus = 0;
@@ -523,16 +741,18 @@ export function computeUnitArtDamage(
     stageSkillBonus += 30;
   }
 
+  const artCondBonus = computeArtConditionalBonus(state, atkSide, attacker, art);
+
   const base = calculateArtDamage(
     art,
     resolveCardColor(attacker.card),
     target ? resolveCardColor(target.card) : '',
-    atkBoard.turnDamageBonus + stageSkillBonus,
+    atkBoard.turnDamageBonus + stageSkillBonus + artCondBonus,
     getEquipDamageBonus(attacker)
   );
   const giftReduction = target ? parseGiftEffect(target.card).artDamageReduction : 0;
   const total = Math.max(0, base.total - giftReduction);
-  return { total, tokkouApplied: base.tokkouApplied, stageSkillBonus, giftReduction };
+  return { total, tokkouApplied: base.tokkouApplied, stageSkillBonus, artCondBonus, giftReduction };
 }
 
 function applyOpeningOshiPassives(s: DuelState, side: Side): void {
@@ -691,6 +911,8 @@ function beginTurn(s: DuelState, side: Side): void {
   b.limitedUsedCountThisTurn = 0;
   b.limitedLimitThisTurn = 1;
   b.usedOncePerTurnNames = [];
+  b.usedSupportNamesThisTurn = [];
+  b.usedOshiSkillNamesThisTurn = [];
   b.collabUsedThisTurn = false;
   b.batonUsedThisTurn = false;
   b.oshiSkillUsedThisTurn = false;
@@ -723,6 +945,7 @@ function beginTurn(s: DuelState, side: Side): void {
       u.bloomedFromDebutTo1stThisTurn = false;
       u.usedArtNamesThisTurn = [];
       u.giftUsedThisTurn = false;
+      u.unrestedByOshiSkillThisTurn = false;
     });
 
     // Official rule: Collab unit returns to Back Position and becomes お休み (rested)
@@ -1037,6 +1260,7 @@ function applyBackSpecialDamage(
 
   atkBoard.downsScored += 1;
   defBoard.downedLastOppTurn = true;
+  defBoard.downedCountLastOppTurn += 1;
   pushLog(s, defSide, `後台「${cardLabel(target.card)}」被擊倒 (Down)！`, 'down');
   defBoard.back.splice(idx, 1);
 
@@ -1126,6 +1350,7 @@ function checkAndApplyDamageDown(
   // Down resolution!
   atkBoard.downsScored += 1;
   defBoard.downedLastOppTurn = true;
+  defBoard.downedCountLastOppTurn += 1;
   pushLog(s, defSide, `「${cardLabel(target.card)}」被擊倒 (Down)！`, 'down');
 
   const phoenixSaved =
@@ -1792,6 +2017,7 @@ export function playSupportCard(
       b.limitedUsedThisTurn = b.limitedUsedCountThisTurn >= b.limitedLimitThisTurn;
     }
     if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
+  b.usedSupportNamesThisTurn.push(card.name_jp);
     pushLog(
       s,
       side,
@@ -1820,6 +2046,7 @@ export function playSupportCard(
     b.limitedUsedThisTurn = b.limitedUsedCountThisTurn >= b.limitedLimitThisTurn;
   }
   if (eff.oncePerTurnByName) b.usedOncePerTurnNames.push(card.name_jp);
+  b.usedSupportNamesThisTurn.push(card.name_jp);
 
   // hBP09-003 白銀ノエル: [once per turn] play 〈牛丼〉 -> send top yell to 白銀ノエル; if 2nd on stage, draw 1
   if (
@@ -2504,6 +2731,7 @@ export function resolveOwnUnitTarget(state: DuelState, instanceId: string): Duel
 
   if (pending.kind === 'unrest') {
     unit.rested = false;
+    unit.unrestedByOshiSkillThisTurn = true;
     pushLog(s, pending.side, `主推技能：將「${cardLabel(unit.card)}」重置為直立（Active）！`, 'skill');
     s.pendingOwnUnitTarget = null;
     return s;
@@ -2545,6 +2773,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
   }
   if (sk.oncePerGame) b.oshiSpUsedThisGame = true;
   else b.oshiSkillUsedThisTurn = true;
+  b.usedOshiSkillNamesThisTurn.push(sk.nameJp);
 
   const skName = sk.nameZh || sk.nameJp;
   if (sk.autoKind === 'raden_pick_paid') {
@@ -2620,6 +2849,7 @@ export function activateOshiSkill(state: DuelState, skillId: 'normal' | 'sp'): D
       };
     } else if (rested[0]) {
       rested[0].rested = false;
+      rested[0].unrestedByOshiSkillThisTurn = true;
       pushLog(
         s,
         side,
@@ -3290,7 +3520,7 @@ export function performAttack(
   const target = defBoard[actualTargetSlot];
   if (!target) return state;
 
-  let { total, tokkouApplied, stageSkillBonus } = computeUnitArtDamage(
+  let { total, tokkouApplied, stageSkillBonus, artCondBonus } = computeUnitArtDamage(
     s,
     atkSide,
     attacker,
@@ -3327,6 +3557,7 @@ export function performAttack(
   atkBoard.artsUsedThisTurn += 1;
 
   const stageNote = stageSkillBonus > 0 ? `（常駐技+${stageSkillBonus}）` : '';
+  const condNote = artCondBonus > 0 ? `（招式效果+${artCondBonus}）` : '';
   const downsBefore = atkBoard.downsScored;
   checkAndApplyDamageDown(
     s,
@@ -3334,10 +3565,20 @@ export function performAttack(
     defSide,
     actualTargetSlot,
     total,
-    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${stageNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`,
+    `「${cardLabel(attacker.card)}」使出『${art.nameZh || art.nameJp}』${diceNote}${stageNote}${condNote}${tokkouApplied ? '（特攻弱點+50！）' : ''}`,
     true,
     true
   );
+
+  // hBP10-013 獅白ぼたん: 4th art grants +1 Holo Power from top of deck
+  if (
+    atkBoard.artsUsedThisTurn === 4 &&
+    /4回目のアーツなら.*?ホロパワーにする/.test(art.effectJp || '') &&
+    atkBoard.deck.length > 0
+  ) {
+    atkBoard.holoPower.push(atkBoard.deck.shift()!);
+    pushLog(s, atkSide, `招式追加效果：第 4 次藝能技獲得 1 張 Holo Power！`, 'skill');
+  }
 
   // hBP09-062 夜を照らす光: on kill with >=5 #ID1期生 on stage -> 50 special dmg to an opp unit
   if (
@@ -3555,6 +3796,7 @@ export function endTurn(state: DuelState): DuelState {
 
   // Reset downedLastOppTurn flag on the player whose turn just ended
   curBoard.downedLastOppTurn = false;
+  curBoard.downedCountLastOppTurn = 0;
 
   // hBP07-005 オーロ・クロニー SP: Extra Turn!
   if (curBoard.extraTurnGranted) {

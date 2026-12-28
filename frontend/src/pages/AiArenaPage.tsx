@@ -1486,7 +1486,7 @@ export const AiArenaPage: React.FC = () => {
                       const useCheck = canUnitUseArt(duel, 'player', unit, art);
                       const dmgCalc = tgt
                         ? computeUnitArtDamage(duel, 'player', unit, art, tgt)
-                        : { total: art.damage, tokkouApplied: false, stageSkillBonus: 0 };
+                        : { total: art.damage, tokkouApplied: false, stageSkillBonus: 0, artCondBonus: 0, giftReduction: 0 };
                       const targetRemHp = tgt
                         ? Math.max(0, getEffectiveMaxHp(tgt) - tgt.damage)
                         : 9999;
@@ -1515,6 +1515,11 @@ export const AiArenaPage: React.FC = () => {
                                   常駐+{dmgCalc.stageSkillBonus}
                                 </span>
                               )}
+                              {dmgCalc.artCondBonus > 0 && (
+                                <span className="text-bn-mint ml-1 text-[9.5px]">
+                                  效果+{dmgCalc.artCondBonus}
+                                </span>
+                              )}
                               {dmgCalc.tokkouApplied && (
                                 <span className="text-rose-300 ml-1 text-[9.5px]">弱點+50!</span>
                               )}
@@ -1533,11 +1538,13 @@ export const AiArenaPage: React.FC = () => {
                               />
                             ))}
                             <span className="text-[10px] text-slate-200 ml-0.5">
-                              {useCheck.isExtraTowaArt
-                                ? '常駐連擊：可再攻擊！'
-                                : useCheck.ok
-                                  ? '點擊發動攻擊'
-                                  : useCheck.reason || '無法攻擊'}
+                              {useCheck.isExtraRepeatArt
+                                ? '招式連擊：可再發動不同招式！'
+                                : useCheck.isExtraTowaArt
+                                  ? '常駐連擊：可再攻擊！'
+                                  : useCheck.ok
+                                    ? '點擊發動攻擊'
+                                    : useCheck.reason || '無法攻擊'}
                             </span>
                           </div>
                         </button>
@@ -1985,7 +1992,7 @@ export const AiArenaPage: React.FC = () => {
                           art,
                           tgt
                         )
-                      : { total: art.damage, tokkouApplied: false, stageSkillBonus: 0 };
+                      : { total: art.damage, tokkouApplied: false, stageSkillBonus: 0, artCondBonus: 0, giftReduction: 0 };
                     const targetRemHp = tgt
                       ? Math.max(0, getEffectiveMaxHp(tgt) - tgt.damage)
                       : 9999;
@@ -2022,6 +2029,11 @@ export const AiArenaPage: React.FC = () => {
                                 常駐+{dmgCalc.stageSkillBonus}
                               </span>
                             )}
+                            {dmgCalc.artCondBonus > 0 && (
+                              <span className="text-bn-mint ml-1 text-[10px]">
+                                效果+{dmgCalc.artCondBonus}
+                              </span>
+                            )}
                             {dmgCalc.tokkouApplied && (
                               <span className="text-rose-300 ml-1 text-xs">弱點+50!</span>
                             )}
@@ -2046,11 +2058,13 @@ export const AiArenaPage: React.FC = () => {
                             </span>
                           )}
                           <span className="text-[11px] text-slate-200 ml-1">
-                            {useCheck.isExtraTowaArt
-                              ? '常駐連擊：可再攻擊！'
-                              : useCheck.ok
-                                ? '點擊發動攻擊'
-                                : useCheck.reason || '無法攻擊'}
+                            {useCheck.isExtraRepeatArt
+                              ? '招式連擊：可再發動不同招式！'
+                              : useCheck.isExtraTowaArt
+                                ? '常駐連擊：可再攻擊！'
+                                : useCheck.ok
+                                  ? '點擊發動攻擊'
+                                  : useCheck.reason || '無法攻擊'}
                           </span>
                         </div>
                         {(showTranslation ? art.effectZh || art.effectJp : art.effectJp) && (
