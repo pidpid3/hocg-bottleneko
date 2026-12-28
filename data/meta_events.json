@@ -1,5 +1,161 @@
 [
   {
+    "event_id": 1856106,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "ブルームカップ「白銀ノエル」",
+    "event_date": "2026-12-28",
+    "place": "大阪市浪速区日本橋3-8-16 2階",
+    "game_format": "スタンダード",
+    "joined_player_count": 32,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1856106",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "れんぷに",
+        "oshi": "大神ミオ",
+        "oshi_zh": "大神澪",
+        "deck_code": "1BTGGY",
+        "decklog_url": "https://decklog.bushiroad.com/view/1BTGGY"
+      },
+      {
+        "rank": 2,
+        "player_name": "え",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1Z4UU2",
+        "decklog_url": "https://decklog.bushiroad.com/view/1Z4UU2"
+      },
+      {
+        "rank": 3,
+        "player_name": "ducks",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "1FUPTE",
+        "decklog_url": "https://decklog.bushiroad.com/view/1FUPTE"
+      },
+      {
+        "rank": 4,
+        "player_name": "Sugar RasK",
+        "oshi": "アユンダ・リス",
+        "oshi_zh": "阿芸達·栗絲",
+        "deck_code": "1QELH0",
+        "decklog_url": "https://decklog.bushiroad.com/view/1QELH0"
+      },
+      {
+        "rank": 5,
+        "player_name": "イヅナス",
+        "oshi": "百灯キョーコ",
+        "oshi_zh": "百燈京子",
+        "deck_code": "14DW6L",
+        "decklog_url": "https://decklog.bushiroad.com/view/14DW6L"
+      },
+      {
+        "rank": 6,
+        "player_name": "光陰",
+        "oshi": "FUWAMOCO",
+        "oshi_zh": "FUWAMOCO",
+        "deck_code": "11U6QQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/11U6QQ"
+      },
+      {
+        "rank": 7,
+        "player_name": "karuma",
+        "oshi": "宝鐘マリン",
+        "oshi_zh": "寶鐘瑪琳",
+        "deck_code": "GY79A",
+        "decklog_url": "https://decklog.bushiroad.com/view/GY79A"
+      },
+      {
+        "rank": 8,
+        "player_name": "0",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1E0CAL",
+        "decklog_url": "https://decklog.bushiroad.com/view/1E0CAL"
+      }
+    ]
+  },
+  {
+    "event_id": 1838879,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "",
+    "event_date": "2026-12-28",
+    "place": "広島市中区紙屋町2-2-18　サンモール4F",
+    "game_format": "スタンダード",
+    "joined_player_count": 26,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1838879",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "エクレール",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "TPCHS",
+        "decklog_url": "https://decklog.bushiroad.com/view/TPCHS"
+      },
+      {
+        "rank": 2,
+        "player_name": "イッシー",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "1AR0WU",
+        "decklog_url": "https://decklog.bushiroad.com/view/1AR0WU"
+      },
+      {
+        "rank": 3,
+        "player_name": "ばやし",
+        "oshi": "常闇トワ",
+        "oshi_zh": "常闇永遠",
+        "deck_code": "1HE6L0",
+        "decklog_url": "https://decklog.bushiroad.com/view/1HE6L0"
+      },
+      {
+        "rank": 4,
+        "player_name": "ほむ",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "17MNRN",
+        "decklog_url": "https://decklog.bushiroad.com/view/17MNRN"
+      },
+      {
+        "rank": 5,
+        "player_name": "ぱすてる",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "JHMQC",
+        "decklog_url": "https://decklog.bushiroad.com/view/JHMQC"
+      },
+      {
+        "rank": 6,
+        "player_name": "ネギ",
+        "oshi": "FUWAMOCO",
+        "oshi_zh": "FUWAMOCO",
+        "deck_code": "19ZPXN",
+        "decklog_url": "https://decklog.bushiroad.com/view/19ZPXN"
+      },
+      {
+        "rank": 7,
+        "player_name": "鳥海メア@アロハさん",
+        "oshi": "一条莉々華",
+        "oshi_zh": "一條莉莉華",
+        "deck_code": "YDS6Q",
+        "decklog_url": "https://decklog.bushiroad.com/view/YDS6Q"
+      },
+      {
+        "rank": 8,
+        "player_name": "トム",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1RPDZA",
+        "decklog_url": "https://decklog.bushiroad.com/view/1RPDZA"
+      }
+    ]
+  },
+  {
     "event_id": 1872555,
     "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
     "event_title": "ブルームカップ「白銀ノエル」",
@@ -77,6 +233,474 @@
     ]
   },
   {
+    "event_id": 1869841,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "Japan TCG Center那覇沖映通り店",
+    "event_date": "2026-12-27",
+    "place": "那覇市牧志1-19-29　B1",
+    "game_format": "スタンダード",
+    "joined_player_count": 28,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1869841",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "リュー",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "2C49KN",
+        "decklog_url": "https://decklog.bushiroad.com/view/2C49KN"
+      },
+      {
+        "rank": 2,
+        "player_name": "ラザ",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1W5V4U",
+        "decklog_url": "https://decklog.bushiroad.com/view/1W5V4U"
+      },
+      {
+        "rank": 3,
+        "player_name": "あおぎり　(うらメン)",
+        "oshi": "ジジ・ムリン",
+        "oshi_zh": "琪琪·沐林",
+        "deck_code": "PEJFJ",
+        "decklog_url": "https://decklog.bushiroad.com/view/PEJFJ"
+      },
+      {
+        "rank": 4,
+        "player_name": "なっちん",
+        "oshi": "オーロ・クロニー",
+        "oshi_zh": "奧羅·克洛尼",
+        "deck_code": "19UL6L",
+        "decklog_url": "https://decklog.bushiroad.com/view/19UL6L"
+      },
+      {
+        "rank": 5,
+        "player_name": "ハアチャン",
+        "oshi": "赤井はあと",
+        "oshi_zh": "赤井心",
+        "deck_code": "93GGC",
+        "decklog_url": "https://decklog.bushiroad.com/view/93GGC"
+      },
+      {
+        "rank": 6,
+        "player_name": "すこん部イネ",
+        "oshi": "ムーナ・ホシノヴァ",
+        "oshi_zh": "暮娜·惑星諾瓦",
+        "deck_code": "93404",
+        "decklog_url": "https://decklog.bushiroad.com/view/93404"
+      },
+      {
+        "rank": 7,
+        "player_name": "710（なっと）",
+        "oshi": "常闇トワ",
+        "oshi_zh": "常闇永遠",
+        "deck_code": "19PCZW",
+        "decklog_url": "https://decklog.bushiroad.com/view/19PCZW"
+      },
+      {
+        "rank": 8,
+        "player_name": "七夜",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "MSK0Q",
+        "decklog_url": "https://decklog.bushiroad.com/view/MSK0Q"
+      }
+    ]
+  },
+  {
+    "event_id": 1866842,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "GIRAFULL広島店",
+    "event_date": "2026-12-27",
+    "place": "広島市中区紙屋町1ｰ4-7　ライラックⅡ2階",
+    "game_format": "スタンダード",
+    "joined_player_count": 27,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1866842",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "タケ",
+        "oshi": "角巻わため",
+        "oshi_zh": "角卷綿芽",
+        "deck_code": "2H0J2L",
+        "decklog_url": "https://decklog.bushiroad.com/view/2H0J2L"
+      },
+      {
+        "rank": 2,
+        "player_name": "しの",
+        "oshi": "ムーナ・ホシノヴァ",
+        "oshi_zh": "暮娜·惑星諾瓦",
+        "deck_code": "1FL73E",
+        "decklog_url": "https://decklog.bushiroad.com/view/1FL73E"
+      },
+      {
+        "rank": 3,
+        "player_name": "サイバ",
+        "oshi": "百灯キョーコ",
+        "oshi_zh": "百燈京子",
+        "deck_code": "E6QUQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/E6QUQ"
+      },
+      {
+        "rank": 4,
+        "player_name": "白銀の廃人",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "3A92T",
+        "decklog_url": "https://decklog.bushiroad.com/view/3A92T"
+      },
+      {
+        "rank": 5,
+        "player_name": "ステラおばさん",
+        "oshi": "シオリ・ノヴェラ",
+        "oshi_zh": "詩織·諾薇拉",
+        "deck_code": "270C1W",
+        "decklog_url": "https://decklog.bushiroad.com/view/270C1W"
+      },
+      {
+        "rank": 6,
+        "player_name": "サク",
+        "oshi": "大空スバル",
+        "oshi_zh": "大空昴",
+        "deck_code": "G3NB6",
+        "decklog_url": "https://decklog.bushiroad.com/view/G3NB6"
+      },
+      {
+        "rank": 7,
+        "player_name": "ironcat",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "QKC6Y",
+        "decklog_url": "https://decklog.bushiroad.com/view/QKC6Y"
+      },
+      {
+        "rank": 8,
+        "player_name": "GUCCI",
+        "oshi": "鷹嶺ルイ",
+        "oshi_zh": "鷹嶺琉依",
+        "deck_code": "2F25WY",
+        "decklog_url": "https://decklog.bushiroad.com/view/2F25WY"
+      }
+    ]
+  },
+  {
+    "event_id": 1864596,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "",
+    "event_date": "2026-12-27",
+    "place": "神戸市中央区三宮町2-11-1　センタープラザ西館3階301号室",
+    "game_format": "スタンダード",
+    "joined_player_count": 12,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1864596",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "とむ",
+        "oshi": "アユンダ・リス",
+        "oshi_zh": "阿芸達·栗絲",
+        "deck_code": "281Z4C",
+        "decklog_url": "https://decklog.bushiroad.com/view/281Z4C"
+      },
+      {
+        "rank": 2,
+        "player_name": "ツナえもん",
+        "oshi": "小鳥遊キアラ",
+        "oshi_zh": "小鳥遊琪亞拉",
+        "deck_code": "US79E",
+        "decklog_url": "https://decklog.bushiroad.com/view/US79E"
+      },
+      {
+        "rank": 3,
+        "player_name": "ムーティン",
+        "oshi": "アユンダ・リス",
+        "oshi_zh": "阿芸達·栗絲",
+        "deck_code": "1E21BW",
+        "decklog_url": "https://decklog.bushiroad.com/view/1E21BW"
+      },
+      {
+        "rank": 4,
+        "player_name": "オルカ",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "1N74Q8",
+        "decklog_url": "https://decklog.bushiroad.com/view/1N74Q8"
+      },
+      {
+        "rank": 5,
+        "player_name": "YUII",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1C7F4C",
+        "decklog_url": "https://decklog.bushiroad.com/view/1C7F4C"
+      },
+      {
+        "rank": 6,
+        "player_name": "ケンジ",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "11UQ0Y",
+        "decklog_url": "https://decklog.bushiroad.com/view/11UQ0Y"
+      },
+      {
+        "rank": 7,
+        "player_name": "tail",
+        "oshi": "アキ・ローゼンタール",
+        "oshi_zh": "亞綺·羅森塔爾",
+        "deck_code": "GAK5W",
+        "decklog_url": "https://decklog.bushiroad.com/view/GAK5W"
+      },
+      {
+        "rank": 8,
+        "player_name": "たわし",
+        "oshi": "白銀ノエル",
+        "oshi_zh": "白銀諾艾爾",
+        "deck_code": "2W5NQG",
+        "decklog_url": "https://decklog.bushiroad.com/view/2W5NQG"
+      }
+    ]
+  },
+  {
+    "event_id": 1861761,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "",
+    "event_date": "2026-12-27",
+    "place": "習志野市津田沼1-2-22　小倉ビル3F",
+    "game_format": "スタンダード",
+    "joined_player_count": 28,
+    "max_join_count": 64,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1861761",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "たぬ",
+        "oshi": "こぼ・かなえる",
+        "oshi_zh": "可波·卡娜埃露",
+        "deck_code": "TFH3W",
+        "decklog_url": "https://decklog.bushiroad.com/view/TFH3W"
+      },
+      {
+        "rank": 2,
+        "player_name": "ユウ",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "18T7S8",
+        "decklog_url": "https://decklog.bushiroad.com/view/18T7S8"
+      },
+      {
+        "rank": 3,
+        "player_name": "Dyver",
+        "oshi": "百鬼あやめ",
+        "oshi_zh": "百鬼綾目",
+        "deck_code": "11G0PS",
+        "decklog_url": "https://decklog.bushiroad.com/view/11G0PS"
+      },
+      {
+        "rank": 4,
+        "player_name": "かるかん",
+        "oshi": "アユンダ・リス",
+        "oshi_zh": "阿芸達·栗絲",
+        "deck_code": "1BVFX6",
+        "decklog_url": "https://decklog.bushiroad.com/view/1BVFX6"
+      },
+      {
+        "rank": 5,
+        "player_name": "UG",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "1KA3S0",
+        "decklog_url": "https://decklog.bushiroad.com/view/1KA3S0"
+      },
+      {
+        "rank": 6,
+        "player_name": "くろん",
+        "oshi": "白銀ノエル",
+        "oshi_zh": "白銀諾艾爾",
+        "deck_code": "C4JP2",
+        "decklog_url": "https://decklog.bushiroad.com/view/C4JP2"
+      },
+      {
+        "rank": 7,
+        "player_name": "回復薬グゥレイト",
+        "oshi": "鈴鳴つづり",
+        "oshi_zh": "鈴鳴綴",
+        "deck_code": "11G2EL",
+        "decklog_url": "https://decklog.bushiroad.com/view/11G2EL"
+      },
+      {
+        "rank": 8,
+        "player_name": "まなっち",
+        "oshi": "綺々羅々ヴィヴィ",
+        "oshi_zh": "綺綺羅羅薇薇",
+        "deck_code": "1RP5B6",
+        "decklog_url": "https://decklog.bushiroad.com/view/1RP5B6"
+      }
+    ]
+  },
+  {
+    "event_id": 1859856,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "ブルームカップ「白銀ノエル」",
+    "event_date": "2026-12-27",
+    "place": "広島市中区大手町1-4-32　大手町ビル1階",
+    "game_format": "スタンダード",
+    "joined_player_count": 16,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1859856",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "みんてぃあ",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "VF26G",
+        "decklog_url": "https://decklog.bushiroad.com/view/VF26G"
+      },
+      {
+        "rank": 2,
+        "player_name": "モリモ",
+        "oshi": "百鬼あやめ",
+        "oshi_zh": "百鬼綾目",
+        "deck_code": "MDN16",
+        "decklog_url": "https://decklog.bushiroad.com/view/MDN16"
+      },
+      {
+        "rank": 3,
+        "player_name": "トム",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1RPDZA",
+        "decklog_url": "https://decklog.bushiroad.com/view/1RPDZA"
+      },
+      {
+        "rank": 4,
+        "player_name": "なっかん",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "1ZUHBN",
+        "decklog_url": "https://decklog.bushiroad.com/view/1ZUHBN"
+      },
+      {
+        "rank": 5,
+        "player_name": "Na.n",
+        "oshi": "鈴鳴つづり",
+        "oshi_zh": "鈴鳴綴",
+        "deck_code": "ZLZKS",
+        "decklog_url": "https://decklog.bushiroad.com/view/ZLZKS"
+      },
+      {
+        "rank": 6,
+        "player_name": "PONフブ",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1MXU9E",
+        "decklog_url": "https://decklog.bushiroad.com/view/1MXU9E"
+      },
+      {
+        "rank": 7,
+        "player_name": "もふもふ",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "S9PNY",
+        "decklog_url": "https://decklog.bushiroad.com/view/S9PNY"
+      },
+      {
+        "rank": 8,
+        "player_name": "ネギ",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1U655A",
+        "decklog_url": "https://decklog.bushiroad.com/view/1U655A"
+      }
+    ]
+  },
+  {
+    "event_id": 1852083,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "Japan TCG Center八王子駅前店",
+    "event_date": "2026-12-27",
+    "place": "八王子市東町12－2　松坂ビル2階",
+    "game_format": "スタンダード",
+    "joined_player_count": 19,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1852083",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "chasoニキ(ちゃそにき)",
+        "oshi": "白銀ノエル",
+        "oshi_zh": "白銀諾艾爾",
+        "deck_code": "QZ22Q",
+        "decklog_url": "https://decklog.bushiroad.com/view/QZ22Q"
+      },
+      {
+        "rank": 2,
+        "player_name": "けいと",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "TQFFS",
+        "decklog_url": "https://decklog.bushiroad.com/view/TQFFS"
+      },
+      {
+        "rank": 3,
+        "player_name": "ちーた",
+        "oshi": "ムーナ・ホシノヴァ",
+        "oshi_zh": "暮娜·惑星諾瓦",
+        "deck_code": "1M56EC",
+        "decklog_url": "https://decklog.bushiroad.com/view/1M56EC"
+      },
+      {
+        "rank": 4,
+        "player_name": "イドメタ",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1D69YU",
+        "decklog_url": "https://decklog.bushiroad.com/view/1D69YU"
+      },
+      {
+        "rank": 5,
+        "player_name": "ゲンラブ",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "13ZNX2",
+        "decklog_url": "https://decklog.bushiroad.com/view/13ZNX2"
+      },
+      {
+        "rank": 6,
+        "player_name": "如月 やよい",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "A62VN",
+        "decklog_url": "https://decklog.bushiroad.com/view/A62VN"
+      },
+      {
+        "rank": 7,
+        "player_name": "ゅゅゅ",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "BVM92",
+        "decklog_url": "https://decklog.bushiroad.com/view/BVM92"
+      },
+      {
+        "rank": 8,
+        "player_name": "チョコ柴",
+        "oshi": "百鬼あやめ",
+        "oshi_zh": "百鬼綾目",
+        "deck_code": "1TXP84",
+        "decklog_url": "https://decklog.bushiroad.com/view/1TXP84"
+      }
+    ]
+  },
+  {
     "event_id": 1850779,
     "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
     "event_title": "193秋葉原店",
@@ -150,6 +774,396 @@
         "oshi_zh": "大空昴",
         "deck_code": "J1QC4",
         "decklog_url": "https://decklog.bushiroad.com/view/J1QC4"
+      }
+    ]
+  },
+  {
+    "event_id": 1847947,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "ブルームカップ「白銀ノエル」",
+    "event_date": "2026-12-27",
+    "place": "松山市湊町4-10-8　Be-flat5F",
+    "game_format": "スタンダード",
+    "joined_player_count": 16,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1847947",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "18",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1T9E24",
+        "decklog_url": "https://decklog.bushiroad.com/view/1T9E24"
+      },
+      {
+        "rank": 2,
+        "player_name": "ヨッシー",
+        "oshi": "風真いろは",
+        "oshi_zh": "風真伊呂波",
+        "deck_code": "XMW2Y",
+        "decklog_url": "https://decklog.bushiroad.com/view/XMW2Y"
+      },
+      {
+        "rank": 3,
+        "player_name": "ミスターＫ",
+        "oshi": "ムーナ・ホシノヴァ",
+        "oshi_zh": "暮娜·惑星諾瓦",
+        "deck_code": "Y30BJ",
+        "decklog_url": "https://decklog.bushiroad.com/view/Y30BJ"
+      },
+      {
+        "rank": 4,
+        "player_name": "つばさ",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1JE76G",
+        "decklog_url": "https://decklog.bushiroad.com/view/1JE76G"
+      },
+      {
+        "rank": 5,
+        "player_name": "づ",
+        "oshi": "綺々羅々ヴィヴィ",
+        "oshi_zh": "綺綺羅羅薇薇",
+        "deck_code": "SSNCQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/SSNCQ"
+      },
+      {
+        "rank": 6,
+        "player_name": "やりすぎオーキー",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "128WF2",
+        "decklog_url": "https://decklog.bushiroad.com/view/128WF2"
+      },
+      {
+        "rank": 7,
+        "player_name": "Haru",
+        "oshi": "アユンダ・リス",
+        "oshi_zh": "阿芸達·栗絲",
+        "deck_code": "11H5LC",
+        "decklog_url": "https://decklog.bushiroad.com/view/11H5LC"
+      },
+      {
+        "rank": 8,
+        "player_name": "リゼ",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "1KD4M6",
+        "decklog_url": "https://decklog.bushiroad.com/view/1KD4M6"
+      }
+    ]
+  },
+  {
+    "event_id": 1847343,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "カードラボ名古屋大須店",
+    "event_date": "2026-12-27",
+    "place": "名古屋市中区大須3-30-40　万松寺ビル1Ｆ",
+    "game_format": "スタンダード",
+    "joined_player_count": 32,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1847343",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "テレビTV",
+        "oshi": "風真いろは",
+        "oshi_zh": "風真伊呂波",
+        "deck_code": "QWBQ8",
+        "decklog_url": "https://decklog.bushiroad.com/view/QWBQ8"
+      },
+      {
+        "rank": 2,
+        "player_name": "パピ",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "12RYEC",
+        "decklog_url": "https://decklog.bushiroad.com/view/12RYEC"
+      },
+      {
+        "rank": 3,
+        "player_name": "グレープグミ",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "2T0XW0",
+        "decklog_url": "https://decklog.bushiroad.com/view/2T0XW0"
+      },
+      {
+        "rank": 4,
+        "player_name": "れっどろぬま",
+        "oshi": "鷹嶺ルイ",
+        "oshi_zh": "鷹嶺琉依",
+        "deck_code": "2C18QG",
+        "decklog_url": "https://decklog.bushiroad.com/view/2C18QG"
+      },
+      {
+        "rank": 5,
+        "player_name": "BLACK",
+        "oshi": "白銀ノエル",
+        "oshi_zh": "白銀諾艾爾",
+        "deck_code": "JCD16",
+        "decklog_url": "https://decklog.bushiroad.com/view/JCD16"
+      },
+      {
+        "rank": 6,
+        "player_name": "四糸乃",
+        "oshi": "白銀ノエル",
+        "oshi_zh": "白銀諾艾爾",
+        "deck_code": "1RHVK6",
+        "decklog_url": "https://decklog.bushiroad.com/view/1RHVK6"
+      },
+      {
+        "rank": 7,
+        "player_name": "チキサン",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "C5JJG",
+        "decklog_url": "https://decklog.bushiroad.com/view/C5JJG"
+      },
+      {
+        "rank": 8,
+        "player_name": "瑪瑙",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1B01V2",
+        "decklog_url": "https://decklog.bushiroad.com/view/1B01V2"
+      }
+    ]
+  },
+  {
+    "event_id": 1844594,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "ブルームカップ「白銀ノエル」",
+    "event_date": "2026-12-27",
+    "place": "福岡市中央区天神3-2-22　河村天神荘ビル3F",
+    "game_format": "スタンダード",
+    "joined_player_count": 39,
+    "max_join_count": 64,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1844594",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "楠本",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1CHD2Y",
+        "decklog_url": "https://decklog.bushiroad.com/view/1CHD2Y"
+      },
+      {
+        "rank": 2,
+        "player_name": "のわーーる",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1JCH9S",
+        "decklog_url": "https://decklog.bushiroad.com/view/1JCH9S"
+      },
+      {
+        "rank": 3,
+        "player_name": "Sizuku",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "1Z90CQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/1Z90CQ"
+      },
+      {
+        "rank": 4,
+        "player_name": "つくし",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "YXT3E",
+        "decklog_url": "https://decklog.bushiroad.com/view/YXT3E"
+      },
+      {
+        "rank": 5,
+        "player_name": "めぐみ",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "Q8HCQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/Q8HCQ"
+      },
+      {
+        "rank": 6,
+        "player_name": "ドゥー",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "BEQMN",
+        "decklog_url": "https://decklog.bushiroad.com/view/BEQMN"
+      },
+      {
+        "rank": 7,
+        "player_name": "胡蝶夢丸",
+        "oshi": "鷹嶺ルイ",
+        "oshi_zh": "鷹嶺琉依",
+        "deck_code": "1PKS1N",
+        "decklog_url": "https://decklog.bushiroad.com/view/1PKS1N"
+      },
+      {
+        "rank": 8,
+        "player_name": "search",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "9Y7NL",
+        "decklog_url": "https://decklog.bushiroad.com/view/9Y7NL"
+      }
+    ]
+  },
+  {
+    "event_id": 1844436,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "ビデオ100徳島藍住店",
+    "event_date": "2026-12-27",
+    "place": "板野郡藍住町東中富朏傍示51-5",
+    "game_format": "スタンダード",
+    "joined_player_count": 19,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1844436",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "モノミ",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "2T68HE",
+        "decklog_url": "https://decklog.bushiroad.com/view/2T68HE"
+      },
+      {
+        "rank": 2,
+        "player_name": "まぁ",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "19D78L",
+        "decklog_url": "https://decklog.bushiroad.com/view/19D78L"
+      },
+      {
+        "rank": 3,
+        "player_name": "dust",
+        "oshi": "ムーナ・ホシノヴァ",
+        "oshi_zh": "暮娜·惑星諾瓦",
+        "deck_code": "2A5CDW",
+        "decklog_url": "https://decklog.bushiroad.com/view/2A5CDW"
+      },
+      {
+        "rank": 4,
+        "player_name": "アミア",
+        "oshi": "鈴鳴つづり",
+        "oshi_zh": "鈴鳴綴",
+        "deck_code": "XRPHS",
+        "decklog_url": "https://decklog.bushiroad.com/view/XRPHS"
+      },
+      {
+        "rank": 5,
+        "player_name": "GLOSSER",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "22318L",
+        "decklog_url": "https://decklog.bushiroad.com/view/22318L"
+      },
+      {
+        "rank": 6,
+        "player_name": "dólce",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "QXTPN",
+        "decklog_url": "https://decklog.bushiroad.com/view/QXTPN"
+      },
+      {
+        "rank": 7,
+        "player_name": "sigma",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "HHB60",
+        "decklog_url": "https://decklog.bushiroad.com/view/HHB60"
+      },
+      {
+        "rank": 8,
+        "player_name": "カルラ",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "92VNC",
+        "decklog_url": "https://decklog.bushiroad.com/view/92VNC"
+      }
+    ]
+  },
+  {
+    "event_id": 1843622,
+    "source": "bushinavi_live",
+    "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
+    "event_title": "竜のしっぽ姫路店",
+    "event_date": "2026-12-27",
+    "place": "姫路市駅前町254　姫路駅前ビル2F-B",
+    "game_format": "スタンダード",
+    "joined_player_count": 16,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1843622",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "イカタコ",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "1BYREG",
+        "decklog_url": "https://decklog.bushiroad.com/view/1BYREG"
+      },
+      {
+        "rank": 2,
+        "player_name": "バーナード",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "1A6BM2",
+        "decklog_url": "https://decklog.bushiroad.com/view/1A6BM2"
+      },
+      {
+        "rank": 3,
+        "player_name": "sora(´・ω・`)",
+        "oshi": "天音かなた",
+        "oshi_zh": "天音彼方",
+        "deck_code": "17F3R2",
+        "decklog_url": "https://decklog.bushiroad.com/view/17F3R2"
+      },
+      {
+        "rank": 4,
+        "player_name": "京一",
+        "oshi": "セシリア・イマーグリーン",
+        "oshi_zh": "塞西莉亞·伊默格林",
+        "deck_code": "EB3H2",
+        "decklog_url": "https://decklog.bushiroad.com/view/EB3H2"
+      },
+      {
+        "rank": 5,
+        "player_name": "結城晶",
+        "oshi": "大空スバル",
+        "oshi_zh": "大空昴",
+        "deck_code": "1SKAJU",
+        "decklog_url": "https://decklog.bushiroad.com/view/1SKAJU"
+      },
+      {
+        "rank": 6,
+        "player_name": "ノキ",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "1FW46L",
+        "decklog_url": "https://decklog.bushiroad.com/view/1FW46L"
+      },
+      {
+        "rank": 7,
+        "player_name": "シュン",
+        "oshi": "AZKi",
+        "oshi_zh": "AZKi",
+        "deck_code": "96MGQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/96MGQ"
+      },
+      {
+        "rank": 8,
+        "player_name": "霧風",
+        "oshi": "一伊那尓栖",
+        "oshi_zh": "一伊那爾栖",
+        "deck_code": "1MK7JG",
+        "decklog_url": "https://decklog.bushiroad.com/view/1MK7JG"
       }
     ]
   },
@@ -25010,1020 +26024,6 @@
         "oshi_zh": "大空昴",
         "deck_code": "QSW80",
         "decklog_url": "https://decklog.bushiroad.com/view/QSW80"
-      }
-    ]
-  },
-  {
-    "event_id": 1791070,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "",
-    "event_date": "2026-10-12",
-    "place": "神戸市中央区三宮町2-11-1　センタープラザ西館3階301号室",
-    "game_format": "スタンダード",
-    "joined_player_count": 20,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1791070",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "推し猫",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "YAFJU",
-        "decklog_url": "https://decklog.bushiroad.com/view/YAFJU"
-      },
-      {
-        "rank": 2,
-        "player_name": "だいふく",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "1CQDA8",
-        "decklog_url": "https://decklog.bushiroad.com/view/1CQDA8"
-      },
-      {
-        "rank": 3,
-        "player_name": "RICA/リカ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "UM4C4",
-        "decklog_url": "https://decklog.bushiroad.com/view/UM4C4"
-      },
-      {
-        "rank": 4,
-        "player_name": "しかのこ",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "S9A3W",
-        "decklog_url": "https://decklog.bushiroad.com/view/S9A3W"
-      },
-      {
-        "rank": 5,
-        "player_name": "颯",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "Q7PAQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/Q7PAQ"
-      },
-      {
-        "rank": 6,
-        "player_name": "バーナード",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "GE316",
-        "decklog_url": "https://decklog.bushiroad.com/view/GE316"
-      },
-      {
-        "rank": 7,
-        "player_name": "駿",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "EPXPE",
-        "decklog_url": "https://decklog.bushiroad.com/view/EPXPE"
-      },
-      {
-        "rank": 8,
-        "player_name": "クーパー",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "T4264",
-        "decklog_url": "https://decklog.bushiroad.com/view/T4264"
-      }
-    ]
-  },
-  {
-    "event_id": 1785884,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "スポーツカード＆カードゲームショップ MINT三宮店",
-    "event_date": "2026-10-12",
-    "place": "神戸市中央区三宮町1-5-10　三宮オーパ別館",
-    "game_format": "スタンダード",
-    "joined_player_count": 18,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1785884",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "しゃらも",
-        "oshi": "FUWAMOCO",
-        "oshi_zh": "FUWAMOCO",
-        "deck_code": "Y9EYC",
-        "decklog_url": "https://decklog.bushiroad.com/view/Y9EYC"
-      },
-      {
-        "rank": 2,
-        "player_name": "いたみん",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "1VE3VE",
-        "decklog_url": "https://decklog.bushiroad.com/view/1VE3VE"
-      },
-      {
-        "rank": 3,
-        "player_name": "Gchan（じーちゃん）",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "1TL7XE",
-        "decklog_url": "https://decklog.bushiroad.com/view/1TL7XE"
-      },
-      {
-        "rank": 4,
-        "player_name": "結城晶",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "RX1UL",
-        "decklog_url": "https://decklog.bushiroad.com/view/RX1UL"
-      },
-      {
-        "rank": 5,
-        "player_name": "ゆめ",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "1HKJME",
-        "decklog_url": "https://decklog.bushiroad.com/view/1HKJME"
-      },
-      {
-        "rank": 5,
-        "player_name": "プロナナ",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "PJJEU",
-        "decklog_url": "https://decklog.bushiroad.com/view/PJJEU"
-      },
-      {
-        "rank": 7,
-        "player_name": "Laugh",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "ZE072",
-        "decklog_url": "https://decklog.bushiroad.com/view/ZE072"
-      },
-      {
-        "rank": 8,
-        "player_name": "しぐぴー",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "82B4Y",
-        "decklog_url": "https://decklog.bushiroad.com/view/82B4Y"
-      }
-    ]
-  },
-  {
-    "event_id": 1781745,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "セレクションカップ（2026年10月）inシーガル郡山店",
-    "event_date": "2026-10-12",
-    "place": "郡山市駅前1-16-7",
-    "game_format": "スタンダード",
-    "joined_player_count": 32,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1781745",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "なめらか",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "JTVCU",
-        "decklog_url": "https://decklog.bushiroad.com/view/JTVCU"
-      },
-      {
-        "rank": 2,
-        "player_name": "あれす",
-        "oshi": "IRyS",
-        "oshi_zh": "IRyS",
-        "deck_code": "1NM8Y8",
-        "decklog_url": "https://decklog.bushiroad.com/view/1NM8Y8"
-      },
-      {
-        "rank": 3,
-        "player_name": "銀",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "EKQG4",
-        "decklog_url": "https://decklog.bushiroad.com/view/EKQG4"
-      },
-      {
-        "rank": 4,
-        "player_name": "あとり",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1C238U",
-        "decklog_url": "https://decklog.bushiroad.com/view/1C238U"
-      },
-      {
-        "rank": 5,
-        "player_name": "首領にっしー",
-        "oshi": "白銀ノエル",
-        "oshi_zh": "白銀諾艾爾",
-        "deck_code": "1LQTMJ",
-        "decklog_url": "https://decklog.bushiroad.com/view/1LQTMJ"
-      },
-      {
-        "rank": 6,
-        "player_name": "だっきょん",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "SB4QU",
-        "decklog_url": "https://decklog.bushiroad.com/view/SB4QU"
-      },
-      {
-        "rank": 7,
-        "player_name": "月-ユエ-",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "K8MEL",
-        "decklog_url": "https://decklog.bushiroad.com/view/K8MEL"
-      },
-      {
-        "rank": 8,
-        "player_name": "Gauss(ガウス)",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "HFFSG",
-        "decklog_url": "https://decklog.bushiroad.com/view/HFFSG"
-      }
-    ]
-  },
-  {
-    "event_id": 1780680,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "CREATIVE STYLE",
-    "event_date": "2026-10-12",
-    "place": "近江八幡市鷹飼町南3ｰ3-8　ムラタビル1階",
-    "game_format": "スタンダード",
-    "joined_player_count": 32,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1780680",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "鵺鳥",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1APS7S",
-        "decklog_url": "https://decklog.bushiroad.com/view/1APS7S"
-      },
-      {
-        "rank": 2,
-        "player_name": "こてし",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "D73WL",
-        "decklog_url": "https://decklog.bushiroad.com/view/D73WL"
-      },
-      {
-        "rank": 3,
-        "player_name": "NueL",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "SQS3S",
-        "decklog_url": "https://decklog.bushiroad.com/view/SQS3S"
-      },
-      {
-        "rank": 4,
-        "player_name": "KG",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "1ZP4LQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/1ZP4LQ"
-      },
-      {
-        "rank": 5,
-        "player_name": "クーシャン",
-        "oshi": "一伊那尓栖",
-        "oshi_zh": "一伊那爾栖",
-        "deck_code": "13C4FA",
-        "decklog_url": "https://decklog.bushiroad.com/view/13C4FA"
-      },
-      {
-        "rank": 6,
-        "player_name": "マギドラ",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "15PP7E",
-        "decklog_url": "https://decklog.bushiroad.com/view/15PP7E"
-      },
-      {
-        "rank": 7,
-        "player_name": "SOLDAM",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "JUZXA",
-        "decklog_url": "https://decklog.bushiroad.com/view/JUZXA"
-      },
-      {
-        "rank": 8,
-        "player_name": "アポロ",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "9GG3S",
-        "decklog_url": "https://decklog.bushiroad.com/view/9GG3S"
-      }
-    ]
-  },
-  {
-    "event_id": 1779547,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "Japan TCG Center八王子駅前",
-    "event_date": "2026-10-12",
-    "place": "八王子市東町12－2　松坂ビル2階",
-    "game_format": "スタンダード",
-    "joined_player_count": 31,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1779547",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "スネア",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1ZD98C",
-        "decklog_url": "https://decklog.bushiroad.com/view/1ZD98C"
-      },
-      {
-        "rank": 2,
-        "player_name": "まう",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "18D2UQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/18D2UQ"
-      },
-      {
-        "rank": 3,
-        "player_name": "むそう",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "XQ1WU",
-        "decklog_url": "https://decklog.bushiroad.com/view/XQ1WU"
-      },
-      {
-        "rank": 4,
-        "player_name": "ゅゅゅ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "U0JJL",
-        "decklog_url": "https://decklog.bushiroad.com/view/U0JJL"
-      },
-      {
-        "rank": 5,
-        "player_name": "ひだ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "8WFH6",
-        "decklog_url": "https://decklog.bushiroad.com/view/8WFH6"
-      },
-      {
-        "rank": 6,
-        "player_name": "くるくる",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "1LTKUL",
-        "decklog_url": "https://decklog.bushiroad.com/view/1LTKUL"
-      },
-      {
-        "rank": 7,
-        "player_name": "ユニ",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1ZMHA8",
-        "decklog_url": "https://decklog.bushiroad.com/view/1ZMHA8"
-      },
-      {
-        "rank": 8,
-        "player_name": "神城",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "ML10Y",
-        "decklog_url": "https://decklog.bushiroad.com/view/ML10Y"
-      }
-    ]
-  },
-  {
-    "event_id": 1772398,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "ホビーステーション千葉店",
-    "event_date": "2026-10-12",
-    "place": "千葉市中央区富士見2-15-1　ワラビビル8F",
-    "game_format": "スタンダード",
-    "joined_player_count": 31,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1772398",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "のき",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "1XHKV2",
-        "decklog_url": "https://decklog.bushiroad.com/view/1XHKV2"
-      },
-      {
-        "rank": 2,
-        "player_name": "こうせい",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "19YU6U",
-        "decklog_url": "https://decklog.bushiroad.com/view/19YU6U"
-      },
-      {
-        "rank": 3,
-        "player_name": "たこぼんず",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "CV8FE",
-        "decklog_url": "https://decklog.bushiroad.com/view/CV8FE"
-      },
-      {
-        "rank": 4,
-        "player_name": "tera",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "G96PS",
-        "decklog_url": "https://decklog.bushiroad.com/view/G96PS"
-      },
-      {
-        "rank": 5,
-        "player_name": "狩人",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "1C2448",
-        "decklog_url": "https://decklog.bushiroad.com/view/1C2448"
-      },
-      {
-        "rank": 6,
-        "player_name": "ギュス",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "T7NKE",
-        "decklog_url": "https://decklog.bushiroad.com/view/T7NKE"
-      },
-      {
-        "rank": 7,
-        "player_name": "まはる",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "12LBWQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/12LBWQ"
-      },
-      {
-        "rank": 8,
-        "player_name": "アンピソ",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "H2Q5N",
-        "decklog_url": "https://decklog.bushiroad.com/view/H2Q5N"
-      }
-    ]
-  },
-  {
-    "event_id": 1770686,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "カードラボ甲府店",
-    "event_date": "2026-10-12",
-    "place": "甲府市丸の内2-29-6　和光電機ビル 5F",
-    "game_format": "スタンダード",
-    "joined_player_count": 17,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1770686",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "うたかた",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "CH3SY",
-        "decklog_url": "https://decklog.bushiroad.com/view/CH3SY"
-      },
-      {
-        "rank": 2,
-        "player_name": "kotaつ亭ミカン",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "1MF8C8",
-        "decklog_url": "https://decklog.bushiroad.com/view/1MF8C8"
-      },
-      {
-        "rank": 3,
-        "player_name": "ニャンコテイマー",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "X1K4U",
-        "decklog_url": "https://decklog.bushiroad.com/view/X1K4U"
-      },
-      {
-        "rank": 4,
-        "player_name": "Sorciere",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "J9EPN",
-        "decklog_url": "https://decklog.bushiroad.com/view/J9EPN"
-      },
-      {
-        "rank": 5,
-        "player_name": "ピノ",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "1J6LE4",
-        "decklog_url": "https://decklog.bushiroad.com/view/1J6LE4"
-      },
-      {
-        "rank": 6,
-        "player_name": "ついぼ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "2D6W0G",
-        "decklog_url": "https://decklog.bushiroad.com/view/2D6W0G"
-      },
-      {
-        "rank": 7,
-        "player_name": "如月 やよい",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "PAH1N",
-        "decklog_url": "https://decklog.bushiroad.com/view/PAH1N"
-      },
-      {
-        "rank": 8,
-        "player_name": "ぎんぱく",
-        "oshi": "宝鐘マリン",
-        "oshi_zh": "寶鐘瑪琳",
-        "deck_code": "2U20E4",
-        "decklog_url": "https://decklog.bushiroad.com/view/2U20E4"
-      }
-    ]
-  },
-  {
-    "event_id": 1767330,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "カードラボ所沢店",
-    "event_date": "2026-10-12",
-    "place": "所沢市東町5-22　TOCOTOCO SQUARE 4F",
-    "game_format": "スタンダード",
-    "joined_player_count": 27,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1767330",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "えいら",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "13TS1E",
-        "decklog_url": "https://decklog.bushiroad.com/view/13TS1E"
-      },
-      {
-        "rank": 2,
-        "player_name": "オカケン",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "1ZLMX6",
-        "decklog_url": "https://decklog.bushiroad.com/view/1ZLMX6"
-      },
-      {
-        "rank": 3,
-        "player_name": "ユキリア",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "2T4656",
-        "decklog_url": "https://decklog.bushiroad.com/view/2T4656"
-      },
-      {
-        "rank": 4,
-        "player_name": "ろべるた",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1SEFZJ",
-        "decklog_url": "https://decklog.bushiroad.com/view/1SEFZJ"
-      },
-      {
-        "rank": 5,
-        "player_name": "chang",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "CNBLQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/CNBLQ"
-      },
-      {
-        "rank": 6,
-        "player_name": "@はりゅ",
-        "oshi": "FUWAMOCO",
-        "oshi_zh": "FUWAMOCO",
-        "deck_code": "M5HC0",
-        "decklog_url": "https://decklog.bushiroad.com/view/M5HC0"
-      },
-      {
-        "rank": 7,
-        "player_name": "ししゃも",
-        "oshi": "博衣こより",
-        "oshi_zh": "博衣小夜璃",
-        "deck_code": "2121FN",
-        "decklog_url": "https://decklog.bushiroad.com/view/2121FN"
-      },
-      {
-        "rank": 8,
-        "player_name": "ジンタ",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "S9TXA",
-        "decklog_url": "https://decklog.bushiroad.com/view/S9TXA"
-      }
-    ]
-  },
-  {
-    "event_id": 1767302,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "セレクションカップ",
-    "event_date": "2026-10-12",
-    "place": "宮崎市橘通西3-10-32　宮崎ナナイロ西館3F",
-    "game_format": "スタンダード",
-    "joined_player_count": 25,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1767302",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "ドゥー",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "MG6WG",
-        "decklog_url": "https://decklog.bushiroad.com/view/MG6WG"
-      },
-      {
-        "rank": 2,
-        "player_name": "JHufself",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "115FNG",
-        "decklog_url": "https://decklog.bushiroad.com/view/115FNG"
-      },
-      {
-        "rank": 3,
-        "player_name": "アニキ",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "D1FCL",
-        "decklog_url": "https://decklog.bushiroad.com/view/D1FCL"
-      },
-      {
-        "rank": 4,
-        "player_name": "塩昆布",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "241S1N",
-        "decklog_url": "https://decklog.bushiroad.com/view/241S1N"
-      },
-      {
-        "rank": 5,
-        "player_name": "黒百合",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "12Y6PA",
-        "decklog_url": "https://decklog.bushiroad.com/view/12Y6PA"
-      },
-      {
-        "rank": 6,
-        "player_name": "森山",
-        "oshi": "FUWAMOCO",
-        "oshi_zh": "FUWAMOCO",
-        "deck_code": "2Y4HQQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/2Y4HQQ"
-      },
-      {
-        "rank": 7,
-        "player_name": "クロちゃん",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "984W4",
-        "decklog_url": "https://decklog.bushiroad.com/view/984W4"
-      },
-      {
-        "rank": 8,
-        "player_name": "丸猫",
-        "oshi": "一伊那尓栖",
-        "oshi_zh": "一伊那爾栖",
-        "deck_code": "19GLR6",
-        "decklog_url": "https://decklog.bushiroad.com/view/19GLR6"
-      }
-    ]
-  },
-  {
-    "event_id": 1764427,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "",
-    "event_date": "2026-10-12",
-    "place": "広島市中区大手町2-3-1　アニメイトビル3F",
-    "game_format": "スタンダード",
-    "joined_player_count": 32,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1764427",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "オカダ",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "UAVJG",
-        "decklog_url": "https://decklog.bushiroad.com/view/UAVJG"
-      },
-      {
-        "rank": 2,
-        "player_name": "槇村 枝郎",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "1JKD32",
-        "decklog_url": "https://decklog.bushiroad.com/view/1JKD32"
-      },
-      {
-        "rank": 3,
-        "player_name": "ばやし",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "NBCN8",
-        "decklog_url": "https://decklog.bushiroad.com/view/NBCN8"
-      },
-      {
-        "rank": 4,
-        "player_name": "けんたちゃん",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1TAYCL",
-        "decklog_url": "https://decklog.bushiroad.com/view/1TAYCL"
-      },
-      {
-        "rank": 5,
-        "player_name": "ムラカミ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "2F3AFS",
-        "decklog_url": "https://decklog.bushiroad.com/view/2F3AFS"
-      },
-      {
-        "rank": 6,
-        "player_name": "タケ",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "LSJ7S",
-        "decklog_url": "https://decklog.bushiroad.com/view/LSJ7S"
-      },
-      {
-        "rank": 7,
-        "player_name": "クロポン",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "11NHMS",
-        "decklog_url": "https://decklog.bushiroad.com/view/11NHMS"
-      },
-      {
-        "rank": 8,
-        "player_name": "ironcat",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1H1CLY",
-        "decklog_url": "https://decklog.bushiroad.com/view/1H1CLY"
-      }
-    ]
-  },
-  {
-    "event_id": 1762595,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "in遊ING浜町店",
-    "event_date": "2026-10-12",
-    "place": "長崎市浜町2-33",
-    "game_format": "スタンダード",
-    "joined_player_count": 20,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1762595",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "みき",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "VXPTN",
-        "decklog_url": "https://decklog.bushiroad.com/view/VXPTN"
-      },
-      {
-        "rank": 2,
-        "player_name": "厨間",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "THAN0",
-        "decklog_url": "https://decklog.bushiroad.com/view/THAN0"
-      },
-      {
-        "rank": 3,
-        "player_name": "ナヲ@長崎県オタクBARの人",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1ARYKA",
-        "decklog_url": "https://decklog.bushiroad.com/view/1ARYKA"
-      },
-      {
-        "rank": 4,
-        "player_name": "スバ友",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "1N2JT2",
-        "decklog_url": "https://decklog.bushiroad.com/view/1N2JT2"
-      },
-      {
-        "rank": 5,
-        "player_name": "マベP",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1MEMMA",
-        "decklog_url": "https://decklog.bushiroad.com/view/1MEMMA"
-      },
-      {
-        "rank": 6,
-        "player_name": "マロマロマロニーニ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "195LG8",
-        "decklog_url": "https://decklog.bushiroad.com/view/195LG8"
-      },
-      {
-        "rank": 7,
-        "player_name": "アスベル",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "YZ85A",
-        "decklog_url": "https://decklog.bushiroad.com/view/YZ85A"
-      },
-      {
-        "rank": 8,
-        "player_name": "ハム",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "282XMA",
-        "decklog_url": "https://decklog.bushiroad.com/view/282XMA"
-      }
-    ]
-  },
-  {
-    "event_id": 1759934,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "トレーディングカードゲームショップ193名駅椿店",
-    "event_date": "2026-10-12",
-    "place": "名古屋市中村区椿町11-1　Vプラザ7-10階",
-    "game_format": "スタンダード",
-    "joined_player_count": 32,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1759934",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "いあ",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "UALDN",
-        "decklog_url": "https://decklog.bushiroad.com/view/UALDN"
-      },
-      {
-        "rank": 2,
-        "player_name": "パクルス",
-        "oshi": "白銀ノエル",
-        "oshi_zh": "白銀諾艾爾",
-        "deck_code": "1VR9DS",
-        "decklog_url": "https://decklog.bushiroad.com/view/1VR9DS"
-      },
-      {
-        "rank": 3,
-        "player_name": "ドノ",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "HSU0Y",
-        "decklog_url": "https://decklog.bushiroad.com/view/HSU0Y"
-      },
-      {
-        "rank": 4,
-        "player_name": "MAKOALI",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1ALT0G",
-        "decklog_url": "https://decklog.bushiroad.com/view/1ALT0G"
-      },
-      {
-        "rank": 5,
-        "player_name": "グミ",
-        "oshi": "博衣こより",
-        "oshi_zh": "博衣小夜璃",
-        "deck_code": "2T4ETA",
-        "decklog_url": "https://decklog.bushiroad.com/view/2T4ETA"
-      },
-      {
-        "rank": 6,
-        "player_name": "ケンジン",
-        "oshi": "白銀ノエル",
-        "oshi_zh": "白銀諾艾爾",
-        "deck_code": "85ZVS",
-        "decklog_url": "https://decklog.bushiroad.com/view/85ZVS"
-      },
-      {
-        "rank": 7,
-        "player_name": "ラムワカ",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1KDH8L",
-        "decklog_url": "https://decklog.bushiroad.com/view/1KDH8L"
-      },
-      {
-        "rank": 8,
-        "player_name": "ヨーソロー",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "C1436",
-        "decklog_url": "https://decklog.bushiroad.com/view/C1436"
-      }
-    ]
-  },
-  {
-    "event_id": 1792863,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "【ホロカ】セレクションカップ（2026年10月） in カードショップ楓",
-    "event_date": "2026-10-11",
-    "place": "高知市帯屋町2-1-24 3F",
-    "game_format": "スタンダード",
-    "joined_player_count": 16,
-    "max_join_count": 24,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1792863",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "Swallow",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "1UWQN4",
-        "decklog_url": "https://decklog.bushiroad.com/view/1UWQN4"
-      },
-      {
-        "rank": 2,
-        "player_name": "シン",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "BKV12",
-        "decklog_url": "https://decklog.bushiroad.com/view/BKV12"
-      },
-      {
-        "rank": 3,
-        "player_name": "ゆぴ",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1MAS8G",
-        "decklog_url": "https://decklog.bushiroad.com/view/1MAS8G"
-      },
-      {
-        "rank": 4,
-        "player_name": "ワラビ",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "1WBS6C",
-        "decklog_url": "https://decklog.bushiroad.com/view/1WBS6C"
-      },
-      {
-        "rank": 5,
-        "player_name": "つばさ",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "HQHS4",
-        "decklog_url": "https://decklog.bushiroad.com/view/HQHS4"
-      },
-      {
-        "rank": 6,
-        "player_name": "asatte",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "1A66Y8",
-        "decklog_url": "https://decklog.bushiroad.com/view/1A66Y8"
-      },
-      {
-        "rank": 7,
-        "player_name": "ラビファ_飼育員",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "HG3BJ",
-        "decklog_url": "https://decklog.bushiroad.com/view/HG3BJ"
-      },
-      {
-        "rank": 8,
-        "player_name": "キジ",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "1QUFWQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/1QUFWQ"
       }
     ]
   },
