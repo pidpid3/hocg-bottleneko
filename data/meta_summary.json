@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-28T09:11:48+00:00",
+  "updated_at": "2026-12-29T09:02:37+00:00",
   "reference_date": "2026-12-28",
-  "total_events": 1672,
-  "total_entries": 14396,
-  "total_decks": 301,
+  "total_events": 1674,
+  "total_entries": 14412,
+  "total_decks": 341,
   "sources": {
-    "bushinavi_live": 843,
+    "bushinavi_live": 845,
     "wgp_championship": 6,
     "community_archive": 823
   },
   "windows": {
     "14d": {
       "all": {
-        "events_count": 73,
-        "total_entries": 584,
+        "events_count": 75,
+        "total_entries": 600,
         "archetypes": [
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 61,
+            "top_cuts": 62,
             "wins": 11,
-            "top4": 33,
+            "top4": 34,
             "sample_deck_codes": [
               "CP5NQ",
               "WJXHN",
               "RA1K2"
             ],
-            "share_pct": 10.4,
-            "win_share_pct": 15.1,
-            "weighted_score": 113.0,
+            "share_pct": 10.3,
+            "win_share_pct": 14.7,
+            "weighted_score": 115.0,
             "tier": "T1",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
@@ -37,7 +37,7 @@
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 57,
+            "top_cuts": 61,
             "wins": 10,
             "top4": 27,
             "sample_deck_codes": [
@@ -45,9 +45,9 @@
               "1RPDZA",
               "1W5V4U"
             ],
-            "share_pct": 9.8,
-            "win_share_pct": 13.7,
-            "weighted_score": 99.0,
+            "share_pct": 10.2,
+            "win_share_pct": 13.3,
+            "weighted_score": 101.0,
             "tier": "T1",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
@@ -64,8 +64,8 @@
               "1AR0WU",
               "2C49KN"
             ],
-            "share_pct": 9.2,
-            "win_share_pct": 11.0,
+            "share_pct": 9.0,
+            "win_share_pct": 10.7,
             "weighted_score": 99.0,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -83,8 +83,8 @@
               "1FL73E",
               "1M56EC"
             ],
-            "share_pct": 9.2,
-            "win_share_pct": 8.2,
+            "share_pct": 9.0,
+            "win_share_pct": 8.0,
             "weighted_score": 93.0,
             "tier": "T1",
             "oshi_card_id": "hBP06-006",
@@ -94,7 +94,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 30,
+            "top_cuts": 31,
             "wins": 4,
             "top4": 11,
             "sample_deck_codes": [
@@ -102,9 +102,9 @@
               "VF26G",
               "1ZUHBN"
             ],
-            "share_pct": 5.1,
-            "win_share_pct": 5.5,
-            "weighted_score": 43.5,
+            "share_pct": 5.2,
+            "win_share_pct": 5.3,
+            "weighted_score": 44.0,
             "tier": "T2",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -121,8 +121,8 @@
               "18T7S8",
               "TQFFS"
             ],
-            "share_pct": 5.0,
-            "win_share_pct": 6.8,
+            "share_pct": 4.8,
+            "win_share_pct": 6.7,
             "weighted_score": 52.0,
             "tier": "T2",
             "oshi_card_id": "hBP01-001",
@@ -132,17 +132,17 @@
           {
             "oshi_jp": "白銀ノエル",
             "oshi_zh": "白銀諾艾爾",
-            "top_cuts": 25,
+            "top_cuts": 27,
             "wins": 2,
-            "top4": 11,
+            "top4": 12,
             "sample_deck_codes": [
+              "1EKB3W",
               "2W5NQG",
-              "QZ22Q",
-              "1WF6BJ"
+              "QZ22Q"
             ],
-            "share_pct": 4.3,
+            "share_pct": 4.5,
             "win_share_pct": 2.7,
-            "weighted_score": 35.0,
+            "weighted_score": 37.5,
             "tier": "T2",
             "oshi_card_id": "hBP09-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10006.jpg",
@@ -159,8 +159,8 @@
               "1D3LC0",
               "18063J"
             ],
-            "share_pct": 4.1,
-            "win_share_pct": 1.4,
+            "share_pct": 4.0,
+            "win_share_pct": 1.3,
             "weighted_score": 28.5,
             "tier": "T2",
             "oshi_card_id": "hBP09-001",
@@ -170,17 +170,17 @@
           {
             "oshi_jp": "角巻わため",
             "oshi_zh": "角卷綿芽",
-            "top_cuts": 21,
+            "top_cuts": 23,
             "wins": 5,
-            "top4": 14,
+            "top4": 15,
             "sample_deck_codes": [
               "2H0J2L",
-              "2C0232",
-              "1FA0GQ"
+              "VE2B2",
+              "SYAWQ"
             ],
-            "share_pct": 3.6,
-            "win_share_pct": 6.8,
-            "weighted_score": 46.5,
+            "share_pct": 3.8,
+            "win_share_pct": 6.7,
+            "weighted_score": 49.0,
             "tier": "T3",
             "oshi_card_id": "hBP07-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
@@ -197,8 +197,8 @@
               "281Z4C",
               "1E21BW"
             ],
-            "share_pct": 3.3,
-            "win_share_pct": 1.4,
+            "share_pct": 3.2,
+            "win_share_pct": 1.3,
             "weighted_score": 29.0,
             "tier": "T3",
             "oshi_card_id": "hBP10-002",
@@ -208,17 +208,17 @@
           {
             "oshi_jp": "大神ミオ",
             "oshi_zh": "大神澪",
-            "top_cuts": 17,
+            "top_cuts": 18,
             "wins": 4,
-            "top4": 9,
+            "top4": 10,
             "sample_deck_codes": [
+              "244DE0",
               "1BTGGY",
-              "1XBWL8",
-              "KC4CY"
+              "1XBWL8"
             ],
-            "share_pct": 2.9,
-            "win_share_pct": 5.5,
-            "weighted_score": 34.0,
+            "share_pct": 3.0,
+            "win_share_pct": 5.3,
+            "weighted_score": 36.0,
             "tier": "T3",
             "oshi_card_id": "hBP07-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10006.jpg",
@@ -236,7 +236,7 @@
               "12JRMJ"
             ],
             "share_pct": 2.7,
-            "win_share_pct": 4.1,
+            "win_share_pct": 4.0,
             "weighted_score": 29.0,
             "tier": "T3",
             "oshi_card_id": "hBP01-008",
@@ -250,12 +250,12 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "XRPHS",
               "11THDJ",
-              "E2Y4Y",
-              "1BXMDA"
+              "E2Y4Y"
             ],
-            "share_pct": 2.6,
-            "win_share_pct": 1.4,
+            "share_pct": 2.5,
+            "win_share_pct": 1.3,
             "weighted_score": 21.0,
             "tier": "T3",
             "oshi_card_id": "hBP10-006",
@@ -272,7 +272,7 @@
               "HDNE8",
               "1L96D6"
             ],
-            "share_pct": 2.1,
+            "share_pct": 2.0,
             "win_share_pct": 0.0,
             "weighted_score": 9.0,
             "tier": "T3",
@@ -291,8 +291,8 @@
               "QWBQ8",
               "189ADW"
             ],
-            "share_pct": 1.9,
-            "win_share_pct": 4.1,
+            "share_pct": 1.8,
+            "win_share_pct": 4.0,
             "weighted_score": 26.5,
             "tier": "T3",
             "oshi_card_id": "hBP06-003",
@@ -310,13 +310,32 @@
               "1VSRWG",
               "1VKAME"
             ],
-            "share_pct": 1.9,
+            "share_pct": 1.8,
             "win_share_pct": 2.7,
             "weighted_score": 19.0,
             "tier": "T3",
             "oshi_card_id": "hBP09-005",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10012.jpg",
             "color": "青"
+          },
+          {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 11,
+            "wins": 2,
+            "top4": 3,
+            "sample_deck_codes": [
+              "1A759A",
+              "2A0K1S",
+              "1RU928"
+            ],
+            "share_pct": 1.8,
+            "win_share_pct": 2.7,
+            "weighted_score": 16.0,
+            "tier": "T3",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
           },
           {
             "oshi_jp": "カエラ・コヴァルスキア",
@@ -330,30 +349,12 @@
               "DKVNG"
             ],
             "share_pct": 1.7,
-            "win_share_pct": 1.4,
+            "win_share_pct": 1.3,
             "weighted_score": 15.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10009.jpg",
             "color": "赤"
-          },
-          {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 10,
-            "wins": 1,
-            "top4": 2,
-            "sample_deck_codes": [
-              "2A0K1S",
-              "1RU928"
-            ],
-            "share_pct": 1.7,
-            "win_share_pct": 1.4,
-            "weighted_score": 11.0,
-            "tier": "T3",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
           },
           {
             "oshi_jp": "百灯キョーコ",
@@ -405,7 +406,7 @@
               "EYWPE"
             ],
             "share_pct": 1.5,
-            "win_share_pct": 1.4,
+            "win_share_pct": 1.3,
             "weighted_score": 18.0,
             "tier": "T3",
             "oshi_card_id": "hBP07-005",
@@ -441,7 +442,7 @@
               "2353VJ"
             ],
             "share_pct": 1.2,
-            "win_share_pct": 1.4,
+            "win_share_pct": 1.3,
             "weighted_score": 11.0,
             "tier": "Rogue",
             "oshi_card_id": "hEB01-003",
@@ -513,8 +514,8 @@
               "231SNC",
               "11MR6Q"
             ],
-            "share_pct": 0.9,
-            "win_share_pct": 1.4,
+            "share_pct": 0.8,
+            "win_share_pct": 1.3,
             "weighted_score": 8.5,
             "tier": "Rogue",
             "oshi_card_id": "hSD10-001",
@@ -524,20 +525,57 @@
           {
             "oshi_jp": "ジジ・ムリン",
             "oshi_zh": "琪琪·沐林",
-            "top_cuts": 4,
+            "top_cuts": 5,
             "wins": 0,
-            "top4": 3,
+            "top4": 4,
             "sample_deck_codes": [
               "PEJFJ",
-              "18KCPJ",
-              "252H0L"
+              "A0M4Y",
+              "18KCPJ"
             ],
-            "share_pct": 0.7,
+            "share_pct": 0.8,
             "win_share_pct": 0.0,
-            "weighted_score": 6.5,
+            "weighted_score": 8.5,
             "tier": "Rogue",
             "oshi_card_id": "hSD13-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
+            "color": "黄"
+          },
+          {
+            "oshi_jp": "桃鈴ねね",
+            "oshi_zh": "桃鈴音音",
+            "top_cuts": 5,
+            "wins": 0,
+            "top4": 2,
+            "sample_deck_codes": [
+              "MXFDJ",
+              "149NQ0"
+            ],
+            "share_pct": 0.8,
+            "win_share_pct": 0.0,
+            "weighted_score": 5.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP07-007",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
+            "color": "黄"
+          },
+          {
+            "oshi_jp": "音乃瀬奏",
+            "oshi_zh": "音乃瀨奏",
+            "top_cuts": 4,
+            "wins": 1,
+            "top4": 3,
+            "sample_deck_codes": [
+              "CMEGE",
+              "T64L8",
+              "SESHA"
+            ],
+            "share_pct": 0.7,
+            "win_share_pct": 1.3,
+            "weighted_score": 9.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP08-007",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
             "color": "黄"
           },
           {
@@ -559,30 +597,13 @@
             "color": "黄"
           },
           {
-            "oshi_jp": "桃鈴ねね",
-            "oshi_zh": "桃鈴音音",
-            "top_cuts": 4,
-            "wins": 0,
-            "top4": 2,
-            "sample_deck_codes": [
-              "MXFDJ",
-              "149NQ0"
-            ],
-            "share_pct": 0.7,
-            "win_share_pct": 0.0,
-            "weighted_score": 5.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP07-007",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
-            "color": "黄"
-          },
-          {
             "oshi_jp": "セシリア・イマーグリーン",
             "oshi_zh": "塞西莉亞·伊默格林",
             "top_cuts": 3,
             "wins": 0,
             "top4": 2,
             "sample_deck_codes": [
+              "EB3H2",
               "Y6LZN"
             ],
             "share_pct": 0.5,
@@ -592,24 +613,6 @@
             "oshi_card_id": "hBP08-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10003.jpg",
             "color": "緑"
-          },
-          {
-            "oshi_jp": "音乃瀬奏",
-            "oshi_zh": "音乃瀨奏",
-            "top_cuts": 3,
-            "wins": 0,
-            "top4": 2,
-            "sample_deck_codes": [
-              "T64L8",
-              "SESHA"
-            ],
-            "share_pct": 0.5,
-            "win_share_pct": 0.0,
-            "weighted_score": 4.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP08-007",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
-            "color": "黄"
           },
           {
             "oshi_jp": "小鳥遊キアラ",
@@ -627,6 +630,23 @@
             "oshi_card_id": "hBP01-006",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp01/10011.jpg",
             "color": "赤"
+          },
+          {
+            "oshi_jp": "シオリ・ノヴェラ",
+            "oshi_zh": "詩織·諾薇拉",
+            "top_cuts": 2,
+            "wins": 0,
+            "top4": 1,
+            "sample_deck_codes": [
+              "RLWE6"
+            ],
+            "share_pct": 0.3,
+            "win_share_pct": 0.0,
+            "weighted_score": 2.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD12-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
+            "color": "青"
           },
           {
             "oshi_jp": "虎金妃笑虎",
@@ -783,7 +803,9 @@
             "top_cuts": 1,
             "wins": 0,
             "top4": 1,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1AL5TW"
+            ],
             "share_pct": 0.2,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
@@ -808,21 +830,6 @@
             "color": "黄"
           },
           {
-            "oshi_jp": "シオリ・ノヴェラ",
-            "oshi_zh": "詩織·諾薇拉",
-            "top_cuts": 1,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 0.2,
-            "win_share_pct": 0.0,
-            "weighted_score": 0.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD12-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
-            "color": "青"
-          },
-          {
             "oshi_jp": "アキ・ローゼンタール",
             "oshi_zh": "亞綺·羅森塔爾",
             "top_cuts": 1,
@@ -840,13 +847,13 @@
         ]
       },
       "major": {
-        "events_count": 10,
-        "total_entries": 80,
+        "events_count": 11,
+        "total_entries": 88,
         "archetypes": [
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 19,
+            "top_cuts": 21,
             "wins": 4,
             "top4": 10,
             "sample_deck_codes": [
@@ -854,13 +861,32 @@
               "VQH7J",
               "1CHD2Y"
             ],
-            "share_pct": 23.8,
-            "win_share_pct": 40.0,
-            "weighted_score": 36.5,
+            "share_pct": 23.9,
+            "win_share_pct": 36.4,
+            "weighted_score": 37.5,
             "tier": "T1",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
             "color": "青"
+          },
+          {
+            "oshi_jp": "熱千めら",
+            "oshi_zh": "熱千梅拉",
+            "top_cuts": 8,
+            "wins": 1,
+            "top4": 4,
+            "sample_deck_codes": [
+              "1JCH9S",
+              "1Z90CQ",
+              "12Y1RN"
+            ],
+            "share_pct": 9.1,
+            "win_share_pct": 9.1,
+            "weighted_score": 13.0,
+            "tier": "T1",
+            "oshi_card_id": "hSD21-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
+            "color": "紫"
           },
           {
             "oshi_jp": "AZKi",
@@ -873,8 +899,8 @@
               "18WZQC",
               "2G12G8"
             ],
-            "share_pct": 8.8,
-            "win_share_pct": 10.0,
+            "share_pct": 8.0,
+            "win_share_pct": 9.1,
             "weighted_score": 12.5,
             "tier": "T2",
             "oshi_card_id": "hBP07-006",
@@ -882,26 +908,9 @@
             "color": "紫"
           },
           {
-            "oshi_jp": "熱千めら",
-            "oshi_zh": "熱千梅拉",
-            "top_cuts": 7,
-            "wins": 1,
-            "top4": 3,
-            "sample_deck_codes": [
-              "1BK5UU"
-            ],
-            "share_pct": 8.8,
-            "win_share_pct": 10.0,
-            "weighted_score": 11.0,
-            "tier": "T2",
-            "oshi_card_id": "hSD21-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
-            "color": "紫"
-          },
-          {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 6,
+            "top_cuts": 7,
             "wins": 0,
             "top4": 4,
             "sample_deck_codes": [
@@ -909,9 +918,9 @@
               "12RYEC",
               "2H6TKN"
             ],
-            "share_pct": 7.5,
+            "share_pct": 8.0,
             "win_share_pct": 0.0,
-            "weighted_score": 9.0,
+            "weighted_score": 9.5,
             "tier": "T2",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -926,7 +935,7 @@
             "sample_deck_codes": [
               "1WF6BJ"
             ],
-            "share_pct": 6.2,
+            "share_pct": 5.7,
             "win_share_pct": 0.0,
             "weighted_score": 4.0,
             "tier": "T2",
@@ -945,13 +954,30 @@
               "189ADW",
               "C7BD2"
             ],
-            "share_pct": 3.8,
-            "win_share_pct": 10.0,
+            "share_pct": 3.4,
+            "win_share_pct": 9.1,
             "weighted_score": 9.0,
             "tier": "T3",
             "oshi_card_id": "hBP06-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp06/10006.jpg",
             "color": "緑"
+          },
+          {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 3,
+            "wins": 1,
+            "top4": 1,
+            "sample_deck_codes": [
+              "1A759A"
+            ],
+            "share_pct": 3.4,
+            "win_share_pct": 9.1,
+            "weighted_score": 6.0,
+            "tier": "T3",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
           },
           {
             "oshi_jp": "百灯キョーコ",
@@ -963,7 +989,7 @@
               "SQ9LG",
               "9SZPJ"
             ],
-            "share_pct": 3.8,
+            "share_pct": 3.4,
             "win_share_pct": 0.0,
             "weighted_score": 4.5,
             "tier": "T3",
@@ -981,7 +1007,7 @@
               "2T0XW0",
               "2Y3EZN"
             ],
-            "share_pct": 3.8,
+            "share_pct": 3.4,
             "win_share_pct": 0.0,
             "weighted_score": 4.5,
             "tier": "T3",
@@ -998,7 +1024,7 @@
             "sample_deck_codes": [
               "1BJMM6"
             ],
-            "share_pct": 3.8,
+            "share_pct": 3.4,
             "win_share_pct": 0.0,
             "weighted_score": 3.0,
             "tier": "T3",
@@ -1015,12 +1041,30 @@
             "sample_deck_codes": [
               "2B0JSU"
             ],
-            "share_pct": 3.8,
+            "share_pct": 3.4,
             "win_share_pct": 0.0,
             "weighted_score": 3.0,
             "tier": "T3",
             "oshi_card_id": "hBP09-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10001.jpg",
+            "color": "白"
+          },
+          {
+            "oshi_jp": "角巻わため",
+            "oshi_zh": "角卷綿芽",
+            "top_cuts": 3,
+            "wins": 0,
+            "top4": 1,
+            "sample_deck_codes": [
+              "VE2B2",
+              "SYAWQ"
+            ],
+            "share_pct": 3.4,
+            "win_share_pct": 0.0,
+            "weighted_score": 3.0,
+            "tier": "T3",
+            "oshi_card_id": "hBP07-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
             "color": "白"
           },
           {
@@ -1032,7 +1076,7 @@
             "sample_deck_codes": [
               "1QELH0"
             ],
-            "share_pct": 2.5,
+            "share_pct": 2.3,
             "win_share_pct": 0.0,
             "weighted_score": 2.5,
             "tier": "T3",
@@ -1049,7 +1093,7 @@
             "sample_deck_codes": [
               "2C18QG"
             ],
-            "share_pct": 2.5,
+            "share_pct": 2.3,
             "win_share_pct": 0.0,
             "weighted_score": 2.5,
             "tier": "T3",
@@ -1064,28 +1108,13 @@
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 2.5,
+            "share_pct": 2.3,
             "win_share_pct": 0.0,
             "weighted_score": 1.0,
             "tier": "T3",
             "oshi_card_id": "hEB01-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/heb01/10004.jpg",
             "color": "青"
-          },
-          {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 2,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 2.5,
-            "win_share_pct": 0.0,
-            "weighted_score": 1.0,
-            "tier": "T3",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
           },
           {
             "oshi_jp": "大神ミオ",
@@ -1096,8 +1125,8 @@
             "sample_deck_codes": [
               "1BTGGY"
             ],
-            "share_pct": 1.2,
-            "win_share_pct": 10.0,
+            "share_pct": 1.1,
+            "win_share_pct": 9.1,
             "weighted_score": 5.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP07-003",
@@ -1113,8 +1142,8 @@
             "sample_deck_codes": [
               "12JRMJ"
             ],
-            "share_pct": 1.2,
-            "win_share_pct": 10.0,
+            "share_pct": 1.1,
+            "win_share_pct": 9.1,
             "weighted_score": 5.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP01-008",
@@ -1130,8 +1159,8 @@
             "sample_deck_codes": [
               "2353VJ"
             ],
-            "share_pct": 1.2,
-            "win_share_pct": 10.0,
+            "share_pct": 1.1,
+            "win_share_pct": 9.1,
             "weighted_score": 5.0,
             "tier": "Rogue",
             "oshi_card_id": "hEB01-003",
@@ -1147,13 +1176,30 @@
             "sample_deck_codes": [
               "1VSRWG"
             ],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP09-005",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10012.jpg",
             "color": "青"
+          },
+          {
+            "oshi_jp": "ジジ・ムリン",
+            "oshi_zh": "琪琪·沐林",
+            "top_cuts": 1,
+            "wins": 0,
+            "top4": 1,
+            "sample_deck_codes": [
+              "A0M4Y"
+            ],
+            "share_pct": 1.1,
+            "win_share_pct": 0.0,
+            "weighted_score": 2.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD13-002",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
+            "color": "黄"
           },
           {
             "oshi_jp": "雪花ラミィ",
@@ -1164,7 +1210,7 @@
             "sample_deck_codes": [
               "1NAS8C"
             ],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
             "tier": "Rogue",
@@ -1181,7 +1227,7 @@
             "sample_deck_codes": [
               "1GGGN4"
             ],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
             "tier": "Rogue",
@@ -1198,7 +1244,7 @@
             "sample_deck_codes": [
               "1X88Z6"
             ],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
             "tier": "Rogue",
@@ -1213,7 +1259,7 @@
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 0.5,
             "tier": "Rogue",
@@ -1228,7 +1274,7 @@
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 0.5,
             "tier": "Rogue",
@@ -1237,28 +1283,13 @@
             "color": "青"
           },
           {
-            "oshi_jp": "角巻わため",
-            "oshi_zh": "角卷綿芽",
-            "top_cuts": 1,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 1.2,
-            "win_share_pct": 0.0,
-            "weighted_score": 0.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP07-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
-            "color": "白"
-          },
-          {
             "oshi_jp": "綺々羅々ヴィヴィ",
             "oshi_zh": "綺綺羅羅薇薇",
             "top_cuts": 1,
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 0.5,
             "tier": "Rogue",
@@ -1273,7 +1304,7 @@
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 0.5,
             "tier": "Rogue",
@@ -1288,7 +1319,7 @@
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 0.5,
             "tier": "Rogue",
@@ -1306,8 +1337,8 @@
     },
     "30d": {
       "all": {
-        "events_count": 146,
-        "total_entries": 1166,
+        "events_count": 148,
+        "total_entries": 1182,
         "archetypes": [
           {
             "oshi_jp": "ムーナ・ホシノヴァ",
@@ -1320,8 +1351,8 @@
               "1FL73E",
               "1M56EC"
             ],
-            "share_pct": 14.8,
-            "win_share_pct": 14.4,
+            "share_pct": 14.6,
+            "win_share_pct": 14.2,
             "weighted_score": 290.5,
             "tier": "T1",
             "oshi_card_id": "hBP06-006",
@@ -1339,8 +1370,8 @@
               "1AR0WU",
               "2C49KN"
             ],
-            "share_pct": 14.3,
-            "win_share_pct": 18.5,
+            "share_pct": 14.1,
+            "win_share_pct": 18.2,
             "weighted_score": 298.0,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -1350,7 +1381,7 @@
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 67,
+            "top_cuts": 71,
             "wins": 12,
             "top4": 33,
             "sample_deck_codes": [
@@ -1358,9 +1389,9 @@
               "1RPDZA",
               "1W5V4U"
             ],
-            "share_pct": 5.7,
-            "win_share_pct": 8.2,
-            "weighted_score": 119.0,
+            "share_pct": 6.0,
+            "win_share_pct": 8.1,
+            "weighted_score": 121.0,
             "tier": "T2",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
@@ -1377,8 +1408,8 @@
               "1D3LC0",
               "18063J"
             ],
-            "share_pct": 5.7,
-            "win_share_pct": 4.8,
+            "share_pct": 5.6,
+            "win_share_pct": 4.7,
             "weighted_score": 99.0,
             "tier": "T2",
             "oshi_card_id": "hBP09-001",
@@ -1388,36 +1419,55 @@
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 61,
+            "top_cuts": 62,
             "wins": 11,
-            "top4": 33,
+            "top4": 34,
             "sample_deck_codes": [
               "CP5NQ",
               "WJXHN",
               "RA1K2"
             ],
             "share_pct": 5.2,
-            "win_share_pct": 7.5,
-            "weighted_score": 113.0,
+            "win_share_pct": 7.4,
+            "weighted_score": 115.0,
             "tier": "T2",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
             "color": "紫"
           },
           {
-            "oshi_jp": "大神ミオ",
-            "oshi_zh": "大神澪",
-            "top_cuts": 52,
-            "wins": 9,
+            "oshi_jp": "角巻わため",
+            "oshi_zh": "角卷綿芽",
+            "top_cuts": 53,
+            "wins": 10,
             "top4": 30,
             "sample_deck_codes": [
-              "1BTGGY",
-              "1XBWL8",
-              "KC4CY"
+              "2H0J2L",
+              "VE2B2",
+              "SYAWQ"
             ],
             "share_pct": 4.5,
-            "win_share_pct": 6.2,
-            "weighted_score": 98.0,
+            "win_share_pct": 6.8,
+            "weighted_score": 101.5,
+            "tier": "T2",
+            "oshi_card_id": "hBP07-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
+            "color": "白"
+          },
+          {
+            "oshi_jp": "大神ミオ",
+            "oshi_zh": "大神澪",
+            "top_cuts": 53,
+            "wins": 9,
+            "top4": 31,
+            "sample_deck_codes": [
+              "244DE0",
+              "1BTGGY",
+              "1XBWL8"
+            ],
+            "share_pct": 4.5,
+            "win_share_pct": 6.1,
+            "weighted_score": 100.0,
             "tier": "T2",
             "oshi_card_id": "hBP07-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10006.jpg",
@@ -1434,7 +1484,7 @@
               "JX9Y4",
               "12JRMJ"
             ],
-            "share_pct": 4.5,
+            "share_pct": 4.4,
             "win_share_pct": 3.4,
             "weighted_score": 84.5,
             "tier": "T2",
@@ -1443,38 +1493,19 @@
             "color": "青"
           },
           {
-            "oshi_jp": "角巻わため",
-            "oshi_zh": "角卷綿芽",
-            "top_cuts": 51,
-            "wins": 10,
-            "top4": 29,
-            "sample_deck_codes": [
-              "2H0J2L",
-              "2C0232",
-              "1FA0GQ"
-            ],
-            "share_pct": 4.4,
-            "win_share_pct": 6.8,
-            "weighted_score": 99.0,
-            "tier": "T2",
-            "oshi_card_id": "hBP07-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
-            "color": "白"
-          },
-          {
             "oshi_jp": "白銀ノエル",
             "oshi_zh": "白銀諾艾爾",
-            "top_cuts": 47,
+            "top_cuts": 49,
             "wins": 3,
-            "top4": 22,
+            "top4": 23,
             "sample_deck_codes": [
+              "1EKB3W",
               "2W5NQG",
-              "QZ22Q",
-              "1WF6BJ"
+              "QZ22Q"
             ],
-            "share_pct": 4.0,
-            "win_share_pct": 2.1,
-            "weighted_score": 65.5,
+            "share_pct": 4.1,
+            "win_share_pct": 2.0,
+            "weighted_score": 68.0,
             "tier": "T2",
             "oshi_card_id": "hBP09-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10006.jpg",
@@ -1491,7 +1522,7 @@
               "1FDS8Y",
               "DKVNG"
             ],
-            "share_pct": 3.2,
+            "share_pct": 3.1,
             "win_share_pct": 3.4,
             "weighted_score": 60.5,
             "tier": "T3",
@@ -1540,7 +1571,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 30,
+            "top_cuts": 31,
             "wins": 4,
             "top4": 11,
             "sample_deck_codes": [
@@ -1550,7 +1581,7 @@
             ],
             "share_pct": 2.6,
             "win_share_pct": 2.7,
-            "weighted_score": 43.5,
+            "weighted_score": 44.0,
             "tier": "T3",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -1568,7 +1599,7 @@
               "11TFNQ"
             ],
             "share_pct": 2.3,
-            "win_share_pct": 2.1,
+            "win_share_pct": 2.0,
             "weighted_score": 39.0,
             "tier": "T3",
             "oshi_card_id": "hBP06-004",
@@ -1586,8 +1617,8 @@
               "1VSRWG",
               "1VKAME"
             ],
-            "share_pct": 2.0,
-            "win_share_pct": 2.1,
+            "share_pct": 1.9,
+            "win_share_pct": 2.0,
             "weighted_score": 32.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-005",
@@ -1677,9 +1708,9 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "XRPHS",
               "11THDJ",
-              "E2Y4Y",
-              "1BXMDA"
+              "E2Y4Y"
             ],
             "share_pct": 1.3,
             "win_share_pct": 0.7,
@@ -1780,6 +1811,25 @@
             "color": "緑"
           },
           {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 11,
+            "wins": 2,
+            "top4": 3,
+            "sample_deck_codes": [
+              "1A759A",
+              "2A0K1S",
+              "1RU928"
+            ],
+            "share_pct": 0.9,
+            "win_share_pct": 1.4,
+            "weighted_score": 16.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
+          },
+          {
             "oshi_jp": "夏色まつり",
             "oshi_zh": "夏色祭",
             "top_cuts": 11,
@@ -1797,24 +1847,6 @@
             "color": "黄"
           },
           {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 10,
-            "wins": 1,
-            "top4": 2,
-            "sample_deck_codes": [
-              "2A0K1S",
-              "1RU928"
-            ],
-            "share_pct": 0.9,
-            "win_share_pct": 0.7,
-            "weighted_score": 11.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
-          },
-          {
             "oshi_jp": "百灯キョーコ",
             "oshi_zh": "百燈京子",
             "top_cuts": 10,
@@ -1825,13 +1857,31 @@
               "SQ9LG",
               "1UN95A"
             ],
-            "share_pct": 0.9,
+            "share_pct": 0.8,
             "win_share_pct": 0.0,
             "weighted_score": 12.5,
             "tier": "Rogue",
             "oshi_card_id": "hSD20-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd20/10001.jpg",
             "color": "赤"
+          },
+          {
+            "oshi_jp": "桃鈴ねね",
+            "oshi_zh": "桃鈴音音",
+            "top_cuts": 9,
+            "wins": 2,
+            "top4": 5,
+            "sample_deck_codes": [
+              "MXFDJ",
+              "149NQ0"
+            ],
+            "share_pct": 0.8,
+            "win_share_pct": 1.4,
+            "weighted_score": 18.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP07-007",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
+            "color": "黄"
           },
           {
             "oshi_jp": "一伊那尓栖",
@@ -1851,37 +1901,19 @@
             "color": "紫"
           },
           {
-            "oshi_jp": "桃鈴ねね",
-            "oshi_zh": "桃鈴音音",
-            "top_cuts": 8,
-            "wins": 2,
-            "top4": 5,
-            "sample_deck_codes": [
-              "MXFDJ",
-              "149NQ0"
-            ],
-            "share_pct": 0.7,
-            "win_share_pct": 1.4,
-            "weighted_score": 17.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP07-007",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
-            "color": "黄"
-          },
-          {
             "oshi_jp": "ジジ・ムリン",
             "oshi_zh": "琪琪·沐林",
-            "top_cuts": 6,
+            "top_cuts": 7,
             "wins": 0,
-            "top4": 3,
+            "top4": 4,
             "sample_deck_codes": [
               "PEJFJ",
-              "18KCPJ",
-              "252H0L"
+              "A0M4Y",
+              "18KCPJ"
             ],
-            "share_pct": 0.5,
+            "share_pct": 0.6,
             "win_share_pct": 0.0,
-            "weighted_score": 7.5,
+            "weighted_score": 9.5,
             "tier": "Rogue",
             "oshi_card_id": "hSD13-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
@@ -1901,6 +1933,25 @@
             "oshi_card_id": "hBP07-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10009.jpg",
             "color": "赤"
+          },
+          {
+            "oshi_jp": "音乃瀬奏",
+            "oshi_zh": "音乃瀨奏",
+            "top_cuts": 4,
+            "wins": 1,
+            "top4": 3,
+            "sample_deck_codes": [
+              "CMEGE",
+              "T64L8",
+              "SESHA"
+            ],
+            "share_pct": 0.3,
+            "win_share_pct": 0.7,
+            "weighted_score": 9.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP08-007",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
+            "color": "黄"
           },
           {
             "oshi_jp": "ときのそら",
@@ -1958,6 +2009,7 @@
             "wins": 0,
             "top4": 2,
             "sample_deck_codes": [
+              "EB3H2",
               "Y6LZN"
             ],
             "share_pct": 0.3,
@@ -1967,24 +2019,6 @@
             "oshi_card_id": "hBP08-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10003.jpg",
             "color": "緑"
-          },
-          {
-            "oshi_jp": "音乃瀬奏",
-            "oshi_zh": "音乃瀨奏",
-            "top_cuts": 3,
-            "wins": 0,
-            "top4": 2,
-            "sample_deck_codes": [
-              "T64L8",
-              "SESHA"
-            ],
-            "share_pct": 0.3,
-            "win_share_pct": 0.0,
-            "weighted_score": 4.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP08-007",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
-            "color": "黄"
           },
           {
             "oshi_jp": "星街すいせい",
@@ -2001,6 +2035,23 @@
             "tier": "Rogue",
             "oshi_card_id": "hSD17-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd17/10001.jpg",
+            "color": "青"
+          },
+          {
+            "oshi_jp": "シオリ・ノヴェラ",
+            "oshi_zh": "詩織·諾薇拉",
+            "top_cuts": 2,
+            "wins": 0,
+            "top4": 1,
+            "sample_deck_codes": [
+              "RLWE6"
+            ],
+            "share_pct": 0.2,
+            "win_share_pct": 0.0,
+            "weighted_score": 2.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD12-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
             "color": "青"
           },
           {
@@ -2122,7 +2173,9 @@
             "top_cuts": 1,
             "wins": 0,
             "top4": 1,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1AL5TW"
+            ],
             "share_pct": 0.1,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
@@ -2130,21 +2183,6 @@
             "oshi_card_id": "hBD24-023",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/promo-hbd20/10023.jpg",
             "color": "紫"
-          },
-          {
-            "oshi_jp": "シオリ・ノヴェラ",
-            "oshi_zh": "詩織·諾薇拉",
-            "top_cuts": 1,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 0.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD12-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
-            "color": "青"
           },
           {
             "oshi_jp": "アキ・ローゼンタール",
@@ -2209,8 +2247,8 @@
         ]
       },
       "major": {
-        "events_count": 25,
-        "total_entries": 200,
+        "events_count": 26,
+        "total_entries": 208,
         "archetypes": [
           {
             "oshi_jp": "AZKi",
@@ -2223,8 +2261,8 @@
               "18WZQC",
               "2G12G8"
             ],
-            "share_pct": 16.0,
-            "win_share_pct": 20.0,
+            "share_pct": 15.4,
+            "win_share_pct": 19.2,
             "weighted_score": 55.0,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -2239,10 +2277,11 @@
             "top4": 14,
             "sample_deck_codes": [
               "1BJMM6",
+              "SRJBW",
               "U1W0U"
             ],
-            "share_pct": 14.5,
-            "win_share_pct": 8.0,
+            "share_pct": 13.9,
+            "win_share_pct": 7.7,
             "weighted_score": 41.5,
             "tier": "T1",
             "oshi_card_id": "hBP06-006",
@@ -2252,7 +2291,7 @@
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 22,
+            "top_cuts": 24,
             "wins": 4,
             "top4": 13,
             "sample_deck_codes": [
@@ -2260,9 +2299,9 @@
               "VQH7J",
               "1CHD2Y"
             ],
-            "share_pct": 11.0,
-            "win_share_pct": 16.0,
-            "weighted_score": 42.5,
+            "share_pct": 11.5,
+            "win_share_pct": 15.4,
+            "weighted_score": 43.5,
             "tier": "T1",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
@@ -2277,8 +2316,8 @@
             "sample_deck_codes": [
               "1BTGGY"
             ],
-            "share_pct": 5.5,
-            "win_share_pct": 24.0,
+            "share_pct": 5.3,
+            "win_share_pct": 23.1,
             "weighted_score": 34.0,
             "tier": "T2",
             "oshi_card_id": "hBP07-003",
@@ -2294,7 +2333,7 @@
             "sample_deck_codes": [
               "2B0JSU"
             ],
-            "share_pct": 5.5,
+            "share_pct": 5.3,
             "win_share_pct": 0.0,
             "weighted_score": 11.5,
             "tier": "T2",
@@ -2309,8 +2348,8 @@
             "wins": 3,
             "top4": 5,
             "sample_deck_codes": [],
-            "share_pct": 5.0,
-            "win_share_pct": 12.0,
+            "share_pct": 4.8,
+            "win_share_pct": 11.5,
             "weighted_score": 21.5,
             "tier": "T2",
             "oshi_card_id": "hBP09-004",
@@ -2326,7 +2365,7 @@
             "sample_deck_codes": [
               "1WF6BJ"
             ],
-            "share_pct": 5.0,
+            "share_pct": 4.8,
             "win_share_pct": 0.0,
             "weighted_score": 11.0,
             "tier": "T2",
@@ -2345,13 +2384,51 @@
               "189ADW",
               "C7BD2"
             ],
-            "share_pct": 4.0,
-            "win_share_pct": 4.0,
+            "share_pct": 3.8,
+            "win_share_pct": 3.8,
             "weighted_score": 16.0,
-            "tier": "T2",
+            "tier": "T3",
             "oshi_card_id": "hBP06-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp06/10006.jpg",
             "color": "緑"
+          },
+          {
+            "oshi_jp": "角巻わため",
+            "oshi_zh": "角卷綿芽",
+            "top_cuts": 8,
+            "wins": 1,
+            "top4": 5,
+            "sample_deck_codes": [
+              "VE2B2",
+              "SYAWQ",
+              "1U5SWL"
+            ],
+            "share_pct": 3.8,
+            "win_share_pct": 3.8,
+            "weighted_score": 14.5,
+            "tier": "T3",
+            "oshi_card_id": "hBP07-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
+            "color": "白"
+          },
+          {
+            "oshi_jp": "熱千めら",
+            "oshi_zh": "熱千梅拉",
+            "top_cuts": 8,
+            "wins": 1,
+            "top4": 4,
+            "sample_deck_codes": [
+              "1JCH9S",
+              "1Z90CQ",
+              "12Y1RN"
+            ],
+            "share_pct": 3.8,
+            "win_share_pct": 3.8,
+            "weighted_score": 13.0,
+            "tier": "T3",
+            "oshi_card_id": "hSD21-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
+            "color": "紫"
           },
           {
             "oshi_jp": "百鬼あやめ",
@@ -2360,46 +2437,31 @@
             "wins": 0,
             "top4": 3,
             "sample_deck_codes": [],
-            "share_pct": 4.0,
+            "share_pct": 3.8,
             "win_share_pct": 0.0,
             "weighted_score": 8.5,
-            "tier": "T2",
+            "tier": "T3",
             "oshi_card_id": "hBP06-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp06/10009.jpg",
             "color": "赤"
           },
           {
-            "oshi_jp": "熱千めら",
-            "oshi_zh": "熱千梅拉",
+            "oshi_jp": "獅白ぼたん",
+            "oshi_zh": "獅白牡丹",
             "top_cuts": 7,
-            "wins": 1,
-            "top4": 3,
-            "sample_deck_codes": [
-              "1BK5UU"
-            ],
-            "share_pct": 3.5,
-            "win_share_pct": 4.0,
-            "weighted_score": 11.0,
-            "tier": "T3",
-            "oshi_card_id": "hSD21-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
-            "color": "紫"
-          },
-          {
-            "oshi_jp": "角巻わため",
-            "oshi_zh": "角卷綿芽",
-            "top_cuts": 6,
-            "wins": 1,
+            "wins": 0,
             "top4": 4,
             "sample_deck_codes": [
-              "1U5SWL"
+              "1J0EQG",
+              "12RYEC",
+              "2H6TKN"
             ],
-            "share_pct": 3.0,
-            "win_share_pct": 4.0,
-            "weighted_score": 12.0,
+            "share_pct": 3.4,
+            "win_share_pct": 0.0,
+            "weighted_score": 9.5,
             "tier": "T3",
-            "oshi_card_id": "hBP07-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
+            "oshi_card_id": "hBP10-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
             "color": "白"
           },
           {
@@ -2411,32 +2473,13 @@
             "sample_deck_codes": [
               "12JRMJ"
             ],
-            "share_pct": 3.0,
-            "win_share_pct": 4.0,
+            "share_pct": 2.9,
+            "win_share_pct": 3.8,
             "weighted_score": 10.5,
             "tier": "T3",
             "oshi_card_id": "hBP01-008",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp01/10017.jpg",
             "color": "青"
-          },
-          {
-            "oshi_jp": "獅白ぼたん",
-            "oshi_zh": "獅白牡丹",
-            "top_cuts": 6,
-            "wins": 0,
-            "top4": 4,
-            "sample_deck_codes": [
-              "1J0EQG",
-              "12RYEC",
-              "2H6TKN"
-            ],
-            "share_pct": 3.0,
-            "win_share_pct": 0.0,
-            "weighted_score": 9.0,
-            "tier": "T3",
-            "oshi_card_id": "hBP10-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
-            "color": "白"
           },
           {
             "oshi_jp": "雪花ラミィ",
@@ -2447,13 +2490,30 @@
             "sample_deck_codes": [
               "1NAS8C"
             ],
-            "share_pct": 2.0,
+            "share_pct": 1.9,
             "win_share_pct": 0.0,
             "weighted_score": 3.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10017.jpg",
             "color": "黄"
+          },
+          {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 3,
+            "wins": 1,
+            "top4": 1,
+            "sample_deck_codes": [
+              "1A759A"
+            ],
+            "share_pct": 1.4,
+            "win_share_pct": 3.8,
+            "weighted_score": 6.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
           },
           {
             "oshi_jp": "博衣こより",
@@ -2464,10 +2524,10 @@
             "sample_deck_codes": [
               "2353VJ"
             ],
-            "share_pct": 1.5,
-            "win_share_pct": 4.0,
+            "share_pct": 1.4,
+            "win_share_pct": 3.8,
             "weighted_score": 6.0,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hEB01-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/heb01/10007.jpg",
             "color": "黄"
@@ -2482,10 +2542,10 @@
               "SQ9LG",
               "9SZPJ"
             ],
-            "share_pct": 1.5,
+            "share_pct": 1.4,
             "win_share_pct": 0.0,
             "weighted_score": 4.5,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hSD20-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd20/10001.jpg",
             "color": "赤"
@@ -2499,10 +2559,10 @@
             "sample_deck_codes": [
               "1VSRWG"
             ],
-            "share_pct": 1.5,
+            "share_pct": 1.4,
             "win_share_pct": 0.0,
             "weighted_score": 4.5,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hBP09-005",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10012.jpg",
             "color": "青"
@@ -2517,10 +2577,10 @@
               "2T0XW0",
               "2Y3EZN"
             ],
-            "share_pct": 1.5,
+            "share_pct": 1.4,
             "win_share_pct": 0.0,
             "weighted_score": 4.5,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hBP01-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp01/10001.jpg",
             "color": "白"
@@ -2532,10 +2592,10 @@
             "wins": 0,
             "top4": 0,
             "sample_deck_codes": [],
-            "share_pct": 1.5,
+            "share_pct": 1.4,
             "win_share_pct": 0.0,
             "weighted_score": 1.5,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hEB01-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/heb01/10004.jpg",
             "color": "青"
@@ -2590,19 +2650,21 @@
             "color": "青"
           },
           {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 2,
+            "oshi_jp": "ジジ・ムリン",
+            "oshi_zh": "琪琪·沐林",
+            "top_cuts": 1,
             "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 1.0,
+            "top4": 1,
+            "sample_deck_codes": [
+              "A0M4Y"
+            ],
+            "share_pct": 0.5,
             "win_share_pct": 0.0,
-            "weighted_score": 1.0,
+            "weighted_score": 2.0,
             "tier": "Rogue",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
+            "oshi_card_id": "hSD13-002",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
+            "color": "黄"
           },
           {
             "oshi_jp": "ロボ子さん",
@@ -2723,8 +2785,8 @@
     },
     "90d": {
       "all": {
-        "events_count": 367,
-        "total_entries": 3091,
+        "events_count": 369,
+        "total_entries": 3107,
         "archetypes": [
           {
             "oshi_jp": "ムーナ・ホシノヴァ",
@@ -2738,7 +2800,7 @@
               "1M56EC"
             ],
             "share_pct": 14.8,
-            "win_share_pct": 18.8,
+            "win_share_pct": 18.7,
             "weighted_score": 840.0,
             "tier": "T1",
             "oshi_card_id": "hBP06-006",
@@ -2756,7 +2818,7 @@
               "1FDS8Y",
               "DKVNG"
             ],
-            "share_pct": 11.5,
+            "share_pct": 11.4,
             "win_share_pct": 12.9,
             "weighted_score": 623.0,
             "tier": "T1",
@@ -2775,8 +2837,8 @@
               "1AR0WU",
               "2C49KN"
             ],
-            "share_pct": 10.3,
-            "win_share_pct": 13.2,
+            "share_pct": 10.2,
+            "win_share_pct": 13.1,
             "weighted_score": 583.0,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -2813,7 +2875,7 @@
               "JX9Y4",
               "12JRMJ"
             ],
-            "share_pct": 4.8,
+            "share_pct": 4.7,
             "win_share_pct": 4.8,
             "weighted_score": 252.0,
             "tier": "T2",
@@ -2824,17 +2886,17 @@
           {
             "oshi_jp": "白銀ノエル",
             "oshi_zh": "白銀諾艾爾",
-            "top_cuts": 135,
+            "top_cuts": 137,
             "wins": 9,
-            "top4": 57,
+            "top4": 58,
             "sample_deck_codes": [
+              "1EKB3W",
               "2W5NQG",
-              "QZ22Q",
-              "1WF6BJ"
+              "QZ22Q"
             ],
             "share_pct": 4.4,
             "win_share_pct": 2.3,
-            "weighted_score": 180.0,
+            "weighted_score": 182.5,
             "tier": "T2",
             "oshi_card_id": "hBP09-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10006.jpg",
@@ -2852,7 +2914,7 @@
               "1VKAME"
             ],
             "share_pct": 4.3,
-            "win_share_pct": 4.1,
+            "win_share_pct": 4.0,
             "weighted_score": 209.0,
             "tier": "T2",
             "oshi_card_id": "hBP09-005",
@@ -2862,17 +2924,17 @@
           {
             "oshi_jp": "大神ミオ",
             "oshi_zh": "大神澪",
-            "top_cuts": 120,
+            "top_cuts": 121,
             "wins": 15,
-            "top4": 61,
+            "top4": 62,
             "sample_deck_codes": [
+              "244DE0",
               "1BTGGY",
-              "1XBWL8",
-              "KC4CY"
+              "1XBWL8"
             ],
             "share_pct": 3.9,
             "win_share_pct": 3.8,
-            "weighted_score": 196.5,
+            "weighted_score": 198.5,
             "tier": "T3",
             "oshi_card_id": "hBP07-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10006.jpg",
@@ -2886,7 +2948,7 @@
             "top4": 54,
             "sample_deck_codes": [],
             "share_pct": 3.7,
-            "win_share_pct": 4.1,
+            "win_share_pct": 4.0,
             "weighted_score": 186.0,
             "tier": "T3",
             "oshi_card_id": "hBP09-002",
@@ -2896,17 +2958,17 @@
           {
             "oshi_jp": "角巻わため",
             "oshi_zh": "角卷綿芽",
-            "top_cuts": 107,
+            "top_cuts": 109,
             "wins": 20,
-            "top4": 66,
+            "top4": 67,
             "sample_deck_codes": [
               "2H0J2L",
-              "2C0232",
-              "1FA0GQ"
+              "VE2B2",
+              "SYAWQ"
             ],
             "share_pct": 3.5,
             "win_share_pct": 5.1,
-            "weighted_score": 212.5,
+            "weighted_score": 215.0,
             "tier": "T3",
             "oshi_card_id": "hBP07-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
@@ -2931,6 +2993,25 @@
             "color": "黄"
           },
           {
+            "oshi_jp": "儒烏風亭らでん",
+            "oshi_zh": "儒烏風亭螺鈿",
+            "top_cuts": 94,
+            "wins": 13,
+            "top4": 46,
+            "sample_deck_codes": [
+              "1Z4UU2",
+              "1RPDZA",
+              "1W5V4U"
+            ],
+            "share_pct": 3.0,
+            "win_share_pct": 3.3,
+            "weighted_score": 155.0,
+            "tier": "T3",
+            "oshi_card_id": "hBP10-004",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
+            "color": "青"
+          },
+          {
             "oshi_jp": "風真いろは",
             "oshi_zh": "風真伊呂波",
             "top_cuts": 91,
@@ -2948,25 +3029,6 @@
             "oshi_card_id": "hBP06-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp06/10006.jpg",
             "color": "緑"
-          },
-          {
-            "oshi_jp": "儒烏風亭らでん",
-            "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 90,
-            "wins": 13,
-            "top4": 46,
-            "sample_deck_codes": [
-              "1Z4UU2",
-              "1RPDZA",
-              "1W5V4U"
-            ],
-            "share_pct": 2.9,
-            "win_share_pct": 3.3,
-            "weighted_score": 153.0,
-            "tier": "T3",
-            "oshi_card_id": "hBP10-004",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
-            "color": "青"
           },
           {
             "oshi_jp": "百鬼あやめ",
@@ -3009,9 +3071,9 @@
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 62,
+            "top_cuts": 63,
             "wins": 11,
-            "top4": 33,
+            "top4": 34,
             "sample_deck_codes": [
               "CP5NQ",
               "WJXHN",
@@ -3019,7 +3081,7 @@
             ],
             "share_pct": 2.0,
             "win_share_pct": 2.8,
-            "weighted_score": 113.5,
+            "weighted_score": 115.5,
             "tier": "T3",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
@@ -3036,10 +3098,10 @@
               "1S4BFE",
               "ABLN8"
             ],
-            "share_pct": 1.5,
+            "share_pct": 1.4,
             "win_share_pct": 2.0,
             "weighted_score": 78.0,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hEB01-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/heb01/10004.jpg",
             "color": "青"
@@ -3053,10 +3115,10 @@
             "sample_deck_codes": [
               "1WPCNL"
             ],
-            "share_pct": 1.5,
+            "share_pct": 1.4,
             "win_share_pct": 1.0,
             "weighted_score": 55.5,
-            "tier": "T3",
+            "tier": "Rogue",
             "oshi_card_id": "hBP08-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10005.jpg",
             "color": "赤"
@@ -3102,7 +3164,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 30,
+            "top_cuts": 31,
             "wins": 4,
             "top4": 11,
             "sample_deck_codes": [
@@ -3112,7 +3174,7 @@
             ],
             "share_pct": 1.0,
             "win_share_pct": 1.0,
-            "weighted_score": 43.5,
+            "weighted_score": 44.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -3155,7 +3217,7 @@
           {
             "oshi_jp": "桃鈴ねね",
             "oshi_zh": "桃鈴音音",
-            "top_cuts": 22,
+            "top_cuts": 23,
             "wins": 3,
             "top4": 11,
             "sample_deck_codes": [
@@ -3164,7 +3226,7 @@
             ],
             "share_pct": 0.7,
             "win_share_pct": 0.8,
-            "weighted_score": 36.5,
+            "weighted_score": 37.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP07-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
@@ -3251,9 +3313,9 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "XRPHS",
               "11THDJ",
-              "E2Y4Y",
-              "1BXMDA"
+              "E2Y4Y"
             ],
             "share_pct": 0.5,
             "win_share_pct": 0.3,
@@ -3261,6 +3323,44 @@
             "tier": "Rogue",
             "oshi_card_id": "hBP10-006",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10015.jpg",
+            "color": "黄"
+          },
+          {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 11,
+            "wins": 2,
+            "top4": 3,
+            "sample_deck_codes": [
+              "1A759A",
+              "2A0K1S",
+              "1RU928"
+            ],
+            "share_pct": 0.4,
+            "win_share_pct": 0.5,
+            "weighted_score": 16.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
+          },
+          {
+            "oshi_jp": "ジジ・ムリン",
+            "oshi_zh": "琪琪·沐林",
+            "top_cuts": 11,
+            "wins": 0,
+            "top4": 6,
+            "sample_deck_codes": [
+              "PEJFJ",
+              "A0M4Y",
+              "18KCPJ"
+            ],
+            "share_pct": 0.4,
+            "win_share_pct": 0.0,
+            "weighted_score": 14.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD13-002",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
             "color": "黄"
           },
           {
@@ -3281,43 +3381,6 @@
             "oshi_card_id": "hSD20-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd20/10001.jpg",
             "color": "赤"
-          },
-          {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 10,
-            "wins": 1,
-            "top4": 2,
-            "sample_deck_codes": [
-              "2A0K1S",
-              "1RU928"
-            ],
-            "share_pct": 0.3,
-            "win_share_pct": 0.3,
-            "weighted_score": 11.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
-          },
-          {
-            "oshi_jp": "ジジ・ムリン",
-            "oshi_zh": "琪琪·沐林",
-            "top_cuts": 10,
-            "wins": 0,
-            "top4": 5,
-            "sample_deck_codes": [
-              "PEJFJ",
-              "18KCPJ",
-              "252H0L"
-            ],
-            "share_pct": 0.3,
-            "win_share_pct": 0.0,
-            "weighted_score": 12.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD13-002",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
-            "color": "黄"
           },
           {
             "oshi_jp": "ときのそら",
@@ -3418,6 +3481,25 @@
             "color": "赤"
           },
           {
+            "oshi_jp": "音乃瀬奏",
+            "oshi_zh": "音乃瀨奏",
+            "top_cuts": 4,
+            "wins": 1,
+            "top4": 3,
+            "sample_deck_codes": [
+              "CMEGE",
+              "T64L8",
+              "SESHA"
+            ],
+            "share_pct": 0.1,
+            "win_share_pct": 0.3,
+            "weighted_score": 9.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP08-007",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
+            "color": "黄"
+          },
+          {
             "oshi_jp": "ロボ子さん",
             "oshi_zh": "蘿蔔子",
             "top_cuts": 4,
@@ -3441,6 +3523,7 @@
             "wins": 0,
             "top4": 2,
             "sample_deck_codes": [
+              "EB3H2",
               "Y6LZN"
             ],
             "share_pct": 0.1,
@@ -3452,22 +3535,21 @@
             "color": "緑"
           },
           {
-            "oshi_jp": "音乃瀬奏",
-            "oshi_zh": "音乃瀨奏",
+            "oshi_jp": "シオリ・ノヴェラ",
+            "oshi_zh": "詩織·諾薇拉",
             "top_cuts": 3,
             "wins": 0,
-            "top4": 2,
+            "top4": 1,
             "sample_deck_codes": [
-              "T64L8",
-              "SESHA"
+              "RLWE6"
             ],
             "share_pct": 0.1,
             "win_share_pct": 0.0,
-            "weighted_score": 4.5,
+            "weighted_score": 3.0,
             "tier": "Rogue",
-            "oshi_card_id": "hBP08-007",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
-            "color": "黄"
+            "oshi_card_id": "hSD12-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
+            "color": "青"
           },
           {
             "oshi_jp": "戌神ころね",
@@ -3547,21 +3629,6 @@
             "color": "黄"
           },
           {
-            "oshi_jp": "シオリ・ノヴェラ",
-            "oshi_zh": "詩織·諾薇拉",
-            "top_cuts": 2,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 1.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD12-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
-            "color": "青"
-          },
-          {
             "oshi_jp": "姫森ルーナ",
             "oshi_zh": "姬森璐娜",
             "top_cuts": 1,
@@ -3584,7 +3651,9 @@
             "top_cuts": 1,
             "wins": 0,
             "top4": 1,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1AL5TW"
+            ],
             "share_pct": 0.0,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
@@ -3686,8 +3755,8 @@
         ]
       },
       "major": {
-        "events_count": 108,
-        "total_entries": 1020,
+        "events_count": 109,
+        "total_entries": 1028,
         "archetypes": [
           {
             "oshi_jp": "ムーナ・ホシノヴァ",
@@ -3697,11 +3766,11 @@
             "top4": 102,
             "sample_deck_codes": [
               "1BJMM6",
-              "U1W0U",
-              "EH4ZJ"
+              "SRJBW",
+              "U1W0U"
             ],
-            "share_pct": 17.8,
-            "win_share_pct": 20.7,
+            "share_pct": 17.7,
+            "win_share_pct": 20.6,
             "weighted_score": 328.0,
             "tier": "T1",
             "oshi_card_id": "hBP06-006",
@@ -3715,8 +3784,8 @@
             "wins": 18,
             "top4": 71,
             "sample_deck_codes": [],
-            "share_pct": 12.9,
-            "win_share_pct": 13.3,
+            "share_pct": 12.8,
+            "win_share_pct": 13.2,
             "weighted_score": 226.5,
             "tier": "T1",
             "oshi_card_id": "hBP09-004",
@@ -3734,8 +3803,8 @@
               "18WZQC",
               "2G12G8"
             ],
-            "share_pct": 10.4,
-            "win_share_pct": 11.9,
+            "share_pct": 10.3,
+            "win_share_pct": 11.8,
             "weighted_score": 198.5,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -3768,8 +3837,8 @@
             "sample_deck_codes": [
               "12JRMJ"
             ],
-            "share_pct": 5.9,
-            "win_share_pct": 6.7,
+            "share_pct": 5.8,
+            "win_share_pct": 6.6,
             "weighted_score": 105.0,
             "tier": "T2",
             "oshi_card_id": "hBP01-008",
@@ -3803,7 +3872,7 @@
               "1WF6BJ"
             ],
             "share_pct": 4.3,
-            "win_share_pct": 3.0,
+            "win_share_pct": 2.9,
             "weighted_score": 62.5,
             "tier": "T2",
             "oshi_card_id": "hBP09-003",
@@ -3826,6 +3895,25 @@
             "color": "白"
           },
           {
+            "oshi_jp": "儒烏風亭らでん",
+            "oshi_zh": "儒烏風亭螺鈿",
+            "top_cuts": 36,
+            "wins": 4,
+            "top4": 20,
+            "sample_deck_codes": [
+              "1Z4UU2",
+              "VQH7J",
+              "1CHD2Y"
+            ],
+            "share_pct": 3.5,
+            "win_share_pct": 2.9,
+            "weighted_score": 60.0,
+            "tier": "T3",
+            "oshi_card_id": "hBP10-004",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
+            "color": "青"
+          },
+          {
             "oshi_jp": "常闇トワ",
             "oshi_zh": "常闇永遠",
             "top_cuts": 35,
@@ -3843,36 +3931,19 @@
             "color": "青"
           },
           {
-            "oshi_jp": "儒烏風亭らでん",
-            "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 34,
-            "wins": 4,
-            "top4": 20,
-            "sample_deck_codes": [
-              "1Z4UU2",
-              "VQH7J",
-              "1CHD2Y"
-            ],
-            "share_pct": 3.3,
-            "win_share_pct": 3.0,
-            "weighted_score": 59.0,
-            "tier": "T3",
-            "oshi_card_id": "hBP10-004",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
-            "color": "青"
-          },
-          {
             "oshi_jp": "角巻わため",
             "oshi_zh": "角卷綿芽",
-            "top_cuts": 32,
+            "top_cuts": 34,
             "wins": 7,
-            "top4": 24,
+            "top4": 25,
             "sample_deck_codes": [
+              "VE2B2",
+              "SYAWQ",
               "1U5SWL"
             ],
-            "share_pct": 3.1,
-            "win_share_pct": 5.2,
-            "weighted_score": 73.0,
+            "share_pct": 3.3,
+            "win_share_pct": 5.1,
+            "weighted_score": 75.5,
             "tier": "T3",
             "oshi_card_id": "hBP07-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
@@ -3885,7 +3956,8 @@
             "wins": 3,
             "top4": 17,
             "sample_deck_codes": [
-              "CZCS0"
+              "CZCS0",
+              "1D27GU"
             ],
             "share_pct": 3.1,
             "win_share_pct": 2.2,
@@ -3905,7 +3977,7 @@
               "1NAS8C"
             ],
             "share_pct": 2.9,
-            "win_share_pct": 3.0,
+            "win_share_pct": 2.9,
             "weighted_score": 46.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-007",
@@ -3924,7 +3996,7 @@
               "C7BD2"
             ],
             "share_pct": 2.5,
-            "win_share_pct": 3.0,
+            "win_share_pct": 2.9,
             "weighted_score": 49.0,
             "tier": "T3",
             "oshi_card_id": "hBP06-003",
@@ -3938,7 +4010,7 @@
             "wins": 2,
             "top4": 12,
             "sample_deck_codes": [],
-            "share_pct": 2.3,
+            "share_pct": 2.2,
             "win_share_pct": 1.5,
             "weighted_score": 35.5,
             "tier": "T3",
@@ -4024,6 +4096,25 @@
             "color": "黄"
           },
           {
+            "oshi_jp": "熱千めら",
+            "oshi_zh": "熱千梅拉",
+            "top_cuts": 8,
+            "wins": 1,
+            "top4": 4,
+            "sample_deck_codes": [
+              "1JCH9S",
+              "1Z90CQ",
+              "12Y1RN"
+            ],
+            "share_pct": 0.8,
+            "win_share_pct": 0.7,
+            "weighted_score": 13.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD21-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
+            "color": "紫"
+          },
+          {
             "oshi_jp": "天音かなた",
             "oshi_zh": "天音彼方",
             "top_cuts": 7,
@@ -4042,26 +4133,9 @@
             "color": "白"
           },
           {
-            "oshi_jp": "熱千めら",
-            "oshi_zh": "熱千梅拉",
-            "top_cuts": 7,
-            "wins": 1,
-            "top4": 3,
-            "sample_deck_codes": [
-              "1BK5UU"
-            ],
-            "share_pct": 0.7,
-            "win_share_pct": 0.7,
-            "weighted_score": 11.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD21-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
-            "color": "紫"
-          },
-          {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 6,
+            "top_cuts": 7,
             "wins": 0,
             "top4": 4,
             "sample_deck_codes": [
@@ -4069,9 +4143,9 @@
               "12RYEC",
               "2H6TKN"
             ],
-            "share_pct": 0.6,
+            "share_pct": 0.7,
             "win_share_pct": 0.0,
-            "weighted_score": 9.0,
+            "weighted_score": 9.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -4127,6 +4201,23 @@
             "color": "白"
           },
           {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 3,
+            "wins": 1,
+            "top4": 1,
+            "sample_deck_codes": [
+              "1A759A"
+            ],
+            "share_pct": 0.3,
+            "win_share_pct": 0.7,
+            "weighted_score": 6.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
+          },
+          {
             "oshi_jp": "百灯キョーコ",
             "oshi_zh": "百燈京子",
             "top_cuts": 3,
@@ -4160,6 +4251,23 @@
             "oshi_card_id": "hBP06-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp06/10016.jpg",
             "color": "紫"
+          },
+          {
+            "oshi_jp": "ジジ・ムリン",
+            "oshi_zh": "琪琪·沐林",
+            "top_cuts": 2,
+            "wins": 0,
+            "top4": 2,
+            "sample_deck_codes": [
+              "A0M4Y"
+            ],
+            "share_pct": 0.2,
+            "win_share_pct": 0.0,
+            "weighted_score": 4.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD13-002",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
+            "color": "黄"
           },
           {
             "oshi_jp": "アユンダ・リス",
@@ -4224,21 +4332,6 @@
             "color": "赤"
           },
           {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 2,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 0.2,
-            "win_share_pct": 0.0,
-            "weighted_score": 1.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
-          },
-          {
             "oshi_jp": "尾丸ポルカ",
             "oshi_zh": "尾丸波爾卡",
             "top_cuts": 2,
@@ -4297,21 +4390,6 @@
             "oshi_card_id": "hSD10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd10/10001.jpg",
             "color": "緑"
-          },
-          {
-            "oshi_jp": "ジジ・ムリン",
-            "oshi_zh": "琪琪·沐林",
-            "top_cuts": 1,
-            "wins": 0,
-            "top4": 1,
-            "sample_deck_codes": [],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 2.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD13-002",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
-            "color": "黄"
           },
           {
             "oshi_jp": "エリザベス・ローズ・ブラッドフレイム",
@@ -4475,7 +4553,9 @@
             "top_cuts": 2,
             "wins": 1,
             "top4": 1,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1D27GU"
+            ],
             "share_pct": 5.0,
             "win_share_pct": 12.5,
             "weighted_score": 5.5,
@@ -4609,8 +4689,8 @@
     },
     "180d": {
       "all": {
-        "events_count": 756,
-        "total_entries": 6360,
+        "events_count": 758,
+        "total_entries": 6376,
         "archetypes": [
           {
             "oshi_jp": "AZKi",
@@ -4624,7 +4704,7 @@
               "2C49KN"
             ],
             "share_pct": 18.8,
-            "win_share_pct": 22.5,
+            "win_share_pct": 22.4,
             "weighted_score": 2148.0,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -4680,7 +4760,7 @@
               "1FDS8Y",
               "DKVNG"
             ],
-            "share_pct": 7.0,
+            "share_pct": 6.9,
             "win_share_pct": 7.8,
             "weighted_score": 763.0,
             "tier": "T2",
@@ -4691,17 +4771,17 @@
           {
             "oshi_jp": "大神ミオ",
             "oshi_zh": "大神澪",
-            "top_cuts": 355,
+            "top_cuts": 356,
             "wins": 47,
-            "top4": 181,
+            "top4": 182,
             "sample_deck_codes": [
+              "244DE0",
               "1BTGGY",
-              "1XBWL8",
-              "KC4CY"
+              "1XBWL8"
             ],
             "share_pct": 5.6,
             "win_share_pct": 5.8,
-            "weighted_score": 590.0,
+            "weighted_score": 592.0,
             "tier": "T2",
             "oshi_card_id": "hBP07-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10006.jpg",
@@ -4748,17 +4828,17 @@
           {
             "oshi_jp": "角巻わため",
             "oshi_zh": "角卷綿芽",
-            "top_cuts": 201,
+            "top_cuts": 203,
             "wins": 29,
-            "top4": 104,
+            "top4": 105,
             "sample_deck_codes": [
               "2H0J2L",
-              "2C0232",
-              "1FA0GQ"
+              "VE2B2",
+              "SYAWQ"
             ],
             "share_pct": 3.2,
             "win_share_pct": 3.6,
-            "weighted_score": 343.5,
+            "weighted_score": 346.0,
             "tier": "T3",
             "oshi_card_id": "hBP07-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
@@ -4837,17 +4917,17 @@
           {
             "oshi_jp": "白銀ノエル",
             "oshi_zh": "白銀諾艾爾",
-            "top_cuts": 155,
+            "top_cuts": 157,
             "wins": 10,
-            "top4": 67,
+            "top4": 68,
             "sample_deck_codes": [
+              "1EKB3W",
               "2W5NQG",
-              "QZ22Q",
-              "1WF6BJ"
+              "QZ22Q"
             ],
-            "share_pct": 2.4,
+            "share_pct": 2.5,
             "win_share_pct": 1.2,
-            "weighted_score": 208.0,
+            "weighted_score": 210.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10006.jpg",
@@ -4908,7 +4988,7 @@
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 110,
+            "top_cuts": 114,
             "wins": 15,
             "top4": 57,
             "sample_deck_codes": [
@@ -4916,9 +4996,9 @@
               "1RPDZA",
               "1W5V4U"
             ],
-            "share_pct": 1.7,
+            "share_pct": 1.8,
             "win_share_pct": 1.9,
-            "weighted_score": 185.5,
+            "weighted_score": 187.5,
             "tier": "T3",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
@@ -4933,7 +5013,7 @@
             "sample_deck_codes": [
               "1X88Z6"
             ],
-            "share_pct": 1.7,
+            "share_pct": 1.6,
             "win_share_pct": 0.4,
             "weighted_score": 126.0,
             "tier": "T3",
@@ -4999,9 +5079,9 @@
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 62,
+            "top_cuts": 63,
             "wins": 11,
-            "top4": 33,
+            "top4": 34,
             "sample_deck_codes": [
               "CP5NQ",
               "WJXHN",
@@ -5009,7 +5089,7 @@
             ],
             "share_pct": 1.0,
             "win_share_pct": 1.4,
-            "weighted_score": 113.5,
+            "weighted_score": 115.5,
             "tier": "Rogue",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
@@ -5037,7 +5117,7 @@
           {
             "oshi_jp": "桃鈴ねね",
             "oshi_zh": "桃鈴音音",
-            "top_cuts": 51,
+            "top_cuts": 52,
             "wins": 3,
             "top4": 16,
             "sample_deck_codes": [
@@ -5046,7 +5126,7 @@
             ],
             "share_pct": 0.8,
             "win_share_pct": 0.4,
-            "weighted_score": 58.5,
+            "weighted_score": 59.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP07-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
@@ -5109,7 +5189,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 30,
+            "top_cuts": 31,
             "wins": 4,
             "top4": 11,
             "sample_deck_codes": [
@@ -5119,7 +5199,7 @@
             ],
             "share_pct": 0.5,
             "win_share_pct": 0.5,
-            "weighted_score": 43.5,
+            "weighted_score": 44.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -5146,17 +5226,17 @@
           {
             "oshi_jp": "ジジ・ムリン",
             "oshi_zh": "琪琪·沐林",
-            "top_cuts": 19,
+            "top_cuts": 20,
             "wins": 2,
-            "top4": 9,
+            "top4": 10,
             "sample_deck_codes": [
               "PEJFJ",
-              "18KCPJ",
-              "252H0L"
+              "A0M4Y",
+              "18KCPJ"
             ],
             "share_pct": 0.3,
             "win_share_pct": 0.2,
-            "weighted_score": 29.0,
+            "weighted_score": 31.0,
             "tier": "Rogue",
             "oshi_card_id": "hSD13-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
@@ -5222,9 +5302,9 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "XRPHS",
               "11THDJ",
-              "E2Y4Y",
-              "1BXMDA"
+              "E2Y4Y"
             ],
             "share_pct": 0.2,
             "win_share_pct": 0.1,
@@ -5241,6 +5321,7 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "EB3H2",
               "Y6LZN"
             ],
             "share_pct": 0.2,
@@ -5286,16 +5367,17 @@
           {
             "oshi_jp": "一条莉々華",
             "oshi_zh": "一條莉莉華",
-            "top_cuts": 11,
-            "wins": 1,
-            "top4": 2,
+            "top_cuts": 12,
+            "wins": 2,
+            "top4": 3,
             "sample_deck_codes": [
+              "1A759A",
               "2A0K1S",
               "1RU928"
             ],
             "share_pct": 0.2,
-            "win_share_pct": 0.1,
-            "weighted_score": 11.5,
+            "win_share_pct": 0.2,
+            "weighted_score": 16.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-005",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
@@ -5383,6 +5465,42 @@
             "color": "白"
           },
           {
+            "oshi_jp": "音乃瀬奏",
+            "oshi_zh": "音乃瀨奏",
+            "top_cuts": 6,
+            "wins": 1,
+            "top4": 4,
+            "sample_deck_codes": [
+              "CMEGE",
+              "T64L8",
+              "SESHA"
+            ],
+            "share_pct": 0.1,
+            "win_share_pct": 0.1,
+            "weighted_score": 12.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP08-007",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
+            "color": "黄"
+          },
+          {
+            "oshi_jp": "シオリ・ノヴェラ",
+            "oshi_zh": "詩織·諾薇拉",
+            "top_cuts": 6,
+            "wins": 0,
+            "top4": 1,
+            "sample_deck_codes": [
+              "RLWE6"
+            ],
+            "share_pct": 0.1,
+            "win_share_pct": 0.0,
+            "weighted_score": 4.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD12-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
+            "color": "青"
+          },
+          {
             "oshi_jp": "尾丸ポルカ",
             "oshi_zh": "尾丸波爾卡",
             "top_cuts": 6,
@@ -5410,39 +5528,6 @@
             "tier": "Rogue",
             "oshi_card_id": "hBP08-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10008.jpg",
-            "color": "青"
-          },
-          {
-            "oshi_jp": "音乃瀬奏",
-            "oshi_zh": "音乃瀨奏",
-            "top_cuts": 5,
-            "wins": 0,
-            "top4": 3,
-            "sample_deck_codes": [
-              "T64L8",
-              "SESHA"
-            ],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 7.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP08-007",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
-            "color": "黄"
-          },
-          {
-            "oshi_jp": "シオリ・ノヴェラ",
-            "oshi_zh": "詩織·諾薇拉",
-            "top_cuts": 5,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 2.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD12-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
             "color": "青"
           },
           {
@@ -5560,7 +5645,9 @@
             "top_cuts": 1,
             "wins": 0,
             "top4": 1,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1AL5TW"
+            ],
             "share_pct": 0.0,
             "win_share_pct": 0.0,
             "weighted_score": 2.0,
@@ -5617,8 +5704,8 @@
         ]
       },
       "major": {
-        "events_count": 271,
-        "total_entries": 2428,
+        "events_count": 272,
+        "total_entries": 2436,
         "archetypes": [
           {
             "oshi_jp": "AZKi",
@@ -5631,8 +5718,8 @@
               "18WZQC",
               "2G12G8"
             ],
-            "share_pct": 18.6,
-            "win_share_pct": 19.3,
+            "share_pct": 18.5,
+            "win_share_pct": 19.2,
             "weighted_score": 786.5,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -5646,10 +5733,11 @@
             "wins": 54,
             "top4": 196,
             "sample_deck_codes": [
-              "CZCS0"
+              "CZCS0",
+              "1D27GU"
             ],
-            "share_pct": 15.0,
-            "win_share_pct": 17.4,
+            "share_pct": 14.9,
+            "win_share_pct": 17.3,
             "weighted_score": 638.0,
             "tier": "T1",
             "oshi_card_id": "hBP07-005",
@@ -5664,8 +5752,8 @@
             "top4": 137,
             "sample_deck_codes": [
               "1BJMM6",
-              "U1W0U",
-              "EH4ZJ"
+              "SRJBW",
+              "U1W0U"
             ],
             "share_pct": 9.8,
             "win_share_pct": 12.2,
@@ -5682,7 +5770,7 @@
             "wins": 23,
             "top4": 90,
             "sample_deck_codes": [],
-            "share_pct": 7.4,
+            "share_pct": 7.3,
             "win_share_pct": 7.4,
             "weighted_score": 293.5,
             "tier": "T2",
@@ -5774,6 +5862,25 @@
             "color": "赤"
           },
           {
+            "oshi_jp": "角巻わため",
+            "oshi_zh": "角卷綿芽",
+            "top_cuts": 62,
+            "wins": 11,
+            "top4": 35,
+            "sample_deck_codes": [
+              "VE2B2",
+              "SYAWQ",
+              "1U5SWL"
+            ],
+            "share_pct": 2.5,
+            "win_share_pct": 3.5,
+            "weighted_score": 116.5,
+            "tier": "T3",
+            "oshi_card_id": "hBP07-001",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
+            "color": "白"
+          },
+          {
             "oshi_jp": "こぼ・かなえる",
             "oshi_zh": "可波·卡娜埃露",
             "top_cuts": 61,
@@ -5789,23 +5896,6 @@
             "oshi_card_id": "hBP01-008",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp01/10017.jpg",
             "color": "青"
-          },
-          {
-            "oshi_jp": "角巻わため",
-            "oshi_zh": "角卷綿芽",
-            "top_cuts": 60,
-            "wins": 11,
-            "top4": 34,
-            "sample_deck_codes": [
-              "1U5SWL"
-            ],
-            "share_pct": 2.5,
-            "win_share_pct": 3.5,
-            "weighted_score": 114.0,
-            "tier": "T3",
-            "oshi_card_id": "hBP07-001",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
-            "color": "白"
           },
           {
             "oshi_jp": "白銀ノエル",
@@ -5849,12 +5939,31 @@
             "top4": 20,
             "sample_deck_codes": [],
             "share_pct": 2.0,
-            "win_share_pct": 2.3,
+            "win_share_pct": 2.2,
             "weighted_score": 75.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10003.jpg",
             "color": "白"
+          },
+          {
+            "oshi_jp": "儒烏風亭らでん",
+            "oshi_zh": "儒烏風亭螺鈿",
+            "top_cuts": 45,
+            "wins": 6,
+            "top4": 24,
+            "sample_deck_codes": [
+              "1Z4UU2",
+              "VQH7J",
+              "1CHD2Y"
+            ],
+            "share_pct": 1.8,
+            "win_share_pct": 1.9,
+            "weighted_score": 76.5,
+            "tier": "T3",
+            "oshi_card_id": "hBP10-004",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
+            "color": "青"
           },
           {
             "oshi_jp": "雪花ラミィ",
@@ -5865,32 +5974,13 @@
             "sample_deck_codes": [
               "1NAS8C"
             ],
-            "share_pct": 1.9,
+            "share_pct": 1.8,
             "win_share_pct": 1.3,
             "weighted_score": 55.5,
             "tier": "T3",
             "oshi_card_id": "hBP09-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10017.jpg",
             "color": "黄"
-          },
-          {
-            "oshi_jp": "儒烏風亭らでん",
-            "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 43,
-            "wins": 6,
-            "top4": 24,
-            "sample_deck_codes": [
-              "1Z4UU2",
-              "VQH7J",
-              "1CHD2Y"
-            ],
-            "share_pct": 1.8,
-            "win_share_pct": 1.9,
-            "weighted_score": 75.5,
-            "tier": "T3",
-            "oshi_card_id": "hBP10-004",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
-            "color": "青"
           },
           {
             "oshi_jp": "宝鐘マリン",
@@ -5900,7 +5990,7 @@
             "top4": 24,
             "sample_deck_codes": [],
             "share_pct": 1.7,
-            "win_share_pct": 2.3,
+            "win_share_pct": 2.2,
             "weighted_score": 77.5,
             "tier": "T3",
             "oshi_card_id": "hEB01-002",
@@ -5948,7 +6038,7 @@
             "sample_deck_codes": [
               "1X88Z6"
             ],
-            "share_pct": 1.2,
+            "share_pct": 1.1,
             "win_share_pct": 0.0,
             "weighted_score": 32.0,
             "tier": "Rogue",
@@ -6054,15 +6144,17 @@
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 7,
+            "top_cuts": 8,
             "wins": 1,
-            "top4": 3,
+            "top4": 4,
             "sample_deck_codes": [
-              "1BK5UU"
+              "1JCH9S",
+              "1Z90CQ",
+              "12Y1RN"
             ],
             "share_pct": 0.3,
             "win_share_pct": 0.3,
-            "weighted_score": 11.0,
+            "weighted_score": 13.0,
             "tier": "Rogue",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
@@ -6071,7 +6163,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 6,
+            "top_cuts": 7,
             "wins": 0,
             "top4": 4,
             "sample_deck_codes": [
@@ -6079,13 +6171,30 @@
               "12RYEC",
               "2H6TKN"
             ],
-            "share_pct": 0.2,
+            "share_pct": 0.3,
             "win_share_pct": 0.0,
-            "weighted_score": 9.0,
+            "weighted_score": 9.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
             "color": "白"
+          },
+          {
+            "oshi_jp": "ジジ・ムリン",
+            "oshi_zh": "琪琪·沐林",
+            "top_cuts": 6,
+            "wins": 1,
+            "top4": 4,
+            "sample_deck_codes": [
+              "A0M4Y"
+            ],
+            "share_pct": 0.2,
+            "win_share_pct": 0.3,
+            "weighted_score": 12.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD13-002",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
+            "color": "黄"
           },
           {
             "oshi_jp": "星街すいせい",
@@ -6133,21 +6242,6 @@
             "color": "白"
           },
           {
-            "oshi_jp": "ジジ・ムリン",
-            "oshi_zh": "琪琪·沐林",
-            "top_cuts": 5,
-            "wins": 1,
-            "top4": 3,
-            "sample_deck_codes": [],
-            "share_pct": 0.2,
-            "win_share_pct": 0.3,
-            "weighted_score": 10.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD13-002",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
-            "color": "黄"
-          },
-          {
             "oshi_jp": "小鳥遊キアラ",
             "oshi_zh": "小鳥遊琪亞拉",
             "top_cuts": 5,
@@ -6176,6 +6270,23 @@
             "oshi_card_id": "hEB01-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/heb01/10001.jpg",
             "color": "赤"
+          },
+          {
+            "oshi_jp": "一条莉々華",
+            "oshi_zh": "一條莉莉華",
+            "top_cuts": 4,
+            "wins": 1,
+            "top4": 1,
+            "sample_deck_codes": [
+              "1A759A"
+            ],
+            "share_pct": 0.2,
+            "win_share_pct": 0.3,
+            "weighted_score": 6.5,
+            "tier": "Rogue",
+            "oshi_card_id": "hBP10-005",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
+            "color": "紫"
           },
           {
             "oshi_jp": "ロボ子さん",
@@ -6226,21 +6337,6 @@
             "oshi_card_id": "hBD24-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/promo-hbd20/10003.jpg",
             "color": "黄"
-          },
-          {
-            "oshi_jp": "一条莉々華",
-            "oshi_zh": "一條莉莉華",
-            "top_cuts": 3,
-            "wins": 0,
-            "top4": 0,
-            "sample_deck_codes": [],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 1.5,
-            "tier": "Rogue",
-            "oshi_card_id": "hBP10-005",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
-            "color": "紫"
           },
           {
             "oshi_jp": "尾丸ポルカ",
@@ -6406,7 +6502,9 @@
             "top_cuts": 43,
             "wins": 8,
             "top4": 27,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1D27GU"
+            ],
             "share_pct": 18.5,
             "win_share_pct": 26.7,
             "weighted_score": 86.0,
@@ -6825,8 +6923,8 @@
     },
     "all": {
       "all": {
-        "events_count": 1672,
-        "total_entries": 14186,
+        "events_count": 1674,
+        "total_entries": 14202,
         "archetypes": [
           {
             "oshi_jp": "AZKi",
@@ -6840,7 +6938,7 @@
               "2C49KN"
             ],
             "share_pct": 12.3,
-            "win_share_pct": 13.8,
+            "win_share_pct": 13.7,
             "weighted_score": 3010.5,
             "tier": "T1",
             "oshi_card_id": "hBP07-006",
@@ -7017,17 +7115,17 @@
           {
             "oshi_jp": "大神ミオ",
             "oshi_zh": "大神澪",
-            "top_cuts": 449,
+            "top_cuts": 450,
             "wins": 60,
-            "top4": 230,
+            "top4": 231,
             "sample_deck_codes": [
+              "244DE0",
               "1BTGGY",
-              "1XBWL8",
-              "KC4CY"
+              "1XBWL8"
             ],
             "share_pct": 3.2,
             "win_share_pct": 3.4,
-            "weighted_score": 749.5,
+            "weighted_score": 751.5,
             "tier": "T3",
             "oshi_card_id": "hBP07-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10006.jpg",
@@ -7130,17 +7228,17 @@
           {
             "oshi_jp": "角巻わため",
             "oshi_zh": "角卷綿芽",
-            "top_cuts": 298,
+            "top_cuts": 300,
             "wins": 42,
-            "top4": 159,
+            "top4": 160,
             "sample_deck_codes": [
               "2H0J2L",
-              "2C0232",
-              "1FA0GQ"
+              "VE2B2",
+              "SYAWQ"
             ],
             "share_pct": 2.1,
             "win_share_pct": 2.3,
-            "weighted_score": 513.5,
+            "weighted_score": 516.0,
             "tier": "T3",
             "oshi_card_id": "hBP07-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
@@ -7149,7 +7247,7 @@
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 284,
+            "top_cuts": 288,
             "wins": 36,
             "top4": 142,
             "sample_deck_codes": [
@@ -7159,7 +7257,7 @@
             ],
             "share_pct": 2.0,
             "win_share_pct": 2.0,
-            "weighted_score": 463.0,
+            "weighted_score": 465.0,
             "tier": "T3",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
@@ -7220,18 +7318,18 @@
           {
             "oshi_jp": "白銀ノエル",
             "oshi_zh": "白銀諾艾爾",
-            "top_cuts": 204,
+            "top_cuts": 206,
             "wins": 13,
-            "top4": 84,
+            "top4": 85,
             "sample_deck_codes": [
+              "1EKB3W",
               "2W5NQG",
-              "QZ22Q",
-              "1WF6BJ"
+              "QZ22Q"
             ],
-            "share_pct": 1.4,
+            "share_pct": 1.5,
             "win_share_pct": 0.7,
-            "weighted_score": 267.0,
-            "tier": "Rogue",
+            "weighted_score": 269.5,
+            "tier": "T3",
             "oshi_card_id": "hBP09-003",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp09/10006.jpg",
             "color": "緑"
@@ -7263,7 +7361,7 @@
               "1VKAME"
             ],
             "share_pct": 1.2,
-            "win_share_pct": 1.0,
+            "win_share_pct": 0.9,
             "weighted_score": 250.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP09-005",
@@ -7356,7 +7454,7 @@
           {
             "oshi_jp": "桃鈴ねね",
             "oshi_zh": "桃鈴音音",
-            "top_cuts": 76,
+            "top_cuts": 77,
             "wins": 4,
             "top4": 26,
             "sample_deck_codes": [
@@ -7366,7 +7464,7 @@
             ],
             "share_pct": 0.5,
             "win_share_pct": 0.2,
-            "weighted_score": 89.0,
+            "weighted_score": 89.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP07-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10016.jpg",
@@ -7392,9 +7490,9 @@
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 62,
+            "top_cuts": 63,
             "wins": 11,
-            "top4": 33,
+            "top4": 34,
             "sample_deck_codes": [
               "CP5NQ",
               "WJXHN",
@@ -7402,7 +7500,7 @@
             ],
             "share_pct": 0.4,
             "win_share_pct": 0.6,
-            "weighted_score": 113.5,
+            "weighted_score": 115.5,
             "tier": "Rogue",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
@@ -7542,7 +7640,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 36,
+            "top_cuts": 37,
             "wins": 5,
             "top4": 13,
             "sample_deck_codes": [
@@ -7552,7 +7650,7 @@
             ],
             "share_pct": 0.3,
             "win_share_pct": 0.3,
-            "weighted_score": 52.5,
+            "weighted_score": 53.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -7589,6 +7687,25 @@
             "color": "紫"
           },
           {
+            "oshi_jp": "ジジ・ムリン",
+            "oshi_zh": "琪琪·沐林",
+            "top_cuts": 30,
+            "wins": 3,
+            "top4": 14,
+            "sample_deck_codes": [
+              "PEJFJ",
+              "A0M4Y",
+              "18KCPJ"
+            ],
+            "share_pct": 0.2,
+            "win_share_pct": 0.2,
+            "weighted_score": 45.0,
+            "tier": "Rogue",
+            "oshi_card_id": "hSD13-002",
+            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
+            "color": "黄"
+          },
+          {
             "oshi_jp": "紫咲シオン",
             "oshi_zh": "紫咲詩音",
             "top_cuts": 30,
@@ -7604,31 +7721,14 @@
             "color": "紫"
           },
           {
-            "oshi_jp": "ジジ・ムリン",
-            "oshi_zh": "琪琪·沐林",
-            "top_cuts": 29,
-            "wins": 3,
-            "top4": 13,
-            "sample_deck_codes": [
-              "PEJFJ",
-              "18KCPJ",
-              "252H0L"
-            ],
-            "share_pct": 0.2,
-            "win_share_pct": 0.2,
-            "weighted_score": 43.0,
-            "tier": "Rogue",
-            "oshi_card_id": "hSD13-002",
-            "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
-            "color": "黄"
-          },
-          {
             "oshi_jp": "癒月ちょこ",
             "oshi_zh": "癒月巧可",
             "top_cuts": 29,
             "wins": 1,
             "top4": 10,
-            "sample_deck_codes": [],
+            "sample_deck_codes": [
+              "1AL5TW"
+            ],
             "share_pct": 0.2,
             "win_share_pct": 0.1,
             "weighted_score": 32.5,
@@ -7705,16 +7805,17 @@
           {
             "oshi_jp": "一条莉々華",
             "oshi_zh": "一條莉莉華",
-            "top_cuts": 21,
-            "wins": 1,
-            "top4": 6,
+            "top_cuts": 22,
+            "wins": 2,
+            "top4": 7,
             "sample_deck_codes": [
+              "1A759A",
               "2A0K1S",
               "1RU928"
             ],
-            "share_pct": 0.1,
+            "share_pct": 0.2,
             "win_share_pct": 0.1,
-            "weighted_score": 22.5,
+            "weighted_score": 27.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-005",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
@@ -7746,9 +7847,9 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "XRPHS",
               "11THDJ",
-              "E2Y4Y",
-              "1BXMDA"
+              "E2Y4Y"
             ],
             "share_pct": 0.1,
             "win_share_pct": 0.1,
@@ -7765,6 +7866,7 @@
             "wins": 1,
             "top4": 7,
             "sample_deck_codes": [
+              "EB3H2",
               "Y6LZN"
             ],
             "share_pct": 0.1,
@@ -7812,13 +7914,15 @@
           {
             "oshi_jp": "シオリ・ノヴェラ",
             "oshi_zh": "詩織·諾薇拉",
-            "top_cuts": 8,
+            "top_cuts": 9,
             "wins": 1,
-            "top4": 2,
-            "sample_deck_codes": [],
+            "top4": 3,
+            "sample_deck_codes": [
+              "RLWE6"
+            ],
             "share_pct": 0.1,
             "win_share_pct": 0.1,
-            "weighted_score": 10.0,
+            "weighted_score": 12.0,
             "tier": "Rogue",
             "oshi_card_id": "hSD12-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd12/10001.jpg",
@@ -7842,16 +7946,17 @@
           {
             "oshi_jp": "音乃瀬奏",
             "oshi_zh": "音乃瀨奏",
-            "top_cuts": 6,
-            "wins": 0,
-            "top4": 3,
+            "top_cuts": 7,
+            "wins": 1,
+            "top4": 4,
             "sample_deck_codes": [
+              "CMEGE",
               "T64L8",
               "SESHA"
             ],
             "share_pct": 0.0,
-            "win_share_pct": 0.0,
-            "weighted_score": 7.5,
+            "win_share_pct": 0.1,
+            "weighted_score": 12.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP08-007",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp08/10017.jpg",
@@ -7985,8 +8090,8 @@
         ]
       },
       "major": {
-        "events_count": 885,
-        "total_entries": 7713,
+        "events_count": 886,
+        "total_entries": 7721,
         "archetypes": [
           {
             "oshi_jp": "星街すいせい",
@@ -8017,10 +8122,10 @@
               "18WZQC",
               "2G12G8"
             ],
-            "share_pct": 9.0,
+            "share_pct": 8.9,
             "win_share_pct": 8.7,
             "weighted_score": 1131.5,
-            "tier": "T1",
+            "tier": "T2",
             "oshi_card_id": "hBP07-006",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10013.jpg",
             "color": "紫"
@@ -8071,8 +8176,8 @@
             "top4": 271,
             "sample_deck_codes": [
               "CZCS0",
-              "59J29",
-              "5UNSD"
+              "1D27GU",
+              "59J29"
             ],
             "share_pct": 6.4,
             "win_share_pct": 7.8,
@@ -8093,7 +8198,7 @@
               "6QCNY"
             ],
             "share_pct": 5.2,
-            "win_share_pct": 6.9,
+            "win_share_pct": 6.8,
             "weighted_score": 731.0,
             "tier": "T2",
             "oshi_card_id": "hBP06-004",
@@ -8146,7 +8251,7 @@
               "4F9GY"
             ],
             "share_pct": 3.6,
-            "win_share_pct": 4.2,
+            "win_share_pct": 4.1,
             "weighted_score": 480.0,
             "tier": "T3",
             "oshi_card_id": "hEB01-002",
@@ -8163,7 +8268,7 @@
               "1YQ5Y",
               "6882Y"
             ],
-            "share_pct": 3.2,
+            "share_pct": 3.1,
             "win_share_pct": 2.1,
             "weighted_score": 345.0,
             "tier": "T3",
@@ -8179,8 +8284,8 @@
             "top4": 138,
             "sample_deck_codes": [
               "1BJMM6",
-              "U1W0U",
-              "EH4ZJ"
+              "SRJBW",
+              "U1W0U"
             ],
             "share_pct": 3.1,
             "win_share_pct": 3.9,
@@ -8255,7 +8360,7 @@
             "sample_deck_codes": [
               "12JRMJ"
             ],
-            "share_pct": 2.5,
+            "share_pct": 2.4,
             "win_share_pct": 3.2,
             "weighted_score": 328.5,
             "tier": "T3",
@@ -8281,7 +8386,7 @@
           {
             "oshi_jp": "儒烏風亭らでん",
             "oshi_zh": "儒烏風亭螺鈿",
-            "top_cuts": 177,
+            "top_cuts": 179,
             "wins": 22,
             "top4": 88,
             "sample_deck_codes": [
@@ -8291,7 +8396,7 @@
             ],
             "share_pct": 2.3,
             "win_share_pct": 2.3,
-            "weighted_score": 286.5,
+            "weighted_score": 287.5,
             "tier": "T3",
             "oshi_card_id": "hBP10-004",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10009.jpg",
@@ -8347,15 +8452,17 @@
           {
             "oshi_jp": "角巻わため",
             "oshi_zh": "角卷綿芽",
-            "top_cuts": 95,
+            "top_cuts": 97,
             "wins": 15,
-            "top4": 49,
+            "top4": 50,
             "sample_deck_codes": [
+              "VE2B2",
+              "SYAWQ",
               "1U5SWL"
             ],
-            "share_pct": 1.2,
+            "share_pct": 1.3,
             "win_share_pct": 1.6,
-            "weighted_score": 166.0,
+            "weighted_score": 168.5,
             "tier": "Rogue",
             "oshi_card_id": "hBP07-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp07/10001.jpg",
@@ -8757,7 +8864,7 @@
           {
             "oshi_jp": "獅白ぼたん",
             "oshi_zh": "獅白牡丹",
-            "top_cuts": 11,
+            "top_cuts": 12,
             "wins": 1,
             "top4": 6,
             "sample_deck_codes": [
@@ -8765,9 +8872,9 @@
               "12RYEC",
               "2H6TKN"
             ],
-            "share_pct": 0.1,
+            "share_pct": 0.2,
             "win_share_pct": 0.1,
-            "weighted_score": 17.5,
+            "weighted_score": 18.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10001.jpg",
@@ -8776,13 +8883,15 @@
           {
             "oshi_jp": "一条莉々華",
             "oshi_zh": "一條莉莉華",
-            "top_cuts": 11,
-            "wins": 0,
-            "top4": 3,
-            "sample_deck_codes": [],
-            "share_pct": 0.1,
-            "win_share_pct": 0.0,
-            "weighted_score": 10.0,
+            "top_cuts": 12,
+            "wins": 1,
+            "top4": 4,
+            "sample_deck_codes": [
+              "1A759A"
+            ],
+            "share_pct": 0.2,
+            "win_share_pct": 0.1,
+            "weighted_score": 15.0,
             "tier": "Rogue",
             "oshi_card_id": "hBP10-005",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hbp10/10012.jpg",
@@ -8791,13 +8900,15 @@
           {
             "oshi_jp": "ジジ・ムリン",
             "oshi_zh": "琪琪·沐林",
-            "top_cuts": 10,
+            "top_cuts": 11,
             "wins": 1,
-            "top4": 6,
-            "sample_deck_codes": [],
+            "top4": 7,
+            "sample_deck_codes": [
+              "A0M4Y"
+            ],
             "share_pct": 0.1,
             "win_share_pct": 0.1,
-            "weighted_score": 17.0,
+            "weighted_score": 19.0,
             "tier": "Rogue",
             "oshi_card_id": "hSD13-002",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd13/10002.jpg",
@@ -8806,15 +8917,17 @@
           {
             "oshi_jp": "熱千めら",
             "oshi_zh": "熱千梅拉",
-            "top_cuts": 7,
+            "top_cuts": 8,
             "wins": 1,
-            "top4": 3,
+            "top4": 4,
             "sample_deck_codes": [
-              "1BK5UU"
+              "1JCH9S",
+              "1Z90CQ",
+              "12Y1RN"
             ],
             "share_pct": 0.1,
             "win_share_pct": 0.1,
-            "weighted_score": 11.0,
+            "weighted_score": 13.0,
             "tier": "Rogue",
             "oshi_card_id": "hSD21-001",
             "oshi_image": "https://card.yuyu-tei.jp/hocg/front/hsd21/10001.jpg",
@@ -9094,9 +9207,9 @@
             "wins": 10,
             "top4": 34,
             "sample_deck_codes": [
+              "1D27GU",
               "59J29",
-              "5UNSD",
-              "1WEDK"
+              "5UNSD"
             ],
             "share_pct": 5.2,
             "win_share_pct": 7.9,
