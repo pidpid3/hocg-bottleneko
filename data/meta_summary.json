@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31T08:55:07+00:00",
+  "updated_at": "2027-01-01T09:12:52+00:00",
   "reference_date": "2026-12-30",
   "total_events": 1678,
   "total_entries": 14444,
-  "total_decks": 381,
+  "total_decks": 421,
   "sources": {
     "bushinavi_live": 849,
     "wgp_championship": 6,
@@ -1846,7 +1846,8 @@
             "top4": 5,
             "sample_deck_codes": [
               "1Y6XPS",
-              "BREU8"
+              "BREU8",
+              "19X3NL"
             ],
             "share_pct": 0.9,
             "win_share_pct": 0.0,
@@ -1864,7 +1865,8 @@
             "top4": 5,
             "sample_deck_codes": [
               "MXFDJ",
-              "149NQ0"
+              "149NQ0",
+              "2B4R84"
             ],
             "share_pct": 0.8,
             "win_share_pct": 1.5,
@@ -2402,7 +2404,8 @@
             "wins": 3,
             "top4": 4,
             "sample_deck_codes": [
-              "185QFN"
+              "185QFN",
+              "1CCWW8"
             ],
             "share_pct": 4.2,
             "win_share_pct": 12.5,
@@ -2439,7 +2442,8 @@
             "top4": 4,
             "sample_deck_codes": [
               "1BTGGY",
-              "1BKA2Y"
+              "1BKA2Y",
+              "13U6ZA"
             ],
             "share_pct": 3.1,
             "win_share_pct": 16.7,
@@ -3209,7 +3213,8 @@
             "top4": 13,
             "sample_deck_codes": [
               "1Y6XPS",
-              "BREU8"
+              "BREU8",
+              "19X3NL"
             ],
             "share_pct": 0.9,
             "win_share_pct": 0.3,
@@ -3244,7 +3249,8 @@
             "top4": 11,
             "sample_deck_codes": [
               "MXFDJ",
-              "149NQ0"
+              "149NQ0",
+              "2B4R84"
             ],
             "share_pct": 0.7,
             "win_share_pct": 0.8,
@@ -3809,7 +3815,8 @@
             "wins": 18,
             "top4": 71,
             "sample_deck_codes": [
-              "185QFN"
+              "185QFN",
+              "1CCWW8"
             ],
             "share_pct": 12.6,
             "win_share_pct": 13.0,
@@ -3900,7 +3907,8 @@
             "top4": 22,
             "sample_deck_codes": [
               "1BTGGY",
-              "1BKA2Y"
+              "1BKA2Y",
+              "13U6ZA"
             ],
             "share_pct": 4.2,
             "win_share_pct": 7.2,
@@ -3988,7 +3996,8 @@
             "top4": 17,
             "sample_deck_codes": [
               "CZCS0",
-              "1D27GU"
+              "1D27GU",
+              "272ENY"
             ],
             "share_pct": 3.1,
             "win_share_pct": 2.2,
@@ -5174,7 +5183,8 @@
             "top4": 16,
             "sample_deck_codes": [
               "MXFDJ",
-              "149NQ0"
+              "149NQ0",
+              "2B4R84"
             ],
             "share_pct": 0.8,
             "win_share_pct": 0.4,
@@ -5210,7 +5220,8 @@
             "top4": 21,
             "sample_deck_codes": [
               "1Y6XPS",
-              "BREU8"
+              "BREU8",
+              "19X3NL"
             ],
             "share_pct": 0.8,
             "win_share_pct": 0.5,
@@ -5790,7 +5801,8 @@
             "top4": 196,
             "sample_deck_codes": [
               "CZCS0",
-              "1D27GU"
+              "1D27GU",
+              "272ENY"
             ],
             "share_pct": 14.9,
             "win_share_pct": 17.3,
@@ -5826,7 +5838,8 @@
             "wins": 23,
             "top4": 90,
             "sample_deck_codes": [
-              "185QFN"
+              "185QFN",
+              "1CCWW8"
             ],
             "share_pct": 7.3,
             "win_share_pct": 7.3,
@@ -5844,7 +5857,8 @@
             "top4": 79,
             "sample_deck_codes": [
               "1BTGGY",
-              "1BKA2Y"
+              "1BKA2Y",
+              "13U6ZA"
             ],
             "share_pct": 6.3,
             "win_share_pct": 8.0,
@@ -7543,7 +7557,7 @@
             "sample_deck_codes": [
               "MXFDJ",
               "149NQ0",
-              "77BQV"
+              "2B4R84"
             ],
             "share_pct": 0.5,
             "win_share_pct": 0.2,
@@ -7696,7 +7710,8 @@
             "top4": 22,
             "sample_deck_codes": [
               "1Y6XPS",
-              "BREU8"
+              "BREU8",
+              "19X3NL"
             ],
             "share_pct": 0.4,
             "win_share_pct": 0.2,
@@ -8263,7 +8278,7 @@
             "sample_deck_codes": [
               "CZCS0",
               "1D27GU",
-              "59J29"
+              "272ENY"
             ],
             "share_pct": 6.4,
             "win_share_pct": 7.8,
@@ -8427,7 +8442,7 @@
             "sample_deck_codes": [
               "1BTGGY",
               "1BKA2Y",
-              "3K9T7"
+              "13U6ZA"
             ],
             "share_pct": 2.5,
             "win_share_pct": 3.3,
@@ -8482,7 +8497,8 @@
             "wins": 23,
             "top4": 90,
             "sample_deck_codes": [
-              "185QFN"
+              "185QFN",
+              "1CCWW8"
             ],
             "share_pct": 2.3,
             "win_share_pct": 2.4,
