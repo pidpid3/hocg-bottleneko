@@ -1,5 +1,83 @@
 [
   {
+    "event_id": 1877267,
+    "source": "bushinavi_live",
+    "series_title": "[ホロカ]セレクションカップ（2027年1月）",
+    "event_title": "トレカショップジョニー",
+    "event_date": "2027-01-02",
+    "place": "盛岡市青山3-3-50",
+    "game_format": "スタンダード",
+    "joined_player_count": 15,
+    "max_join_count": 32,
+    "source_url": "https://www.bushi-navi.com/event/result/detail/1877267",
+    "rankings": [
+      {
+        "rank": 1,
+        "player_name": "issue",
+        "oshi": "熱千めら",
+        "oshi_zh": "熱千梅拉",
+        "deck_code": "Q0WTL",
+        "decklog_url": "https://decklog.bushiroad.com/view/Q0WTL"
+      },
+      {
+        "rank": 2,
+        "player_name": "しろあん",
+        "oshi": "獅白ぼたん",
+        "oshi_zh": "獅白牡丹",
+        "deck_code": "YLL50",
+        "decklog_url": "https://decklog.bushiroad.com/view/YLL50"
+      },
+      {
+        "rank": 3,
+        "player_name": "K太郎",
+        "oshi": "綺々羅々ヴィヴィ",
+        "oshi_zh": "綺綺羅羅薇薇",
+        "deck_code": "2B1KJJ",
+        "decklog_url": "https://decklog.bushiroad.com/view/2B1KJJ"
+      },
+      {
+        "rank": 4,
+        "player_name": "零時",
+        "oshi": "百灯キョーコ",
+        "oshi_zh": "百燈京子",
+        "deck_code": "1Z5PBQ",
+        "decklog_url": "https://decklog.bushiroad.com/view/1Z5PBQ"
+      },
+      {
+        "rank": 5,
+        "player_name": "飼い猫",
+        "oshi": "常闇トワ",
+        "oshi_zh": "常闇永遠",
+        "deck_code": "11YMAS",
+        "decklog_url": "https://decklog.bushiroad.com/view/11YMAS"
+      },
+      {
+        "rank": 6,
+        "player_name": "アセロラ",
+        "oshi": "儒烏風亭らでん",
+        "oshi_zh": "儒烏風亭螺鈿",
+        "deck_code": "1K7WS6",
+        "decklog_url": "https://decklog.bushiroad.com/view/1K7WS6"
+      },
+      {
+        "rank": 7,
+        "player_name": "イサゴ",
+        "oshi": "百灯キョーコ",
+        "oshi_zh": "百燈京子",
+        "deck_code": "1TUYY2",
+        "decklog_url": "https://decklog.bushiroad.com/view/1TUYY2"
+      },
+      {
+        "rank": 8,
+        "player_name": "くま",
+        "oshi": "一条莉々華",
+        "oshi_zh": "一條莉莉華",
+        "deck_code": "165GLJ",
+        "decklog_url": "https://decklog.bushiroad.com/view/165GLJ"
+      }
+    ]
+  },
+  {
     "event_id": 1872221,
     "source": "bushinavi_live",
     "series_title": "【ホロカ】ブルームカップ「白銀ノエル」 （2026年12月開催）",
@@ -25946,84 +26024,6 @@
         "oshi_zh": "卡埃拉·科瓦爾斯基亞",
         "deck_code": "1KGUGQ",
         "decklog_url": "https://decklog.bushiroad.com/view/1KGUGQ"
-      }
-    ]
-  },
-  {
-    "event_id": 1783509,
-    "source": "bushinavi_live",
-    "series_title": "【ホロカ】セレクションカップ（2026年10月）",
-    "event_title": "トレカチャンス",
-    "event_date": "2026-10-15",
-    "place": "大阪市浪速区日本橋3-6-20　西政ビル2F",
-    "game_format": "スタンダード",
-    "joined_player_count": 30,
-    "max_join_count": 32,
-    "source_url": "https://www.bushi-navi.com/event/result/detail/1783509",
-    "rankings": [
-      {
-        "rank": 1,
-        "player_name": "ZAZI",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1EVPEQ",
-        "decklog_url": "https://decklog.bushiroad.com/view/1EVPEQ"
-      },
-      {
-        "rank": 2,
-        "player_name": "switch",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "THNYC",
-        "decklog_url": "https://decklog.bushiroad.com/view/THNYC"
-      },
-      {
-        "rank": 2,
-        "player_name": "としやし",
-        "oshi": "カエラ・コヴァルスキア",
-        "oshi_zh": "卡埃拉·科瓦爾斯基亞",
-        "deck_code": "1USX04",
-        "decklog_url": "https://decklog.bushiroad.com/view/1USX04"
-      },
-      {
-        "rank": 4,
-        "player_name": "ニャロメ",
-        "oshi": "大空スバル",
-        "oshi_zh": "大空昴",
-        "deck_code": "DPKNY",
-        "decklog_url": "https://decklog.bushiroad.com/view/DPKNY"
-      },
-      {
-        "rank": 5,
-        "player_name": "あたまん",
-        "oshi": "轟はじめ",
-        "oshi_zh": "轟一",
-        "deck_code": "2A5J40",
-        "decklog_url": "https://decklog.bushiroad.com/view/2A5J40"
-      },
-      {
-        "rank": 6,
-        "player_name": "おばけ",
-        "oshi": "FUWAMOCO",
-        "oshi_zh": "FUWAMOCO",
-        "deck_code": "1VG8K2",
-        "decklog_url": "https://decklog.bushiroad.com/view/1VG8K2"
-      },
-      {
-        "rank": 7,
-        "player_name": "雪那",
-        "oshi": "常闇トワ",
-        "oshi_zh": "常闇永遠",
-        "deck_code": "1H1NZW",
-        "decklog_url": "https://decklog.bushiroad.com/view/1H1NZW"
-      },
-      {
-        "rank": 8,
-        "player_name": "閃光のアスナ",
-        "oshi": "雪花ラミィ",
-        "oshi_zh": "雪花菈米",
-        "deck_code": "147880",
-        "decklog_url": "https://decklog.bushiroad.com/view/147880"
       }
     ]
   },
